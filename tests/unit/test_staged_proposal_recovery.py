@@ -28,7 +28,12 @@ from push_kids.agent_processing.stage_contracts import (
 )
 from push_kids.agent_processing.telemetry import AnalysisTrace
 
-from tests.staged_analysis_fakes import MaximumStages, StageFake, audited_consolidation
+from tests.staged_analysis_fakes import (
+    MaximumStages,
+    StageFake,
+    audited_consolidation,
+    correction_result,
+)
 
 
 def run(provider, data=None, search=None):
@@ -287,6 +292,195 @@ def test_correction_rejects_changes_to_an_unaffected_target():
     assert queried == [] and provider.merge_calls == 3
 
 
+def test_partial_correction_keeps_unreturned_verified_target():
+    class PartialCorrection(TwoTargets):
+        async def generate_stage(self, stage, instructions, payload, schema, *args):
+            if stage == "merge" and "review_issues" in payload:
+                assert schema.__name__ == "CorrectionResult"
+                assert payload["correction_scope"]["editable_aliases"] == ["i1"]
+                assert payload["correction_scope"]["allowed_members"] == ["c2"]
+                item = dict(payload["previous_items"]["i1"])
+                item["name"] = "十以内减法的含义"
+                return schema.model_validate(
+                    {
+                        "summary": "练习十以内加减法",
+                        "uncertainties": [],
+                        "items": [item],
+                        "omissions": [],
+                        "evidence": [],
+                        "source_checks": [],
+                    }
+                )
+            return await super().generate_stage(stage, instructions, payload, schema, *args)
+
+    provider = PartialCorrection()
+    result = run(provider)
+    assert [point.name for point in result.knowledge_points] == ["十以内加法", "十以内减法的含义"]
+    assert result.knowledge_points[0].direct_evidence[0].detail == "十以内加法的规则"
+    assert provider.review_calls == 2
+
+
+def test_final_quality_refusal_keeps_safe_issue_code_in_job_diagnostic():
+    from push_kids.agent_processing.worker import _safe_job_diagnostic
+
+    with pytest.raises(StageFailure) as caught:
+        run(TwoTargets(omit=True))
+    assert caught.value.diagnostics == ("quality.unsupported_by_evidence",)
+    diagnostic = _safe_job_diagnostic(
+        caught.value, code="analysis_output_invalid", reason="quality"
+    )
+    assert diagnostic.endswith("validation=quality.unsupported_by_evidence")
+    assert "省略" not in diagnostic
+
+
+@pytest.mark.parametrize("reference", ["@i1", "@i0", "@i99", "原材料支持的短名称"])
+def test_overlong_correction_reuses_only_the_authorized_original_title(reference):
+    class LongCorrection(TwoTargets):
+        repairs = 0
+
+        async def generate_stage(self, stage, instructions, payload, schema, *args):
+            if stage == "merge" and "review_issues" in payload:
+                self.repairs += 1
+                item = dict(payload["previous_items"]["i1"])
+                if self.repairs == 1:
+                    item["name"] = "完整题目和全部例词" * 16
+                else:
+                    assert payload["correction"]["diagnostics"] == [
+                        "stage.items.0.name:string_too_long"
+                    ]
+                    assert "120" in payload["correction"]["requirement"]
+                    assert "@i1" in payload["correction_scope"]["title_references"]
+                    assert "@i0" not in payload["correction_scope"]["title_references"]
+                    item["name"] = reference
+                return schema.model_validate(
+                    {
+                        "summary": "练习十以内加减法",
+                        "uncertainties": [],
+                        "items": [item],
+                        "omissions": [],
+                        "evidence": [],
+                        "source_checks": [],
+                    }
+                )
+            return await super().generate_stage(stage, instructions, payload, schema, *args)
+
+    provider = LongCorrection()
+    if reference in {"@i1", "原材料支持的短名称"}:
+        result = run(provider)
+        expected = "十以内减法" if reference == "@i1" else reference
+        assert [point.name for point in result.knowledge_points] == ["十以内加法", expected]
+        assert provider.review_calls == 2
+    else:
+        with pytest.raises(StageFailure) as caught:
+            run(provider)
+        assert caught.value.diagnostics == ("stage.items.name:scope",)
+        assert provider.review_calls == 1
+    assert provider.repairs == 2
+
+
+@pytest.mark.parametrize("remove_all", [False, True])
+def test_partial_correction_retains_only_supported_targets(remove_all):
+    class EvidenceCorrection(TwoTargets):
+        async def generate_stage(self, stage, instructions, payload, schema, *args):
+            if stage == "merge" and "review_issues" in payload:
+                members = payload["correction_scope"]["allowed_members"]
+                return schema.model_validate(
+                    {
+                        "summary": "练习十以内加法" if not remove_all else "核对学习材料",
+                        "uncertainties": [],
+                        "items": [],
+                        "evidence": [],
+                        "omissions": [
+                            {
+                                "members": members,
+                                "reason": "no_learning_evidence",
+                                "basis": "没有对应的教学内容",
+                            }
+                        ],
+                        "source_checks": [
+                            {
+                                "material": "t",
+                                "disposition": "non_learning",
+                                "basis": "只有场景装饰",
+                            }
+                        ]
+                        if remove_all
+                        else [],
+                    }
+                )
+            value = await super().generate_stage(stage, instructions, payload, schema, *args)
+            if stage == "review" and self.review_calls == 1:
+                value.issues[0].code = "unsupported_by_evidence"
+                value.issues[0].items = ["t"] if remove_all else ["i1"]
+            return value
+
+    provider = EvidenceCorrection()
+    if remove_all:
+        with pytest.raises(StageFailure) as caught:
+            run(provider)
+        assert (caught.value.stage, caught.value.unit) == ("review", "empty_proposal")
+    else:
+        result = run(provider)
+        assert [point.name for point in result.knowledge_points] == ["十以内加法"]
+        assert result.knowledge_points[0].direct_evidence[0].detail == "十以内加法的规则"
+    assert provider.review_calls == 2
+
+
+def test_failure_diagnostics_drop_model_text_and_unknown_quality_codes():
+    failure = StageFailure(
+        "quality",
+        diagnostics=("quality.unsupported_by_evidence", "quality.child-secret", "孩子原文"),
+    )
+    assert failure.diagnostics == ("quality.unsupported_by_evidence",)
+
+
+@pytest.mark.parametrize("split", [False, True])
+def test_partial_correction_supports_merging_and_splitting_targets(split):
+    class RegroupCorrection(TwoTargets):
+        async def generate_stage(self, stage, instructions, payload, schema, *args):
+            if stage == "merge":
+                self.merge_calls += 1
+                correction = "correction_scope" in payload
+                separate = correction if split else not correction
+                members = [["c1"], ["c2"]] if separate else [["c1", "c2"]]
+                points = [
+                    MergedPoint(
+                        members=group,
+                        subject="数学",
+                        name=payload["candidates"][group[0]]["name"]
+                        if separate
+                        else "十以内加减法",
+                        category="计算",
+                        display_kind="arithmetic",
+                        review_method="变式练习",
+                        estimated_minutes=2,
+                        evidence_keys=["e0"],
+                        confidence="high",
+                    )
+                    for group in members
+                ]
+                return audited_consolidation(payload, summary="练习十以内加减法", items=points)
+            value = await super().generate_stage(stage, instructions, payload, schema, *args)
+            if stage == "review" and self.review_calls == 1:
+                value.issues = [
+                    QualityIssue(
+                        code="over_merged" if split else "should_merge",
+                        items=["i0"] if split else ["i0", "i1"],
+                        basis="按教学目标调整组合",
+                    )
+                ]
+            return value
+
+    result = run(RegroupCorrection())
+    assert [point.name for point in result.knowledge_points] == (
+        ["十以内加法", "十以内减法"] if split else ["十以内加减法"]
+    )
+    assert {e.detail for point in result.knowledge_points for e in point.direct_evidence} == {
+        "十以内加法的规则",
+        "十以内减法的规则",
+    }
+
+
 class ScopedCorrection(TwoTargets):
     def __init__(self, *, target="q", drift=None):
         super().__init__()
@@ -303,9 +497,15 @@ class ScopedCorrection(TwoTargets):
         if stage == "merge" and "review_issues" in payload:
             value.summary = "练习加减法规则"
             if self.scope_drift == "item":
-                value.items[0].name = "一百以内加法"
+                protected = MergedPoint.model_validate(payload["previous_items"]["i0"])
+                protected.name = "一百以内加法"
+                value.items.append(protected)
             if self.scope_drift == "evidence":
-                value.evidence[0].detail = "把已通过的来源改为未经核验的内容"
+                from push_kids.agent_processing.stage_contracts import AuditedEvidence
+
+                protected = AuditedEvidence.model_validate(payload["previous_evidence"][0])
+                protected.detail = "把已通过的来源改为未经核验的内容"
+                value.evidence.append(protected)
         return value
 
 
@@ -353,7 +553,7 @@ def test_material_correction_uses_audited_source_after_candidate_attribution_cha
                 return value
             if stage == "merge":
                 corrected = "review_issues" in payload
-                return ConsolidatedResult.model_validate(
+                value = ConsolidatedResult.model_validate(
                     {
                         "summary": "练习十以内加法",
                         "uncertainties": [],
@@ -388,6 +588,7 @@ def test_material_correction_uses_audited_source_after_candidate_attribution_cha
                         ],
                     }
                 )
+                return correction_result(payload, value)
             if stage == "review":
                 self.review_calls += 1
                 return QualityReviewResult(

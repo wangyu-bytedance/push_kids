@@ -42,6 +42,10 @@
 .opt-head .opt-head-line { flex: 1; min-width: 0; height: 1rpx; background: var(--pk-sprout-line); }
 
 .sec-body .todo-slot { display: block; }
+.review-worksheet-entry { display: flex; align-items: center; gap: 16rpx; min-height: 88rpx; margin-bottom: 20rpx; padding: 18rpx 24rpx; box-sizing: border-box; }
+.review-worksheet-mark { flex: none; display: flex; align-items: center; justify-content: center; width: 68rpx; height: 68rpx; border-radius: var(--pk-r-md); background: var(--pk-primary-tint); }
+.review-worksheet-name { flex: 1; min-width: 0; color: var(--pk-ink); font-size: 15px; line-height: 1.5; font-weight: 600; }
+.review-worksheet-status { flex: none; color: var(--pk-ink-2); font-size: 14px; line-height: 1.5; }
 .sec-body .todo-slot + .todo-slot { margin-top: 20rpx; }
 .sec-body .opt-head + .todo-slot { margin-top: 20rpx; }
 .sec-body .todo-slot.history-focus { position: relative; border-radius: var(--pk-r-xl); box-shadow: 0 0 0 3rpx var(--pk-primary-hairline); }

@@ -1,0 +1,79 @@
+{
+  "key": "space--sampled-worksheet",
+  "route": "pages/review-worksheet/index",
+  "theme": "space",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 620.703125,
+      "width": 430,
+      "height": 620.703125
+    },
+    {
+      "selector": ".worksheet-count",
+      "host": "page",
+      "left": 20,
+      "right": 410,
+      "top": 67.71875,
+      "bottom": 90.21875,
+      "width": 390,
+      "height": 22.5
+    },
+    {
+      "selector": ".worksheet-prompt",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 205.21875,
+      "bottom": 261.3125,
+      "width": 356,
+      "height": 56.09375
+    },
+    {
+      "selector": ".worksheet-reveal",
+      "host": "page",
+      "left": 123,
+      "right": 307,
+      "top": 273.3125,
+      "bottom": 317.3125,
+      "width": 184,
+      "height": 44
+    },
+    {
+      "selector": ".worksheet-solution",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 322.3125,
+      "bottom": 531.703125,
+      "width": 356,
+      "height": 209.390625
+    },
+    {
+      "selector": ".worksheet-edit-link",
+      "host": "page",
+      "left": 123,
+      "right": 307,
+      "top": 474.703125,
+      "bottom": 518.703125,
+      "width": 184,
+      "height": 44
+    }
+  ],
+  "screenshot": "space--sampled-worksheet.png",
+  "screenshotSha256": "691d2fdacf406648f841f5d18a49c65983741e88d39ca43273b12d3978e5c881",
+  "failures": []
+}

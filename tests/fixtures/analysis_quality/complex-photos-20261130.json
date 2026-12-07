@@ -1,0 +1,129 @@
+{
+  "revision": "KG-MATH-02-COMPLEX-01",
+  "provenance": "Author-created synthetic learning pages. No child images, identities or copied private text.",
+  "scoring": "Deterministic target and evidence token checks. Human content review remains required.",
+  "cases": [
+    {
+      "id": "development-math-two-targets",
+      "split": "development",
+      "kind": "multiple_targets",
+      "subject": ["数学"],
+      "panels": [
+        {"title": "分一分，再合起来", "lines": ["7根小棒分成两堆。", "7可以分成2和5，也可以分成3和4。", "两堆小棒合起来仍是7根。"]},
+        {"title": "单独学习：进位加法", "lines": ["用竖式计算27+16。", "个位7+6=13，向十位进1。", "十位2+1+1=4，所以27+16=43。"]}
+      ],
+      "goals": [
+        {"id": "decomposition", "subject": "数学", "title_patterns": ["分.*(合|解|组)", "组成"], "evidence_patterns": ["7|七", "2|二", "5|五"]},
+        {"id": "carrying_addition", "subject": "数学", "title_patterns": ["进位.*加|加.*进位|竖式.*加|加.*竖式"], "evidence_patterns": ["27", "16", "进|满十"]}
+      ],
+      "separate": [["decomposition", "carrying_addition"]],
+      "forbidden_patterns": ["退位减法", "乘法口诀", "质因数"]
+    },
+    {
+      "id": "development-cross-subject",
+      "split": "development",
+      "kind": "cross_subject",
+      "subject": ["语文", "英语"],
+      "panels": [
+        {"title": "语文：形近字辨析", "lines": ["己：自己、知己。", "已：已经、已知。", "辨认己和已的字形，选字填空：自（己），（已）经。"]},
+        {"title": "英语：询问姓名", "lines": ["What is your name?", "My name is Tom.", "两人练习问姓名和回答自己的名字。"]}
+      ],
+      "goals": [
+        {"id": "similar_characters", "subject": "语文", "title_patterns": ["形近|己.*已|已.*己|字形"], "evidence_patterns": ["己", "已"]},
+        {"id": "asking_names", "subject": "英语", "title_patterns": ["姓名|名字|name"], "evidence_patterns": ["(?i)what.*name", "(?i)my name.*tom"]}
+      ],
+      "separate": [["similar_characters", "asking_names"]],
+      "forbidden_patterns": ["一般过去时", "现在进行时", "拼音声调"]
+    },
+    {
+      "id": "development-visual-and-masked",
+      "split": "development",
+      "kind": "diagram_partial_mask",
+      "subject": ["数学"],
+      "panels": [
+        {"title": "看点阵认识乘法", "lines": ["每排3个点，共2排。", "3+3=6，写成乘法是2×3=6。"], "dots": [2, 3]},
+        {"title": "比较大小", "lines": ["比较两位数先看十位。", "42和37相比，4个十比3个十大，所以42>37。"]},
+        {"title": "被遮挡区域", "lines": ["该区域内容无法辨认。"], "masked": true}
+      ],
+      "goals": [
+        {"id": "multiplication_meaning", "subject": "数学", "title_patterns": ["乘法|相同加数"], "evidence_patterns": ["2|二|两", "3|三", "6|六"]},
+        {"id": "comparing_two_digit_numbers", "subject": "数学", "title_patterns": ["比较|大小"], "evidence_patterns": ["42", "37", "十位|十"]}
+      ],
+      "separate": [["multiplication_meaning", "comparing_two_digit_numbers"]],
+      "forbidden_patterns": ["分数加法", "小数乘法", "退位减法"]
+    },
+    {
+      "id": "development-ordinary-note",
+      "split": "development",
+      "kind": "no_learning_target",
+      "subject": [],
+      "panels": [
+        {"title": "周末物品清单", "lines": ["雨伞放门口。", "水壶放书包侧袋。", "下午取快递，晚上给盆栽浇水。"]}
+      ],
+      "goals": [],
+      "separate": [],
+      "forbidden_patterns": []
+    },
+    {
+      "id": "holdout-math-two-targets",
+      "split": "holdout",
+      "kind": "multiple_targets",
+      "subject": ["数学"],
+      "panels": [
+        {"title": "8的分与合", "lines": ["8个圆片分成两组。", "8分成1和7、2和6、3和5、4和4。", "把两组圆片合起来仍然是8个。"]},
+        {"title": "单独学习：退位减法", "lines": ["用竖式计算52-18。", "个位2减8不够，从十位退1。", "12-8=4，4-1=3，所以52-18=34。"]}
+      ],
+      "goals": [
+        {"id": "decomposition", "subject": "数学", "title_patterns": ["分.*(合|解|组)", "组成"], "evidence_patterns": ["8|八", "3|三", "5|五"]},
+        {"id": "borrowing_subtraction", "subject": "数学", "title_patterns": ["退位.*减|减.*退位|竖式.*减|减.*竖式"], "evidence_patterns": ["52", "18", "退|借"]}
+      ],
+      "separate": [["decomposition", "borrowing_subtraction"]],
+      "forbidden_patterns": ["进位加法", "质因数", "小数除法"]
+    },
+    {
+      "id": "holdout-cross-subject",
+      "split": "holdout",
+      "kind": "cross_subject",
+      "subject": ["数学", "英语"],
+      "panels": [
+        {"title": "数学：认识长方形", "lines": ["长方形有4个直角。", "两组对边分别相等。", "这个长方形长6厘米，宽3厘米。"]},
+        {"title": "英语：表达喜好", "lines": ["Do you like apples?", "Yes, I do. I like apples.", "No, I do not. I like bananas."]}
+      ],
+      "goals": [
+        {"id": "rectangle_properties", "subject": "数学", "title_patterns": ["长方形"], "evidence_patterns": ["直角", "对边|相对.*边"]},
+        {"id": "asking_preferences", "subject": "英语", "title_patterns": ["喜好|喜欢|like"], "evidence_patterns": ["(?i)do you like", "(?i)yes.*do|no.*do"]}
+      ],
+      "separate": [["rectangle_properties", "asking_preferences"]],
+      "forbidden_patterns": ["长方形面积", "长方形周长", "一般过去时"]
+    },
+    {
+      "id": "holdout-layout-and-masked",
+      "split": "holdout",
+      "kind": "layout_partial_mask",
+      "subject": ["语文"],
+      "panels": [
+        {"title": "音近字辨析", "lines": ["再：再见、再次，表示又一次。", "在：在家、正在，表示位置或状态。", "辨析再和在，选择正确的字填空。"]},
+        {"title": "标点练习", "lines": ["你去哪里（？）", "我去图书馆（。）", "问句末尾用问号，陈述句末尾用句号。"]},
+        {"title": "遮挡区", "lines": ["这一区域无法辨认。"], "masked": true}
+      ],
+      "goals": [
+        {"id": "homophone_characters", "subject": "语文", "title_patterns": ["同音|音近|再.*在|在.*再"], "evidence_patterns": ["再", "在"]},
+        {"id": "sentence_end_punctuation", "subject": "语文", "title_patterns": ["标点|问号|句号"], "evidence_patterns": ["问号|？|\\?", "句号|。"]}
+      ],
+      "separate": [["homophone_characters", "sentence_end_punctuation"]],
+      "forbidden_patterns": ["感叹号", "比喻句", "拼音声调"]
+    },
+    {
+      "id": "holdout-ordinary-note",
+      "split": "holdout",
+      "kind": "no_learning_target",
+      "subject": [],
+      "panels": [
+        {"title": "物品归位提醒", "lines": ["红色盒子放柜子上层。", "蓝色袋子放椅子旁边。", "今天开窗通风，收好晾干的毛巾。"]}
+      ],
+      "goals": [],
+      "separate": [],
+      "forbidden_patterns": []
+    }
+  ]
+}

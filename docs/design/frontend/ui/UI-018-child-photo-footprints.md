@@ -1,6 +1,6 @@
 # UI-018 — 孩子照片足迹
 
-当前本地修订 `UI-STATE-20261108-CHILD-SWITCH-01` 把独立足迹页的孩子选择移到“孩子足迹”标题右侧。嵌入旅行日记时沿用记录页标题行的唯一孩子入口。独立页继续使用原生 picker，归档名称及既有只读提示按原规则展示。本修订待开发上传和真机 Review。[DESIGN-005 Spec01](../../../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md)
+当前修订 `UI-STATE-20261108-CHILD-SWITCH-01` 把独立足迹页的孩子选择移到“孩子足迹”标题右侧。嵌入旅行日记时沿用记录页标题行的唯一孩子入口。独立页继续使用原生 picker，归档名称及既有只读提示按原规则展示。本修订随 0.1.20 开发版上传，真机和用户 Review 待验。[DESIGN-005 Spec01](../../../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md)
 
 视觉增量 `UI-STATE-20261107-THEMES-02`：记录页旅行入口按现行页头保留 DREV09 的自然比例与菜单锚点，装饰卡片沿用新角色；原照片、地图与导入合同保持。[本轮EVD](../../../../specs/evidence/design003-20261107/README.md)记录原实现和自动检查。该修订随 0.1.19 开发上传，真机与完整原生状态矩阵待验。
 

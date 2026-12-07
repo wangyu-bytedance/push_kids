@@ -1,0 +1,109 @@
+{
+  "key": "ocean--confirmed-readonly",
+  "route": "pages/record-detail/index",
+  "theme": "ocean",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 430,
+      "top": -315.5,
+      "bottom": 834.0625,
+      "width": 430,
+      "height": 1149.5625
+    },
+    {
+      "selector": ".review-material-card",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 133.1953125,
+      "bottom": 400.0625,
+      "width": 356,
+      "height": 266.8671875
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 142.1953125,
+      "bottom": 163.890625,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 235.28125,
+      "bottom": 256.9765625,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 168.890625,
+      "bottom": 190.5859375,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 195.5859375,
+      "bottom": 217.28125,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 261.9765625,
+      "bottom": 305.3671875,
+      "width": 343,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 310.3671875,
+      "bottom": 332.0625,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-open",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 345.0625,
+      "bottom": 400.0625,
+      "width": 356,
+      "height": 55
+    }
+  ],
+  "screenshot": "ocean--confirmed-readonly.png",
+  "screenshotSha256": "065b15b3d56261dbaf9a6aad67b23489f72580b950879ad2395a204e11078554",
+  "failures": []
+}

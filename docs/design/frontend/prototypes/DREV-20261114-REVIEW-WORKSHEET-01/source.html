@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知芽 · 今日复习题</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef0ea; color: #22261f; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+  .toolbar { max-width: 960px; margin: auto; padding: 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .toolbar strong { font-size: 16px; margin-right: auto; }
+  .toolbar label { display: flex; align-items: center; gap: 6px; }
+  .toolbar select { min-height: 44px; border: 1px solid #828e80; border-radius: 8px; background: white; color: inherit; font: inherit; }
+  .previews { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 18px; max-width: 960px; margin: auto; padding: 0 12px 24px; }
+  .phone {
+    position: relative;
+    isolation: isolate;
+    flex: 0 1 auto;
+    width: var(--viewport-width);
+    max-width: 100%;
+    height: var(--viewport-height);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--pk-page-background);
+    color: var(--pk-ink);
+    font-family: var(--pk-sans);
+  }
+  html[data-export] body { background: none; }
+  html[data-export] .previews { display: block; padding: 0; }
+  html[data-export] .toolbar { display: none; }
+  .phone :is(h1,h2,h3,p,ul) { margin: 0; }
+  .phone :is(h1,h2,h3,p,label,textarea,button) { overflow-wrap: anywhere; }
+  .phone :is(button,textarea) { color: inherit; font: inherit; }
+  .phone button { cursor: pointer; }
+  .phone :is(button,textarea):focus-visible { outline: 2px solid var(--pk-primary-strong); outline-offset: -3px; }
+  .chrome { flex: none; position: sticky; top: 0; z-index: 2; color: var(--pk-nav-ink); background: var(--pk-nav-bg); }
+  .status-bar { display: flex; align-items: center; justify-content: space-between; height: 43px; padding: 0 25px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .nav { position: relative; display: grid; min-height: 44px; padding-inline: 58px; place-items: center; font-size: 17px; font-weight: 650; }
+  .nav-brand { display: flex; align-items: center; gap: 6px; }
+  .nav-back { position: absolute; left: 6px; top: 0; display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; }
+  .chevron { flex: none; display: block; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; color: inherit; transform: rotate(45deg) translate(-2px,-2px); }
+  .chevron.right { transform: rotate(-45deg); }
+  .chevron.left { transform: rotate(135deg); width: 11px; height: 11px; }
+  [aria-expanded="true"] .chevron, .chevron.up { transform: rotate(225deg); }
+  .icon { display: block; flex: none; width: 19px; height: 19px; }
+  .content { width: 100%; max-width: 480px; margin-inline: auto; padding: 0 var(--pk-gutter) 28px; }
+  .today-content { padding-bottom: 12px; }
+  .today-header { position: relative; display: grid; grid-template-columns: minmax(0,1fr); margin-bottom: 10px; }
+  .today-header :is(.header-copy,.hero-art) { grid-area: 1 / 1; align-self: start; }
+  .header-copy { position: relative; min-width: 0; padding: 20px 0 15px; }
+  .hero-art { position: relative; margin-inline: calc(0px - var(--pk-gutter)); pointer-events: none; }
+  .hero-art img { display: block; width: 100%; height: auto; }
+  .hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,var(--pk-canvas),transparent 12%,transparent 66%,var(--pk-canvas)); }
+  .hero-art + .header-copy { color: var(--pk-header-ink); }
+  .hero-art + .header-copy .date { color: var(--pk-header-muted); }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .header-row h1 { font: 600 24px/1.28 var(--pk-serif); }
+  .child { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 4px 9px 4px 5px; border: 1px solid var(--pk-line); border-radius: var(--pk-r-pill); background: var(--pk-surface); color: var(--pk-ink); font-size: 14px; font-weight: 600; }
+  .avatar { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--pk-primary-tint); color: var(--pk-primary-strong); font-size: 13px; }
+  .date { display: block; padding-top: 4px; color: var(--pk-text-muted); font-size: 14px; }
+  .review-overview { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 17px 18px 15px; border: var(--pk-border); border-radius: var(--pk-r-2xl); background: var(--pk-hero-background); }
+  .review-overview .summary { font-size: 14px; color: var(--pk-text-muted); }
+  .review-overview .value { display: block; padding-top: 5px; font: 600 17px/1.55 var(--pk-serif); }
+  .review-overview strong { color: var(--pk-primary-strong); font-size: 23px; font-variant-numeric: tabular-nums; }
+  .ring { display: grid; place-content: center; justify-items: center; width: 72px; height: 72px; border: 4px solid var(--pk-primary-tint); border-radius: 50%; background: var(--pk-surface); font-size: 12px; line-height: 1.3; }
+  .day-actions,.two-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .day-actions { grid-column: 1 / -1; }
+  .phone .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: var(--pk-touch-min); margin: 0; padding: 8px 14px; border: 1px solid var(--pk-line);
+    border-radius: var(--pk-r-md); background: var(--pk-surface); color: var(--pk-ink); font-size: 14px; font-weight: 600; text-align: center; line-height: 1.45;
+  }
+  .phone .btn.accent { background: var(--pk-primary-tint); color: var(--pk-primary-strong); }
+  .phone .btn.subtle { background: var(--pk-surface); color: var(--pk-ink); }
+  .section-heading { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 15px; border-bottom: 1px solid var(--pk-line); }
+  .section-heading h2 { font: 600 18px/1.4 var(--pk-serif); }
+  .section-count { margin-right: auto; color: var(--pk-text-muted); font-size: 13px; }
+  .surface,.question-sheet { border: var(--pk-border); border-radius: var(--pk-r-xl); background: var(--pk-surface); }
+  .phone[data-theme="garden"] :is(.surface,.question-sheet) { border-bottom-left-radius: calc(12px * var(--rpx)); }
+  .phone[data-theme="tech"] :is(.surface,.question-sheet) { border-top-left-radius: calc(8px * var(--rpx)); border-bottom-right-radius: calc(8px * var(--rpx)); }
+  .phone[data-theme="ocean"] :is(.surface,.question-sheet) { border-radius: var(--pk-r-2xl); }
+  .phone .entry {
+    width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 50px; margin-top: 10px;
+    border: 1px solid var(--pk-line); border-radius: var(--pk-r-lg); background: var(--pk-surface); color: var(--pk-ink); text-align: left;
+  }
+  .entry .icon-well { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--pk-r-sm); background: var(--pk-primary-tint); color: var(--pk-primary-strong); }
+  .entry strong { flex: 1; min-width: 0; font-size: 15px; }
+  .entry .entry-meta { min-width: 0; color: var(--pk-text-muted); font-size: 14px; }
+  .entry .chevron { margin-right: 2px; color: var(--pk-primary-strong); }
+  .routine { margin-top: 10px; padding: 11px 13px 11px 15px; }
+  .routine h3 { color: var(--pk-primary-strong); font-size: 14px; }
+  .routine-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 7px; }
+  .routine-row p { font-size: 14px; }
+  .routine-row .material { padding-top: 5px; color: var(--pk-primary-strong); }
+  .tabbar { flex: none; position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin-top: auto; padding: 5px 4px 12px; min-height: 62px; background: var(--pk-nav-bg); color: var(--pk-nav-ink); border-top: 1px solid var(--pk-line); }
+  .tabbar div { display: grid; justify-items: center; align-content: center; font-size: 12px; gap: 2px; }
+  .tabbar div[aria-current] { font-weight: 760; }
+  .subpage { padding-top: 19px; }
+  .overview { padding: 0 0 13px; }
+  .overview h1 { font: 600 22px/1.3 var(--pk-serif); }
+  .overview .summary { margin-top: 5px; color: var(--pk-text-muted); font-size: 14px; }
+  .overview .provenance { display: inline-flex; align-items: center; gap: 5px; color: var(--pk-primary-strong); font-size: 14px; margin-top: 8px; }
+  .overview .provenance .icon { width: 15px; height: 15px; }
+  .overview .search-fallback { margin-top: 8px; color: var(--pk-text-muted); font-size: 14px; }
+  .question-sheet { padding: 0 15px; }
+  .question { padding: 14px 0 9px; }
+  .question + .question { border-top: 1px solid var(--pk-line); }
+  .topic { display: block; color: var(--pk-text-muted); font-size: 14px; }
+  .question h2 { margin-top: 5px; color: var(--pk-ink); font: 550 16px/1.6 var(--pk-sans); white-space: pre-wrap; }
+  .phone .reveal { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: var(--pk-primary-strong); font-size: 14px; font-weight: 600; }
+  .reveal .chevron { margin-inline: 3px; width: 7px; height: 7px; }
+  .solution { padding: 10px 12px 8px; border-radius: var(--pk-r-md); background: var(--pk-surface-sunken); }
+  .solution p { font-size: 14px; white-space: pre-wrap; }
+  .solution p + p { margin-top: 5px; }
+  .source { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 7px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--pk-line); }
+  .source span { display: block; font-size: 14px; }
+  .source .domain { font-size: 12px; color: var(--pk-text-muted); }
+  .phone .plain-action { display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--pk-primary-strong); font-size: 14px; font-weight: 600; }
+  .phone [data-toggle-today] { justify-content: center; min-width: 44px; }
+  .form label { display: block; margin: 8px 0 4px; font-size: 14px; font-weight: 600; }
+  .form textarea { display: block; width: 100%; min-height: 46px; padding: 7px 8px; border: 1px solid var(--pk-line-strong); border-radius: var(--pk-r-sm); background: var(--pk-surface); resize: vertical; font-size: 15px; }
+  .form textarea[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--pk-danger-ink); }
+  .form .field-error { color: var(--pk-danger-ink); font-size: 14px; margin-top: 3px; }
+  .two-actions { margin-top: 10px; }
+  .notice { min-height: 105px; padding: 16px; }
+  .notice h2 { display: flex; align-items: center; gap: 7px; font: 600 18px/1.4 var(--pk-serif); }
+  .notice h2 .icon { color: var(--pk-primary-strong); }
+  .notice.is-error h2 .icon { color: var(--pk-danger-ink); }
+  .notice p { margin-top: 6px; color: var(--pk-text-muted); font-size: 14px; }
+  .notice .btn { margin-top: 12px; }
+  .loading-bars span { display: block; height: 12px; width: 63%; margin-top: 11px; border-radius: var(--pk-r-pill); background: var(--pk-surface-sunken); }
+  .loading-bars span:last-child { width: 39%; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none; scroll-behavior: auto; } }
+</style>
+<header class="toolbar">
+  <strong>知芽 · 今日复习题原型</strong>
+  <label>主题 <select id="theme"></select></label>
+  <label>视口 <select id="size"></select></label>
+  <label>场景 <select id="scene"></select></label>
+</header>
+<main class="previews" id="previews"></main>
+<script>
+const themes = __THEMES__;
+const sizes = __SIZES__;
+const art = __ART__;
+const glyphs = __GLYPHS__;
+const scenes = {
+  overview: "今日入口和题单",
+  "today-ready": "今日 · 已出题",
+  "today-pending": "今日 · 正在准备",
+  "today-failed": "今日 · 题单待重试",
+  "today-empty": "今日 · 无复习安排",
+  "today-complete": "今日 · 复习已完成",
+  "today-complete-open": "今日 · 完成后回看入口",
+  loading: "题单 · 正在读取",
+  waiting: "题单 · 正在准备",
+  pending: "题单 · 可刷新进度",
+  ready: "题单 · 答案收起",
+  answer: "题单 · 展开答案和来源",
+  "no-search": "题单 · 联网降级",
+  editing: "题单 · 临时改题",
+  "edit-error": "题单 · 表单校验",
+  "read-error": "题单 · 读取失败",
+  failed: "题单 · 生成失败",
+  terminal: "题单 · 无法继续重试",
+  empty: "题单 · 无可用项目",
+  unavailable: "题单 · 计划失效或无权限",
+  readonly: "题单 · 只读"
+};
+const params = new URLSearchParams(location.search);
+const exportMode = params.has("export");
+if (exportMode) document.documentElement.dataset.export = "";
+const root = document.querySelector("#previews");
+const controls = Object.fromEntries(["theme", "size", "scene"].map(id => [id, document.getElementById(id)]));
+const renderState = { overridden: new Map(), copied: null, expanded: null, edit: null, todayCompleteOpen: null };
+const questions = [
+  {
+    topic: "数学 · 同分母分数的大小比较",
+    prompt: "两张同样大的纸都被平均分成 8 份。小青给第一张涂了 3 份，给第二张涂了 5 份。哪张纸涂色部分更大？如果第二张纸少涂了 2 份，两张纸的涂色部分又该怎么比较？",
+    answer: "第二张纸涂色部分更大。少涂两份后，两张纸的涂色部分一样大。",
+    analysis: "每张纸的一份同样大。第二张涂了 5 份，第一张涂了 3 份，所以 5/8 大于 3/8。如果第二张少涂 2 份，就剩下 3 份，两张纸都是 3/8。",
+    source: "同分母分数大小比较练习",
+    host: "example.org",
+    url: "https:" + "//example.org/lessons/fractions"
+  },
+  {
+    topic: "语文 · 用部首查字典",
+    prompt: "用部首查字法查「湖」。先找什么部首？去掉这个部首，还剩几画？",
+    answer: "先查「氵」，再找 9 画。",
+    analysis: "「湖」左边的「氵」是部首。去掉「氵」，右边「胡」有 9 画。"
+  },
+  {
+    topic: "英语 · 名词复数",
+    prompt: "请补全句子，并说一说为什么这样填。\nThere are three ______ (box) on the table.",
+    answer: "boxes",
+    analysis: "three 后用复数。box 以 x 结尾，复数在词尾加 es。"
+  }
+];
+const notices = {
+  loading: { title: "正在读取题单…", icon: "clock", bars: true },
+  waiting: { title: "正在准备复习题", icon: "clock" },
+  pending: { title: "正在准备复习题", icon: "clock", action: "刷新进度", state: "waiting" },
+  "read-error": { title: "题单读取失败", icon: "cloud-off", action: "重新加载", state: "ready", error: true },
+  failed: { title: "这次没有生成复习题", icon: "warn", action: "重试", state: "waiting", error: true },
+  terminal: { title: "今天的题单暂不可用", icon: "warn", action: "返回复习安排", state: "today-ready", error: true },
+  empty: { title: "今天没有可用的复习题", icon: "book", action: "返回复习安排", state: "today-empty" },
+  unavailable: { title: "这份题单已不可用", icon: "info", action: "返回复习安排", state: "today-empty" }
+};
+
+function esc(value) {
+  const element = document.createElement("span");
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+function icon(name) {
+  return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + glyphs[name] + '</svg>';
+}
+
+function chrome(detail) {
+  const button = '<button class="nav-back" data-scene="today-ready" aria-label="返回今日"><span class="chevron left" aria-hidden="true"></span></button>';
+  const signal = '<svg width="50" height="14" viewBox="0 0 50 14" fill="currentColor" aria-hidden="true"><path d="M1 9h2v4H1zm4-2h2v6H5zm4-2h2v8H9zm4-2h2v10h-2z"/><path d="M19 6q5-5 10 0l-1.3 1.4q-3.7-3.5-7.4 0zM22 9q2-2 4 0l-2 2z"/><rect x="34" y="4" width="13" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="5.5" width="9.5" height="5" rx="1"/><rect x="48" y="6.5" width="1" height="3" rx=".5"/></svg>';
+  return '<header class="chrome"><div class="status-bar" aria-hidden="true"><span>9:41</span>' + signal + '</div><div class="nav">' +
+    (detail ? button + "今日复习题" : '<div class="nav-brand">' + icon("sprout") + "知芽</div>") + "</div></header>";
+}
+
+function today(theme, state) {
+  const empty = state === "today-empty";
+  const done = state.startsWith("today-complete");
+  const scheduleOpen = !done || (renderState.todayCompleteOpen ?? state === "today-complete-open");
+  const status = { "today-pending": "正在准备", "today-failed": "待重试" }[state] ?? "3 道题";
+  const target = { "today-pending": "waiting", "today-failed": "failed" }[state] ?? "ready";
+  const artLayer = art[theme.id] ? '<div class="hero-art" aria-hidden="true"><img src="' + art[theme.id] + '" alt=""></div>' : "";
+  const entry = empty ? "" : '<button class="entry" data-scene="' + target + '"><span class="icon-well">' +
+    icon("list") + '</span><strong>今日复习题</strong><span class="entry-meta">' + status + '</span><span class="chevron right" aria-hidden="true"></span></button>';
+  const existingReview = empty || done ? '<p class="routine surface">' + (done ? "今天安排的内容已完成" : "今天没有安排复习") + '</p>' :
+    '<article class="surface routine"><h3>数学复习</h3><div class="routine-row"><div><p>同分母分数的大小比较</p><p class="material">查看原始内容</p></div><button class="btn accent">完成</button></div></article>' +
+    '<article class="surface routine"><h3>语文复习</h3><div class="routine-row"><p>用部首查字典</p><button class="btn accent">完成</button></div></article>';
+  const sections = ["今日", "日程", "记录", "报表", "设置"];
+  const navIcons = ["sprout", "calendar", "book", "chart", "sliders"];
+  const tabBar = '<footer class="tabbar">' + sections.map((name, index) =>
+    '<div' + (index === 0 ? ' aria-current="page"' : '') + '>' + icon(navIcons[index]) + '<span>' + name + '</span></div>').join("") + '</footer>';
+  const count = empty || done ? 0 : 4;
+  const summary = count ? '今天安排 <strong>4</strong> 项，约 <strong>12</strong> 分钟' :
+    (done ? "今天的复习已经完成" : "今天没有安排复习");
+  const ring = count ? '<div class="ring" aria-hidden="true"><strong>4</strong>今天安排</div>' : "";
+  const sectionHeader = '<div class="section-heading"><h2>复习安排</h2><span class="section-count">' + count + ' 项</span>' +
+    (done ? '<button class="plain-action" type="button" data-toggle-today aria-expanded="' + scheduleOpen + '" aria-label="展开或收起复习安排"><span class="chevron"></span></button>' :
+      '<span class="chevron up" aria-hidden="true"></span>') + '</div>';
+  return chrome(false) + '<div class="content today-content"><div class="today-header">' + artLayer +
+    '<div class="header-copy"><div class="header-row"><h1>今天，也慢慢来</h1><span class="child"><span class="avatar">小</span>小禾<span class="chevron" aria-hidden="true"></span></span></div>' +
+    '<span class="date">11 月 14 日 星期六</span></div></div>' +
+    '<section class="review-overview"><div><p class="summary">今天的复习安排</p><p class="value">' + summary + '</p></div>' + ring +
+    '<div class="day-actions"><button class="btn accent">' + icon("camera") + '记录学习</button><button class="btn subtle">' + icon("plus") + '添加日程</button></div></section>' +
+    sectionHeader + (scheduleOpen ? entry + existingReview : "") + '</div>' + tabBar;
+}
+
+function overview(state) {
+  const waiting = !!notices[state];
+  return '<div class="overview"><h1>11 月 14 日 星期六</h1>' +
+    (waiting ? "" : '<p class="summary">3 道题 · 覆盖 3 / 4 项</p><p class="provenance">' + icon("sparkle") + 'AI 整理草稿</p>') +
+    (state === "no-search" ? '<p class="search-fallback">联网参考暂不可用，已用 AI 出题</p>' : "") + '</div>';
+}
+
+function stateNotice(state) {
+  const item = notices[state];
+  const button = item.action ? '<button class="btn accent" data-scene="' + item.state + '">' + item.action + '</button>' : "";
+  const bars = item.bars ? '<div class="loading-bars" aria-hidden="true"><span></span><span></span></div>' : "";
+  return '<section class="surface notice' + (item.error ? ' is-error' : '') + '" aria-live="polite"><h2>' +
+    icon(item.icon) + item.title + '</h2>' + button + bars + '</section>';
+}
+
+function editor(item, index, invalid) {
+  const fields = [
+    { key: "prompt", label: "题干", rows: 3, max: 240 },
+    { key: "answer", label: "参考答案", rows: 2, max: 120 },
+    { key: "analysis", label: "解析", rows: 2, max: 240 }
+  ];
+  return '<form class="form solution" data-index="' + index + '">' + fields.map(field => {
+    const hasError = invalid && field.key === "answer";
+    return '<label for="field-' + field.key + '">' + field.label + '</label><textarea id="field-' + field.key +
+      '" name="' + field.key + '" rows="' + field.rows + '" maxlength="' + field.max + '"' +
+      (hasError ? ' aria-invalid="true" aria-describedby="field-error"' : '') + '>' +
+      (hasError ? "" : esc(item[field.key])) + '</textarea>' +
+      (hasError ? '<p id="field-error" class="field-error" aria-live="polite">请输入参考答案</p>' : "");
+  }).join("") + '<div class="two-actions"><button type="button" class="btn" data-cancel>取消</button><button type="submit" class="btn accent">应用本次</button></div></form>';
+}
+
+function detail(state) {
+  const status = notices[state];
+  if (status) return chrome(true) + '<div class="content subpage">' + overview(state) + stateNotice(state) + '</div>';
+  const initialOpen = ["answer", "editing", "edit-error", "readonly"].includes(state) ? 0 : -1;
+  const initialEdit = ["editing", "edit-error"].includes(state) ? 0 : -1;
+  const expanded = renderState.expanded ?? initialOpen;
+  const editing = renderState.edit ?? initialEdit;
+  const items = questions.map((sourceQuestion, index) => {
+    const item = renderState.overridden.get(index) ?? sourceQuestion;
+    const open = expanded === index;
+    const editingThis = editing === index;
+    const source = open && item.url && state !== "no-search" ? '<div class="source"><div><span>题型参考 · ' +
+      esc(item.source) + '</span><span class="domain">' + esc(item.host) + '</span></div>' +
+      '<button class="plain-action" data-copy="' + index + '">' + (renderState.copied === index ? "已复制" : "复制链接") + '</button></div>' : "";
+    const editButton = state === "readonly" ? "" : '<button class="plain-action" data-edit="' + index + '">' + icon("pen") + "改这道题</button>";
+    const solution = open ? '<div class="solution"><p><strong>参考答案</strong>　' + esc(item.answer) + '</p>' +
+      '<p><strong>解析</strong>　' + esc(item.analysis) + '</p>' + source + editButton + '</div>' : '';
+    const panel = editingThis ? editor(item, index, state === "edit-error") : solution;
+    return '<article class="question"><span class="topic">' + esc(item.topic) + '</span><h2>' + (index + 1) + '. ' + esc(item.prompt) +
+      '</h2><button class="reveal" aria-expanded="' + open + '" data-reveal="' + index + '">' +
+      (open ? "收起答案与解析" : "看答案与解析") + '<span class="chevron" aria-hidden="true"></span></button>' + panel + '</article>';
+  }).join("");
+  return chrome(true) + '<div class="content subpage">' + overview(state) + '<section class="question-sheet" aria-label="题目">' + items + '</section></div>';
+}
+
+function populate(select, choices, chosen) {
+  for (const [value, label] of choices) select.add(new Option(label, value, false, value === chosen));
+}
+
+function draw() {
+  const theme = themes.find(item => item.id === controls.theme.value) ?? themes[0];
+  const width = Number(controls.size.value);
+  const height = sizes[width];
+  const view = controls.scene.value;
+  const themeStyle = Object.entries(theme.tokens).map(([key, value]) => {
+    const scaled = value.replace(/(-?\d+(?:\.\d+)?)rpx/g, (_, size) => (Number(size) * width / 750).toFixed(3) + "px");
+    return "--" + key + ":" + scaled;
+  }).join(";");
+  const views = view === "overview" ? ["today-ready", "ready"] : [view];
+  root.replaceChildren(...views.map(state => {
+    const phone = document.createElement("section");
+    phone.className = "phone";
+    phone.dataset.theme = theme.id;
+    phone.dataset.scene = state;
+    phone.setAttribute("aria-label", scenes[state]);
+    phone.style.cssText = themeStyle + ";--rpx:" + width / 750 + ";--viewport-width:" + width + "px;--viewport-height:" + height + "px";
+    phone.innerHTML = state.startsWith("today-") ? today(theme, state) : detail(state);
+    return phone;
+  }));
+}
+
+function resetPreview() {
+  renderState.overridden.clear();
+  Object.assign(renderState, { copied: null, expanded: null, edit: null, todayCompleteOpen: null });
+}
+
+populate(controls.theme, themes.map(({ id, name }) => [id, name]), params.get("theme") ?? themes[0].id);
+populate(controls.size, Object.entries(sizes).map(([width,height]) => [width, width + " × " + height]), params.get("width") ?? "390");
+populate(controls.scene, Object.entries(scenes), params.get("scene") ?? "overview");
+Object.values(controls).forEach(control => control.addEventListener("change", () => {
+  resetPreview();
+  draw();
+}));
+root.addEventListener("click", async event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const { scene, reveal, edit, copy, cancel, toggleToday } = button.dataset;
+  const phone = button.closest(".phone");
+  const scroll = phone.scrollTop;
+  let next;
+  if (scene) {
+    controls.scene.value = scene;
+    resetPreview();
+  } else if (reveal !== undefined) {
+    renderState.expanded = button.getAttribute("aria-expanded") === "true" ? -1 : Number(reveal);
+    renderState.edit = -1;
+    next = '[data-reveal="' + reveal + '"]';
+  } else if (edit !== undefined) {
+    renderState.edit = Number(edit);
+    next = '#field-prompt';
+  } else if (copy !== undefined) {
+    try {
+      await navigator.clipboard.writeText(questions[Number(copy)].url);
+      renderState.copied = Number(copy);
+      next = '[data-copy="' + copy + '"]';
+    } catch {
+      button.textContent = "复制失败";
+      return;
+    }
+  } else if (cancel !== undefined) {
+    next = '[data-edit="' + renderState.edit + '"]';
+    renderState.edit = -1;
+  } else if (toggleToday !== undefined) {
+    renderState.todayCompleteOpen = button.getAttribute("aria-expanded") !== "true";
+    next = '[data-toggle-today]';
+  } else {
+    return;
+  }
+  draw();
+  if (next) {
+    const control = root.querySelector(next);
+    control.closest(".phone").scrollTop = scroll;
+    control.focus({ preventScroll: !next.startsWith("#") });
+  }
+});
+root.addEventListener("submit", event => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement)) return;
+  event.preventDefault();
+  const index = Number(form.dataset.index);
+  const values = Object.fromEntries(new FormData(form));
+  const missing = Object.keys(values).find(key => !values[key].trim());
+  if (missing) {
+    const field = form.elements.namedItem(missing);
+    field.setCustomValidity("请填写" + field.labels[0].textContent);
+    field.addEventListener("input", () => field.setCustomValidity(""), { once: true });
+    field.reportValidity();
+    return;
+  }
+  renderState.overridden.set(index, { ...values, topic: questions[index].topic });
+  renderState.edit = -1;
+  const scroll = form.closest(".phone").scrollTop;
+  draw();
+  const button = root.querySelector('[data-edit="' + index + '"]');
+  button.closest(".phone").scrollTop = scroll;
+  button.focus({ preventScroll: true });
+});
+draw();
+</script>

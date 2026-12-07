@@ -1,12 +1,36 @@
 # Spec 开发状态与独立验收清单 — 2026-12-07
 
-[三科目录刷新](active/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md) 保持 VERIFYING。已观察 048 承载 100% 普通流量，管理员切换回执、双家庭验收、备份恢复核验与生产目录批次待完成。[联合发布记录](../docs/deploy/releases/20261207-core-and-catalog-backend.md)
+[旺仔旧学习清理与126项重建](completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md)修订02为DONE/completed，R3复评APPROVE；生产清旧存量verified并解冻。仅语文52/数学19/英语55，零进度，12月8日起30分钟预算/7周分批首检。真实微信100天报表52/55/19、库存126/已替代0、历史3通过；完整题库与缺图内容PARTIAL，真机/隔离恢复NOT_RUN。[证据](evidence/EVD-20261207-CLEAN-REBUILD.md)
+
+[三科目录刷新](completed/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)为DONE，原验收PARTIAL。12:50历史阶段保留120学习/449反馈及8待核项，建立259历史关系；该保留决定已由清旧重建02取代。048/100%保持，历史执行与缺项见[原证据](evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)。
+
+[KG-MATH-03](active/BUG-20261130-EVIDENCED-MATH-METHOD-IDENTITY.md) 为 READY_FOR_REVIEW。staged-20 固定 40 最终 40/40，但明确的同批两数字描述标题仍能产生重复进度，拟将身份判断移到学科方法与本次直接证据。
+
+[照片知识生成失败与数学分合重复复习](completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md) `KG-MATH-01` 已随 045 零流量灰度交付，开发 DONE。11月30日核验时044正常承载100%流量、题库开启；当前为048，见页首。修复前近 30 天为 36/38，取消 3 笔另计。045 的线上 99% 目标待验。
+
+[复杂照片的逐目标纠正方案](completed/BUG-20261130-COMPLEX-PHOTO-GENERATION.md) `KG-MATH-02` 已随 045 零流量灰度交付，开发 DONE，验收 PARTIAL。staged-20 的复杂正例为 6/6，定向微信验证待执行。[发布记录](../docs/deploy/releases/20261130-knowledge-generation-backend.md)
+
+[FEAT-016 学习截图上传前裁剪](completed/FEAT-016-LEARNING-PHOTO-CROP.md)随 0.1.22 开发版交付，开发 `DONE`。两档六主题 120 组原生模拟器及云端 044 的新增和补传已通过。体验版待管理员设置，设备和可访问性待验。[实施与云联调证据](evidence/EVD-20261130-LEARNING-PHOTO-CROP-01.md)
+
+[裁剪按钮文字对齐修正](completed/BUG-20261130-CROP-BUTTON-ALIGNMENT.md)随 0.1.23 开发版交付，开发 `DONE`，验收 `PARTIAL`。用户批准的 390×844 原始风格精确调整场景通过，其他原生矩阵及真机未运行。[0.1.23 发布记录](../docs/deploy/releases/20261130-client-0.1.23-upload.md)
 
 [2026-11-24 评审修复](completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md) 已随 048 交付，开发 DONE。验收 PARTIAL，双家庭、真实通知和管理员切换回执待核。[联合发布记录](../docs/deploy/releases/20261207-core-and-catalog-backend.md)
 
-当前前端交付 [0.1.19](../docs/deploy/releases/20261108-client-0.1.19-upload.md)已完成微信开发上传。生产后端为 040，最近核实的 Schema 为 0027。当前完整验收为 PARTIAL，体验版、审核与正式发布待后续门禁。
+前端交付 [0.1.21](../docs/deploy/releases/20261116-client-0.1.21-upload.md)已完成微信开发上传，产品负责人已确认设为体验版。11 月 16 日的生产核验为 042 和 Schema 0030。该次完整验收为 PARTIAL，微信审核与正式发布状态待核验。
+
+[复用现有服务备题](completed/FEAT-001-FEAT-014-IN-SERVICE-REVIEW-RUNNER.md)已随 043 零流量灰度实现云交付，开发 `DONE`。11 月 16 日验收时，042 承载正式流量且题库关闭。11 月 30 日的开关及流量核验见本页首条，备题恢复和真机验收沿用各自证据。
+
+2026-11-16 [FEAT-001/014 知识考点、建议题与今日抽样](completed/FEAT-001-FEAT-014-KNOWLEDGE-EXAM-QUESTIONS.md)由 042 后端和 0.1.21 开发版匹配交付，开发 `DONE / completed`。两视口本地联调、六主题 180 组原生检查和真实微信既有七项读取通过。本次上传依用户指令移除真实双账号和图片所有者验收门禁。生产题库仍关闭，长期云备题任务和真机待验。原历史清单 45 批、264 个知识点已回填，256 个完整备题，合计落库 1,158 道建议题。第 36 批和新增补充批各 6 个知识点待批准。[本地实施证据](evidence/EVD-20261115-KNOWLEDGE-EXAM-QUESTIONS-01.md) · [发布记录](evidence/EVD-20261115-KNOWLEDGE-RELEASE-PREFLIGHT.md)
 
 [GOV-004](completed/GOV-004-AGENT-DEVICE-CHECK-MATRIX.md) 已完成本地治理交付，`DONE/completed`。Agent 日常检查采用 iPhone 14 系列代表的 390×844、430×932 两档；在途主题任务的产品验收和云交付状态独立记录。
+
+2026-11-14 [GOV-008](completed/GOV-008-CODEX-COST-BASED-MODEL-ROUTING.md) 已完成本地治理交付，`DONE/completed`。默认 Sol 6.1 High、Standard；小修直接做，按需派发 Luna High，R2/R3 仍独立评审。排除 Sol 6.0 和 Astra。派发已本机实测，实际成本降幅 `NOT_MEASURED`。[验证证据](evidence/EVD-20261114-GOV008-CODEX-COST-ROUTING.md)
+
+2026-11-14 [GOV-007](completed/GOV-007-CODEX-STAGE-MODELS.md) 为三阶段固定选型的历史交付，`DONE/completed`。保留当时派发验证与教材固定用量复算，现行配置见 GOV-008。
+
+2026-11-14 [GOV-005](completed/GOV-005-CODEX-MODEL-HANDOFF.md) 已完成本地治理交付，`DONE/completed`。原 R1 样例验证了当时的 Luna High 实现和 Sol 6.1 High 独立评审。现行档位见 GOV-008。[原验证与评审证据](evidence/EVD-20261114-GOV005-CODEX-HANDOFF.md)
+
+2026-11-14 [GOV-006](completed/GOV-006-CODEX-DELEGATION-TRIAGE.md) 已完成本地治理交付，`DONE/completed`。主代理按风险和总开销选择是否委派。简单 R1 样例在同一聊天完成实现和验收，未启动子代理。
 
 前次全栈交付：[040 / 0.1.18](../docs/deploy/releases/20261106-fullstack-040-client-0.1.18.md)，后端normal/100%、生产0027，客户端官方上传1,200,417字节并bump。适用自动化、v2质量、原生主路径及生产只读smoke通过；完整验收PARTIAL。家长内容PENDING、线上生成成功率NOT_MEASURED、设备/可访问性NOT_RUN，体验/提审/正式发布未推进，备份保留数量因站点策略待人工核对。
 
@@ -28,16 +52,19 @@
 
 | 分类 | 数量 | 当前含义 |
 |---|---:|---|
-| completed完成记录 | 124 | 包含 048 交付的 CORE 修复 |
+| completed完成记录 | 137 | 包含045交付的KG-MATH-01/02、048交付的CORE修复、生产0031三科刷新及清旧重建02 |
 | completed阶段设计 | 1 | DESIGN-001保留STAGE_COMPLETE |
-| active READY_FOR_REVIEW | 2 | CLOUD-002、DOC-003，待批准实施 |
-| active VERIFYING | 2 | DESIGN-005 与三科目录刷新 |
+| active READY_FOR_REVIEW | 4 | DOC-003、按知识点归并、竞赛学习及KG-MATH-03待批准实施 |
+| active APPROVED | 0 | 清旧重建02已生产交付并归档DONE |
+| active VERIFYING | 3 | CLOUD-002完整执行入口与独立复评待验；[教材校准](active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md)与[今日复习题单](active/FEAT-014-DAILY-REVIEW-WORKSHEET.md)待匹配交付 |
 | active BLOCKED | 1 | 旧10/13候选缓存OPS，34/40 FAIL、未部署，未作取消处置 |
-| rejected | 19 | 原取消/拒绝理由保持 |
+| rejected | 20 | 原理由保持，新增被获批三科方案替代且未独立实施的拼音草案 |
 
-合计 149 份，completed 125 / active 5 / rejected 19。旧[缓存OPS](active/OPS-20261101-BUG036-CACHE02-DEPLOYMENT.md)锁定154文件10/13且排除内容03/DDL；不能用040继承缓存功能冒称该候选曾部署。DOC-003 继续待具体批准。
+合计166份，completed138 / active8 / rejected20。旧[缓存OPS](active/OPS-20261101-BUG036-CACHE02-DEPLOYMENT.md)固定于154个文件的10/13候选，保持BLOCKED。DOC-003继续待具体批准。
 
-[DESIGN-005 Spec01](active/DESIGN-005-CHILD-SWITCH-HEADER.md)和 DREV-20261108-CHILD-SWITCH-01 已获批。孩子切换统一在标题行右侧，原始风格日程与报表插画改作页头背景，当前为 VERIFYING。[本地证据](evidence/design005-20261108/README.md)。[CLOUD-002 Spec02](active/CLOUD-002-DETERMINISTIC-RELEASE-AUTOMATION.md)提出两个独立的确定性发布命令，仍待具体修订批准。
+2026-11-14 [今日复习题单 FEAT-014 Spec01](active/FEAT-014-DAILY-REVIEW-WORKSHEET.md) 已获批准并本地实现。方舟搜索不可用或关闭时继续尝试 AI 出题，取得可核验引用时显示题目参考。[本地实施证据](evidence/EVD-20261114-FEAT014-IMPLEMENTATION-01.md)单列本地、设备和云端；目前云托管不能启用题单。
+
+[DESIGN-005 Spec01](completed/DESIGN-005-CHILD-SWITCH-HEADER.md)和 DREV-20261108-CHILD-SWITCH-01 随 0.1.20 开发上传，开发 DONE，验收 PARTIAL。孩子切换统一在标题行右侧，原始风格日程与报表插画改作页头背景。[原生证据](evidence/design005-20261108/README.md)
 
 随 0.1.19 交付的 [DESIGN-002 Spec08](completed/DESIGN-002-GLOBAL-UI-CONSISTENCY.md)、[DESIGN-003 Spec01](completed/DESIGN-003-THEME-VISUAL-REFINEMENT.md) 和 [DESIGN-004 Spec01](completed/DESIGN-004-HEADER-BLEND.md) 均为 DONE / completed。370 项前端回归、两档 216 组页头及六主题记录菜单、风格切换通过。430×932 另有 30 组照片入口和异常状态通过。完整矩阵、真机、辅助功能及独立 Review 待验。[本轮证据](evidence/client-release-20261108/README.md)
 
@@ -102,10 +129,11 @@
 真实键盘/读屏/大字与体验全矩阵。照片回看/前后分页和双家庭非owner上传门禁由用户本轮确认PASS；
 原NOT_RUN/PARTIAL/FAIL保持，开发DONE不等同平台体验或正式发布。
 
-## 4. 仍在active的开发任务（14份）
+## 4. 活动任务与历史验收
 
 | Spec | 开发状态 | 保留原因及下一步 |
 |---|---|---|
+| [KG-MATH-03 — 按方法和直接证据确认分合身份](active/BUG-20261130-EVIDENCED-MATH-METHOD-IDENTITY.md) | READY_FOR_REVIEW | 同批描述式标题可能产生第二份进度，新修订待批准。 |
 | [OPS — BUG-036缓存10/13后端灰度交付](active/OPS-20261101-BUG036-CACHE02-DEPLOYMENT.md) | BLOCKED | 已批准并完成工具维护及其他门禁；冻结10/13固定40case34/40、各科低于90%FAIL，停止GRAY创建；实际039/100%，无匹配云交付 |
 | [OPS — 当前前后端检查与全栈更新](completed/OPS-20261105-FULLSTACK-UPDATE.md) | BLOCKED | 已批准两项测试维护，988/48/359及静态PASS；另获批材料v2完整40/40通过，原37/40保留。93组原生状态节点/PNG已补，320/390目视归档/完整动作/设备与生产门禁未齐，无新云交付 |
 | [BUG-036 — 固定40材料与证据规则对齐](completed/BUG-036-FIXED40-MATERIAL-ALIGNMENT.md) | VERIFYING | 已具体批准，仅新增v2一处词汇补充；原评分完整单轮40/40、各科15/15、零empty/pending/formal；原40/FAIL不变，内容review PENDING，无匹配云交付 |
@@ -115,20 +143,22 @@
 | [BUG-036 — 全部失败素材原始证据核验与纠正](completed/BUG-036-SOURCE-GROUNDED-CONTENT-REPAIR.md) | VERIFYING | Spec03/Architecture03/Prompt05已批准，本地12/15、166专项/896全量PASS、52条件skip；两finding修复/第二轮0新问题；原30严格9PASS＋1正确拒绝、补充0/3、边界7/10，内容FAIL/原六回退3；资源/审计PARTIAL，无匹配云交付 |
 | [BUG-036 — 固定40条生成成功率与缺上下文阻断修复](completed/BUG-036-FIXED40-SUCCESS-REPAIR.md) | VERIFYING | 2026-11-05获批并本地13/16实现；固定40自动39/40达标，逐条内容仍有缺陷；真实18条及用户质量review见本轮EVD，无云交付，旧FAIL/发布阻塞保留 |
 | [BUG-037 — 编辑计划页脚与删除提示对齐](completed/BUG-037-REPORT-FOOTER-TIPS.md) | VERIFYING | Spec01/DREV01已实施；349项/原16组方法等PASS，齐套03三视口双宿主144组PNG/节点/解码/SHA PASS；桌面已解锁，真机待扫码；独立preview1192127成功，未upload/未云交付 |
-| [CLOUD-002 — 前后端确定性发布自动化](active/CLOUD-002-DETERMINISTIC-RELEASE-AUTOMATION.md) | READY_FOR_REVIEW | 具体发布自动化Spec/架构修订批准；现有发布工具不代表候选整体完成 |
+| [CLOUD-002 — 前后端确定性发布自动化](active/CLOUD-002-DETERMINISTIC-RELEASE-AUTOMATION.md) | VERIFYING | 前端入口实传 0.1.20，后端确认与轮询用于 045，完整执行入口、定向 smoke 和独立 Review 待验 |
 | [DOC-003 — 以当前代码校正工程文档（Spec Lite）](active/DOC-003-CURRENT-CODE-DOCUMENTATION.md) | READY_FOR_REVIEW | 本轮复核确认README建档说明、出行逐日时段与缺少现状文档仍需修正；保留必要任务，原全范围实施及TP尚未执行，具体修订待批准 |
 | [FEAT-001 / FEAT-003 — 中国工作日日程](completed/FEAT-001-CHINA-WORKDAY-SCHEDULES.md) | VERIFYING | Spec02/Architecture02/DREV02获批并本地实施；专项16PASS/全前端359PASS、三视口48组原生节点PASS；完整截图/设备/Review、隔离MySQL及旧索引漂移未闭合，未部署/上传 |
 | [FEAT-001 — 工作日备注减法与通用文案约束](completed/FEAT-001-WORKDAY-COPY-CLEANUP.md) | VERIFYING | 三视口24组节点及PNG已由OPS续验补齐并观察；设备/其他动作仍缺，未上传，自动获取仅研究 |
 | [BUG-036 — System One辅助验收与家长确认](completed/BUG-036-SYSTEM-ONE-ACCEPTANCE.md) | VERIFYING | Spec06/Architecture06具体获批、本地实现；原Pro＋Lite辅助验收，真实同期成功率和质量分列；未云交付，家长内容PENDING |
 
-当前10份VERIFYING、2份待批准、2份BLOCKED，均未由对应新范围完整云交付。旅行归档、System One05及其他取消/拒绝记录不变。备份仍执行[最新3份规则](../docs/deploy/README.md#数据库备份保留)，未删除云端备份。各任务批准、测试、原生及云交付分别记录，不跨范围代验。
+本节历史条目与当前活动任务按各自 Spec 记录批准、测试和交付。备份仍执行[最新3份规则](../docs/deploy/README.md#数据库备份保留)，本次实际备份数量待管理员核对。
 
-## 5. completed完整索引（109份）
+## 5. completed 归档索引
 
 历史状态命名保留原文；本次新增DONE只代表开发完成，验收和发布限制见各Spec。
 
 | Spec | 记录状态 |
 |---|---|
+| [KG-MATH-01 — 照片知识生成与数学分合进度复用](completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md) | DONE；045 零流量交付，实际生成成功率待验 |
+| [KG-MATH-02 — 复杂照片逐目标纠正](completed/BUG-20261130-COMPLEX-PHOTO-GENERATION.md) | DONE；045 零流量交付，真实微信与内容验收待完成 |
 | [BUG-035 — 旅行日记真实照片全链路与交互恢复](completed/BUG-035-TRAVEL-DIARY-END-TO-END.md) | DONE；039后端＋0.1.17客户端交付，设备/内容验收缺项独立 |
 | [FEAT-012 — 旅行日记导入精简](completed/FEAT-012-TRAVEL-IMPORT-SIMPLIFICATION.md) | DONE；0.1.17开发上传，EXIF/设备/完整家长验收缺项保留 |
 | [FEAT-012 — 旅行日记入口精简](completed/FEAT-012-TRAVEL-ENTRY-CLEANUP.md) | DONE；0.1.17开发上传，原生42组/用户账号门禁通过，真机/可访问性未验 |

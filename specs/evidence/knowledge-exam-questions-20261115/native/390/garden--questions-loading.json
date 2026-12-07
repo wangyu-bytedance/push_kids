@@ -1,0 +1,39 @@
+{
+  "key": "garden--questions-loading",
+  "route": "pages/knowledge-questions/index",
+  "theme": "garden",
+  "screen": [
+    390,
+    844
+  ],
+  "window": [
+    390,
+    753
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 234.03125,
+      "width": 390,
+      "height": 234.03125
+    },
+    {
+      "selector": ".worksheet-state-title",
+      "host": "page",
+      "left": 37,
+      "right": 353,
+      "top": 121.4375,
+      "bottom": 148.03125,
+      "width": 316,
+      "height": 26.59375
+    }
+  ],
+  "screenshot": "garden--questions-loading.png",
+  "screenshotSha256": "535456c1b3a5b00335c4e3425627e6811b0b59ad384bfd2f96ade01f23a8ee84",
+  "failures": []
+}

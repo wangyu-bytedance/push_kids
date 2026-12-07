@@ -71,7 +71,7 @@ def test_staged_prompt_requires_reusable_knowledge_and_independent_review():
         REVIEW_INSTRUCTIONS,
     )
 
-    assert PIPELINE_REVISION == "staged-20261101-13"
+    assert PIPELINE_REVISION == "staged-20261130-20"
     for instructions in (
         EXTRACT_INSTRUCTIONS,
         MERGE_INSTRUCTIONS,

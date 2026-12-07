@@ -1,0 +1,22 @@
+.curriculum-note { margin-top: 24rpx; padding-top: 6rpx; border-top: var(--pk-border-soft); min-width: 0; }
+.curriculum-note > .curriculum-trigger { display: flex; align-items: center; justify-content: space-between; gap: 14rpx; width: 100%; min-width: 0; max-width: 100%; padding: 0 6rpx 0 0; margin: 0; min-height: var(--pk-touch-min); box-sizing: border-box; border: 0; border-radius: 0; background: transparent; color: var(--pk-ink); text-align: left; line-height: 1.45; font-size: 14px; }
+.curriculum-trigger::after { border: 0; }
+.curriculum-title { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.curriculum-trail { flex: none; display: flex; align-items: center; gap: 14rpx; }
+.curriculum-trail .chev { border-color: var(--pk-text-muted); }
+.curriculum-status, .curriculum-copy, .curriculum-label { display: block; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.curriculum-status { color: var(--pk-text-muted); }
+.curriculum-copy { color: var(--pk-ink); white-space: pre-wrap; }
+.curriculum-label { color: var(--pk-ink); font-weight: 600; }
+.curriculum-panel { padding: 20rpx 22rpx 8rpx; background: var(--pk-primary-wash); border-radius: var(--pk-r-md); }
+.curriculum-section, .curriculum-sources, .curriculum-field { margin-bottom: 14rpx; }
+.curriculum-source { display: flex; align-items: center; justify-content: space-between; gap: 14rpx; padding: 8rpx 0; border-top: var(--pk-border-soft); }
+.curriculum-source-text { flex: 1; min-width: 0; }
+.curriculum-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22rpx; }
+.curriculum-note .curriculum-action { display: inline-flex; flex: none; width: fit-content; max-width: 100%; min-width: 44px; min-height: var(--pk-touch-min); margin: 0; justify-content: center; line-height: 1.4; font-size: 14px; color: var(--pk-primary-strong); }
+.curriculum-note .curriculum-remove { color: var(--pk-danger-ink); }
+.curriculum-action[disabled] { color: var(--pk-text-muted); background: transparent; }
+.curriculum-trigger:focus-visible, .curriculum-action:focus-visible, .curriculum-textarea:focus { outline: 2px solid var(--pk-primary-strong); outline-offset: 2px; }
+.curriculum-field .curriculum-textarea { min-height: 108rpx; margin-top: 6rpx; padding: 12rpx 16rpx; font-size: 14px; line-height: 1.45; }
+.rowitem.has-curriculum { flex-wrap: wrap; row-gap: 0; }
+.has-curriculum > .curriculum-note { flex: 0 0 100%; }

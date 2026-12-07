@@ -88,8 +88,14 @@ const api = {
   removePreview() {}
 };
 const source = fs.readFileSync('apps/miniprogram/components/submission-materials/index.js', 'utf8');
+const adapters = require('./apps/miniprogram/presentation/theme/adapters.js');
 vm.runInNewContext(source, {
-  Component(value) { component = value; }, require() { return api; },
+  Component(value) { component = value; },
+  require(path) {
+    if (path === '../../presentation/theme/adapters') return adapters;
+    if (path === '../../utils/api') return api;
+    throw new Error(`Unexpected component dependency: ${path}`);
+  },
   wx: { previewImage(value) { previews.push(value); } }
 });
 const instance = { ...component.methods, data: { ...component.data, childId,

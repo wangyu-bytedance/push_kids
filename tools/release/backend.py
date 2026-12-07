@@ -6,11 +6,12 @@ import argparse
 import os
 import re
 import selectors
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
-from urllib.error import URLError
 from urllib.request import urlopen
 from uuid import uuid4
 
@@ -19,7 +20,7 @@ from sqlalchemy import make_url, text
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from tools.prepare_cloud_release import ROOT_FILES, SOURCE_DIRECTORY, prepare_release
+from tools.prepare_cloud_release import SOURCE_DIRECTORY, prepare_release, release_file_paths
 from tools.release import release_state as release
 
 ROOT = release.ROOT
@@ -27,15 +28,10 @@ ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 
 def source_files(root: Path) -> dict[str, str]:
-    paths = [root / name for name in ROOT_FILES]
-    source = root / SOURCE_DIRECTORY
-    if (
-        not source.is_dir()
-        or source.is_symlink()
-        or any(path.is_symlink() for path in source.rglob("*"))
-    ):
-        raise release.ReleaseError("后端发布源目录无效或包含符号链接")
-    paths += list(source.rglob("*.py"))
+    try:
+        paths = release_file_paths(root)
+    except RuntimeError as exc:
+        raise release.ReleaseError(str(exc)) from None
     if any(path.is_symlink() or not path.is_file() for path in paths):
         raise release.ReleaseError("后端发布源包含符号链接或不可读文件")
     return {path.relative_to(root).as_posix(): release.sha(path) for path in paths}
@@ -175,7 +171,7 @@ def container_checks(run: release.Run, package: Path, tag: str) -> None:
                         if response.status == 200:
                             run.record(f"docker_{endpoint}", "PASS")
                             break
-                except (URLError, TimeoutError):
+                except OSError:
                     time.sleep(1)
             else:
                 raise release.ReleaseError(f"本地容器 {endpoint} 检查失败")
@@ -271,6 +267,8 @@ def confirm_gray(
                     process.stdin.flush()
                     return False
                 verify_package(folder, files)
+                if release.live_version(release.cloud_state(run))["version"] != record["rollback"]:
+                    raise release.ReleaseError("确认时生产后端基线发生变化")
                 release.atomic_json(journal, record)
                 process.stdin.write(b"yes\n")
                 process.stdin.flush()
@@ -293,7 +291,7 @@ def observe_gray(run: release.Run, journal: Path, record: dict) -> dict:
         active = release.live_version(state)
         if active["version"] != record["rollback"]:
             raise release.ReleaseError("原承载流量版本发生变化，保留灰度核对记录")
-        candidates = [item for item in state["versions"] if item["remark"] == record["remark"]]
+        candidates = [item for item in state["versions"] if item.get("remark") == record["remark"]]
         if len(candidates) > 1:
             raise release.ReleaseError("灰度备注匹配多个版本")
         if candidates:
@@ -371,7 +369,13 @@ def publish(args: argparse.Namespace, folder: Path, journal: Path, run: release.
         run.step(name, command, env=env, timeout=600)
     tag = uuid4().hex[:10]
     container_checks(run, package, tag)
-    run.step("wxcloud_dry_run", ["wxcloud", "deploy", "--dryRun", *release.TARGET], cwd=package)
+    # The official CLI leaves a temporary archive in its working directory.
+    with tempfile.TemporaryDirectory(prefix="wxcloud-dry-run-", dir=folder) as scratch:
+        rehearsal = Path(scratch) / "package"
+        shutil.copytree(package, rehearsal)
+        run.step(
+            "wxcloud_dry_run", ["wxcloud", "deploy", "--dryRun", *release.TARGET], cwd=rehearsal
+        )
     verify_package(package, files)
     if release.live_version(release.cloud_state(run)) != active:
         raise release.ReleaseError("确认前生产后端基线发生变化")
@@ -403,6 +407,8 @@ def main() -> int:
         result = {"state": "BLOCKED", "reason": type(exc).__name__}
     release.atomic_json(folder / "result.json", result)
     print(f"{result['state']} {result.get('reason', '')} {folder}")
+    if result["state"] == "BACKEND_GRAY":
+        print(release.BACKUP_HANDOFF)
     return int(result["state"] == "BLOCKED")
 
 

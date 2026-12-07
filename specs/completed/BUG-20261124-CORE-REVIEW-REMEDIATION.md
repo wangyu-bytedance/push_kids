@@ -21,7 +21,7 @@
 | CORE-002 | 回收者普通读取过期 `sending`，持有投递锁的发送者先提交 `sent`，回收者再按旧对象 UPDATE；先批领后串行发送也会令队尾租约过期。 | 当前 `sending` 且租约仍属对应 attempt 时才能回收或发送。旧持有者不得发送、写回或扣额度；已提交终态不得被回收覆盖。未到实际发送的队尾保留 `pending`，以后可以正常发送。 |
 | CORE-003 | 两名有效管理员时，通过成员删除 API 删除本人，成员及身份绑定被解除。原测试仅建一名管理员，能被最后管理员保护拦截。 | 本人删除始终 409，成员、绑定、审计均保持。可按现行合同移除其他成员；[BUG-010 已批准合同](../completed/BUG-010-NATIVE-LAYOUT-AND-PARENT-FLOWS.md)继续适用。 |
 | CORE-004 | `PATCH /api/v1/children/{id}` 显式传入 `name: null` 或 `daily_budget_minutes: null`，通过旧 schema 并触发非空约束错误。 | 两种输入各返回 422，持久状态不变。字段省略保持原值，有限制的合法值继续支持。`grade: null` 仍按已批准的明确意图和版本条件清空。 |
-| DOC-001 | README 把当前题库与旧现场拟题合并描述，架构正文仍把服务外执行器写成唯一云路径。 | README 改为指向新题库与当日抽样，列出本地开关 `PUSH_KIDS_REVIEW_MATERIALS_ENABLED=true` 和 `PUSH_KIDS_RUN_WORKER=true`。旧 `PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED` 单列本地回退。发布事实限定在已记录的 042 正式流量且题库关闭、043 同服务备题零流量、0.1.21 体验版，云运行和正式启用仍待核验。架构正文与`ARCH-20261116-SAME-SERVICE-REVIEW-01`对齐。 |
+| DOC-001 | README 把当前题库与旧现场拟题合并描述，架构正文仍把服务外执行器写成唯一云路径。 | README 改为指向新题库与当日抽样，列出本地开关 `PUSH_KIDS_REVIEW_MATERIALS_ENABLED=true` 和 `PUSH_KIDS_RUN_WORKER=true`。旧 `PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED` 单列本地回退。发布事实限定在已记录的 042 正式流量且题库关闭、043 同服务备题零流量、0.1.21 体验版，云运行和正式启用仍待核验。架构正文与[同服务 ADR](../../docs/architecture/decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md)对齐。 |
 
 Q-001 仅修改不参与运行时的 `render.py`。现有报告有 18 条 E501 和 1 条 B023。两次 Chromium 导出字节和原清单校验均通过。[机械修复与发现阶段证据](../evidence/EVD-20261124-CORE-REVIEW-DISCOVERY.md)
 

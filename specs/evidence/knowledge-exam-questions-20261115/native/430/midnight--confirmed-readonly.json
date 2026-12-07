@@ -1,0 +1,109 @@
+{
+  "key": "midnight--confirmed-readonly",
+  "route": "pages/record-detail/index",
+  "theme": "midnight",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 430,
+      "top": -316,
+      "bottom": 834.1171875,
+      "width": 430,
+      "height": 1150.1171875
+    },
+    {
+      "selector": ".review-material-card",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 133.25,
+      "bottom": 400.1171875,
+      "width": 356,
+      "height": 266.8671875
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 142.25,
+      "bottom": 163.9453125,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 235.3359375,
+      "bottom": 257.03125,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 168.9453125,
+      "bottom": 190.640625,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 195.640625,
+      "bottom": 217.3359375,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 262.03125,
+      "bottom": 305.421875,
+      "width": 343,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 310.421875,
+      "bottom": 332.1171875,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-open",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 345.1171875,
+      "bottom": 400.1171875,
+      "width": 356,
+      "height": 55
+    }
+  ],
+  "screenshot": "midnight--confirmed-readonly.png",
+  "screenshotSha256": "d2a8649005f6717909a2b0be65ed8dd8ecf376df1bb85ceeca341ac0e683b1fa",
+  "failures": []
+}

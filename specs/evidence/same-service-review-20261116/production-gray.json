@@ -1,0 +1,19 @@
+{
+  "source_sha256": "daa4598e746c0e1da91c4c0c7cfba540c2808276171ab263224e6b0fcccf2d21",
+  "files": 199,
+  "revision": "20261115_0030",
+  "git_head": "760adeed5169c0ff53a8f145544c9de56499b497",
+  "state": "BACKEND_GRAY",
+  "rollback": "flask-ik19-042",
+  "remark": "pk-20261116-same-service-daa4598e",
+  "reserved_at": "2026-11-16T03:21:26.288995+00:00",
+  "target": {
+    "version": "flask-ik19-043",
+    "status": "normal",
+    "flow": 0,
+    "replicas": 1,
+    "remark": "pk-20261116-same-service-daa4598e"
+  },
+  "health": "PENDING_TARGET_SMOKE",
+  "public": false
+}

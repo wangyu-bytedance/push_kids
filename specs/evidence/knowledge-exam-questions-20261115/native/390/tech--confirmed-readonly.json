@@ -1,0 +1,109 @@
+{
+  "key": "tech--confirmed-readonly",
+  "route": "pages/record-detail/index",
+  "theme": "tech",
+  "screen": [
+    390,
+    844
+  ],
+  "window": [
+    390,
+    753
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": -381,
+      "bottom": 753.1640625,
+      "width": 390,
+      "height": 1134.1640625
+    },
+    {
+      "selector": ".review-material-card",
+      "host": "page",
+      "left": 33,
+      "right": 357,
+      "top": 60.0078125,
+      "bottom": 338.5703125,
+      "width": 324,
+      "height": 278.5625
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 33,
+      "right": 61,
+      "top": 68.0078125,
+      "bottom": 89.703125,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 33,
+      "right": 61,
+      "top": 180.7890625,
+      "bottom": 202.484375,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 94.703125,
+      "bottom": 138.09375,
+      "width": 312,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 143.09375,
+      "bottom": 164.7890625,
+      "width": 312,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 207.484375,
+      "bottom": 250.875,
+      "width": 312,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 255.875,
+      "bottom": 277.5703125,
+      "width": 312,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-open",
+      "host": "page",
+      "left": 33,
+      "right": 357,
+      "top": 289.5703125,
+      "bottom": 338.5703125,
+      "width": 324,
+      "height": 49
+    }
+  ],
+  "screenshot": "tech--confirmed-readonly.png",
+  "screenshotSha256": "8d713630dd6257f41c019278ed5dacc5e60c2443dc790455aeed3d93b70b4a41",
+  "failures": []
+}

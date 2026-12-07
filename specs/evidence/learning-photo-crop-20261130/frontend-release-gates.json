@@ -1,0 +1,22 @@
+{
+  "source_sha256": "bd0dc77ce42c261ce3ae1e69d0b3195d75acd408280b96cb5a392dfa6501e8b1",
+  "changed_paths": [
+    "app.json",
+    "pages/learning-photo-crop/canvas.js",
+    "pages/learning-photo-crop/geometry.js",
+    "pages/learning-photo-crop/index.js",
+    "pages/learning-photo-crop/index.json",
+    "pages/learning-photo-crop/index.wxml",
+    "pages/learning-photo-crop/index.wxss",
+    "pages/learning-photo-crop/selection.js",
+    "pages/record-detail/index.js",
+    "pages/records/index.js",
+    "pages/submission/confirm.js",
+    "pages/submission/detail.js"
+  ],
+  "design_manifest": "docs/design/frontend/snapshots/UI-001/DREV-20261130-LEARNING-PHOTO-CROP-01/APPROVAL.md",
+  "backend_version": "flask-ik19-044",
+  "backend_manifest": "specs/evidence/learning-photo-crop-20261130/deployed-backend-044.json",
+  "security_gate": "NOT_APPLICABLE",
+  "security_reason": "候选仅调整本地学习照片裁剪和选中文件交接。微信身份、家庭授权、上传传输、图片所有权和预览保护沿用已验证合同。"
+}

@@ -9,4 +9,4 @@
 - 保留记录类型标题菜单、保存中禁用、遮罩和焦点规则。原有底部选择层、系统 picker、列表内容和权限不变。
 - [批准导出和 SHA-256 清单](../../snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)包括六主题、390×844 和 430×932 的日常矩阵，以及 320×568 的补充窄屏矩阵。设计图用于确认布局，原生验证按 Spec 单独执行。
 
-[Task Spec](../../../../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md)
+[Task Spec](../../../../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md)

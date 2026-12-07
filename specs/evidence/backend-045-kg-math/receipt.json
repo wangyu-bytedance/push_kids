@@ -1,0 +1,20 @@
+{
+  "source_sha256": "04e8807d849ac64708c190f599603c23bbacd5cd4b877d33469ba99c14519044",
+  "manifest_sha256": "c9d842637f6caecb0af8fd947fa12b03ebda7d7a2c89a5e4c99250ddb816185e",
+  "files": 202,
+  "revision": "20261115_0030",
+  "git_head": "185b2d9b5552fa7911feed93dff0950c0c036e49",
+  "state": "BACKEND_GRAY",
+  "rollback": "flask-ik19-044",
+  "remark": "pk-20261130-kgmath01-02-185b2d9b-04e8807d",
+  "reserved_at": "2026-11-30T03:10:23.906938+00:00",
+  "target": {
+    "version": "flask-ik19-045",
+    "status": "normal",
+    "flow": 0,
+    "replicas": 1,
+    "remark": "pk-20261130-kgmath01-02-185b2d9b-04e8807d"
+  },
+  "health": "PENDING_TARGET_SMOKE",
+  "public": false
+}

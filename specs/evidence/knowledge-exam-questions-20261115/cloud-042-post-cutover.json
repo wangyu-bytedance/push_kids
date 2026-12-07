@@ -1,0 +1,32 @@
+{
+  "observed_at": "2026-11-15T14:45:03.899394+00:00",
+  "active_version": "flask-ik19-042",
+  "flow_percent": 100,
+  "replicas": 1,
+  "status": "normal",
+  "public": false,
+  "compatibility_build_041_in_inventory": false,
+  "schema": "20261115_0030",
+  "scope": "WeChat DevTools real AppID and one bound account after cutover",
+  "primary_routes": {
+    "live": 200,
+    "ready": 200,
+    "me": 200,
+    "children": 200,
+    "today": 200,
+    "calendar": 200,
+    "report": 200
+  },
+  "observed_in_042_logs": {
+    "live": 200,
+    "ready": 200,
+    "dashboard": 200,
+    "review_materials_flag_off": 404
+  },
+  "runtime_review_materials_enabled": false,
+  "matching_backend_files": 199,
+  "pre_cutover_targeted_smoke": "NOT_RUN",
+  "dual_account_review_materials_and_photo_owner": "NOT_RUN",
+  "cloud_review_material_runner": "NOT_VERIFIED",
+  "frontend_development_upload": "NOT_RUN"
+}

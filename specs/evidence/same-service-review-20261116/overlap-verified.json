@@ -1,0 +1,39 @@
+{
+  "backend_files_verified": 199,
+  "client_files_verified": {
+    "0.1.18": 168,
+    "0.1.19": 187,
+    "0.1.20": 187,
+    "0.1.21": 202
+  },
+  "results": [
+    {
+      "version": "0.1.18",
+      "reviewCardBothFlags": "PASS",
+      "originalSourceBothFlags": "PASS",
+      "confirmedRecordBothFlags": "PASS"
+    },
+    {
+      "version": "0.1.19",
+      "reviewCardBothFlags": "PASS",
+      "originalSourceBothFlags": "PASS",
+      "confirmedRecordBothFlags": "PASS"
+    },
+    {
+      "version": "0.1.20",
+      "reviewCardBothFlags": "PASS",
+      "originalSourceBothFlags": "PASS",
+      "confirmedRecordBothFlags": "PASS",
+      "manualSaveAndReviewFeedbackEnabled": "PASS",
+      "analysisDraftConfirmedWithLegacyPayload": "PASS"
+    },
+    {
+      "version": "0.1.21",
+      "rulesAndExamPoints": "PASS",
+      "knowledgeQuestions": "PASS",
+      "dailyWorksheet": "PASS"
+    }
+  ],
+  "backend_source_sha256": "daa4598e746c0e1da91c4c0c7cfba540c2808276171ab263224e6b0fcccf2d21",
+  "schema": "20261115_0030"
+}

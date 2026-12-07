@@ -1,0 +1,110 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_six_max_length_questions_keep_the_http_byte_budget[\x00] _________
+
+worksheet_app = <fastapi.applications.FastAPI object at 0x10e645190>
+worksheet_client = <starlette.testclient.TestClient object at 0x10eff5010>
+family_headers = {'X-Family-ID': 'family-test-a'}, display_char = '\x00'
+
+    @pytest.mark.parametrize("display_char", ["𠀄", "\x00"])
+    def test_six_max_length_questions_keep_the_http_byte_budget(
+        worksheet_app, worksheet_client, family_headers, display_char
+    ):
+        child = worksheet_client.post(
+            "/api/v1/children", headers=family_headers, json={"name": "合成孩子"}
+        ).json()
+        family = family_headers["X-Family-ID"]
+        plan_id = seed_plan(worksheet_app, family, child["id"])
+        with worksheet_app.state.database.session_factory() as db:
+            subject = db.scalar(select(Subject).where(Subject.family_id == family))
+            subject.name = "学" + display_char * 38 + "科"
+            for ordinal in range(6):
+                title = f"点{ordinal}{display_char * 117}终"
+                if ordinal == 0:
+                    knowledge = db.scalar(select(KnowledgeItem).where(KnowledgeItem.family_id == family))
+                    knowledge.name = title
+                    continue
+                knowledge = KnowledgeItem(
+                    family_id=family,
+                    child_id=child["id"],
+                    subject_id=subject.id,
+                    name=title,
+                    normalized_name=f"知识{ordinal}",
+                )
+                db.add(knowledge)
+                db.flush()
+                review = ReviewItem(
+                    family_id=family,
+                    child_id=child["id"],
+                    knowledge_item_id=knowledge.id,
+                    due_date=local_date(),
+                )
+                db.add(review)
+                db.flush()
+                db.add(
+                    DailyReviewPlanItem(
+                        family_id=family,
+                        child_id=child["id"],
+                        plan_id=plan_id,
+                        review_item_id=review.id,
+                        ordinal=ordinal,
+                        estimated_minutes=1,
+                    )
+                )
+            db.commit()
+    
+        class LongQuestionProvider:
+            async def generate(self, inputs, *args, **kwargs):
+                result = WorksheetGeneration(
+                    questions=tuple(
+                        WorksheetQuestion(
+                            alias=item.alias,
+                            question_type="short_answer",
+                            prompt="𠀀" * 240,
+                            answer="𠀁" * 120,
+                            explanation="𠀂" * 240,
+                            source=WorksheetSource(
+                                title="𠀃" * 120,
+                                url="https://example.org/" + "a" * 1580,
+                                domain="example.org",
+                            )
+                            if index < 2
+                            else None,
+                        )
+                        for index, item in enumerate(inputs)
+                    ),
+                    search_status="used",
+                    search_calls=1,
+                    generation_calls=1,
+                )
+                generation_bytes = len(json.dumps(result.model_dump(), ensure_ascii=False).encode())
+                assert 19 * 1024 - 128 <= generation_bytes <= 19 * 1024
+                return result
+    
+        path = f"/api/v1/children/{child['id']}/review-worksheets/today"
+        scope = {"day": local_date().isoformat(), "plan_id": plan_id}
+        worker = worksheet_app.state.worksheet_worker
+        worker.provider = LongQuestionProvider()
+        assert worksheet_client.post(path, headers=family_headers, json=scope).status_code == 200
+        assert asyncio.run(worker.process_one())
+        response = worksheet_client.get(
+            path, headers=family_headers, params={**scope, "include_questions": True}
+        )
+        assert response.status_code == 200
+        questions = response.json()["questions"]
+        assert len(questions) == 6 and sum(q["source"] is not None for q in questions) == 2
+>       assert 19 * 1024 < len(response.content) <= 24 * 1024
+E       assert 25474 <= (24 * 1024)
+E        +  where 25474 = len(b'{"day":"2026-11-14","plan_id":"4eac73ac-ad2a-4e13-8ecc-36a0dc4b9e37","state":"succeeded","question_count":6,"eligibl...\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82","source":null}]}')
+E        +    where b'{"day":"2026-11-14","plan_id":"4eac73ac-ad2a-4e13-8ecc-36a0dc4b9e37","state":"succeeded","question_count":6,"eligibl...\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82\xf0\xa0\x80\x82","source":null}]}' = <Response [200 OK]>.content
+
+tests/integration/test_review_worksheets.py:556: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_review_worksheets.py::test_six_max_length_questions_keep_the_http_byte_budget[\x00]
+1 failed, 1 passed, 24 deselected, 1 warning in 1.64s

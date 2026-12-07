@@ -1,0 +1,25 @@
+.review-material-card { margin-top: 20rpx; min-width: 0; }
+.review-material-group { padding: 14rpx 0 16rpx; border-top: var(--pk-border-soft); }
+.review-material-group-head { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 16rpx; }
+.review-material-heading, .review-material-item, .review-material-empty { display: block; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.review-material-heading { color: var(--pk-ink); font-weight: 600; }
+.review-material-item { margin: 10rpx 0 0 24rpx; color: var(--pk-ink-2); position: relative; white-space: pre-wrap; }
+.review-material-item::before { content: ''; position: absolute; left: -20rpx; top: 9px; width: 7rpx; height: 7rpx; border-radius: 50%; background: var(--pk-primary); }
+.review-material-empty { color: var(--pk-text-muted); }
+.review-material-group-head .review-material-link, .pk-notice .review-material-reload { width: 44px; max-width: 100%; min-width: 44px; min-height: var(--pk-touch-min); flex: none; margin: 0; padding: 4rpx 0; box-sizing: border-box; line-height: 1.4; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--pk-primary-strong); font-size: 14px; }
+.pk-notice .review-material-reload { width: 76px; }
+.review-material-link::after { border: 0; }
+.review-material-link[disabled] { background: transparent; color: var(--pk-text-muted); }
+.review-material-card .review-material-open { display: flex; justify-content: flex-start; width: 100%; max-width: 100%; min-width: 0; min-height: var(--pk-touch-min); margin: 8rpx 0 0; text-align: left; box-sizing: border-box; font-size: 14px; }
+.review-material-readonly { margin-top: 20rpx; padding: 24rpx; }
+.material-editor { max-width: 480px; width: 100%; margin: 0 auto; }
+.material-editor .sheet-head .grow { min-width: 0; }
+.material-editor .material-editor-body { max-height: 49vh; min-height: 0; }
+.material-editor-row { padding-bottom: 20rpx; }
+.material-editor-row + .material-editor-row { border-top: var(--pk-border-soft); }
+.material-editor .material-editor-remove { color: var(--pk-danger-ink); }
+.material-editor .material-editor-input { min-height: 48px; max-width: 100%; width: 100%; padding: 14rpx 16rpx; box-sizing: border-box; line-height: 1.55; font-size: 14px; }
+.material-editor-label { margin: 12rpx 0 4rpx; }
+.material-editor-actions { display: flex; gap: 16rpx; }
+.material-editor-actions .btn { flex: 1; width: 0; min-width: 0; min-height: var(--pk-touch-min); margin: 0; box-sizing: border-box; font-size: 14px; }
+.material-editor-error { display: block; padding: 8rpx 0; color: var(--pk-danger-ink); font-size: 14px; line-height: 1.5; }

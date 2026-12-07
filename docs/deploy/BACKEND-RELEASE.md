@@ -2,6 +2,17 @@
 
 ## 1. 发布原则
 
+在仓库根目录运行：
+
+```bash
+uv run python tools/release/backend.py
+uv run python tools/release/backend.py --execute
+```
+
+默认核对版本并冻结白名单发布包。显式执行仅支持 Schema 一致的零流量灰度，先使用官方 API 核对服务与旧版本，随后执行全量门禁和官方 CLI dry run。通过已有本机安全配置提供隔离 MySQL 5.7、生产迁移与运行账号，以及可用的 Docker。脚本校验官方部署确认表，终端确认后才创建版本。目标按唯一备注轮询确认，随后单独完成目标版本 smoke 和人工切流。
+
+存在 Schema 差异、未知部署结果或证据不足时，按本手册核对和恢复。迁移、备份清理和切流分别执行相应人工门禁。
+
 发布记录中的“仅创建灰度版本、未全量切流”和后续业务 smoke `NOT_RUN` 是阶段与证据描述，
 不默认归类为代码问题或 blocker。是否继续切流由当次发布目标决定。
 
@@ -27,7 +38,14 @@ rg -n "expected_cloud_revision" apps/api/src/push_kids/platform/database.py
 wxcloud --version
 ```
 
-当前维护源码的 Alembic head 和应用 `expected_cloud_revision` 均为 `20261206_0031`。生产数据库仍为 `20261115_0030`。后端 048 承载 100% 普通流量，运行源码兼容 0030 与 0031。生产升级须先完成验收和备份隔离恢复核对。[048 联合发布](releases/20261207-core-and-catalog-backend.md)
+当前代码库的 Alembic head 和应用 `expected_cloud_revision` 必须完全一致。2026-11-08 本地预检二者均为
+`20261105_0027`，后续发布以当前命令输出为准。
+
+FEAT-001/014生产head于2026-12-07升级为`20261206_0031`，current/check、严格结构和17个触发器核验通过。048 normal/100%，兼容0030/0031。126目标与259历史关系已提交，重复执行无新增；用户指示沿用已有备份，实际备份隔离恢复仍NOT_RUN。0028–0030提供旧题单、题库、抽样关联与恢复日志，0031增加历史来源关系表。旧042/044/045阶段证据保留原版本含义；040要求0027。[048联合发布](releases/20261207-core-and-catalog-backend.md) · [生产执行](../../specs/evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)
+
+后端白名单包含版本化复习 Skill 的运行时 manifest 和其中逐项校验 SHA-256 的资源。后端冻结及客户端核验后端版本均复用这份白名单。镜像验收须从冻结产物验证四组 Skill 可以加载。
+
+新题库由 `PUSH_KIDS_REVIEW_MATERIALS_ENABLED` 开启，默认关闭。生产 042 仅保留兼容读写代码。[同服务备题增量](../../specs/completed/FEAT-001-FEAT-014-IN-SERVICE-REVIEW-RUNNER.md)随 043 零流量灰度交付，复用 `flask-ik19` 现有分析 Worker。验证条件和可延后执行边界见[运行手册 §2.1](../operations/WECHAT-CLOUD-HOSTING.md#21-编写代码时的强制注意事项)。零 HTTP 流量的候选仍可领取共享数据库的后台任务。开启候选前检查现网排队和租约，受控验证只使用专用验证家庭与合成内容。若无法排除现网任务被领取，先隔离验证库。核对实际停止访问后的处理、缩零唤醒恢复、资源指标及新旧客户端兼容，再按 §7 切流。回退时同时停用开启题库的候选实例。原 `PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED` 禁止在云端开启。历史批次继续使用核对后的清单摘要与备份引用。`tools/run_review_material_jobs.py` 保留作有界维护工具。
 
 有未提交改动时，必须在发布报告中列出并确认它们属于本次范围；不能无记录地把整个脏工作区发布。
 
@@ -161,6 +179,14 @@ PYTHONPATH=apps/api/src uv run alembic check
 
 对象存储规则必须保持创建者读写，不得改成 public；需要图片处理时先确认开放接口服务已启用，
 并由目标后端版本验证临时 COS 凭证和 metaid decode。
+
+同服务备题使用现网 0.25 vCPU、0.5 GiB、最少 0 和最多 5 个实例，不采用上述 staging 资源示例。开启只变更已验证候选的题库开关；应核对原数据库、Ark、入口及资源配置确已继承。变更通过本节人工门禁完成。
+
+包含教材校准 [Spec01](../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) 的候选包沿用当前 Schema。
+兼容部署时 `PUSH_KIDS_CURRICULUM_ENABLED` 保持默认 `false`。获准验证此增量时，由运行环境管理员配置
+`PUSH_KIDS_CURRICULUM_SEARCH_API_KEY` 并启用开关，使用合成录入核对来源、降级、延迟与原有确认。此凭证用于
+[豆包搜索 Custom Web API](https://docs.volcengine.com/docs/networked-search/networked-search?lang=zh)，按本节原有运行配置门禁管理。
+关闭开关可停止新查证，已确认记录的说明仍由支持该字段的读端展示。小程序开发上传按自身版本回执核对。
 
 ### 5.1 通知消息通道人工门禁
 

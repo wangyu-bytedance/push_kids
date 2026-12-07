@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Push Kids · 代码与文档审查</title>
+<style>
+:root{color-scheme:light;--ink:#142a43;--muted:#526377;--line:#d8e1eb;--paper:#fff;--wash:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1060px;margin:auto;padding:48px 24px 64px}header{border-top:5px solid var(--ink);padding-top:24px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:8px 0 16px}h2{font-size:21px;line-height:1.5;margin:0 0 14px}
+p{margin:10px 0}.eyebrow{font-size:13px;letter-spacing:1px;color:var(--muted)}.muted,small{color:var(--muted)}
+a{color:#164e86;text-underline-offset:3px}nav{display:flex;gap:22px;flex-wrap:wrap;margin:20px 0 28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.stats div{background:var(--paper);border:1px solid var(--line);padding:20px}.stats strong{font-size:32px;display:block;line-height:1.3}
+article,section{background:var(--paper);border:1px solid var(--line);padding:26px;margin:18px 0}
+.pill{font-size:13px;font-weight:700;border:1px solid var(--ink);padding:3px 9px;display:inline-block;margin:0 8px 12px 0}
+.p1{background:var(--ink);color:white}.id{color:var(--muted);font-size:13px}
+code{font-size:.88em;background:var(--wash);padding:2px 5px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}.scroll{overflow:auto}.note{border-left:4px solid var(--ink)}
+footer{font-size:13px;color:var(--muted);margin-top:32px}
+@media(max-width:560px){main{padding:24px 14px}article,section{padding:18px}.stats div{padding:14px}.stats strong{font-size:25px}nav{gap:14px}}
+@media print{body{background:white}main{max-width:none;padding:0}article{break-inside:avoid}nav{display:none}}
+</style>
+<main>
+<header>
+<div class="eyebrow">PUSH KIDS / READ-ONLY REVIEW / 2026-11-24</div>
+<h1>代码与文档审查</h1>
+<p>结论：<strong>需要修复。</strong>本页整理优先问题，完整调用链、触发时序和修复验收标准见审查正文。</p>
+<p class="muted">静态审查已形成结论；后端完整测试、真实 MySQL 并发复现及独立跨组复核未完成。不能据此给出全仓或发布通过结论。</p>
+<nav><a href="REVIEW.md">完整审查正文 ↗</a><a href="findings.json">结构化问题清单 ↗</a><a href="evidence/source-manifest.json">源码证据清单 ↗</a></nav>
+<div class="stats"><div><strong>5</strong>已记录问题</div><div><strong>2 P1</strong>优先修复</div><div><strong>3 P2</strong>功能及文档偏差</div></div>
+</header>
+<article>
+<span class="pill p1">P1 · SECURITY</span><span class="id">CORE-001 · 置信度 9/10</span>
+<h2>写请求等待家庭锁后仍使用撤权前的成员权限</h2>
+<p><strong>触发：</strong>管理员持锁降级或移除成员；该成员的写请求在锁前读到旧权限，等待管理员提交后继续。</p>
+<p><strong>影响：</strong>通用写接口可能在撤权提交后仍产生写入。题单的局部重新鉴权不能覆盖其他接口。</p>
+<p><strong>建议：</strong>取得家庭锁后，以当前读重新验证绑定、成员状态及角色，并刷新 ORM 属性；增加 MySQL 5.7 双事务回归。</p>
+<p><a href="file:///Users/bytedance/Documents/push_kids/apps/api/src/push_kids/platform/context.py#L116-L135">platform/context.py:116–135</a></p>
+<small>源码与事务时序推导；本轮未执行真实并发复现。</small>
+</article>
+<article>
+<span class="pill p1">P1 · CONCURRENCY</span><span class="id">CORE-002 · 置信度 9/10 · 存量</span>
+<h2>过期通知回收未锁定或比较状态，可把已发送消息改回待发送</h2>
+<p><strong>触发：</strong>回收者读到过期的 sending 状态，更新等待发送事务；发送者成功提交 sent 后，回收者继续覆盖状态。</p>
+<p><strong>影响：</strong>发送记录失真；尚有授权额度时可重复发送。50 条共用 120 秒租约，单条 5 秒超时，使队尾等待过期具备可达路径。</p>
+<p><strong>建议：</strong>按状态、租约及持有者标识原子回收；所有结果提交校验 attempt/token，并调整批量或续租机制。</p>
+<p><a href="file:///Users/bytedance/Documents/push_kids/apps/api/src/push_kids/notifications/service.py#L511-L530">notifications/service.py:511–530</a></p>
+<small>现有租约恢复测试为串行场景；本轮未发送真实通知。</small>
+</article>
+<article>
+<span class="pill">P2 · BUSINESS</span><span class="id">CORE-003 · 置信度 10/10 · 存量</span>
+<h2>两个管理员时自移除接口成功，违反无条件禁止自移除的当前合同</h2>
+<p><strong>触发：</strong>有两名有效管理员时，管理员 DELETE 自己的成员 ID。</p>
+<p><strong>证据：</strong>服务只保护最后一名管理员；Feature 明确无条件禁止自移除。现有同名测试只创建一名管理员，不能验证这项保证。</p>
+<p><strong>建议：</strong>显式拒绝自身目标，补充双管理员用例；若要支持退出家庭，先明确产品语义和合同。</p>
+<p><a href="file:///Users/bytedance/Documents/push_kids/apps/api/src/push_kids/families/service.py#L446-L483">families/service.py:446–483</a> · <a href="file:///Users/bytedance/Documents/push_kids/docs/domain/features/FEAT-002-family-collaboration.md#L50">文档合同</a></p>
+</article>
+<article>
+<span class="pill">P2 · ROBUSTNESS</span><span class="id">CORE-004 · 置信度 10/10 · 存量</span>
+<h2>孩子更新允许显式null进入非空字段，导致服务器错误</h2>
+<p><strong>触发：</strong>PATCH 孩子时传入 <code>{"name":null}</code> 或 <code>{"daily_budget_minutes":null}</code>。</p>
+<p><strong>影响：</strong>schema 接受输入，服务保留并赋值 null，非空数据库列拒绝写入，返回服务器错误。回滚避免永久数据损坏。</p>
+<p><strong>建议：</strong>对不可清空字段拒绝显式 null，保留省略字段不变和 grade 的独立可空语义。</p>
+<p><a href="file:///Users/bytedance/Documents/push_kids/apps/api/src/push_kids/children/service.py#L223-L230">children/service.py:223–230</a></p>
+</article>
+<article>
+<span class="pill">P2 · DOCUMENTATION</span><span class="id">DOC-001 · 置信度 10/10</span>
+<h2>README仍将题单概括为仅本地实现，遗漏已交付的新题库及同服务备题路径</h2>
+<p><strong>冲突：</strong>README 只说明旧现场拟题开关并称云端无执行器；现行 Feature、ADR 和代码已有新题库及云端同服务备题路径。</p>
+<p><strong>建议：</strong>区分 <code>PUSH_KIDS_REVIEW_MATERIALS_ENABLED</code> 新路径与旧 local-only 回退路径，保留“042 正式流量题库关闭、043 零流量、云验证待完成”的实际阶段。</p>
+<p><a href="file:///Users/bytedance/Documents/push_kids/README.md#L16-L47">README:16–47</a> · <a href="file:///Users/bytedance/Documents/push_kids/docs/domain/features/FEAT-014-daily-review-worksheet.md#L3-L18">当前 Feature</a></p>
+<small>文档同步不构成生产开关启用授权，也不表示云验收已通过。</small>
+</article>
+<section>
+<h2>验证结果与边界</h2>
+<div class="scroll"><table><thead><tr><th>检查</th><th>结果</th><th>解释</th></tr></thead><tbody>
+<tr><td>前端测试</td><td>424 passed</td><td>Node 行为测试，不代表微信真机</td></tr>
+<tr><td>mypy / ESLint / 架构 / 设计证据 / 小程序结构 / 六主题</td><td>通过</td><td>均为已完成的本地检查</td></tr>
+<tr><td>Ruff 检查 / 格式</td><td>19 个诊断 / 1 文件</td><td>竞赛原型 render.py；后端发布入口确实运行全仓 Ruff</td></tr>
+<tr><td>后端完整测试</td><td>无有效完整结论</td><td>错误汇总阶段磁盘写满，退出 1</td></tr>
+<tr><td>MySQL 5.7 并发 / 新问题复现</td><td>未完成</td><td>Docker 不可用，后续工作区执行受限</td></tr>
+<tr><td>引用文件快照</td><td>43 份一致</td><td>这是证据文件数，不是逐文件完整审查数量</td></tr>
+</tbody></table></div>
+</section>
+<section class="note">
+<h2>审查范围说明</h2>
+<p>重点覆盖鉴权、家庭/孩子、删除、照片处理、通知、新题库/题单、相关前端页面、发布脚本及当前文档。部分文件只读了相关函数。全部旧页面、学习确认中间分支、历史迁移、真机、真实云和模型内容质量未逐项穷尽。</p>
+<p>并行审查和独立复核被环境中断；本报告只使用主审实际读取的源码及日志。没有修改业务代码、既有文档，也未部署或操作生产数据。</p>
+</section>
+<footer>基准：760adeed5169c0ff53a8f145544c9de56499b497 + 当时工作区及未跟踪文件。初始清单共 12,250 文件，包含大量图片与历史资产，不是已审数量。中间工作目录：/tmp/push_kids_review_20261123/。</footer>
+</main>
+</html>

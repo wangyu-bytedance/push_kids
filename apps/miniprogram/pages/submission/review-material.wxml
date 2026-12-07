@@ -1,0 +1,76 @@
+<template name="review-material-card">
+  <view class="review-material-card" wx:if="{{material}}">
+    <view class="review-material-group">
+      <view class="review-material-group-head"><text class="review-material-heading">要点</text>
+        <button class="review-material-link" wx:if="{{editable && material.rules.length}}" aria-label="编辑要点" data-id="{{material.id}}" data-group="rules" disabled="{{saving}}" bindtap="openMaterialEditor">编辑</button>
+      </view>
+      <text class="review-material-item" wx:for="{{material.rules}}" wx:for-item="rule" wx:key="id">{{rule.text}}</text>
+      <text class="review-material-empty" wx:if="{{!material.rules.length}}">待补充</text>
+    </view>
+    <view class="review-material-group">
+      <view class="review-material-group-head"><text class="review-material-heading">考点</text>
+        <button class="review-material-link" wx:if="{{editable && material.exam_points.length}}" aria-label="编辑考点" data-id="{{material.id}}" data-group="exam_points" disabled="{{saving}}" bindtap="openMaterialEditor">编辑</button>
+      </view>
+      <text class="review-material-item" wx:for="{{material.exam_points}}" wx:for-item="point" wx:key="id">{{point.label}}</text>
+      <text class="review-material-empty" wx:if="{{!material.exam_points.length}}">待补充</text>
+    </view>
+    <button class="btn secondary review-material-open" wx:if="{{material.id || material.knowledge_id}}" aria-label="查看{{name || material.name}}题目" data-material-id="{{material.id}}" data-knowledge-id="{{material.knowledge_id}}" disabled="{{saving}}" bindtap="openMaterialQuestions">
+      <theme-icon name="list" tone="primary" size="sm"></theme-icon><text class="grow">查看题目</text>
+      <text class="review-material-empty" wx:if="{{material.status === 'queued' || material.status === 'running'}}">正在准备</text>
+      <text class="review-material-empty" wx:elif="{{material.status === 'needs_confirmation'}}">待补充</text>
+      <view class="chev right" aria-hidden="{{true}}"></view>
+    </button>
+  </view>
+</template>
+
+<template name="review-material-editor">
+  <block wx:if="{{editor}}">
+    <view class="pk-mask" aria-hidden="{{true}}" bindtap="closeMaterialEditor"></view>
+    <view class="pk-sheet plain material-editor" aria-role="dialog" aria-label="编辑{{editor.group === 'rules' ? '要点' : '考点'}}">
+      <view class="handle" aria-hidden="{{true}}"></view>
+      <view class="sheet-head">
+        <view class="grow"><text class="sheet-title">编辑{{editor.group === 'rules' ? '要点' : '考点'}}</text><text class="sheet-sub review-material-empty">{{editor.name}}</text></view>
+        <button class="icon-btn" aria-label="关闭编辑" disabled="{{editor.saving}}" bindtap="closeMaterialEditor"><theme-icon name="close" tone="ink" size="sm"></theme-icon></button>
+      </view>
+      <scroll-view scroll-y="{{true}}" enhanced="{{true}}" class="sheet-body material-editor-body">
+        <view class="material-editor-row" wx:for="{{editor.group === 'rules' ? editor.rules : editor.exam_points}}" wx:key="id">
+          <view class="review-material-group-head">
+            <text class="review-material-heading">{{editor.group === 'rules' ? '要点' : '考点'}} {{index + 1}}</text>
+            <button class="review-material-link material-editor-remove" aria-label="移除第{{index + 1}}条{{editor.group === 'rules' ? '要点' : '考点'}}" data-group="{{editor.group}}" data-index="{{index}}" disabled="{{editor.saving}}" bindtap="removeMaterialRow">移除</button>
+          </view>
+          <textarea class="pk-input material-editor-input" wx:if="{{editor.group === 'rules'}}" value="{{item.text}}" maxlength="300" auto-height="{{true}}" aria-label="要点{{index + 1}}" disabled="{{editor.saving}}" data-group="rules" data-index="{{index}}" data-field="text" bindinput="editMaterialText"></textarea>
+          <block wx:else>
+            <textarea class="pk-input material-editor-input" value="{{item.label}}" maxlength="100" auto-height="{{true}}" aria-label="考点{{index + 1}}" disabled="{{editor.saving}}" data-group="exam_points" data-index="{{index}}" data-field="label" bindinput="editMaterialText"></textarea>
+            <text class="review-material-empty material-editor-label">判断规则</text>
+            <textarea class="pk-input material-editor-input" value="{{item.rule}}" maxlength="300" auto-height="{{true}}" aria-label="考点{{index + 1}}的判断规则" disabled="{{editor.saving}}" data-group="exam_points" data-index="{{index}}" data-field="rule" bindinput="editMaterialText"></textarea>
+            <text class="review-material-empty material-editor-label">示例（可选）</text>
+            <textarea class="pk-input material-editor-input" value="{{item.example}}" maxlength="300" auto-height="{{true}}" aria-label="考点{{index + 1}}的示例" disabled="{{editor.saving}}" data-group="exam_points" data-index="{{index}}" data-field="example" bindinput="editMaterialText"></textarea>
+          </block>
+          <text class="material-editor-error" wx:if="{{editor.invalidId === item.id}}" aria-live="polite">{{editor.error}}</text>
+        </view>
+      </scroll-view>
+      <view class="sheet-foot">
+        <text class="review-material-empty" wx:if="{{editor.group === 'rules'}}">移除要点时，会一并移除没有其他要点支持的考点。</text>
+        <text class="material-editor-error" wx:if="{{editor.error && !editor.invalidId}}" aria-live="polite">{{editor.error}}</text>
+        <view class="material-editor-actions">
+          <button class="btn secondary" disabled="{{editor.saving}}" bindtap="closeMaterialEditor">取消</button>
+          <button class="btn" disabled="{{editor.saving || editor.needsReload}}" loading="{{editor.saving}}" bindtap="saveMaterialEdit">{{editor.saving ? '保存中…' : '保存修改'}}</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</template>
+
+<template name="review-material-state">
+  <view class="pk-notice mt2" wx:if="{{loading || error}}" aria-live="polite">
+    <text class="n-txt">{{error || '正在读取要点与考点…'}}</text>
+    <button class="review-material-link review-material-reload" wx:if="{{error}}" bindtap="loadReviewMaterials">重新读取</button>
+  </view>
+</template>
+
+<template name="review-material-readonly-draft">
+  <view class="pk-card review-material-readonly" wx:for="{{items}}" wx:key="id">
+    <text class="review-material-heading">{{item.name}}</text>
+    <template is="review-material-card" data="{{material: item}}" />
+  </view>
+</template>

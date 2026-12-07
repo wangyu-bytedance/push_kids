@@ -1,5 +1,9 @@
 # FEAT-006 — 家庭资料清理与重新开始
 
+2026-12-07限定学习清理已生产执行：清除目标孩子旧学习、复习、提交、原始资料及精确学习媒体路径，重建126项；不删除孩子档案。保护摘要逐字段一致，其他家庭/孩子、成员、科目、活动、每日任务、旅行和成长相册保持。203条旧媒体路径经官方HEAD和精确前缀复列全部不存在（执行前188存在、15已不存在）。此维护不替代下述整个孩子/家庭删除worker的独立验收；遵循用户已备份且无需新备份的指令，实际隔离恢复仍NOT_RUN。[Spec02](../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md) · [证据](../../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)
+
+2026-11-16 随后端 042 交付的复习资料增量由知识、学习提交和档案外键级联清理要点、考点、建议题及相关题单选题。档案外键同时清理该档案的历史整理恢复日志。生产实际家庭清理路径待验。[获批 Spec](../../../specs/completed/FEAT-001-FEAT-014-KNOWLEDGE-EXAM-QUESTIONS.md)
+
 随 0.1.19 开发上传的呈现修订 `FEAT-STATE-20261107-THEMES-03` 覆盖删除配置列表与内页确认的页头，危险确认、范围和冻结规则继续按本 Feature 定义执行。[当前 UI](../../design/frontend/ui/UI-016-data-cleanup.md)
 
 2026-10-26开发归档：已交付037后端/0.1.16客户端所覆盖的需求按用户批准规则标记开发DONE，验收缺项独立保留；后续BUG-035和旅行导入精简尚未交付，继续active。当前归档和待验入口见[Spec状态清单](../../../specs/STATUS.md)，依据为[治理Spec](../../../specs/completed/GOV-002-CLOUD-DELIVERY-DEVELOPMENT-COMPLETION.md)。本轮不改产品合同、测试结论、设计或发布阶段。
@@ -12,15 +16,15 @@
 - Feature ID: `FEAT-006`
 - Release gate policy: `SPEC-20261011-RISK-BASED-RELEASE-GATES-01` 已批准；只有经真实 MySQL 5.7 和旧/新版合同验证的纯增量、无既有数据改写迁移可免本次新增备份。数据回填、改写、删除、收缩或证据不足仍须备份；这不改变已发生的删除验收或既有备份保留事实。
 - Status: `DEVELOPMENT_DONE / DEPLOYED / CLOUD_ACCEPTANCE_PENDING`
-- Current-state revision: `FEAT-STATE-20261026-DATA-CLEANUP-05-DEVELOPMENT-DONE`
+- Current-state revision: `FEAT-STATE-20261207-DATA-CLEANUP-CATALOG-02`
 - Owner: 产品负责人（用户）
-- Last verified: 2026-09-19
+- Last verified: 2026-12-07（限定学习清理/媒体及重建已验；整个孩子/家庭删除worker的独立验收仍待完成）
 - Authoritative implementation: `apps/api/src/push_kids/data_management/`、各 domain 的 `purge_data` 合同、Alembic `20260906_0007_durable_data_deletion` + `20260907_0009_notification_deletion_scope`、`apps/miniprogram/pages/data-cleanup/`
 - Applied change Specs: `SPEC-20260906-DATA-CLEANUP-01` + `BUG-SPEC-20260907-22`
 - UI current state: `UI-010-family-access`、`UI-015-child-profile`、`UI-016-data-cleanup`
 
 > 永久删除及无家庭重启流程已经实现并通过本地测试，通知数据集成修复已通过独立复核；生产 MySQL
-> 最早于0009/015/0.1.4完成该范围交付，当前后端为037/Schema0025、客户端0.1.16已开发上传。真实云端删除 worker、私有媒体和真机证据尚未完成，因此不能把本 Feature 描述为已完成生产验收。
+> 最早于0009/015/0.1.4完成整个孩子/家庭删除范围交付，后续037/Schema0025、客户端0.1.16为历史阶段。当前048/Schema0031，限定学习清理及学习媒体删除已验证；整个孩子/家庭删除worker与成长相册媒体清理、真机证据仍未完成，不能将本Feature整体标为生产验收通过。
 
 ## Purpose and scope
 
@@ -61,6 +65,7 @@ queued --lease--> running --success--> succeeded --30d--> pruned
 ## Data, permissions and architecture
 
 - `data_management` 只拥有删除请求状态机、冻结与编排；learning/planning/activities/travel/media/children/families/notifications 各自拥有清理语义，避免 orchestration 直接写其他领域表。
+- [FEAT-014 本地增量](FEAT-014-daily-review-worksheet.md) 在 Planning 删除前调用题单 owner 的家庭/档案清理接口，保留同家庭兄弟档案数据；生成任务回写重新验证删除冻结和有效计划。云端未启用。
 - 所有查询和清理同时以 `family_id` 限定；客户端传入 ID、页面可见性或确认文本都不承担授权。
 - notification delivery 的 child link 是 ownership 元数据，不从展示 payload 或孩子姓名反向解析。
 - 原有删除链已验证到 `20260913_0014`；当前单一 Alembic head 以迁移目录和

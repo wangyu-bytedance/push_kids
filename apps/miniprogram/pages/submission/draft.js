@@ -5,6 +5,8 @@ const { themeState } = require("../../presentation/theme/state");
 
 const api = require("../../utils/api");
 const ui = require("../../utils/ui");
+const curriculum = require("./curriculum");
+const reviewMaterial = require("./review-material");
 
 /* 科目选择器最后一项：让家长自己写一个新科目名，仍需明确同意才会真的新增。 */
 const NEW_SUBJECT_OPTION = "＋ 写一个新科目";
@@ -103,10 +105,32 @@ function buildGroups(points, subjects, consent) {
   });
 }
 
+function materialEditVersion(material) {
+  return Number.isInteger(material?.edit_version) ? { review_material_edit_version: material.edit_version } : {};
+}
+
+function pointPayload(point) {
+  const { name, subject_name, category, display_kind, review_method, estimated_minutes,
+    existing_knowledge_id, direct_evidence, context_used, confidence, reviewMaterial } = point;
+  return { name, subject_name, category, display_kind, review_method, estimated_minutes,
+    existing_knowledge_id, direct_evidence, context_used, confidence,
+    ...(reviewMaterial?.id ? { review_material_id: reviewMaterial.id, ...materialEditVersion(reviewMaterial) } : {}) };
+}
+
+function reviewPayload(match) {
+  const { review_id, knowledge_name, knowledge_id, subject_name, evidence, step, due_date,
+    eligible_on, match_kind, state_version, last_reviewed_on, review_count, plan_state, reviewMaterial } = match;
+  return { review_id, knowledge_name, knowledge_id, subject_name, evidence, step, due_date,
+    eligible_on, match_kind, state_version, last_reviewed_on, review_count, plan_state, ...materialEditVersion(reviewMaterial) };
+}
+
 /* 提交前把草稿收成后端要的形状：先丢掉空知识点，再按过滤后的位置写 knowledge_indexes，
    这样服务端的分组与家长在界面上看到的完全一致。 */
 function confirmPayload(proposal, subjects, consent, options) {
   const points = (proposal.knowledge_points || []).filter((item) => (item.name || "").trim());
+  const manual = !!(options || {}).manual;
+  const matches = proposal.todo_matches || [];
+  const changes = manual ? [] : curriculum.curriculumChanges(points.concat(matches));
   const groups = buildGroups(points, subjects, consent).map((group) => ({
     subject_id: group.subject_id,
     subject_name: group.subject_name,
@@ -115,13 +139,15 @@ function confirmPayload(proposal, subjects, consent, options) {
     knowledge_indexes: group.indexes
   }));
   return {
-    manual_entry: !!(options || {}).manual,
+    manual_entry: manual,
     subject_id: groups.length === 1 ? groups[0].subject_id : null,
     create_subject: groups.length === 1 ? groups[0].create_subject : false,
     proposal: { ...proposal,
       subject_name: groups.length ? groups[0].subject_name : String(proposal.subject_name || "").trim(),
-      knowledge_points: points },
-    groups
+      ...(proposal.todo_matches ? { todo_matches: matches.map(reviewPayload) } : {}),
+      knowledge_points: points.map(pointPayload) },
+    groups,
+    ...(changes.length ? { curriculum_changes: changes } : {})
   };
 }
 
@@ -133,14 +159,17 @@ module.exports = {
   confirmPayload,
   data: {
     manual: false, saving: false, saveError: "", editing: false,
-    proposal: null, subjects: [], subjectPicks: [], groups: [], subjectReview: false,
+    proposal: null, subjects: [], subjectPicks: [], groups: [], subjectReview: false, hasReviewMatches: false,
     consent: {}
   },
   methods: {
     /* 把 pending_confirmation 的草稿准备成可编辑状态；人工录入时给一份空草稿。 */
     async prepareDraft(submission, manual) {
+      const generation = this.loadRequest;
+      this.materialsLoaded = false;
       const subjects = (await api.request(`/children/${submission.child_id}/subjects`))
         .filter((item) => item.kind === "learning" && item.active !== false);
+      if (generation !== this.loadRequest) return;
       const initial = manual ? {
         summary: (submission.input_text || "").length <= 500 ? (submission.input_text || "") : "",
         subject_name: "", subject_kind: "learning", source: "人工录入", uncertainties: [], todo_matches: [],
@@ -148,16 +177,24 @@ module.exports = {
       } : (submission.proposal || { summary: "", subject_name: "", subject_kind: "learning", source: "照片", uncertainties: [], todo_matches: [], knowledge_points: [emptyPoint()] });
       /* 后端已按孩子的科目表把每个知识点路由好；旧草稿没有分点科目时回落到整批科目名。 */
       const points = (initial.knowledge_points.length ? initial.knowledge_points : [emptyPoint()])
-        .map((point) => pointView({ ...point, subject_name: point.subject_name || initial.subject_name || "" }));
+        .map((point, index) => {
+          const row = pointView({ ...point, subject_name: point.subject_name || initial.subject_name || "" });
+          return !manual && submission.review_materials_enabled === true ? reviewMaterial.linkDraftPoint(row, index) : row;
+        });
       const matches = (initial.todo_matches || []).map(reviewMatchView);
+      if (!manual && submission.curriculum_notes && submission.curriculum_notes.length) {
+        curriculum.attachPointNotes(points, submission.curriculum_notes);
+        curriculum.attachReviewNotes(matches, submission.curriculum_notes);
+      }
       const proposal = { ...initial, uncertainties: initial.uncertainties || [], todo_matches: matches, knowledge_points: points };
       this.setData({
-        manual: !!manual, editing: true, proposal, subjects, consent: {},
+        manual: !!manual, editing: true, loading: false, proposal, subjects, consent: {}, hasReviewMatches: !!matches.length,
         subjectPicks: subjectPicks(subjects, points),
         groups: buildGroups(points, subjects, {}),
         subjectReview: !manual && !!submission.subject_review_needed,
         saveError: ""
       });
+      await this.loadReviewMaterials();
     },
     /* 每次改动知识点或科目后重算分组，界面上「科目归类」始终是提交时的真实分组。 */
     refreshGroups() {
@@ -168,53 +205,53 @@ module.exports = {
       });
     },
     setProposal(event) {
+      if (this.data.saving) return;
       this.setData({ [`proposal.${event.currentTarget.dataset.field}`]: event.detail.value });
     },
     clearAssociations(points) {
       return points.map((point) => pointView({ ...point, kind: "new", existing_knowledge_id: null }));
     },
     unlinkPoint(event) {
+      if (this.data.saving) return;
       const index = Number(event.currentTarget.dataset.index);
-      this.setData({
-        [`proposal.knowledge_points[${index}].existing_knowledge_id`]: null,
-        [`proposal.knowledge_points[${index}].kind`]: "new",
-        [`proposal.knowledge_points[${index}].kind_label`]: ITEM_KIND_VIEW.new.label,
-        [`proposal.knowledge_points[${index}].kind_tone`]: ITEM_KIND_VIEW.new.tone,
-        [`proposal.knowledge_points[${index}].kind_effect`]: ITEM_KIND_VIEW.new.effect
-      });
+      const point = this.data.proposal.knowledge_points[index];
+      if (!point) return;
+      const next = reviewMaterial.unlinkDraftPoint(curriculum.refreshPointNote(pointView({ ...point, kind: "new", existing_knowledge_id: null })));
+      this.setData({ [`proposal.knowledge_points[${index}]`]: next });
     },
     setPoint(event) {
+      if (this.data.saving) return;
       const { index, field } = event.currentTarget.dataset;
-      this.setData({ [`proposal.knowledge_points[${index}].${field}`]: field === "estimated_minutes" ? Number(event.detail.value) : event.detail.value });
+      const current = this.data.proposal.knowledge_points[index];
+      if (!current) return;
+      const value = field === "estimated_minutes" ? Number(event.detail.value) : event.detail.value;
+      let point = { ...current, [field]: value };
       if (field === "name" || field === "category") {
-        this.setData({
-          [`proposal.knowledge_points[${index}].existing_knowledge_id`]: null,
-          [`proposal.knowledge_points[${index}].kind`]: "new",
-          [`proposal.knowledge_points[${index}].kind_label`]: ITEM_KIND_VIEW.new.label,
-          [`proposal.knowledge_points[${index}].kind_tone`]: ITEM_KIND_VIEW.new.tone,
-          [`proposal.knowledge_points[${index}].kind_effect`]: ITEM_KIND_VIEW.new.effect
-        });
+        point = curriculum.refreshPointNote(pointView({ ...point, kind: "new", existing_knowledge_id: null }));
       }
+      this.setData({ [`proposal.knowledge_points[${index}]`]: point });
       if (field === "name") this.refreshGroups();
     },
     /* 换科目会断开与已有知识点的关联：换了科目就不再是同一条复习进度。 */
     async movePointSubject(event) {
+      if (this.data.saving) return;
       const index = Number(event.currentTarget.dataset.index);
       const name = await this.pickedSubjectName(Number(event.detail.value));
-      if (!name) return;
+      if (!name || this.data.saving) return;
       const points = this.data.proposal.knowledge_points.map((point, position) => (
-        position === index ? pointView({ ...point, kind: "new", subject_name: name, existing_knowledge_id: null }) : point
+        position === index ? curriculum.refreshPointNote(pointView({ ...point, kind: "new", subject_name: name, existing_knowledge_id: null })) : point
       ));
       this.setData({ "proposal.knowledge_points": points });
       this.refreshGroups();
     },
     /* 整组换科目：识别出的新科目如果其实就是已有科目，一次点掉就好。 */
     async moveGroupSubject(event) {
+      if (this.data.saving) return;
       const group = this.data.groups[Number(event.currentTarget.dataset.group)];
       const name = await this.pickedSubjectName(Number(event.detail.value));
-      if (!name || !group) return;
+      if (!name || !group || this.data.saving) return;
       const points = this.data.proposal.knowledge_points.map((point, position) => (
-        group.indexes.includes(position) ? pointView({ ...point, kind: "new", subject_name: name, existing_knowledge_id: null }) : point
+        group.indexes.includes(position) ? curriculum.refreshPointNote(pointView({ ...point, kind: "new", subject_name: name, existing_knowledge_id: null })) : point
       ));
       this.setData({ "proposal.knowledge_points": points });
       this.refreshGroups();
@@ -237,6 +274,7 @@ module.exports = {
     },
     /* 新科目要不要真的加进科目表，由家长在这里回答，模型不能替家长决定。 */
     toggleCreateSubject(event) {
+      if (this.data.saving) return;
       const group = this.data.groups[Number(event.currentTarget.dataset.group)];
       if (!group) return;
       const consent = { ...this.data.consent, [group.subject_name]: !!event.detail.value };
@@ -244,6 +282,7 @@ module.exports = {
       this.refreshGroups();
     },
     addPoint() {
+      if (this.data.saving) return;
       const points = this.data.proposal.knowledge_points;
       if (points.length >= 20) return wx.showToast({ title: "最多 20 个知识点", icon: "none" });
       /* 新知识点默认跟着最后一个知识点的科目，家长少点一次。 */
@@ -253,19 +292,22 @@ module.exports = {
       this.refreshGroups();
     },
     removePoint(event) {
+      if (this.data.saving) return;
       const points = this.data.proposal.knowledge_points.slice();
       points.splice(Number(event.currentTarget.dataset.index), 1);
       this.setData({ "proposal.knowledge_points": points.length ? points : [pointView(emptyPoint())] });
       this.refreshGroups();
     },
     removeTodoMatch(event) {
+      if (this.data.saving) return;
       const matches = this.data.proposal.todo_matches.slice();
       matches.splice(Number(event.currentTarget.dataset.index), 1);
-      this.setData({ "proposal.todo_matches": matches });
+      this.setData({ "proposal.todo_matches": matches, hasReviewMatches: !!matches.length });
     },
     /* 取消复习关联后保留本次识别内容，改为新知识交给家长继续编辑；
        下次复习日期仍只由服务端在确认事务中计算。 */
     unlinkReviewMatch(event) {
+      if (this.data.saving) return;
       const index = Number(event.currentTarget.dataset.index);
       const matches = this.data.proposal.todo_matches.slice();
       const match = matches[index];
@@ -287,11 +329,17 @@ module.exports = {
         direct_evidence: [],
         context_used: []
       })]);
-      this.setData({ "proposal.todo_matches": matches, "proposal.knowledge_points": points });
+      this.setData({ "proposal.todo_matches": matches, "proposal.knowledge_points": points, hasReviewMatches: !!matches.length });
       this.refreshGroups();
     },
     async confirmDraft() {
-      if (this.data.saving || !this.data.proposal) return;
+      if (this.data.saving || this.data.materialEditor || !this.data.proposal) return;
+      if (!this.data.manual && this.data.submission?.review_materials_enabled === true
+          && !this.materialsLoaded) {
+        if (this.data.materialLoading) return wx.showToast({ title: "正在读取要点与考点", icon: "none" });
+        await this.loadReviewMaterials();
+        return;
+      }
       const proposal = this.data.proposal;
       if (!String(proposal.summary || "").trim()) return wx.showToast({ title: "请补全学习总结", icon: "none" });
       const kept = proposal.knowledge_points.filter((item) => (item.name || "").trim());
@@ -321,6 +369,7 @@ module.exports = {
             subjectPicks: this.data.subjectPicks,
             groups: this.data.groups,
             subjectReview: this.data.subjectReview,
+            hasReviewMatches: this.data.hasReviewMatches,
             consent: this.data.consent
           };
           this.setData({ saving: false });
@@ -331,6 +380,7 @@ module.exports = {
             return;
           }
           this.setData({ ...edited, saving: false, saveError: error.message, error: "" });
+          this.reattachLatestReviewMaterials();
           return;
         }
         this.setData({ saving: false, saveError: error.message });
@@ -367,6 +417,7 @@ module.exports = {
       }
     },
     async cancelDraft() {
+      if (this.data.saving) return;
       const confirmed = await new Promise((resolve) => wx.showModal({
         title: "删除草稿",
         content: "这不会创建学习记录或复习任务。",

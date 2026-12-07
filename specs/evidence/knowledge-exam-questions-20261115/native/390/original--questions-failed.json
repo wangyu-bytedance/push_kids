@@ -1,0 +1,49 @@
+{
+  "key": "original--questions-failed",
+  "route": "pages/knowledge-questions/index",
+  "theme": "original",
+  "screen": [
+    390,
+    844
+  ],
+  "window": [
+    390,
+    753
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 299.03125,
+      "width": 390,
+      "height": 299.03125
+    },
+    {
+      "selector": ".worksheet-state-title",
+      "host": "page",
+      "left": 37,
+      "right": 353,
+      "top": 121.4375,
+      "bottom": 148.03125,
+      "width": 316,
+      "height": 26.59375
+    },
+    {
+      "selector": ".worksheet-action",
+      "host": "page",
+      "left": 103,
+      "right": 287,
+      "top": 164.03125,
+      "bottom": 213.03125,
+      "width": 184,
+      "height": 49
+    }
+  ],
+  "screenshot": "original--questions-failed.png",
+  "screenshotSha256": "a9100e276dd01e35f639c5e76b6a2c17c5cbd8493ab6d5a16092783238bbb1f9",
+  "failures": []
+}

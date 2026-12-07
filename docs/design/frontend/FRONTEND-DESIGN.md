@@ -1,6 +1,6 @@
 # Push Kids 前端设计基线
 
-获批的 `DREV-20261108-CHILD-SWITCH-01` 已在本地接管五个 Tab 与独立孩子足迹的标题行。标题在左，已有孩子切换在右。原始风格的日程和报表插画移到页头右下背景，脱离布局和触控。记录页两种模式各保留一个孩子入口。252 张批准导出已冻结。[DESIGN-005 Spec01](../../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md) · [批准设计](snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)
+获批的 `DREV-20261108-CHILD-SWITCH-01` 已随 0.1.20 开发版交付，覆盖五个 Tab 与独立孩子足迹的标题行。标题在左，已有孩子切换在右。原始风格的日程和报表插画移到页头右下背景，脱离布局和触控。记录页两种模式各保留一个孩子入口。252 张批准导出已冻结。[DESIGN-005 Spec01](../../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) · [批准设计](snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)
 
 随 0.1.19 开发上传的 `DREV-20261107-HEADER-BLEND-01` 定义 13 个页面的共用无框装饰层。五个有横幅的主题按原图比例渲染，四边渐入主题底色。主 Tab 标题叠图，子页标题可在图上方换行，原始风格和缺图态用主题底色。216 张批准设计导出保持冻结。390×844 与 430×932 的六主题原生矩阵及记录菜单已验证。真机与用户 Review 待验。[DESIGN-004 Spec01](../../../specs/completed/DESIGN-004-HEADER-BLEND.md) · [页头对照稿](prototypes/DREV-20261107-HEADER-BLEND-01/index.html) · [版本证据](../../../specs/evidence/client-release-20261108/README.md)
 
@@ -239,6 +239,8 @@ Agent 按第 9 节的 iPhone 14 及以后代表视口检查手机竖屏。安全
 5. “有余力再做”。
 6. 今日课程与活动建议。
 7. 已完成内容折叠区。
+
+已批准的[今日复习题单增量](snapshots/UI-001/DREV-20261114-REVIEW-WORKSHEET-01/APPROVAL.md)沿用此排序：启用时位于「复习安排」内部、第一张 Todo 卡之前，以二级原生页面呈现题单。折叠与 Todo 反馈行为沿用既有约定；当前为本地增量。
 
 首屏文案示例：
 

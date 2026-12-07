@@ -1,0 +1,109 @@
+{
+  "key": "original--confirmed-readonly",
+  "route": "pages/record-detail/index",
+  "theme": "original",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 430,
+      "top": -148.5,
+      "bottom": 834.03125,
+      "width": 430,
+      "height": 982.53125
+    },
+    {
+      "selector": ".review-material-card",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 133.1640625,
+      "bottom": 400.03125,
+      "width": 356,
+      "height": 266.8671875
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 142.1640625,
+      "bottom": 163.859375,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 235.25,
+      "bottom": 256.9453125,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 168.859375,
+      "bottom": 190.5546875,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 195.5546875,
+      "bottom": 217.25,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 261.9453125,
+      "bottom": 305.3359375,
+      "width": 343,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 310.3359375,
+      "bottom": 332.03125,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-open",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 345.03125,
+      "bottom": 400.03125,
+      "width": 356,
+      "height": 55
+    }
+  ],
+  "screenshot": "original--confirmed-readonly.png",
+  "screenshotSha256": "a09ae757ddd6a2eac56f714810d207397d0f68752139b090b18c42093da65053",
+  "failures": []
+}

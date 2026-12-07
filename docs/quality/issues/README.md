@@ -7,6 +7,10 @@ Owner：项目维护者。人工检查、AI Review、验收/测试、用户反�
 
 ## Capture and retrieval
 
+- [限定目录清理并发与恢复](ISS-20261207-CATALOG-RESET-CONCURRENCY.md)：R3执行前复现并修复，含冻结超时恢复、新备题领取和全局发现游标；线上结果见对应EVD。
+
+- [照片生成失败与数学重复复习](ISS-20261130-KG-MATH.md) 跟踪 044 的失败记录、新候选质量与上线观察。
+
 当前发布验证两项测试ISS已本地resolved：[SDK字节测试deadline](ISS-20261105-SDK-BYTE-TEST-DEADLINE.md)、[MySQL旧head断言](ISS-20261105-MYSQL-HEAD-ASSERTION.md)，批准OPS01后988/48及独立Review通过，不将原失败改标或视为已发布。[固定40材料/科目期望冲突](ISS-20261105-FIXED40-SUBJECT-TRUTH.md)在Spec07获批后新增v2唯一词汇补充，独立材料Review与完整单轮40/40通过，记本地resolved；原40/37FAIL保持，生产未变，内容review及其余发布门禁仍独立。
 
 当前辅助验收边界：事务[ISS](ISS-20261105-ACCEPTANCE-DB-TRANSACTION.md)、同目标提示[ISS](ISS-20261105-ACCEPTANCE-HINT-GROUPING.md)、归档术语[ISS](ISS-20261105-ACCEPTANCE-ARCHIVE-TERMINOLOGY.md)。获批Spec06本地修复及独立复核，关联可执行[REG](../regressions/REG-20261105-SYSTEM-ONE-ACCEPTANCE.md)；未云交付，不将线上观察改PASS。
@@ -42,7 +46,8 @@ GOV-002开发DONE与ISS是否closed是独立维度。
 
 ## Current records
 
-- [家庭写入、通知投递和档案输入缺陷](ISS-20261124-CORE-TRANSACTION-REPAIR.md)已本地修复和回归验证。上线观察待补。
+- [家庭写入、通知投递和档案输入缺陷](ISS-20261124-CORE-TRANSACTION-REPAIR.md)已复现并本地修复，关联 SQLite、MySQL 5.7 和 API 回归。上线观察待补。
+- FEAT-014 本地修复记录：[拟题脱敏与学段](ISS-20261114-WORKSHEET-PROVIDER-SCOPE.md)、[题单持久状态与响应](ISS-20261114-WORKSHEET-SAVED-STATE.md)、[客户端范围与原生导航](ISS-20261114-WORKSHEET-CLIENT-SCOPE.md)、[前台跨日撤回题单](ISS-20261114-WORKSHEET-DAY-ROLLOVER.md)，关联同一专项 REG。云端和真机验收仍独立。
 - [学习记录索引漂移](ISS-20261105-LEARNING-RECORD-INDEX-DRIFT.md)：工作日任务全库Alembic check发现，隔离0025/0026同样四个旧索引差异；triaged，未修复，工作日两表无新增漂移不等于全库门禁通过。
 
 - [匹配不确定缓存空转](ISS-20261105-MATCH-UNCERTAINTY-CACHE.md)：成功率Spec04真实回放与无模型探针确认；获批Spec05本地修复，Spec06保留并完成独立代码复核，云观察未完成，triaged/open；不将机制测试PASS或停止重试当产出成功。

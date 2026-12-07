@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知芽 · 知识点与复习题</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: #eeece4; color: #25332c; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .65; }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    p, h1, h2, h3, h4 { margin: 0; }
+    svg { display: block; flex: none; }
+    .review-shell { min-height: 100svh; display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 54px; align-items: start; max-width: 1064px; margin: auto; padding: 24px 44px; }
+    .review-tools { margin: 52px 0 0; }
+    .review-brand { display: flex; align-items: center; gap: 8px; color: #1f5b45; font-weight: 700; font-size: 14px; }
+    .review-tools h1 { margin: 13px 0 8px; font: 650 33px/1.25 "Songti SC", "Noto Serif SC", serif; }
+    .review-note { color: #4a5b50; font-size: 14px; }
+    .flow-nav { display: grid; gap: 6px; margin: 26px 0 24px; }
+    .flow-nav button { display: flex; align-items: center; gap: 12px; padding: 9px 13px; min-height: 52px; text-align: left; font-weight: 650; border: 1px solid transparent; border-radius: 10px; background: transparent; }
+    .flow-nav button[aria-current="page"] { background: #f9f9f2; border-color: #d5ddd1; color: #14402f; }
+    .flow-nav button:hover, .tool-btn:hover { background: #f6f5ed; }
+    .flow-nav svg:last-child { margin-left: auto; }
+    .review-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 17px; border-top: 1px solid #d5d7cb; }
+    .review-fields label { display: grid; gap: 4px; min-width: 0; font-size: 14px; font-weight: 600; }
+    .review-fields .wide { grid-column: 1 / -1; }
+    .review-fields select { min-width: 0; min-height: 44px; padding: 7px 9px; color: inherit; background: #f9f8f1; border: 1px solid #d5d7cb; border-radius: 8px; }
+    .tool-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+    .tool-btn { min-height: 44px; padding: 7px 9px; border: 0; border-radius: 8px; background: transparent; color: #1f5b45; font-size: 14px; font-weight: 650; }
+    .device-stage { min-width: 0; display: grid; justify-items: center; }
+    .phone { position: relative; width: min(100%, var(--preview-width)); height: var(--preview-height); overflow: hidden; outline: 1px solid #161f1a28; border-radius: 28px; box-shadow: 0 18px 60px #26372a1a; background: var(--pk-canvas); color: var(--pk-ink); font: 14px/1.55 var(--pk-sans); }
+    .phone-body { height: 100%; display: flex; flex-direction: column; }
+    .phone header { flex: none; background: var(--pk-nav-bg); color: var(--pk-nav-ink); }
+    .system-bar { height: 30px; padding: 0 25px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .mini-nav { position: relative; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 16px; font-weight: 700; }
+    .nav-back { position: absolute; inset: 2px auto 2px 6px; display: grid; place-items: center; }
+    .mini-nav .capsule { position: absolute; right: 14px; width: 65px; height: 27px; border: 1px solid var(--pk-line-strong); border-radius: var(--pk-r-pill); display: flex; align-items: center; justify-content: space-evenly; }
+    .mini-nav .capsule::after { content: ""; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; opacity: .75; }
+    .mini-main { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 14px 18px 24px; scrollbar-width: none; overscroll-behavior: contain; }
+    .mini-main > * { position: relative; }
+    .mini-main p, .mini-main h2, .mini-main h3, .mini-main h4, .sheet { overflow-wrap: anywhere; }
+    .mini-main h2 { font: 670 27px/1.28 var(--pk-serif); letter-spacing: -.02em; }
+    .meta { color: var(--pk-text-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .mini-heading { margin: 2px 0 13px; }
+    .mini-heading h2 + .meta { margin-top: 5px; }
+    .card { background: var(--pk-surface); border: 1px solid var(--pk-line); border-radius: var(--pk-r-xl); padding: 14px; }
+    .summary-card { margin-bottom: 15px; }
+    .summary-card p { margin-top: 7px; }
+    .row { min-width: 0; display: flex; align-items: center; gap: 9px; }
+    .between { justify-content: space-between; }
+    .grow { flex: 1; min-width: 0; }
+    .stamp, .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: var(--pk-r-pill); color: var(--pk-primary-strong); background: var(--pk-primary-tint); font-size: 12px; font-weight: 650; }
+    .stamp { border: 1px dashed var(--pk-primary); }
+    .section-title { align-items: baseline; margin: 0 0 8px; gap: 8px; }
+    .section-title h3 { font-size: 16px; }
+    .point-head { align-items: center; }
+    .subject-mark { display: grid; width: 37px; height: 37px; place-items: center; flex: none; background: var(--pk-primary-tint); color: var(--pk-primary-strong); border-radius: var(--pk-r-md); font-family: var(--pk-serif); font-weight: 750; }
+    .point-head h4 { font-size: 19px; line-height: 1.35; }
+    .point-head p { font-size: 13px; }
+    .evidence { margin: 10px 0 0; background: var(--pk-surface-warm); border-radius: var(--pk-r-sm); padding: 7px 10px; color: var(--pk-ink-2); }
+    .evidence strong { font-weight: 650; }
+    .content-group { margin-top: 10px; border-top: 1px solid var(--pk-line); }
+    .group-head { min-height: 41px; font-size: 14px; font-weight: 700; }
+    .group-head .text-btn { margin: 0 -4px 0 auto; }
+    .content-list { margin: 0 0 10px; padding-left: 19px; color: var(--pk-ink-2); }
+    .content-list li + li { margin-top: 5px; }
+    .point-tests { padding: 0; margin: 0 0 10px; list-style: none; }
+    .point-tests li { display: flex; align-items: baseline; gap: 8px; padding: 6px 8px; border-radius: var(--pk-r-sm); background: var(--pk-primary-wash); }
+    .point-tests li + li { margin-top: 5px; }
+    .test-kind { flex: none; color: var(--pk-primary-strong); font-size: 12px; font-weight: 650; }
+    .btn.question-link { width: 100%; justify-content: flex-start; text-align: left; }
+    .question-link .link-meta { margin-left: auto; color: var(--pk-primary-strong); font-size: 14px; font-weight: 500; }
+    .curriculum { margin-top: 7px; border-top: 1px solid var(--pk-line); }
+    .curriculum summary, .answer summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 7px; color: var(--pk-primary-strong); font-weight: 650; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .curriculum summary { color: var(--pk-ink-2); }
+    .curriculum p { margin: 0 0 7px; color: var(--pk-ink-2); }
+    .disclosure[open] .down { transform: rotate(180deg); }
+    .btn, .text-btn, .icon-btn { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; background: transparent; padding: 7px 12px; border-radius: var(--pk-r-md); font-weight: 650; }
+    .icon-btn { width: 44px; padding: 0; }
+    .text-btn { color: var(--pk-primary-strong); padding: 4px 7px; }
+    .danger-text { color: var(--pk-danger-ink); }
+    .btn-secondary { background: var(--pk-primary-tint); border-color: var(--pk-primary-hairline); color: var(--pk-primary-strong); }
+    .btn-neutral { background: var(--pk-surface); border-color: var(--pk-line-strong); color: var(--pk-ink); }
+    .btn-primary { background: var(--pk-primary-strong); color: var(--pk-on-primary); border-radius: var(--pk-r-pill); }
+    .confirm-footer { flex: none; padding: 10px 18px 14px; border-top: 1px solid var(--pk-line); background: var(--pk-surface); }
+    .confirm-footer .btn { width: 100%; min-height: 46px; font-size: 15px; }
+    .confirm-footer .meta { text-align: center; margin-top: 5px; }
+    .record-schedule { margin-top: 12px; }
+    .record-schedule p { margin-top: 3px; }
+    .record-schedule .text-btn { padding-left: 0; }
+    .question-page .mini-heading { margin-bottom: 16px; }
+    .questions { padding: 0 14px; }
+    .question { padding: 13px 0 4px; }
+    .question + .question { border-top: 1px solid var(--pk-line); }
+    .question .index { min-width: 24px; height: 24px; display: inline-grid; place-items: center; background: var(--pk-primary-tint); color: var(--pk-primary-strong); border-radius: var(--pk-r-sm); font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .question-topic { color: var(--pk-primary-strong); font-size: 13px; font-weight: 650; }
+    .question h3 { margin: 8px 0 3px; font-size: 16px; font-weight: 650; }
+    .solution { padding: 9px 11px; margin-bottom: 8px; background: var(--pk-primary-wash); border-radius: var(--pk-r-md); color: var(--pk-ink-2); }
+    .solution p + p { margin-top: 7px; }
+    .solution strong { color: var(--pk-ink); }
+    .solution .text-btn { margin: 3px 0 -5px; padding-left: 0; }
+    .load-more { width: 100%; margin-top: 11px; }
+    .notice { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border: 1px solid var(--pk-line); border-radius: var(--pk-r-lg); background: var(--pk-surface); color: var(--pk-ink); }
+    .notice + .questions { margin-top: 10px; }
+    .notice h3 { font-size: 16px; }
+    .notice p { margin-top: 4px; color: var(--pk-ink-2); }
+    .notice svg { margin-top: 3px; color: var(--pk-primary-strong); }
+    .notice .btn { margin-top: 9px; }
+    .notice.error { border-color: var(--pk-danger-line); }
+    .notice.error h3, .notice.error svg { color: var(--pk-danger-ink); }
+    .notice.inline { padding: 10px; margin-bottom: 10px; }
+    .today-art { position: absolute; z-index: 0; inset: 0 0 auto; height: 145px; pointer-events: none; opacity: .8; -webkit-mask-image: linear-gradient(#000 20%, transparent 100%); mask-image: linear-gradient(#000 20%, transparent 100%); }
+    .today-art img { width: 100%; height: 100%; object-fit: cover; }
+    .today-heading { margin-bottom: 14px; }
+    .today-heading h2 { font-size: 25px; }
+    .profile-chip { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 9px; border-radius: var(--pk-r-pill); border: 1px solid var(--pk-line); background: var(--pk-surface); font-weight: 650; }
+    .profile-chip span { width: 23px; height: 23px; display: grid; place-items: center; background: var(--pk-primary-tint); color: var(--pk-primary-strong); border-radius: 50%; font-size: 12px; }
+    .daily-summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--pk-primary-wash); padding: 14px; margin-bottom: 13px; }
+    .daily-summary b { font: 700 25px/1 var(--pk-serif); color: var(--pk-primary-strong); }
+    .daily-summary p + p { margin-top: 4px; }
+    .daily-section { margin: 3px 0 6px; }
+    .daily-section summary { display: flex; align-items: center; min-height: 44px; list-style: none; gap: 8px; border-bottom: 1px solid var(--pk-line); margin-bottom: 9px; cursor: pointer; }
+    .daily-section summary strong { font: 700 18px/1.4 var(--pk-serif); }
+    .daily-section summary svg { margin-left: auto; }
+    .entry { display: flex; width: 100%; min-height: 50px; margin-bottom: 9px; align-items: center; gap: 9px; padding: 8px 11px; text-align: left; background: var(--pk-surface); border: 1px solid var(--pk-line); border-radius: var(--pk-r-lg); }
+    .entry strong { flex: 1; font-size: 15px; }
+    .entry .well { display: grid; width: 29px; height: 29px; place-items: center; color: var(--pk-primary-strong); background: var(--pk-primary-tint); border-radius: var(--pk-r-sm); }
+    .todo { padding: 10px 12px; margin-bottom: 8px; }
+    .todo .subject { color: var(--pk-primary-strong); font-size: 13px; font-weight: 750; }
+    .todo h4 { font-size: 16px; }
+    .review-brief { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 10px; margin: 8px 0 3px; padding: 9px 10px; background: var(--pk-primary-wash); border-radius: var(--pk-r-md); }
+    .review-brief dt { color: var(--pk-primary-strong); font-weight: 700; }
+    .review-brief dd { margin: 0; color: var(--pk-ink-2); overflow-wrap: anywhere; }
+    .review-brief ul { margin: 0; padding-inline-start: 17px; }
+    .review-brief li + li { margin-top: 2px; }
+    .todo-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .todo-actions .text-btn { min-width: 44px; padding: 4px 2px; font-size: 14px; }
+    .todo-actions .text-btn + .text-btn { padding-left: 7px; }
+    .todo .done { color: var(--pk-primary-strong); font-size: 14px; font-weight: 650; }
+    .tabs { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; gap: 2px; padding: 4px 10px 10px; background: var(--pk-nav-bg); color: var(--pk-nav-ink); border-top: 1px solid var(--pk-line); }
+    .tabs > * { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 44px; background: transparent; border: none; font-size: 13px; }
+    .tabs .selected { font-weight: 750; }
+    .bottom-safe { flex: none; min-height: 13px; background: var(--pk-canvas); }
+    .shade { position: absolute; inset: 0; display: flex; z-index: 3; align-items: end; justify-content: center; background: #14211ebb; }
+    .sheet { width: 100%; max-height: 92%; display: flex; flex-direction: column; border-radius: var(--pk-r-2xl) var(--pk-r-2xl) 0 0; background: var(--pk-surface); color: var(--pk-ink); box-shadow: 0 -5px 30px #0003; }
+    .sheet-head, .sheet-foot { flex: none; padding: 9px 16px; }
+    .sheet-head { border-bottom: 1px solid var(--pk-line); }
+    .sheet-head h3 { font: 700 20px/1.3 var(--pk-serif); }
+    .sheet-content { min-height: 0; overflow: auto; padding: 12px 16px; }
+    .sheet-foot { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; padding-bottom: 16px; border-top: 1px solid var(--pk-line); }
+    .sheet-foot .sole { grid-column: 1 / -1; }
+    .edit-row + .edit-row { margin-top: 10px; padding-top: 7px; border-top: 1px solid var(--pk-line); }
+    .edit-row label, .question-form label { font-weight: 650; }
+    textarea { width: 100%; min-height: 62px; resize: vertical; padding: 9px 10px; background: var(--pk-surface); border: 1px solid var(--pk-line-strong); border-radius: var(--pk-r-md); color: var(--pk-ink); }
+    .question-form textarea { display: block; margin: 3px 0 8px; }
+    .field-error { margin: 5px 0 0; color: var(--pk-danger-ink); }
+    .source-sample { padding: 12px; background: var(--pk-surface-warm); color: var(--pk-ink); border: 1px solid var(--pk-line); border-radius: var(--pk-r-md); }
+    .source-sample p + p { margin-top: 8px; }
+    .toast { position: absolute; z-index: 5; bottom: 77px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 8px 12px; border-radius: var(--pk-r-md); background: var(--pk-primary-strong); color: var(--pk-on-primary); text-align: center; font-weight: 650; }
+    .capture { background: transparent; }
+    .capture .review-shell { display: block; min-height: 0; padding: 0; max-width: none; }
+    .capture .review-tools { display: none; }
+    .capture .phone { border-radius: 0; outline: none; box-shadow: none; }
+    @media (max-width: 790px) {
+      .review-shell { display: flex; flex-direction: column; gap: 14px; padding: 16px 14px 24px; }
+      .review-tools { margin: 0; width: 100%; }
+      .review-tools h1 { font-size: 26px; margin: 4px 0; }
+      .flow-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; margin: 10px 0 7px; }
+      .flow-nav button { min-height: 44px; gap: 6px; padding: 5px 8px; font-size: 14px; }
+      .flow-nav button svg:last-child { display: none; }
+      .review-fields { padding-top: 8px; gap: 6px 9px; }
+      .tool-row { margin-top: 3px; }
+      .device-stage { width: 100%; }
+      .phone { border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="review-shell">
+    <aside class="review-tools" aria-label="评审选项">
+      <div class="review-brand" id="brand">知芽 · 交互评审</div>
+      <h1>知识点与复习题</h1>
+      <p class="review-note">从待确认草稿出发，查看要点和考点，打开建议题，再确认保存。</p>
+      <nav class="flow-nav" aria-label="评审场景" id="flow"></nav>
+      <div class="review-fields">
+        <label>主题<select id="theme"></select></label>
+        <label>视口<select id="size"></select></label>
+        <label class="wide">示例状态<select id="scene"></select></label>
+      </div>
+      <div class="tool-row">
+        <button class="tool-btn" id="reset">重置演示</button>
+        <button class="tool-btn" id="advance" hidden>模拟新题就绪</button>
+      </div>
+    </aside>
+    <div class="device-stage">
+      <section class="phone" aria-label="小程序交互原型" id="phone"></section>
+    </div>
+  </div>
+  <script>
+    const themes = __THEMES__;
+    const art = __ART__;
+    const sizes = __SIZES__;
+    const glyphs = __GLYPHS__;
+    const params = new URLSearchParams(location.search);
+    const isCapture = params.has("export");
+    document.body.classList.toggle("capture", isCapture);
+
+    const phone = document.getElementById("phone");
+    const flow = document.getElementById("flow");
+    const themeSelect = document.getElementById("theme");
+    const sizeSelect = document.getElementById("size");
+    const sceneSelect = document.getElementById("scene");
+    const advance = document.getElementById("advance");
+    const titles = { draft: "确认学习记录", bank: "建议题目", record: "学习记录", today: "知芽", daily: "今日复习题" };
+    const date = "11 月 15 日";
+    const pointRows = [
+      { id: "s", rule: "大多数名词直接在末尾加 -s。", test: "在句子中正确写出常规复数", kind: "应用" },
+      { id: "es", rule: "以 s、x、ch 或 sh 结尾的常见名词，复数通常加 -es。", test: "区分常规加 -s 与特定词尾加 -es", kind: "辨析" }
+    ];
+    const plan = [
+      { id: "plural", subject: "英语", name: "名词复数", method: "口头回顾", minutes: 3, source: "one book → two books；one box → two boxes" },
+      { id: "fraction", subject: "数学", name: "同分母分数的大小比较", method: "口头回顾", minutes: 4, source: "比较 2/9 和 5/9，分母相同。",
+        rule: "分母相同，分子越大，分数越大。", test: "比较两个同分母分数，填入正确的符号。" },
+      { id: "tone", subject: "语文", name: "拼音声调的标调位置", method: "口头回顾", minutes: 3, source: "给 ai、ou、iu 标调，圈出有调号的字母。",
+        rule: "ai 标在 a 上，ou 标在 o 上，iu 标在 u 上。", test: "给 ai、ou、iu 标调，选对调号的位置。" },
+      { id: "time", subject: "数学", name: "读钟表上的整时", method: "指认", minutes: 2, source: "分针指向 12，时针指向不同的数字。",
+        rule: "分针指向 12 时，时针所指是整点。", test: "根据时针的位置读出整时。" }
+    ];
+    const questions = [
+      { id: "s-1", topic: "plural", point: "s", prompt: "用 pen 的复数填空。I have three ____.", answer: "pens", why: "pen 属于常规变化，直接在末尾加 -s。" },
+      { id: "s-2", topic: "plural", point: "s", prompt: "把 one bag 改成表示「四个书包」的英文短语。", answer: "four bags", why: "bag 的复数是 bags，直接在末尾加 -s。" },
+      { id: "es-1", topic: "plural", point: "es", prompt: "选择 box 的复数。A. boxs　B. boxes", answer: "B. boxes", why: "box 以 x 结尾，写复数时加 -es。" },
+      { id: "es-2", topic: "plural", point: "es", prompt: "分别写出 desk 和 dish 的复数。", answer: "desks；dishes", why: "desk 直接加 -s；dish 以 sh 结尾，复数加 -es。" },
+      { id: "fraction-1", topic: "fraction", point: "同分母时比较分子", prompt: "在 3/7 和 5/7 之间填上 >、< 或 =。", answer: "3/7 < 5/7", why: "同分母分数的分母相同，分子 3 小于 5。" },
+      { id: "tone-1", topic: "tone", point: "有 a 时优先标在 a 上", prompt: "给 ai 标第四声，写出带调号的韵母。", answer: "ài", why: "ai 有 a，调号标在 a 上。" },
+      { id: "time-1", topic: "time", point: "分针在 12 时读时针", prompt: "分针指向 12，时针指向 7。现在是几点？", answer: "7 点整。", why: "分针在 12 表示整时，时针指向 7。" }
+    ];
+    const scenes = {
+      "draft": "待确认 · 有题可看",
+      "draft-pending": "待确认 · 后台备题",
+      "draft-save-error": "待确认 · 保存失败",
+      "edit": "草稿 · 编辑考点",
+      "bank": "建议题 · 首屏",
+      "bank-answer": "建议题 · 展开答案",
+      "bank-pending": "建议题 · 正在准备",
+      "bank-failed": "建议题 · 失败可重试",
+      "bank-empty": "建议题 · 暂无题目",
+      "bank-readonly": "建议题 · 只读",
+      "record": "已确认记录",
+      "record-archived": "已确认记录 · 归档只读",
+      "record-manual": "已确认记录 · 手动录入",
+      "today": "今日 · 复习安排",
+      "today-fill": "今日 · 可模拟补题",
+      "daily": "今日题单",
+      "daily-answer": "今日题单 · 展开答案",
+      "daily-edit": "今日题单 · 临时改题",
+      "daily-next": "下次复习 · 轮换考点",
+      "daily-empty": "今日题单 · 暂无题目",
+      "daily-expired": "今日题单 · 换日失效"
+    };
+    const flowRoutes = [
+      ["draft", "待确认草稿", "note"], ["bank", "建议题目", "list"],
+      ["record", "已确认记录", "check"], ["today", "今日复习", "sprout"]
+    ];
+    const esc = value => String(value).replace(/[&<>"']/g, char => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]
+    ));
+    const icon = (name, size = 18) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + glyphs[name].replaceAll("CURRENT", "currentColor") + '</svg>';
+    const chevron = (way = "right") => '<svg class="' + way + '" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="' + { right: "M4 2l4 4-4 4", left: "M8 2L4 6l4 4", down: "M2 4l4 4 4-4" }[way] + '" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const topic = id => plan.find(item => item.id === id);
+    let activeTheme = themes.find(item => item.id === params.get("theme")) || themes[0];
+    let activeSize = params.get("size") in sizes ? params.get("size") : Object.keys(sizes)[0];
+    let app, prepareTimer, toastTimer;
+
+    function initial(scene) {
+      return {
+        route: scene === "edit" ? "draft" : scene.split("-")[0],
+        scene, rows: pointRows.map(row => ({ ...row })), trail: [], subject: "plural",
+        readOnly: scene.includes("readonly") || scene.includes("archived"), manual: scene === "record-manual",
+        confirmed: scene === "bank-readonly" || scene.startsWith("record") || scene.startsWith("today") || scene.startsWith("daily"),
+        bankStatus: scene.endsWith("-pending") || scene === "record-manual" ? "pending" :
+          scene === "bank-failed" ? "failed" : scene === "bank-empty" ? "empty" : "ready",
+        changed: new Set(), pages: 1, shown: new Map(), done: new Set(), overrides: new Map(),
+        saveError: scene === "draft-save-error", saving: false,
+        room: scene === "today-fill", filled: false, dailyEmpty: scene === "daily-empty",
+        expired: scene === "daily-expired", next: scene === "daily-next",
+        sheet: scene === "edit" ? { kind: "tests" } : null
+      };
+    }
+
+    function selectScene(scene) {
+      clearTimeout(prepareTimer);
+      clearTimeout(toastTimer);
+      app = initial(scene);
+      sceneSelect.value = scene;
+      if (scene.endsWith("-answer") || scene === "bank-readonly") {
+        app.shown.set(app.route, new Set([app.route === "daily" ? "es-1" : "s-1"]));
+      }
+      if (scene === "daily-edit") {
+        app.shown.set("daily", new Set(["es-1"]));
+        app.sheet = { kind: "question", id: "es-1" };
+      }
+      render();
+    }
+
+    function miniHeader() {
+      const signal = '<svg width="51" height="14" viewBox="0 0 51 14" fill="currentColor" aria-hidden="true"><path d="M1 9h2v4H1zm4-2h2v6H5zm4-2h2v8H9zm4-2h2v10h-2z"/><path d="M19 6q5-5 10 0l-1.3 1.4q-3.7-3.5-7.4 0zM22 9q2-2 4 0l-2 2z"/><rect x="34" y="4" width="13" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="36" y="6" width="9" height="4" rx="1"/><rect x="48" y="6.5" width="1" height="3" rx=".5"/></svg>';
+      return '<header><div class="system-bar" aria-hidden="true"><span>9:41</span>' + signal + '</div><div class="mini-nav">' +
+        (app.route === "today" ? icon("sprout") : '<button class="icon-btn nav-back" data-back aria-label="返回">' + chevron("left") + '</button>') +
+        titles[app.route] + '<span class="capsule" aria-hidden="true">' + icon("more", 17) + '</span></div></header>';
+    }
+
+    function bankMeta(id) {
+      if (id === "time" && !app.filled) return "待补充";
+      if (id === "plural") {
+        if (app.bankStatus === "pending") return "正在准备";
+        if (app.bankStatus === "failed") return "可重试";
+        if (app.bankStatus === "empty") return "暂无题目";
+      }
+      return bankQuestions(id).length + " 道";
+    }
+
+    function pointCard(editable) {
+      const edit = (kind, label) => editable ? '<button class="text-btn" data-sheet="' + kind + '" aria-label="编辑' + label + '">编辑</button>' : "";
+      const rules = app.rows.filter(row => row.rule);
+      const tests = app.rows.filter(row => row.test);
+      return '<article class="card"><div class="row point-head"><span class="subject-mark">英</span><div class="grow"><h4>名词复数</h4><p class="meta">英语 · 口头回顾</p></div>' +
+        (editable ? '<span class="pill">已有知识</span>' : "") + '</div>' +
+        (app.manual ? "" : '<p class="evidence"><strong>原题</strong>　one book → two books；one box → two boxes</p>') +
+        '<section class="content-group"><div class="row group-head">要点' + edit("rules", "要点") + '</div>' +
+        (rules.length ? '<ul class="content-list">' + rules.map(row => '<li>' + esc(row.rule) + '</li>').join("") + '</ul>' :
+          '<p class="meta">暂无确认的要点</p>') + '</section>' +
+        '<section class="content-group"><div class="row group-head">考点' + edit("tests", "考点") + '</div>' +
+        (tests.length ? '<ul class="point-tests">' + tests.map(row => '<li><span class="test-kind">' + row.kind +
+          '</span><span>' + esc(row.test) + '</span></li>').join("") + '</ul>' : '<p class="meta">暂无可出题的考点</p>') + '</section>' +
+        '<button class="btn btn-secondary question-link" data-bank="plural">' + icon("list") +
+        '查看题目 <span class="link-meta">' + bankMeta("plural") + '</span>' + chevron() + '</button>' +
+        '<details class="curriculum disclosure"><summary>知识点拓展' + chevron("down") +
+        '</summary><p>还有部分不规则复数，例如 child → children。可以在学到之后加入复习。</p></details></article>';
+    }
+
+    function learningPage(editable) {
+      const longTitle = editable ? "照片学习记录" : "学习记录详情";
+      const time = date + " 18:40";
+      const state = editable ? '<span class="stamp">' + icon("sparkle", 14) + 'AI 草稿 · 待确认</span>' :
+        '<span class="pill">' + (app.readOnly ? "已归档 · 只读" : app.manual ? "手动录入 · 已确认" : "已确认") + '</span>';
+      const summary = app.manual ? "复习了英语名词复数的常规变化，练习加 -s 和 -es。" : "练习了常见英语名词的复数写法，区分 -s 和 -es。";
+      return '<div class="mini-heading"><p class="meta">学习于 ' + time + '</p><h2>' + longTitle + '</h2></div>' +
+        (app.saveError && editable ? notice("还没有保存成功", "你的修改都还在，可以直接重试。", "cloud-off", "error inline") : "") +
+        '<section class="card summary-card"><div class="row between">' + state + '<span class="meta">英语</span></div><p>' + summary + '</p></section>' +
+        '<div class="row section-title"><h3>' + (editable ? "知识点" : "本次知识点") +
+        '</h3><span class="meta">1 项</span></div>' + pointCard(editable) +
+        (editable ? "" : '<section class="card record-schedule"><h3>复习安排</h3><p>口头回顾 · 约 3 分钟</p>' +
+          (app.readOnly ? "" : '<button class="text-btn" data-route="today">查看今日复习' + chevron() + '</button>') + '</section>');
+    }
+
+    function notice(title, body, glyph, style = "", action = "") {
+      return '<section class="notice ' + style + '" role="status">' + icon(glyph, 20) +
+        '<div class="grow"><h3>' + title + '</h3><p>' + body + '</p>' + action + '</div></section>';
+    }
+
+    function bankQuestions(id) {
+      if (id === "time" && !app.filled) return [];
+      if (id === "plural" && app.bankStatus !== "ready" && !app.changed.size) return [];
+      return questions.filter(item => item.topic === id && (id !== "plural" || !app.changed.has(item.point)));
+    }
+
+    function todaysQuestions() {
+      if (app.expired || app.dailyEmpty) return [];
+      const retained = bankQuestions("plural").map(item => item.id);
+      const first = app.next ? "s-2" : "es-1";
+      const ids = ["fraction-1", "tone-1"];
+      if (app.confirmed && retained.includes(first)) ids.unshift(first);
+      if (app.filled) ids.push("time-1");
+      return ids.map(id => questions.find(item => item.id === id));
+    }
+
+    function renderQuestion(raw, index, daily) {
+      const item = daily ? { ...raw, ...app.overrides.get(raw.id) } : raw;
+      const test = item.topic === "plural" ? pointRows.find(row => row.id === item.point).test : item.point;
+      const byline = daily ? topic(item.topic).subject + " · " + topic(item.topic).name : test;
+      const expanded = app.shown.get(app.route)?.has(item.id);
+      const edit = daily && !app.readOnly ? '<button class="text-btn" data-edit-question="' + item.id + '">改这道题</button>' : "";
+      return '<article class="question" data-question="' + item.id + '"><div class="row"><span class="index">' +
+        (index + 1) + '</span><span class="question-topic">' + esc(byline) + '</span></div><h3>' + esc(item.prompt) +
+        '</h3><details class="answer disclosure" data-answer="' + item.id + '"' + (expanded ? " open" : "") +
+        '><summary><span class="answer-label">' + (expanded ? "收起答案与解析" : "看答案与解析") + '</span>' + chevron("down") +
+        '</summary><div class="solution"><p><strong>答案</strong>　' + esc(item.answer) + '</p><p><strong>解析</strong>　' +
+        esc(item.why) + '</p>' + edit + '</div></details></article>';
+    }
+
+    function questionPage(daily) {
+      const current = topic(app.subject);
+      const all = daily ? todaysQuestions() : bankQuestions(app.subject);
+      const items = daily ? all : all.slice(0, app.pages * 2);
+      const subtitle = daily ? (app.next ? "11 月 18 日" : date) + ' · ' + all.length + ' 道题 · 覆盖 ' + all.length + ' / ' + plan.length + ' 项' :
+        current.subject + (all.length ? ' · ' + all.length + ' 道建议题' : ' · 建议题目') + (app.readOnly ? ' · 只读' : '');
+      const summary = '<div class="mini-heading"><h2>' + (daily ? "今日复习题" : current.name) + '</h2><p class="meta">' + subtitle + '</p></div>';
+      let status = "";
+      if (!daily && app.subject === "plural") {
+        if (app.bankStatus === "pending") status = notice("正在准备题目", "题目就绪后，可回到这里查看。" + (app.confirmed ? "" : " 你可以先确认学习内容。"), "clock");
+        if (app.bankStatus === "failed") {
+          const retry = app.readOnly ? "" : '<button class="btn btn-secondary" data-retry>重试备题</button>';
+          status = notice("题目准备失败", "学习内容仍已保留。", "cloud-off", "error", retry);
+        }
+        if (app.changed.size && app.bankStatus === "ready") {
+          status = notice(items.length ? "部分考点待补充" : "考点待补充", items.length ?
+            "修改后的考点正在核对，仍可查看其他考点的题。" : "补充可核对的学习内容后再准备题目。", "info", "inline");
+        }
+      }
+      if (daily && app.expired) status = notice("这份题单已过期", "回到今日，查看当前的复习安排。", "calendar", "", '<button class="btn btn-secondary" data-route="today">返回今日</button>');
+      if (!status && !items.length) status = daily ?
+        notice("今日暂无复习题", "你仍可从复习安排逐项带练。", "list", "", '<button class="btn btn-secondary" data-route="today">返回复习安排</button>') :
+        notice("暂无建议题", "这个知识点还缺少可出题的信息。", "list");
+      const list = items.length ? '<div class="card questions">' + items.map((item, index) => renderQuestion(item, index, daily)).join("") + '</div>' : "";
+      const more = all.length > items.length ? '<button class="btn btn-neutral load-more" data-more>加载更多题目</button>' : "";
+      return '<div class="question-page">' + summary + status + list + more + '</div>';
+    }
+
+    function reviewBrief(item) {
+      const rows = item.id === "plural" ? app.rows : [item];
+      const entries = [["要点", "rule"], ["考点", "test"]].map(([label, key]) => {
+        const values = rows.map(row => row[key]).filter(Boolean).map(esc);
+        const content = values.length > 1 ? "<ul><li>" + values.join("</li><li>") + "</li></ul>" : (values[0] || "待补充");
+        return "<dt>" + label + "</dt><dd>" + content + "</dd>";
+      });
+      return '<dl class="review-brief">' + entries.join("") + '</dl>';
+    }
+
+    function todayPage() {
+      const hero = art[activeTheme.id] ? '<div class="today-art" aria-hidden="true"><img src="' + art[activeTheme.id] + '" alt=""></div>' : "";
+      const available = todaysQuestions().length;
+      const todo = plan.map(item => '<article class="card todo"><div class="row between"><div class="grow"><p class="subject">' +
+        item.subject + '复习 · ' + item.minutes + ' 分钟</p><h4>' + item.name + '</h4></div>' +
+        (app.done.has(item.id) ? '<span class="done">已完成</span>' : app.readOnly ? "" :
+          '<button class="btn btn-secondary" data-done="' + item.id + '" aria-label="完成' + item.name + '复习">完成</button>') +
+        '</div>' + reviewBrief(item) + '<div class="todo-actions"><button class="text-btn" data-source="' + item.id + '">' +
+        icon("image", 15) + '查看原始内容</button><button class="text-btn" data-bank="' + item.id + '" aria-label="查看' + item.name + '题目">' +
+        icon("list", 15) + '查看题目</button></div></article>').join("");
+      return hero + '<div class="today-heading"><div class="row between"><h2>今天，也慢慢来</h2><span class="profile-chip"><span>小</span>小禾</span></div><p class="meta">' +
+        date + ' 星期日</p></div><div class="card daily-summary"><div><p class="meta">今天的复习安排</p><p>共 <b>' +
+        plan.length + '</b> 项，约 <b>12</b> 分钟</p></div>' + icon("calendar", 26) + '</div>' +
+        '<details class="daily-section disclosure" open><summary><strong>复习安排</strong><span class="meta">' +
+        (plan.length - app.done.size) + ' 项待复习</span>' + chevron("down") + '</summary>' +
+        '<button class="entry" data-route="daily"><span class="well">' + icon("list", 17) + '</span><strong>今日复习题</strong><span class="meta">' +
+        (available ? available + ' 道题' : "暂无题目") + '</span>' + chevron() + '</button>' + todo + '</details>';
+    }
+
+    function footer() {
+      if (app.route === "draft") {
+        const word = app.saving ? "正在保存…" : app.saveError ? "重试确认" : "确认并保存学习记录";
+        return '<footer class="confirm-footer"><button class="btn btn-primary" data-confirm' + (app.saving ? " disabled" : "") +
+          '>' + word + '</button><p class="meta">' + (app.bankStatus === "pending" ? "题目准备中，可以先确认学习记录" : "确认内容后进入学习档案和复习计划") + '</p></footer>';
+      }
+      if (app.route === "today") {
+        return '<footer class="tabs" aria-label="小程序导航"><span class="selected" aria-current="page">' + icon("sprout") +
+          '今日</span><span>' + icon("calendar") + '日程</span><button data-route="record">' + icon("book") +
+          '记录</button><span>' + icon("chart") + '报表</span><span>' + icon("sliders") + '设置</span></footer>';
+      }
+      return '<div class="bottom-safe" aria-hidden="true"></div>';
+    }
+
+    function sheetMarkup() {
+      if (!app.sheet) return "";
+      const { kind, id } = app.sheet;
+      let title, fields, actions;
+      if (kind === "source") {
+        title = "原始学习内容";
+        fields = '<div class="source-sample"><p class="meta">' + topic(id).subject + ' · ' + date + '</p><p>' + esc(topic(id).source) + '</p></div>';
+        actions = '<button type="button" class="btn btn-secondary sole" data-close>关闭</button>';
+      } else if (kind === "question") {
+        title = "改这道题";
+        const item = { ...questions.find(question => question.id === id), ...app.overrides.get(id) };
+        fields = '<div class="question-form">' + [["prompt", "题干"], ["answer", "答案"], ["why", "解析"]].map(([key, label]) =>
+          '<label>' + label + '<textarea name="' + key + '" maxlength="200">' + esc(item[key]) + '</textarea></label>').join("") +
+          '<p class="meta">修改仅用于本次查看。</p></div>';
+        actions = '<button type="button" class="btn btn-neutral" data-close>取消</button><button class="btn btn-primary" type="submit">应用本次</button>';
+      } else {
+        const key = kind === "rules" ? "rule" : "test";
+        const noun = kind === "rules" ? "要点" : "考点";
+        title = "编辑" + noun;
+        fields = app.rows.filter(row => row[key]).map((row, index) => '<div class="edit-row"><div class="row between"><label for="edit-' +
+          row.id + '">' + noun + ' ' + (index + 1) + '</label><button type="button" class="text-btn danger-text" data-remove="' + row.id +
+          '" aria-label="移除' + noun + ' ' + (index + 1) + '">移除</button></div><textarea id="edit-' + row.id + '" name="' + row.id +
+          '" maxlength="120">' + esc(row[key]) + '</textarea></div>').join("") +
+          '<p class="meta">修改只影响对应考点及其建议题。</p>';
+        actions = '<button type="button" class="btn btn-neutral" data-close>取消</button><button class="btn btn-primary" type="submit">保存修改</button>';
+      }
+      return '<div class="shade" data-shade><form class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" novalidate>' +
+        '<div class="sheet-head row between"><h3 id="sheet-title">' + title + '</h3><button type="button" class="icon-btn" data-close aria-label="关闭弹层">' +
+        icon("close") + '</button></div><div class="sheet-content">' + fields +
+        '<p class="field-error" role="alert" hidden></p></div><div class="sheet-foot">' + actions + '</div></form></div>';
+    }
+
+    function render({ scroll = 0, focus = null } = {}) {
+      const style = Object.entries(activeTheme.tokens)
+        .map(([key, value]) => "--" + key + ":" + String(value).replace(/(-?[\d.]+)rpx/g, (_, count) => Number(count) / 2 + "px"))
+        .join(";");
+      phone.style.cssText = style + ';--preview-width:' + activeSize + 'px;--preview-height:' + sizes[activeSize] + 'px';
+      const body = { draft: () => learningPage(true), bank: () => questionPage(false), record: () => learningPage(false), today: todayPage, daily: () => questionPage(true) }[app.route]();
+      phone.innerHTML = '<div class="phone-body"' + (app.sheet ? " inert" : "") + '>' + miniHeader() +
+        '<main class="mini-main" aria-label="' + titles[app.route] + '" tabindex="-1">' + body + '</main>' +
+        footer() + '</div>' + sheetMarkup() + '<div class="toast" role="status" hidden></div>';
+      phone.querySelector(".mini-main").scrollTop = scroll;
+      document.querySelectorAll("[data-flow]").forEach(item => {
+        if (item.dataset.flow === (app.route === "daily" ? "today" : app.route)) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      });
+      advance.hidden = !(app.bankStatus === "pending" || (app.room && !app.filled));
+      if (app.sheet) phone.querySelector(".sheet [data-close]").focus();
+      else if (focus) phone.querySelector(focus)?.focus({ preventScroll: true });
+    }
+
+    function scrollPosition() {
+      return phone.querySelector(".mini-main").scrollTop;
+    }
+
+    function openRoute(route, focus, id) {
+      if (route === "today" && app.expired) {
+        selectScene("today");
+        phone.querySelector(".mini-main").focus({ preventScroll: true });
+        return;
+      }
+      if (app.route === "daily" && route !== "daily") app.overrides.clear();
+      app.trail.push({ route: app.route, scroll: scrollPosition(), focus, subject: app.subject });
+      app.route = route;
+      if (id) app.subject = id;
+      app.pages = 1;
+      render({ focus: ".mini-main" });
+    }
+
+    function back() {
+      if (app.route === "daily") app.overrides.clear();
+      const previous = app.trail.pop();
+      if (!previous) {
+        selectScene(app.route === "daily" || app.route === "record" ? "today" : "draft");
+        return;
+      }
+      app.route = previous.route;
+      app.subject = previous.subject;
+      render(previous);
+    }
+
+    function showToast(text) {
+      clearTimeout(toastTimer);
+      const toast = phone.querySelector(".toast");
+      toast.textContent = text;
+      toast.hidden = false;
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 1700);
+    }
+
+    function schedulePrepare() {
+      clearTimeout(prepareTimer);
+      const pending = app;
+      prepareTimer = setTimeout(() => {
+        if (app !== pending) return;
+        app.bankStatus = "ready";
+        if (!app.sheet) render({ scroll: scrollPosition() });
+      }, 1400);
+    }
+
+    function openSheet(kind, focus, id) {
+      app.sheet = { kind, id, focus };
+      render({ scroll: scrollPosition() });
+    }
+
+    function closeSheet() {
+      const focus = app.sheet?.focus;
+      app.sheet = null;
+      render({ scroll: scrollPosition(), focus });
+    }
+
+    function errorInSheet(message, field) {
+      const error = phone.querySelector(".field-error");
+      error.textContent = message;
+      error.hidden = false;
+      if (field) {
+        field.setAttribute("aria-invalid", "true");
+        field.focus();
+      }
+    }
+
+    function saveSheet(form) {
+      const { kind, id } = app.sheet;
+      const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+      if (kind === "question") {
+        const empty = Object.keys(values).find(key => !values[key]);
+        if (empty) { errorInSheet("请填写题干、答案和解析。", form.elements[empty]); return; }
+        app.overrides.set(id, values);
+        closeSheet();
+        return;
+      }
+      const key = kind === "rules" ? "rule" : "test";
+      const empty = Object.keys(values).find(name => !values[name]);
+      if (empty) { errorInSheet("请输入内容，或点「移除」删除这一项。", form.elements[empty]); return; }
+      let changed = false;
+      app.rows.forEach(row => {
+        const updated = values[row.id] || "";
+        if (row[key] === updated) return;
+        changed = true;
+        app.changed.add(row.id);
+        row[key] = updated;
+        if (key === "rule" && !updated) row.test = "";
+      });
+      if (changed) app.bankStatus = "pending";
+      closeSheet();
+      if (changed) {
+        showToast("已保存草稿修改");
+        schedulePrepare();
+      }
+    }
+
+    document.getElementById("brand").insertAdjacentHTML("afterbegin", icon("sprout", 20));
+    flow.innerHTML = flowRoutes.map(([id, label, name]) => '<button data-flow="' + id + '">' + icon(name, 19) + label + chevron() + '</button>').join("");
+    flow.addEventListener("click", event => {
+      const button = event.target.closest("[data-flow]");
+      if (button) selectScene(button.dataset.flow);
+    });
+    function options(select, objects, selected) {
+      select.replaceChildren(...objects.map(([value, label]) => new Option(label, value, false, selected === value)));
+    }
+    options(themeSelect, themes.map(theme => [theme.id, theme.name]), activeTheme.id);
+    options(sizeSelect, Object.entries(sizes).map(([width, height]) => [width, width + " × " + height]), activeSize);
+    options(sceneSelect, Object.entries(scenes), "draft");
+    themeSelect.addEventListener("change", () => {
+      activeTheme = themes.find(item => item.id === themeSelect.value);
+      render({ scroll: scrollPosition() });
+    });
+    sizeSelect.addEventListener("change", () => {
+      activeSize = sizeSelect.value;
+      render({ scroll: scrollPosition() });
+    });
+    sceneSelect.addEventListener("change", () => selectScene(sceneSelect.value));
+    document.getElementById("reset").addEventListener("click", () => selectScene("draft"));
+    advance.addEventListener("click", () => {
+      if (app.bankStatus === "pending") {
+        clearTimeout(prepareTimer);
+        app.bankStatus = "ready";
+        if (!app.sheet) render({ scroll: scrollPosition() });
+        return;
+      }
+      app.filled = true;
+      render({ scroll: scrollPosition() });
+      showToast("已为未覆盖的知识点补入 1 道题");
+    });
+
+    phone.addEventListener("toggle", event => {
+      const details = event.target;
+      if (!details.dataset.answer) return;
+      const opened = app.shown.get(app.route) || new Set();
+      if (details.open) opened.add(details.dataset.answer);
+      else opened.delete(details.dataset.answer);
+      app.shown.set(app.route, opened);
+      details.querySelector(".answer-label").textContent = details.open ? "收起答案与解析" : "看答案与解析";
+    }, true);
+
+    phone.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) {
+        if (event.target.hasAttribute("data-shade")) closeSheet();
+        return;
+      }
+      const data = button.dataset;
+      if ("back" in data) back();
+      else if (data.route) openRoute(data.route, '[data-route="' + data.route + '"]');
+      else if (data.bank) openRoute("bank", '[data-bank="' + data.bank + '"]', data.bank);
+      else if (data.sheet) openSheet(data.sheet, '[data-sheet="' + data.sheet + '"]');
+      else if (data.editQuestion) openSheet("question", '[data-edit-question="' + data.editQuestion + '"]', data.editQuestion);
+      else if (data.source) openSheet("source", '[data-source="' + data.source + '"]', data.source);
+      else if ("close" in data) closeSheet();
+      else if (data.remove) {
+        button.closest(".edit-row").remove();
+        phone.querySelector(".sheet-foot [type=submit]").focus();
+      } else if ("more" in data) {
+        const last = phone.querySelectorAll(".question").length;
+        app.pages += 1;
+        render({ scroll: scrollPosition() });
+        phone.querySelectorAll(".question")[last]?.querySelector("summary").focus();
+      } else if ("retry" in data) {
+        app.bankStatus = "pending";
+        render({ focus: ".mini-main" });
+        schedulePrepare();
+      } else if ("confirm" in data) {
+        app.saving = true;
+        app.saveError = false;
+        render({ scroll: scrollPosition() });
+        const pending = app;
+        setTimeout(() => {
+          if (app !== pending) return;
+          app.confirmed = true;
+          app.saving = false;
+          app.route = "record";
+          render({ focus: ".mini-main" });
+          showToast("已保存学习记录");
+        }, 350);
+      } else if (data.done) {
+        app.done.add(data.done);
+        render({ scroll: scrollPosition(), focus: '[data-bank="' + data.done + '"]' });
+        showToast("已记录复习");
+      }
+    });
+    phone.addEventListener("submit", event => {
+      event.preventDefault();
+      if (app.sheet && app.sheet.kind !== "source") saveSheet(event.target);
+    });
+    phone.addEventListener("keydown", event => {
+      if (!app.sheet) return;
+      if (event.key === "Escape") { event.preventDefault(); closeSheet(); }
+      if (event.key !== "Tab") return;
+      const focusable = [...phone.querySelectorAll(".sheet button, .sheet textarea")];
+      const target = event.shiftKey ? focusable.at(-1) : focusable[0];
+      const end = event.shiftKey ? focusable[0] : focusable.at(-1);
+      if (document.activeElement === end) { event.preventDefault(); target.focus(); }
+    });
+
+    selectScene(Object.hasOwn(scenes, params.get("scene")) ? params.get("scene") : "draft");
+  </script>
+</body>
+</html>

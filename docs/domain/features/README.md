@@ -1,5 +1,11 @@
 # Feature Current-State Directory
 
+2026-12-07：[FEAT-001](FEAT-001-push-kids-mvp.md)、[FEAT-006](FEAT-006-data-cleanup-and-family-reset.md)、[FEAT-014](FEAT-014-daily-review-worksheet.md)已同步获批清旧重建02的生产事实：仅126项，旧学习/复习/提交及学习媒体清理，12月8日起分批首检；目录与微信读取PASS，完整题库/缺图内容PARTIAL。[交付证据](../../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)
+
+本地实现：[FEAT-016 学习截图上传前裁剪](FEAT-016-learning-photo-crop.md)。新增和补传共用逐张预览及自由裁剪，现有学习上传入口接收家长选定的临时文件。原生、设备和上传状态见该页。
+
+本地实现：[FEAT-014 今日复习题单](FEAT-014-daily-review-worksheet.md)。从已确定的今日计划准备最多六道题，支持验证过的公开题型出处、纯 AI 降级、按题看答案和本次改题。默认关闭；云端未交付，验收状态见该页。
+
 2026-11-06：[FEAT-001](FEAT-001-push-kids-mvp.md)、[FEAT-003](FEAT-003-notification-channel.md)、[FEAT-005](FEAT-005-multi-child-profiles.md)对应工作日、通知投影兼容、生成/验收、归档和页脚实现已由[040/0.1.18](../../deploy/releases/20261106-fullstack-040-client-0.1.18.md)交付。11份Spec开发DONE归档，设备/内容和后续平台阶段独立；旧10/13候选OPS仍BLOCKED，不能借新版本伪写旧候选部署。
 
 2026-11-05：[FEAT-002当前范围](FEAT-002-family-collaboration.md)继续保留已交付家庭协作、家庭内多孩子及服务端隔离；用户明确取消[多家庭访问与切换Spec](../../../specs/rejected/FEAT-002-MULTI-FAMILY-CHILD-TENANT-ISOLATION.md)，关联提案已关闭，不再作为待发布功能。

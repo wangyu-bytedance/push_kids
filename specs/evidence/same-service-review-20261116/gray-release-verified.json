@@ -1,0 +1,21 @@
+{
+  "upload_path_count": 200,
+  "expected_upload_path_count": 200,
+  "direct_path_matches": 200,
+  "public_ingress": false,
+  "active_version": "flask-ik19-042",
+  "active_flow": 100,
+  "target": "flask-ik19-043",
+  "target_status": "normal",
+  "target_flow": 0,
+  "build": 2612861148,
+  "created_local": "2026-11-16 11:21:44",
+  "runtime_config_identical": true,
+  "resources_identical": true,
+  "cpu": 0.25,
+  "memory_gib": 0.5,
+  "min_instances": 0,
+  "max_instances": 5,
+  "port": 8000,
+  "target_review_enabled": false
+}

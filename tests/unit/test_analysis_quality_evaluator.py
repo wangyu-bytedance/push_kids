@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -105,7 +106,7 @@ def test_grouped_fixture_is_scheduled_as_stable_cross_subject_round_robin() -> N
 def test_analysis_failed_stays_in_end_to_end_but_not_subject_semantic_denominator() -> None:
     report = _report(_results(_cases(), {"zh-09": "analysis_failed", "zh-10": "analysis_failed"}))
 
-    assert report["status"] == "passed"
+    assert report["status"] == "failed"
     assert report["end_to_end"] == {"passed": 38, "total": 40, "rate": 0.95}
     assert report["operational_failure_count"] == 2
     assert report["operational_failure_codes"] == {"analysis_failed": 2}
@@ -139,6 +140,17 @@ def test_semantic_failures_reduce_both_end_to_end_and_subject_rates(
     }
 
 
+def test_one_failure_misses_99_percent_and_retry_does_not_inflate_first_attempts() -> None:
+    results = _results(_cases(), {"zh-09": "analysis_failed"})
+    results[0] = replace(results[0], attempts=2)
+    report = _report(results)
+
+    assert report["status"] == "failed"
+    assert report["end_to_end"] == {"passed": 39, "total": 40, "rate": 0.975}
+    assert report["first_attempt"] == {"passed": 38, "total": 40, "rate": 0.95}
+    assert _report(_results(_cases()))["status"] == "passed"
+
+
 def test_zero_subject_semantic_denominator_rejects_gate() -> None:
     cases = _cases()
     failures = {
@@ -163,6 +175,7 @@ def test_report_contains_only_aggregate_fields_and_static_failure_metadata() -> 
         "passed",
         "overall_rate",
         "end_to_end",
+        "first_attempt",
         "operational_failure_count",
         "operational_failure_codes",
         "subject_rates",

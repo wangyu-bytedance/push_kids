@@ -1,6 +1,6 @@
 {
-  "released": "0.1.20",
-  "note": "线上/已上传给微信的最新小程序版本号（体验版基准）。发布上传后由 tools/release/miniprogram_version.py bump 递增，禁止手工复用旧号。",
-  "source_sha256": "38583f8eaccd58a9f92c8b60dd04838b567ac2da904fa4dd10f50bda4a235a82",
-  "upload_bytes": 1254616
+  "released": "0.1.23",
+  "note": "最近取得微信开发版上传回执的版本，由 tools/release/frontend.py 核对回执并推进。",
+  "source_sha256": "23c244e6b6d8cab5620523f2d81c07016b68e4327df55c6136e8a8ca1a88c597",
+  "upload_bytes": 1361348
 }

@@ -1,7 +1,8 @@
 <view class="{{theme.classes}} theme-page" style="{{theme.style}}">
 <import src="../submission/detail.wxml" />
 <import src="../submission/draft.wxml" />
-<view class="page rd-page {{editing ? 'sticky-cta' : ''}}">
+<import src="../submission/review-material.wxml" />
+<view class="page rd-page {{editing ? 'sticky-cta' : ''}}" aria-hidden="{{!!materialEditor}}">
   <block wx:if="{{loading && !submission}}">
     <view class="sk h20 mt2"></view>
     <view class="sk card-sk"></view>
@@ -25,10 +26,11 @@
       </view>
       <include src="../../presentation/theme/header-art.wxml" />
     </view>
+    <template is="review-material-state" data="{{loading: materialLoading, error: materialError}}" />
 
     <!-- 待确认草稿：就地编辑、就地确认，不再跳「查看并确认」 -->
     <block wx:if="{{editing}}">
-      <template is="draft-form" data="{{manual, saving, saveError, proposal, groups, subjectPicks, subjectReview, submission}}" />
+      <template is="draft-form" data="{{manual, saving, saveError, proposal, groups, subjectPicks, subjectReview, submission, hasReviewMatches, theme}}" />
 
       <view class="mt4">
         <submission-materials child-id="{{submission.child_id}}" submission-id="{{id}}"
@@ -71,6 +73,8 @@
       <view class="mt3" wx:if="{{detailView.hasRecord}}">
         <template is="rec-summary" data="{{view: detailView}}" />
       </view>
+      <template is="rec-curriculum-reviews" data="{{view: detailView}}" />
+      <template is="review-material-readonly-draft" wx:if="{{submission.state === 'pending_confirmation'}}" data="{{items: readOnlyMaterials}}" />
 
       <view class="mt3">
         <submission-materials child-id="{{submission.child_id}}" submission-id="{{id}}"
@@ -98,8 +102,9 @@
   </block>
 </view>
 
-<block wx:if="{{editing}}">
+<block wx:if="{{editing && !materialEditor}}">
   <template is="draft-cta" data="{{saving, saveError}}" />
 </block>
+<template is="review-material-editor" data="{{editor: materialEditor}}" />
 
 </view>

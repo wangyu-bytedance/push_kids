@@ -1,0 +1,138 @@
+{
+  "route": "pages/learning-photo-crop/index",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "theme": "original",
+  "state": "review",
+  "entry": "resume",
+  "images": 3,
+  "cropped": 0,
+  "notice": "",
+  "adjusting": false,
+  "sliderValues": [],
+  "nodes": {
+    ".crop-main": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 0,
+        "right": 430,
+        "top": 0,
+        "bottom": 739,
+        "width": 430,
+        "height": 739
+      }
+    ],
+    ".crop-stage": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 16,
+        "right": 414,
+        "top": 50.3984375,
+        "bottom": 657,
+        "width": 398,
+        "height": 606.6015625
+      }
+    ],
+    ".crop-frame": [],
+    ".crop-handle": [],
+    ".crop-footer": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 0,
+        "right": 430,
+        "top": 739,
+        "bottom": 834,
+        "width": 430,
+        "height": 95
+      }
+    ],
+    ".crop-primary": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 219,
+        "right": 414,
+        "top": 752,
+        "bottom": 800,
+        "width": 195,
+        "height": 48
+      }
+    ],
+    ".crop-secondary": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 16,
+        "right": 211,
+        "top": 752,
+        "bottom": 800,
+        "width": 195,
+        "height": 48
+      }
+    ],
+    ".crop-tools button": [],
+    ".crop-edge": [],
+    ".crop-thumbs": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 16,
+        "right": 414,
+        "top": 669,
+        "bottom": 723,
+        "width": 398,
+        "height": 54
+      }
+    ],
+    ".crop-thumb": [
+      {
+        "id": "",
+        "dataset": {
+          "index": 0
+        },
+        "left": 19,
+        "right": 75,
+        "top": 672,
+        "bottom": 720,
+        "width": 56,
+        "height": 48
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 1
+        },
+        "left": 83,
+        "right": 139,
+        "top": 672,
+        "bottom": 720,
+        "width": 56,
+        "height": 48
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 2
+        },
+        "left": 147,
+        "right": 203,
+        "top": 672,
+        "bottom": 720,
+        "width": 56,
+        "height": 48
+      }
+    ],
+    ".crop-status": [],
+    ".crop-notice": [],
+    ".crop-progress": []
+  }
+}

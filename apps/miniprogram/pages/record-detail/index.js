@@ -42,13 +42,19 @@ Page(withThemePage({
     this.setData({ id: (options && options.id) || "" });
     this.load();
   },
-  onShow() { const stale = this.hidden; this.hidden = false; if (stale && !this.data.editing) this.load(); },
+  onShow() {
+    const stale = this.hidden;
+    this.hidden = false;
+    if (stale && !this.data.editing) return this.load();
+    if (stale) return this.resumeReviewMaterials();
+  },
   onHide() {
     this.hidden = true;
     this.loadRequest = (this.loadRequest || 0) + 1;
+    this.pauseReviewMaterials();
     if (this.timer) clearTimeout(this.timer);
   },
-  onUnload() { this.onHide(); },
+  onUnload() { this.disposePhotoResume(); this.onHide(); },
   async onPullDownRefresh() {
     await this.load();
     if (wx.stopPullDownRefresh) wx.stopPullDownRefresh();
@@ -84,7 +90,7 @@ Page(withThemePage({
         return;
       }
       this.setData({ editing: false, proposal: null, groups: [] });
-      await this.loadDetail();
+      await Promise.all([this.loadDetail(), this.loadReviewMaterials()]);
       if (generation !== this.loadRequest) return;
       this.setData({ loading: false, titleText: titleOf(submission, this.data.detailView) });
       /* 已确认记录默认展开复习情况；复习日期来自后端确定性策略。 */
@@ -99,6 +105,7 @@ Page(withThemePage({
     } catch (error) {
       if (generation !== this.loadRequest) return;
       const gone = [401, 403, 404].includes(error.statusCode);
+      if (gone) this.clearReviewMaterials();
       this.setData({ loading: false, error: error.message,
         submission: gone ? null : this.data.submission,
         detail: gone ? null : this.data.detail,

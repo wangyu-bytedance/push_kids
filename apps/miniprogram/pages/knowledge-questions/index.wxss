@@ -1,0 +1,4 @@
+@import "../review-worksheet/index.wxss";
+
+.worksheet-overview .pg-title { overflow-wrap: anywhere; }
+.worksheet-state + .question-sheet { margin-top: 24rpx; }

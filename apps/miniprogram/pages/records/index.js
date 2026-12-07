@@ -6,6 +6,7 @@ const childContext = require("../../utils/child-context");
 const history = require("./history");
 const recordTypes = require("./record-types");
 const { createVoiceInputController } = require("./voice-input");
+const { PHOTO_LIMIT, chooseLearningPhotos, discardCrops, photoContext, assertPhotosAvailable } = require("../learning-photo-crop/selection");
 
 function shortDate(value) {
   const parts = value.split("-");
@@ -104,6 +105,8 @@ Page(withThemePage({
     if (this.timer) clearTimeout(this.timer);
   },
   onUnload() {
+    this.photoPageDisposed = true;
+    if (!this.data.saving) this.clearCroppedPhotos();
     this.onHide();
     if (this.voiceController) this.voiceController.dispose();
   },
@@ -133,7 +136,10 @@ Page(withThemePage({
       if (this.data.childId && childId !== this.data.childId && (this.data.text || this.data.photos.length || this.data.voiceOverflowText)) {
         const discard = !this.data.saving && await new Promise((resolve) => wx.showModal({ title: "切换孩子", content: "有尚未提交的内容，切换会放弃这些内容。是否继续？", success: (r) => resolve(r.confirm), fail: () => resolve(false) }));
         if (loadId !== this.loadId) return;
-        if (discard) this.setData({ text: "", hasText: false, photos: [], voiceOverflowText: "", voiceOverflowOpen: false, submissionKey: api.newIdempotencyKey("record-entry") });
+        if (discard) {
+          this.clearCroppedPhotos();
+          this.setData({ text: "", hasText: false, photos: [], voiceOverflowText: "", voiceOverflowOpen: false, submissionKey: api.newIdempotencyKey("record-entry") });
+        }
         else { childIndex = children.findIndex((c) => c.id === this.data.childId); if (childIndex < 0) throw new Error("当前学习档案已不可访问"); childId = this.data.childId; }
       }
       if (this.data.childId && childId !== this.data.childId && this.voiceController) this.voiceController.cancel();
@@ -154,12 +160,14 @@ Page(withThemePage({
     }
   },
   async changeChild(event) {
+    if (this.photoSelection) return;
     if (this.data.saving) return wx.showToast({ title: "请等待本次上传结束", icon: "none" });
     const childIndex = Number(event.detail.value);
     if (childIndex === this.data.childIndex) return;
     if (this.data.text || this.data.photos.length || this.data.voiceOverflowText) {
       const discard = await new Promise((resolve) => wx.showModal({ title: "切换孩子", content: "当前填写内容尚未提交。切换会放弃这些内容，是否继续？", success: (result) => resolve(result.confirm), fail: () => resolve(false) }));
       if (!discard) return;
+      this.clearCroppedPhotos();
       this.setData({ text: "", hasText: false, photos: [], voiceOverflowText: "", voiceOverflowOpen: false, submissionKey: api.newIdempotencyKey("record-entry") });
     }
     this.voiceGestureActive = false;
@@ -176,28 +184,43 @@ Page(withThemePage({
     if (field === "date") { next.dateLabel = shortDate(value); next.backfill = value < this.data.today; }
     this.setData(next);
   },
-  addPhotos() {
-    if (this.data.saving) return;
-    const remaining = 9 - this.data.photos.length;
-    if (!remaining) return wx.showToast({ title: "最多 9 张", icon: "none" });
-    if (typeof wx.chooseMedia !== "function") return wx.showToast({ title: "当前微信版本无法选择照片，可直接填写学习内容", icon: "none" });
-    wx.chooseMedia({
-      count: remaining,
-      mediaType: ["image"],
-      sourceType: ["camera", "album"],
-      sizeType: ["compressed"],
-      success: ({ tempFiles = [] }) => {
-        const additions = tempFiles.map((item) => item && item.tempFilePath).filter(Boolean).slice(0, remaining);
-        if (!additions.length) return;
-        this.setData({ photos: this.data.photos.concat(additions), submissionKey: api.newIdempotencyKey("photo-batch") });
-      },
-      fail: (error) => {
-        if (/cancel/i.test((error && error.errMsg) || "")) return;
-        wx.showToast({ title: "暂时无法选择照片，可继续填写学习内容", icon: "none" });
-      }
-    });
+  async addPhotos() {
+    if (this.data.saving || this.photoSelection || !this.data.canWrite) return;
+    const remaining = PHOTO_LIMIT - this.data.photos.length;
+    if (remaining <= 0) return wx.showToast({ title: "最多 9 张", icon: "none" });
+    const child = this.data.childId;
+    const scope = photoContext();
+    const isCurrent = () => !this.photoPageDisposed && this.data.childId === child
+      && this.data.recordType === "learning" && this.data.canWrite && scope();
+    this.photoSelection = true;
+    try {
+      const batch = await chooseLearningPhotos(remaining, "add", isCurrent);
+      if (!batch) return;
+      if (!isCurrent()) return discardCrops(batch.owned);
+      this.croppedPhotos = (this.croppedPhotos || []).concat(batch.owned);
+      this.setData({ photos: this.data.photos.concat(batch.paths), submissionKey: api.newIdempotencyKey("photo-batch") });
+    } catch (error) {
+      if (isCurrent()) wx.showToast({ title: error.message, icon: "none" });
+    } finally {
+      this.photoSelection = false;
+    }
   },
-  removePhoto(event) { if (this.data.saving) return; const photos = this.data.photos.slice(); photos.splice(Number(event.currentTarget.dataset.index), 1); this.setData({ photos, submissionKey: api.newIdempotencyKey(photos.length ? "photo-batch" : "manual") }); },
+  clearCroppedPhotos() {
+    discardCrops(this.croppedPhotos);
+    this.croppedPhotos = [];
+  },
+  removePhoto(event) {
+    if (this.data.saving || this.photoSelection) return;
+    const index = Number(event.currentTarget.dataset.index);
+    if (!Number.isInteger(index) || index < 0 || index >= this.data.photos.length) return;
+    const photos = this.data.photos.slice();
+    const [removed] = photos.splice(index, 1);
+    if (this.croppedPhotos?.includes(removed)) {
+      discardCrops([removed]);
+      this.croppedPhotos = this.croppedPhotos.filter((path) => path !== removed);
+    }
+    this.setData({ photos, submissionKey: api.newIdempotencyKey(photos.length ? "photo-batch" : "manual") });
+  },
   voiceTouchStart(event) {
     if (this.data.saving || !this.data.canWrite || !this.voiceController) return;
     const touch = event.touches && event.touches[0];
@@ -273,15 +296,23 @@ Page(withThemePage({
     this.setData({ voiceOverflowText: "", voiceOverflowOpen: false });
   },
   async save() {
-    if (!this.data.childId || this.data.saving) return;
+    if (!this.data.childId || this.data.saving || this.photoSelection) return;
     if (!this.data.canWrite) return;
     if (this.data.voiceBusy || (this.voiceController && this.voiceController.isBusy())) return wx.showToast({ title: "请先结束本次语音输入", icon: "none" });
     if (this.data.voiceOverflowOpen) return wx.showToast({ title: "请先处理待加入的语音文字", icon: "none" });
     const inputText = this.data.text.trim();
     const hasPhotos = this.data.photos.length > 0;
     if (!hasPhotos && !inputText) return wx.showToast({ title: "请添加学习照片或填写学习内容", icon: "none" });
+    const scope = photoContext();
     this.setData({ saving: true, uploadProgress: 0 });
     try {
+      if (this.croppedPhotos?.length) {
+        await assertPhotosAvailable(this.croppedPhotos);
+        if (this.photoPageDisposed || !scope()) {
+          if (!this.photoPageDisposed) this.setData({ saving: false });
+          return;
+        }
+      }
       const occurredAt = toIso(this.data.date, this.data.time);
       let submitted;
       if (!hasPhotos) {
@@ -300,11 +331,20 @@ Page(withThemePage({
         for (let index = first.media_count; index < total; index += 1) await api.appendSubmissionMedia(first.id, this.data.photos[index], (progress) => this.setData({ uploadProgress: Math.round((index + progress / 100) / total * 100) }));
         submitted = await api.request(`/submissions/${first.id}/finalize`, { method: "POST" });
       }
+      this.clearCroppedPhotos();
+      if (this.photoPageDisposed) return;
       const now = localParts();
       this.setData({ submittedId: submitted ? submitted.id : "" });
       this.setData({ saving: false, photos: [], text: "", hasText: false, voiceOverflowText: "", voiceOverflowOpen: false, uploadProgress: 0, date: now.date, dateLabel: shortDate(now.date), time: now.time, today: now.date, backfill: false, timeOpen: false, submissionKey: api.newIdempotencyKey("record-entry") });
       wx.showToast({ title: "已提交，正在整理", icon: "success" });
       await this.load();
-    } catch (error) { this.setData({ saving: false }); wx.showToast({ title: error.message, icon: "none", duration: 2600 }); }
+    } catch (error) {
+      if (!this.photoPageDisposed) {
+        this.setData({ saving: false });
+        wx.showToast({ title: error.message, icon: "none", duration: 2600 });
+      }
+    } finally {
+      if (this.photoPageDisposed) this.clearCroppedPhotos();
+    }
   }
 }));

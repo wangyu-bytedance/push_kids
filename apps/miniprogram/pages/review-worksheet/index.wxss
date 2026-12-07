@@ -1,0 +1,31 @@
+.worksheet-page { padding-top: 42rpx; padding-bottom: calc(64rpx + env(safe-area-inset-bottom)); }
+.worksheet-overview { margin-bottom: 32rpx; }
+.worksheet-overview .pg-title { display: block; }
+.worksheet-count { display: block; margin-top: 16rpx; color: var(--pk-ink-2); font-size: 15px; line-height: 1.5; }
+.worksheet-draft { display: flex; align-items: center; gap: 8rpx; margin-top: 12rpx; color: var(--pk-primary); font-size: 14px; line-height: 1.5; }
+.worksheet-search { display: block; margin-top: 20rpx; padding: 18rpx 20rpx; border-radius: var(--pk-r-md); background: var(--pk-attention-bg); color: var(--pk-attention-ink); font-size: 14px; line-height: 1.5; }
+.worksheet-state { padding: 36rpx; }
+.worksheet-state-title { display: block; color: var(--pk-ink); font-family: var(--pk-serif); font-size: 19px; line-height: 1.4; font-weight: 600; }
+.worksheet-state-detail { display: block; margin-top: 16rpx; color: var(--pk-ink-2); font-size: 14px; line-height: 1.6; }
+.worksheet-action { width: 100%; min-height: 44px; margin: 32rpx 0 0; box-sizing: border-box; }
+.question-sheet { padding: 0 28rpx; }
+.worksheet-question { padding: 32rpx 0; }
+.worksheet-question + .worksheet-question { border-top: var(--pk-border-soft); }
+.worksheet-topic { display: block; color: var(--pk-primary); font-size: 14px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+.worksheet-prompt { display: block; margin-top: 16rpx; color: var(--pk-ink); font-size: 17px; line-height: 1.65; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.worksheet-reveal { display: flex; align-items: center; justify-content: flex-start; gap: 12rpx; width: 100%; min-height: 44px; margin: 22rpx 0 0; padding: 4rpx 0; border: 0; background: transparent; color: var(--pk-primary); font-size: 14px; line-height: 1.5; font-weight: 500; box-sizing: border-box; text-align: left; }
+.worksheet-solution { margin-top: 10rpx; padding: 24rpx; border-radius: var(--pk-r-md); background: var(--pk-surface-warm); }
+.worksheet-answer-label { display: block; margin-top: 12rpx; color: var(--pk-ink); font-size: 14px; line-height: 1.5; font-weight: 600; }
+.worksheet-answer { display: block; margin-top: 8rpx; color: var(--pk-ink-2); font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.worksheet-source { display: flex; align-items: center; gap: 12rpx; margin-top: 24rpx; padding-top: 20rpx; border-top: var(--pk-border-soft); }
+.worksheet-source-copy { flex: 1; min-width: 0; }
+.worksheet-source-title, .worksheet-source-domain { display: block; color: var(--pk-ink-2); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.worksheet-source-domain { color: var(--pk-text-muted); }
+.worksheet-text-action { flex: none; min-height: 44px; margin: 0; padding: 6rpx 8rpx; border: 0; background: transparent; color: var(--pk-primary); font-size: 14px; line-height: 1.5; box-sizing: border-box; }
+.worksheet-edit-link { display: block; margin-top: 12rpx; }
+.worksheet-field + .worksheet-field { margin-top: 20rpx; }
+.worksheet-label { display: block; margin-bottom: 8rpx; color: var(--pk-ink); font-size: 14px; line-height: 1.5; font-weight: 600; }
+.worksheet-input { width: 100%; min-height: 100rpx; padding: 20rpx; border: 1rpx solid var(--pk-line-strong); border-radius: var(--pk-r-md); background: var(--pk-surface-raised); color: var(--pk-ink); font-size: 15px; line-height: 1.6; box-sizing: border-box; overflow-wrap: anywhere; }
+.worksheet-field-error { display: block; margin-top: 8rpx; color: var(--pk-danger-ink); font-size: 14px; line-height: 1.5; }
+.worksheet-edit-actions { display: flex; gap: 16rpx; margin-top: 28rpx; }
+.worksheet-edit-actions .btn { flex: 1; width: 0; min-width: 0; min-height: 44px; margin: 0; padding: 12rpx 8rpx; box-sizing: border-box; }

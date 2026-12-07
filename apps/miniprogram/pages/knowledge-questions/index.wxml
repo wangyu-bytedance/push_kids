@@ -1,0 +1,42 @@
+<view class="{{theme.classes}} theme-page" style="{{theme.style}}">
+  <view class="page worksheet-page">
+    <view class="worksheet-overview">
+      <text class="worksheet-topic" wx:if="{{subjectName}}">{{subjectName}}</text>
+      <text class="pg-title">{{name || '建议题'}}</text>
+      <view class="worksheet-draft" wx:if="{{questions.length}}"><theme-icon name="sparkle" tone="primary" size="sm"></theme-icon><text>AI 整理草稿</text></view>
+      <text class="worksheet-count" wx:if="{{readOnly && !errorKind}}">只读</text>
+    </view>
+
+    <view class="pk-card worksheet-state" wx:if="{{loading && !questions.length}}" aria-live="polite">
+      <text class="worksheet-state-title">正在读取建议题…</text>
+    </view>
+    <view class="pk-card worksheet-state" wx:elif="{{errorKind === 'read' || errorKind === 'unavailable'}}" aria-live="polite">
+      <text class="worksheet-state-title">{{error}}</text>
+      <button class="btn secondary worksheet-action" wx:if="{{errorKind === 'read'}}" bindtap="refreshQuestions">重新加载</button>
+      <button class="btn secondary worksheet-action" wx:else bindtap="back">返回</button>
+    </view>
+    <view class="pk-card worksheet-state" wx:elif="{{statusText}}" aria-live="polite">
+      <text class="worksheet-state-title">{{statusText}}</text>
+      <text class="worksheet-state-detail" wx:if="{{status === 'needs_confirmation'}}">资料补齐后可准备建议题。</text>
+      <text class="worksheet-field-error" wx:if="{{errorKind === 'retry'}}">{{error}}</text>
+      <button class="btn worksheet-action" wx:if="{{status === 'failed' && retryId && !readOnly}}" bindtap="retryQuestions" disabled="{{retrying}}" loading="{{retrying}}">{{retrying ? '重试中…' : '再次准备'}}</button>
+      <button class="btn secondary worksheet-action" wx:elif="{{pollStopped}}" bindtap="refreshQuestions">刷新进度</button>
+    </view>
+
+    <view id="suggested-questions" class="pk-card question-sheet" wx:if="{{questions.length}}" aria-label="建议题">
+      <view class="worksheet-question" wx:for="{{questions}}" wx:for-item="question" wx:key="id">
+        <text class="worksheet-topic">{{question.topic}}</text>
+        <text class="worksheet-prompt">{{offset + index + 1}}. {{question.prompt}}</text>
+        <button class="worksheet-reveal" data-id="{{question.id}}" aria-label="{{question.expanded ? '收起' : '查看'}}第{{offset + index + 1}}题答案与解析" aria-expanded="{{question.expanded}}" bindtap="toggleAnswer">
+          <text>{{question.expanded ? '收起答案与解析' : '查看答案与解析'}}</text><view class="chev {{question.expanded ? 'up' : ''}}" aria-hidden="{{true}}"></view>
+        </button>
+        <view class="worksheet-solution" wx:if="{{question.expanded}}">
+          <text class="worksheet-answer-label">参考答案</text><text class="worksheet-answer">{{question.answer}}</text>
+          <block wx:if="{{question.explanation}}"><text class="worksheet-answer-label">解析</text><text class="worksheet-answer">{{question.explanation}}</text></block>
+        </view>
+      </view>
+    </view>
+    <text class="worksheet-field-error" wx:if="{{errorKind === 'more'}}" aria-live="polite">{{error}}</text>
+    <button class="btn secondary worksheet-action" wx:if="{{nextCursor && errorKind !== 'read' && errorKind !== 'unavailable'}}" disabled="{{loadingMore || loading || retrying}}" loading="{{loadingMore}}" bindtap="loadMore">{{loadingMore ? '正在加载…' : '加载更多题目'}}</button>
+  </view>
+</view>

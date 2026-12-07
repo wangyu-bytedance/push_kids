@@ -30,6 +30,21 @@
 .act-more::after { content: ""; position: absolute; left: -12rpx; right: -12rpx; top: -12rpx; bottom: -12rpx; }
 .act-more.on { background: var(--pk-primary-tint); border-color: var(--pk-primary-hairline); }
 
+.pt-material { margin-bottom: 6rpx; padding: 16rpx 18rpx; border-radius: var(--pk-r-md); background: var(--pk-primary-wash); }
+.pt-material-row { display: flex; align-items: flex-start; gap: 18rpx; font-size: 14px; line-height: 1.55; }
+.pt-material-row + .pt-material-row { margin-top: 8rpx; }
+.pt-material-title { flex: none; color: var(--pk-ink); font-weight: 600; }
+.pt-material-lines { flex: 1; min-width: 0; color: var(--pk-ink-2); }
+.pt-material-lines text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pt-material-lines text + text { margin-top: 6rpx; }
+.pt-material-lines.is-list text { position: relative; margin-left: 20rpx; }
+.pt-material-lines.is-list text::before { content: ''; position: absolute; left: -17rpx; top: 9px; width: 6rpx; height: 6rpx; border-radius: 50%; background: var(--pk-primary); }
+.pt-material-missing { color: var(--pk-text-muted); }
+.pt-material-actions { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16rpx; padding: 0 0 8rpx; }
+.pt-material-actions .pt-material-link { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8rpx; box-sizing: border-box; flex: none; width: 94px; max-width: 100%; min-width: 44px; min-height: var(--pk-touch-min); margin: 0; padding: 0 8rpx; border: 0; background: transparent; color: var(--pk-primary-strong); font-size: 14px; line-height: 1.45; font-weight: 500; }
+.pt-material-actions .pt-material-source { width: 122px; }
+.pt-material-link::after { border: 0; }
+
 /* 反馈面板：不使用系统 ActionSheet，选项与它影响的复习安排写在同一屏。 */
 .fb-panel { margin: 4rpx 0 20rpx 52rpx; padding: 20rpx 22rpx 8rpx; border-radius: var(--pk-r-md); background: var(--pk-feedback-background); border: var(--pk-feedback-border); animation: fb-in var(--pk-dur-base) var(--pk-ease) both; }
 @keyframes fb-in { from { opacity: 0; transform: translateY(-8rpx); } to { opacity: 1; transform: none; } }

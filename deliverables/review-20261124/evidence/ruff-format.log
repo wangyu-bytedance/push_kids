@@ -1,0 +1,131 @@
+unformatted: File would be reformatted
+   --> docs/design/frontend/prototypes/DREV-20261115-COMPETITION-LEARNING-01/render.py:17:11
+    |
+16  | TASK = "specs/active/FEAT-015-COMPETITION-LEARNING.md"
+    - GLYPHS = ("book", "calendar", "camera", "chart", "check", "chip", "plus", "sliders", "sprout", "star", "user")
+17  + GLYPHS = (
+18  +     "book",
+19  +     "calendar",
+20  +     "camera",
+21  +     "chart",
+22  +     "check",
+23  +     "chip",
+24  +     "plus",
+25  +     "sliders",
+26  +     "sprout",
+27  +     "star",
+28  +     "user",
+29  + )
+30  |
+--------------------------------------------------------------------------------
+40  |     )
+    -     themes, glyphs = json.loads(subprocess.check_output(["node", "-p", command], cwd=ROOT, text=True))
+41  +     themes, glyphs = json.loads(
+42  +         subprocess.check_output(["node", "-p", command], cwd=ROOT, text=True)
+43  +     )
+44  |     policy = json.loads((ROOT / "tools/frontend_viewports.json").read_text())
+--------------------------------------------------------------------------------
+107 |     for width, height in sizes.items():
+    -         page = await browser.new_page(viewport={"width": int(width), "height": height}, offline=True)
+108 +         page = await browser.new_page(
+109 +             viewport={"width": int(width), "height": height}, offline=True
+110 +         )
+111 |         faults = []
+112 |         page.on("pageerror", lambda error: faults.append(str(error)))
+113 |         try:
+114 |             await page.goto(source.as_uri())
+    -             states = await page.locator("#scenes option").evaluate_all("items => items.map(item => item.value)")
+115 +             states = await page.locator("#scenes option").evaluate_all(
+116 +                 "items => items.map(item => item.value)"
+117 +             )
+118 |             for state in states:
+--------------------------------------------------------------------------------
+122 |                 box = await page.evaluate(GEOMETRY)
+    -                 if not box["exact"] or box["overflow"] or box["insufficient"] or box["spilling"] or faults:
+123 +                 if (
+124 +                     not box["exact"]
+125 +                     or box["overflow"]
+126 +                     or box["insufficient"]
+127 +                     or box["spilling"]
+128 +                     or faults
+129 +                 ):
+130 |                     raise AssertionError((theme, width, state, box, faults))
+--------------------------------------------------------------------------------
+137 |                 await page.screenshot(path=target, animations="disabled")
+    -                 rows.append(f"| {target.name} | {theme} / {state} | {viewport} | 1x | {digest(target)} |")
+138 +                 rows.append(
+139 +                     f"| {target.name} | {theme} / {state} | {viewport} | 1x | {digest(target)} |"
+140 +                 )
+141 |         finally:
+--------------------------------------------------------------------------------
+151 |         await page.goto(source.as_uri())
+    -         assert await page.locator("#nav button").all_text_contents() == ["今日", "日程", "记录", "报表", "竞赛"]
+152 +         assert await page.locator("#nav button").all_text_contents() == [
+153 +             "今日",
+154 +             "日程",
+155 +             "记录",
+156 +             "报表",
+157 +             "竞赛",
+158 +         ]
+159 |         await page.get_by_role("button", name="打开孩子选择框").click()
+--------------------------------------------------------------------------------
+167 |         await page.get_by_role("button", name="返回").click()
+    -         assert await page.get_by_role("button", name="集合", exact=False).get_by_text("该学习").is_visible()
+168 +         assert (
+169 +             await page.get_by_role("button", name="集合", exact=False)
+170 +             .get_by_text("该学习")
+171 +             .is_visible()
+172 +         )
+173 |         await page.get_by_role("button", name="打开孩子选择框").click()
+174 |         await page.get_by_role("button", name="切换到小满").click()
+    -         assert await page.get_by_role("button", name="整数加减法", exact=False).get_by_text("该学习").is_visible()
+175 +         assert (
+176 +             await page.get_by_role("button", name="整数加减法", exact=False)
+177 +             .get_by_text("该学习")
+178 +             .is_visible()
+179 +         )
+180 |         await page.get_by_role("button", name="物理", exact=True).click()
+    -         assert await page.get_by_role("button", name="位置", exact=False).get_by_text("该学习").is_visible()
+181 +         assert (
+182 +             await page.get_by_role("button", name="位置", exact=False)
+183 +             .get_by_text("该学习")
+184 +             .is_visible()
+185 +         )
+186 |         await page.get_by_role("button", name="数学", exact=True).click()
+--------------------------------------------------------------------------------
+206 |         assert not errors, errors
+    -         print(f"PASS navigation, learning and review demo, topic search, child scope, settings return {width}x{height}")
+207 +         print(
+208 +             f"PASS navigation, learning and review demo, topic search, child scope, settings return {width}x{height}"
+209 +         )
+210 |     finally:
+--------------------------------------------------------------------------------
+214 | async def main():
+    -     assert not (OUT / "APPROVAL.md").exists() or "- Status: APPROVED" not in (OUT / "APPROVAL.md").read_text()
+215 +     assert (
+216 +         not (OUT / "APPROVAL.md").exists()
+217 +         or "- Status: APPROVED" not in (OUT / "APPROVAL.md").read_text()
+218 +     )
+219 |     preview, themes, sizes, baseline = build()
+--------------------------------------------------------------------------------
+229 |     source = preview.relative_to(ROOT)
+    -     evidence = f"""# {REVISION} — 竞赛与设置导航
+230 +     evidence = (
+231 +         f"""# {REVISION} — 竞赛与设置导航
+232 |
+--------------------------------------------------------------------------------
+238 | - Task Spec path and revision: {TASK} / COMPETITION-LEARNING-SPEC-02
+    - - Frontend spec path: {(HERE / 'FRONTEND-SPEC.md').relative_to(ROOT)}
+239 + - Frontend spec path: {(HERE / "FRONTEND-SPEC.md").relative_to(ROOT)}
+240 | - Editable design source path(s): {source}
+--------------------------------------------------------------------------------
+251 | | --- | --- | --- | --- | --- |
+    - """ + "\n".join(listed) + "\n"
+252 + """
+253 +         + "\n".join(listed)
+254 +         + "\n"
+255 +     )
+256 |     (OUT / "APPROVAL.md").write_text(evidence)
+    |
+
+1 file would be reformatted, 1173 files already formatted

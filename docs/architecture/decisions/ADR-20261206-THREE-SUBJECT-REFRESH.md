@@ -1,9 +1,9 @@
 # ARCH-20261206-THREE-SUBJECT-REFRESH-01 — 重组后的知识与过往复习关联
 
-- Status: ACCEPTED。048 含兼容运行代码，已观察到承载普通流量。0031 与生产目录维护待执行。
+- Status: ACCEPTED。048含兼容运行代码并承载100%流量；2026-12-07生产升级0031并提交目录批次，历史反馈归属及确定性排期按原合同核对。[执行证据](../../../specs/evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)
 - Date: 2026-12-06
 - Risk: R3
-- Spec: [SPEC-20261206-THREE-SUBJECT-REFRESH-01](../../../specs/active/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)
+- Spec: [SPEC-20261206-THREE-SUBJECT-REFRESH-01](../../../specs/completed/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)
 
 ## 现状
 

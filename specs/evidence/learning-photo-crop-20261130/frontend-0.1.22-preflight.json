@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-30",
+  "scope": "FEAT-016",
+  "targetVersion": "0.1.22",
+  "baselineVersion": "0.1.21",
+  "gitHead": "185b2d9b5552fa7911feed93dff0950c0c036e49",
+  "sourceSha256": "bd0dc77ce42c261ce3ae1e69d0b3195d75acd408280b96cb5a392dfa6501e8b1",
+  "sourceFiles": 209,
+  "sourceBytes": 1445826,
+  "changedPaths": [
+    "app.json",
+    "pages/learning-photo-crop/canvas.js",
+    "pages/learning-photo-crop/geometry.js",
+    "pages/learning-photo-crop/index.js",
+    "pages/learning-photo-crop/index.json",
+    "pages/learning-photo-crop/index.wxml",
+    "pages/learning-photo-crop/index.wxss",
+    "pages/learning-photo-crop/selection.js",
+    "pages/record-detail/index.js",
+    "pages/records/index.js",
+    "pages/submission/confirm.js",
+    "pages/submission/detail.js"
+  ],
+  "officialPreview": {
+    "state": "PASS",
+    "bytes": 1361090
+  },
+  "firstCandidate": {
+    "sourceSha256": "35b49765e8e2418da0c51aba1f5a184c59436812fd2eedf523d7c6ccb07f1866",
+    "officialPreviewBytes": 1361055,
+    "initialGate": "BLOCKED_MISSING_CANDIDATE_EVIDENCE",
+    "thumbnailWidthBeforeFix": 184,
+    "sliderValuesBeforeFix": "UNDEFINED"
+  },
+  "tests": {
+    "frontendPassed": 435,
+    "eslint": "PASS",
+    "miniapp": "PASS",
+    "architecture": "PASS",
+    "approvedDesign": "PASS",
+    "themes": "PASS",
+    "secretsAndConfiguration": "PASS"
+  },
+  "cloud": {
+    "runningVersion": "flask-ik19-044",
+    "trafficPercent": 100,
+    "publicIngress": false,
+    "imageTag": "flask-ik19-043-20261116112151",
+    "archivedBackendManifestSha256": "2bf135425524d680034df0e60b35cb55ae7d2c01aecb2ba6f763352814458439",
+    "archivedBackendFilesVerified": 199,
+    "workingTreeBackendFilesDifferent": 23,
+    "isolatedBackendCompatibilityCheck": "PASS",
+    "frozenCandidateReadOnlySmoke": {
+      "live": 200,
+      "ready": 200,
+      "me": 200,
+      "children": 200,
+      "today": 200,
+      "calendar": 200,
+      "report": 200
+    },
+    "validation": "New and supplemental media paths passed on cloud 044 with local client"
+  },
+  "releaseGates": {
+    "officialPreflight": "PASS",
+    "nativeViewports": {
+      "390x844": "PASS",
+      "430x932": "PASS"
+    },
+    "candidateNativeGroups": 120,
+    "deviceWindow": "RECOVERED",
+    "security": "NOT_APPLICABLE",
+    "securityReason": "Candidate changes only local crop and selected file handoff; existing authorization, cloud upload transport, media owner and preview contracts are byte-identical to 0.1.21."
+  },
+  "upload": "PASS",
+  "uploadBytes": 1361175,
+  "experienceSelection": "NOT_RUN"
+}

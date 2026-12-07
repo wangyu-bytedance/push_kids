@@ -1,0 +1,15 @@
+{
+  "engine": "MySQL 5.7.44, disposable InnoDB, utf8mb4",
+  "snapshot": "KG-MATH-01 qualified title lookup, staged-19. Repeated on 10,000 synthetic records after the qualified-title query change.",
+  "query_owner_final_sha256": "b2fee95db3ee9922b1520cb6296896a4fcfeb599357f8315865f36933e523bcf",
+  "concept_rules_sha256": "c5312aaef020d1274cbb5ce32e6ce1c8c667e6bf7a0130b81429195c36878dde",
+  "verification_harness_sha256": "d4834e9fc6343499b3ddc7c41626952153de324646caff9cbc1e649504b16d4c",
+  "fixture": "One synthetic family, child and subject containing 10,000 unrelated topics. Called decomposition_identity with 7的分解, no preselected ID, and no match. Captured each SQL statement and ran EXPLAIN with its actual bound parameters on the same transaction and connection. Rolled back every fixture row.",
+  "explain": [
+    ["ref", "uq_knowledge_identity", 1, "Using index condition; Using where"],
+    ["ref", "uq_knowledge_identity", 1, "Using index condition; Using where"],
+    ["range", "uq_knowledge_identity", 20, "Using index condition; Using where"],
+    [null, null, null, "no matching row in const table"]
+  ],
+  "other_semantics": "Final qualified-title lookup, including full-width numerals, scoped concurrency, stage recovery, material confirmation and historical reconstruction were tested separately (28 passed). Rows shown here are optimizer estimates."
+}

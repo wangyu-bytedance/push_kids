@@ -7,6 +7,7 @@ from push_kids.agent_processing.failures import StageFailure
 from push_kids.agent_processing.stage_contracts import (
     AuditedEvidence,
     ConsolidatedResult,
+    CorrectionResult,
     ExtractedPoint,
     MatchDecision,
     MatchingResult,
@@ -59,13 +60,53 @@ def audited_consolidation(payload, *, items, summary, omissions=None, uncertaint
                 basis="合成来源核验",
             )
         )
-    return ConsolidatedResult(
+    value = ConsolidatedResult(
         summary=summary,
         items=items,
         omissions=omissions or [],
         uncertainties=uncertainties or [],
         evidence=entries,
         source_checks=checks,
+    )
+    return correction_result(payload, value)
+
+
+def correction_result(payload, value):
+    """Represent fake semantic edits using the production correction transport."""
+    scope = payload.get("correction_scope")
+    if scope is None:
+        return value
+    allowed = set(scope["allowed_members"])
+    old_items = list(payload["previous_items"].values())
+    old_omissions = list(payload["previous_omissions"].values())
+    old_evidence = {entry["key"]: entry for entry in payload["previous_evidence"]}
+    old_checks = {entry["material"]: entry for entry in payload["previous_source_checks"]}
+    return CorrectionResult.model_validate(
+        {
+            "summary": value.summary,
+            "uncertainties": value.uncertainties,
+            "items": [
+                item.model_dump()
+                for item in value.items
+                if set(item.members) & allowed or item.model_dump() not in old_items
+            ],
+            "omissions": [
+                item.model_dump()
+                for item in value.omissions
+                if set(item.members) & allowed or item.model_dump() not in old_omissions
+            ],
+            "evidence": [
+                entry.model_dump()
+                for entry in value.evidence
+                if entry.model_dump() != old_evidence.get(entry.key)
+            ],
+            "source_checks": [
+                {"material": check.material, "disposition": check.disposition, "basis": check.basis}
+                for check in value.source_checks
+                if (check.disposition, check.basis)
+                != (old_checks[check.material]["disposition"], old_checks[check.material]["basis"])
+            ],
+        }
     )
 
 

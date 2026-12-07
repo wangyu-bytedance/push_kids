@@ -1,0 +1,26 @@
+{
+  "version": "0.1.23",
+  "source_sha256": "23c244e6b6d8cab5620523f2d81c07016b68e4327df55c6136e8a8ca1a88c597",
+  "changed_paths": [
+    "pages/learning-photo-crop/index.wxss"
+  ],
+  "approved_by": "产品负责人",
+  "reply_on": "2026-11-30 Asia/Shanghai",
+  "reply": "批准本次单机型上传",
+  "scope": "仅 0.1.23 开发版上传",
+  "default_gate": "无匹配候选摘要的双视口原生发布证据",
+  "native_test": {
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "original",
+    "scenario": "精确调整",
+    "status": "PASS",
+    "screenshot_sha256": "f9f02805b95336ff67068957538f4aec904516a024d4bed52090a0fad6f303b4"
+  },
+  "remaining_native_matrix": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "security_gate": "NOT_APPLICABLE",
+  "security_reason": "差异仅裁剪页按钮 WXSS，不涉及身份、授权、家庭或媒体存储与访问。"
+}

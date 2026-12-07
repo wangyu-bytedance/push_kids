@@ -1,7 +1,8 @@
 <view class="{{theme.classes}} theme-page" style="{{theme.style}}">
 <import src="detail.wxml" />
 <import src="draft.wxml" />
-<view class="page confirm-page {{loading || error || readOnly ? '' : 'sticky-cta'}}">
+<import src="review-material.wxml" />
+<view class="page confirm-page {{loading || error || readOnly ? '' : 'sticky-cta'}}" aria-hidden="{{!!materialEditor}}">
   <block wx:if="{{loading}}">
     <view class="sk h20 mt2"></view>
     <view class="sk card-sk"></view>
@@ -15,6 +16,7 @@
   </view>
 
   <block wx:else>
+    <template is="review-material-state" data="{{loading: materialLoading, error: materialError}}" />
     <!-- 只读态：已确认 / 已取消 / 还在整理 / 只读成员（D7、D8） -->
     <block wx:if="{{readOnly}}">
       <view class="theme-header">
@@ -54,6 +56,8 @@
       <view class="mt3" wx:if="{{detailView.hasRecord}}">
         <template is="rec-summary" data="{{view: detailView}}" />
       </view>
+      <template is="rec-curriculum-reviews" data="{{view: detailView}}" />
+      <template is="review-material-readonly-draft" wx:if="{{submission.state === 'pending_confirmation'}}" data="{{items: readOnlyMaterials}}" />
 
       <view class="mt3">
         <submission-materials child-id="{{submission.child_id}}" submission-id="{{id}}"
@@ -81,7 +85,7 @@
 
     <!-- 可编辑草稿：AI 整理草稿（E1 / E2）、人工录入（E3）、保存失败（E4） -->
     <block wx:else>
-      <template is="draft-form" data="{{manual, saving, saveError, proposal, groups, subjectPicks, subjectReview, submission}}" />
+      <template is="draft-form" data="{{manual, saving, saveError, proposal, groups, subjectPicks, subjectReview, submission, hasReviewMatches, theme}}" />
 
       <view class="mt4">
         <submission-materials child-id="{{submission.child_id}}" submission-id="{{id}}"
@@ -93,8 +97,9 @@
   </block>
 </view>
 
-<block wx:if="{{!loading && !error && !readOnly}}">
+<block wx:if="{{!loading && !error && !readOnly && !materialEditor}}">
   <template is="draft-cta" data="{{saving, saveError}}" />
 </block>
+<template is="review-material-editor" data="{{editor: materialEditor}}" />
 
 </view>

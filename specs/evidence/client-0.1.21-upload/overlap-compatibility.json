@@ -1,0 +1,71 @@
+{
+  "observed_on": "2026-11-16",
+  "backend": {
+    "version": "flask-ik19-042",
+    "source_sha256": "125f5aff17b6de44c955d84624551f6ad346fb833efe2e914f7853bdf97a07da",
+    "source_files_verified": 199,
+    "production_status": "normal",
+    "production_traffic_percent": 100,
+    "production_public_ingress": false,
+    "production_review_materials_enabled": false
+  },
+  "experience_version": {
+    "version": "0.1.21",
+    "evidence": "operator_confirmed",
+    "production_client_version_independently_verified": false
+  },
+  "production_database_read_only": {
+    "schema": "20261115_0030",
+    "ready": 256,
+    "needs_confirmation": 7,
+    "failed": 1,
+    "stored_questions": 1158
+  },
+  "replay": {
+    "method": "Frozen app page and component logic driving actual 042 API responses and writes against an isolated MySQL 5.7 schema with synthetic records",
+    "schema": "20261115_0030",
+    "legacy_checks": [
+      "same review card and completion action with the flag off and on",
+      "same original learning source with the flag off and on",
+      "confirmed learning record and review history with the flag off and on",
+      "no calls to question or worksheet endpoints"
+    ],
+    "client_sources": {
+      "0.1.18": {
+        "files_verified": 168,
+        "source_sha256": "650974218ff0420fe22a816e4dd48d4e074e2203b77211f080bce4a9fc56de31",
+        "legacy_checks": "PASS"
+      },
+      "0.1.19": {
+        "files_verified": 187,
+        "source_sha256": "5efbda8ce4c7d8ff41f5e09cabbef0927fabc9021d49b68fb7bdf8206f2be66d",
+        "legacy_checks": "PASS"
+      },
+      "0.1.20": {
+        "files_verified": 187,
+        "source_sha256": "38583f8eaccd58a9f92c8b60dd04838b567ac2da904fa4dd10f50bda4a235a82",
+        "legacy_checks": "PASS",
+        "flag_enabled_manual_confirmation": "PASS",
+        "flag_enabled_analysis_draft_confirmation_with_legacy_payload": "PASS",
+        "flag_enabled_complete_review": "PASS"
+      },
+      "0.1.21": {
+        "files_verified": 202,
+        "source_sha256": "443232bb1a91fd6d01da909950929f3dd467599b0c9d1736aeeb6f3ff999f1bc",
+        "flag_enabled_rules_and_exam_points": "PASS",
+        "flag_enabled_knowledge_questions": "PASS",
+        "flag_enabled_daily_worksheet": "PASS"
+      }
+    }
+  },
+  "focused_regression": {
+    "backend_passed": 29,
+    "frontend_passed": 20
+  },
+  "remaining": {
+    "mixed_version_physical_device_acceptance": "NOT_RUN",
+    "live_activated_feature_path": "NOT_RUN",
+    "production_review_material_runner": "NOT_VERIFIED",
+    "wechat_review_and_public_release": "NOT_VERIFIED"
+  }
+}

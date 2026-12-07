@@ -1,0 +1,30 @@
+{
+  "revision": "RESET-20261207-REVIEW-02",
+  "base": "7c5c5744f755074e5093ed9fd6b063d5d0d26692",
+  "files": {
+    "apps/api/src/push_kids/data_management/catalog_audit.py": "7c3ad4099a6172e71b9fafabfd739cb6a51a7da84f951083ed776a1058713b10",
+    "apps/api/src/push_kids/data_management/catalog_reset.py": "c3b1d8d324314035f3ba7eaae71f36afea82fb67c0e37fbfb46a4326c37552c3",
+    "apps/api/src/push_kids/knowledge/catalog_receipt.py": "f12bab732b953617f724ce68e072d40e5862cec5069845ecce1ea95a3b546f32",
+    "apps/api/src/push_kids/learning/catalog_import.py": "065490724f0df7d8d55c8d4c99abb38b3d735aac018124a64ba6a02535702903",
+    "apps/api/src/push_kids/planning/catalog_release.py": "82390e299d16f1c5483ef2f5821f80cf4e5506d266462d17eeda553c6d87aa24",
+    "apps/api/src/push_kids/planning/catalog_reset.py": "d8767a1da362a7b7d03edd90dbeefa1c285159d41f6ae829a985974d9148aab3",
+    "apps/api/src/push_kids/knowledge/catalog_cleanup.py": "ce88cf34c34f9979aaa34410b576af56c56f80421f25d9a71446afc8f41ebc3a",
+    "apps/api/src/push_kids/notifications/catalog_cleanup.py": "ac65f60ec486d63ca56a98065eee1279f42fa5e17fb3a9b95770250cb4466ca3",
+    "apps/api/src/push_kids/media/catalog_cleanup.py": "d9717383a6651f548862e03987d600abbf40045ba4930ef5c7310028c9ef217c",
+    "apps/api/src/push_kids/footprints/catalog_references.py": "e9ef92908652230bb159698cb5d76c8270e1eee1e26972affff8ee9be4a9fda7",
+    "tools/reset_learning_catalog.py": "874825981ebc6081e1fc2c58ef11944b35fe9e14dd5047290e31d3bbf19ba3c7",
+    "tools/release/catalog_storage.cjs": "111c4ce6d7d20e07316dbac36485281f655c1243e39bf228428038f3c531e015",
+    "tests/unit/test_catalog_release.py": "eb7090548414eb8c2b4a43eac233cb4705cdb13931c58d63961cd3c308b0b451",
+    "tests/integration/test_catalog_import.py": "a1038dde51dd8d77e5058e657c65295f484f707b66c444bb06b019de40ba56fd",
+    "tests/integration/test_catalog_planning_reset.py": "055e3091a9e96c65d51325fca19e76bd552fedf54e03569a5907b0a0f015bdd2",
+    "tests/integration/test_catalog_media_cleanup.py": "d9af7c732e321575445df560694c1f8fdf514f4f73be35df10da3042c7a3b858",
+    "tests/integration/test_catalog_owned_cleanup.py": "1629d98cf444a65dfebfd9f2db9a71cec36207dab253da0db036efc3c3dd52c9",
+    "tests/integration/test_catalog_reset.py": "d8994e71519d0d31d6ae885fb930947ee2b32ad3d3ffef747d3d07a83519934a",
+    "tests/integration/test_catalog_reset_safety.py": "7740e5fc2d9150e045626584fb435200c23842289d9f9d6d48fb5d8775df9bbe",
+    "tests/integration/test_catalog_reset_mysql.py": "076079686d26dea65d6deb98cde904d6f1533c3177443382b0399e981b28e566",
+    "specs/active/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md": "8ea1371f4739190ef70ab7a3a4ee3a27a57e9367e2a5625f5be81cd65c452825",
+    "docs/architecture/decisions/ADR-20261207-CLEAN-REBUILD.md": "8d40913869f4aa5f891f16805b23ef3e42270ae0d9773fd90b0de4dcebde9926",
+    "specs/evidence/EVD-20261207-CLEAN-REBUILD.md": "6fb16b6e06c1da5238868f1206e9b812e603fd11c8fa01d30d8ff3a7bbafd5ee"
+  },
+  "supersedes": "snapshot01.json"
+}

@@ -13,9 +13,14 @@ Page(withThemePage({
   ...detail.methods,
   ...draft.methods,
   onLoad(options) { this.setData({ id: options.id, manual: options.manual === "1" }); this.load(); },
-  onHide() { this.hidden = true; this.loadRequest = (this.loadRequest || 0) + 1; if (this.detailTimer) clearTimeout(this.detailTimer); },
-  onUnload() { this.onHide(); },
-  onShow() { const refresh = this.hidden && this.data.readOnly; this.hidden = false; if (refresh) this.load(); },
+  onHide() { this.hidden = true; this.loadRequest = (this.loadRequest || 0) + 1; this.pauseReviewMaterials(); if (this.detailTimer) clearTimeout(this.detailTimer); },
+  onUnload() { this.disposePhotoResume(); this.onHide(); },
+  onShow() {
+    const returning = this.hidden;
+    this.hidden = false;
+    if (returning && this.data.readOnly) return this.load();
+    if (returning) return this.resumeReviewMaterials();
+  },
   async load() {
     const generation = (this.loadRequest || 0) + 1;
     this.loadRequest = generation;
@@ -34,7 +39,7 @@ Page(withThemePage({
       if (wx.setNavigationBarTitle) wx.setNavigationBarTitle({ title: readOnly ? "学习记录" : "确认学习内容" });
       if (readOnly) {
         this.setData({ editing: false, proposal: null, subjects: [], groups: [], reviews: [], reviewsOpen: false, hasDue: false });
-        if (this.loadDetail) await this.loadDetail();
+        await Promise.all([this.loadDetail(), this.loadReviewMaterials()]);
         if (generation === this.loadRequest) {
           const view = this.data.detailView;
           this.setData({ loading: false, titleText: view && view.hasRecord && view.subjectName ? view.subjectName : this.data.titleText });
@@ -46,7 +51,10 @@ Page(withThemePage({
       await this.prepareDraft(this.data.submission, this.data.manual);
       if (generation === this.loadRequest) this.setData({ loading: false });
     } catch (error) {
-      if (generation === this.loadRequest) this.setData({ loading: false, error: error.message, detail: null, submission: null, reviews: [] });
+      if (generation === this.loadRequest) {
+        this.clearReviewMaterials();
+        this.setData({ loading: false, error: error.message, detail: null, submission: null, reviews: [] });
+      }
     }
   },
   /* 确认或删除草稿后回到来处：列表页 onShow 会重新拉取，状态不会停在旧值。 */

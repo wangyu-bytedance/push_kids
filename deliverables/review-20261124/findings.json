@@ -1,0 +1,118 @@
+[
+  {
+    "id": "CORE-001",
+    "title": "写请求等待家庭锁后仍使用撤权前的成员权限",
+    "file": "apps/api/src/push_kids/platform/context.py",
+    "start_line": 116,
+    "end_line": 135,
+    "severity": "P1",
+    "category": "SECURITY",
+    "confidence": 9,
+    "scope": "full_file",
+    "origin": "当前快照已确认；相对基准的引入归属待核",
+    "trigger": "管理员事务已持有家庭行锁并准备降级或移除另一个成员；该成员的写请求先以普通 SELECT 读到旧 binding/member，再阻塞于家庭 FOR UPDATE；管理员提交后写请求继续。",
+    "rationale": "_member_context 在获取家庭锁前加载 binding 和 member，锁返回后只检查对象非空，并使用先前对象的 member.role。FamilyService.update_member/remove_member 在同一家庭锁内改变角色或解绑后提交；已等待的请求不会刷新上述对象。children PATCH/POST 等后续路径不重新校验成员，因而被降级为 viewer 或已移除的成员仍可在撤权提交后执行一次写入。require_current_family_editor 只保护显式调用它的题单/资料路径，不能保护通用 family_id 依赖。",
+    "suggestion": "统一在家庭锁内以当前读重新检查绑定状态、家庭归属、成员状态和角色，并避免 ORM identity map 返回旧属性；保持一致锁序。增加两个真实事务控制锁顺序的 MySQL5.7 回归，覆盖降级及移除后被阻塞写请求应403且无副作用。",
+    "references": [
+      "apps/api/src/push_kids/families/service.py:405-483",
+      "apps/api/src/push_kids/children/router.py:69-78",
+      "apps/api/src/push_kids/children/service.py:208-230",
+      "apps/api/src/push_kids/platform/context.py:176-207"
+    ],
+    "verification": "静态调用链与明确事务交错；本轮未运行并发复现。",
+    "code_snippet": "    member = db.scalar(\n        select(FamilyMember).where(\n            FamilyMember.actor_binding_id == binding.id,\n            FamilyMember.family_id == binding.family_id,\n            FamilyMember.status == MemberStatus.active.value,\n        )\n    )\n    family_statement = select(Family).where(\n        Family.id == binding.family_id,\n        Family.status == FamilyStatus.active.value,\n    )\n    # Every authenticated family mutation takes the same row lock. A deletion request can\n    # therefore freeze its target only after older writes commit, while later writes observe\n    # the deleting state instead of slipping behind the cleanup inventory.\n    if request.method not in {\"GET\", \"HEAD\", \"OPTIONS\"}:\n        family_statement = family_statement.with_for_update()\n    family = db.scalar(family_statement)\n    if member is None or family is None:\n        raise ForbiddenError(\"当前微信用户尚未获得家庭权限\")\n    role = cast(str, member.role)"
+  },
+  {
+    "id": "CORE-002",
+    "title": "过期通知回收未锁定或比较状态，可把已发送消息改回待发送",
+    "file": "apps/api/src/push_kids/notifications/service.py",
+    "start_line": 511,
+    "end_line": 530,
+    "severity": "P1",
+    "category": "CONCURRENCY",
+    "confidence": 9,
+    "scope": "full_file",
+    "origin": "存量；初始工作区此文件无修改",
+    "trigger": "多实例发送；一个120秒租约到期的消息正在发送事务内，另一实例的 reclaim_expired 普通 SELECT 读到该消息 sending，随后对其更新等待发送事务提交。",
+    "rationale": "回收查询没有 FOR UPDATE，也没有按旧状态/租约/attempt 做条件 UPDATE。发送者持有行锁完成外部发送并提交 sent 后，先前读到旧 sending 的回收者会继续按主键把它写为 pending（或failed），覆盖发送终态。有剩余授权额度或无限额度时可再次发送、重复扣额度。批量50条同用120秒租约，而 sender 单条超时5秒，队尾在健康但缓慢发送时就可能过期。_lock_claimed_delivery 仅验证 sending 状态，不能阻止这一过期回收覆盖。",
+    "suggestion": "按当前状态及租约所有权原子回收，锁定并刷新后重新判断过期条件；发送和结果提交携带 attempt/token fencing。缩小领取批量或续租，使租约覆盖等待时间。增加双事务测试证明回收者不能覆盖 sent，也不能让旧持有者覆盖接管结果。",
+    "references": [
+      "apps/api/src/push_kids/notifications/service.py:61-62",
+      "apps/api/src/push_kids/notifications/service.py:130-146",
+      "apps/api/src/push_kids/notifications/service.py:472-505",
+      "apps/api/src/push_kids/notifications/service.py:776-788",
+      "apps/api/src/push_kids/notifications/providers.py:110-139"
+    ],
+    "verification": "静态状态写入与锁交错；本轮未运行双实例复现。",
+    "code_snippet": "        rows = list(\n            db.scalars(\n                select(NotificationDelivery).where(\n                    NotificationDelivery.state == DeliveryState.sending.value,\n                    NotificationDelivery.lease_until.is_not(None),\n                    NotificationDelivery.lease_until < current,\n                )\n            )\n        )\n        for row in rows:\n            if int(row.attempts or 0) >= int(row.max_attempts or 3):\n                row.state = DeliveryState.failed.value\n                row.result_code = \"lease_expired\"\n            else:\n                row.state = DeliveryState.pending.value\n                row.available_at = current\n            row.lease_until = None\n            row.updated_at = current\n        if rows:\n            db.commit()"
+  },
+  {
+    "id": "CORE-003",
+    "title": "两个管理员时自移除接口成功，违反无条件禁止自移除的当前合同",
+    "file": "apps/api/src/push_kids/families/service.py",
+    "start_line": 446,
+    "end_line": 472,
+    "severity": "P2",
+    "category": "BUSINESS_SEMANTICS",
+    "confidence": 10,
+    "scope": "full_file",
+    "origin": "存量；初始工作区此文件无修改",
+    "trigger": "家庭中有至少两个有效 manager，其中一个调用 DELETE /api/v1/families/current/members/{自己的member_id}。",
+    "rationale": "remove_member 只验证 manager 身份和最后一位管理员保护，没有检查 member.id == context.member_id；manager_count>=2 时会将自身成员状态改为removed并解除binding。当前 Feature FEAT-002 第50行明确接口无条件拒绝自移除；相邻 update_member 有自操作检查。名为 test_invite_is_single_use_and_self_removal_is_forbidden 的测试仅有一名管理员，409来自最后管理员保护，无法证明无条件自移除保护。",
+    "suggestion": "若继续遵循当前合同，在remove_member中显式拒绝目标为当前成员；补充两个管理员的自移除拒绝及移除他人的正例。若要支持退出家庭，需明确产品语义并同步合同和测试，而非把现状视为已支持。",
+    "references": [
+      "docs/domain/features/FEAT-002-family-collaboration.md:50",
+      "apps/api/src/push_kids/families/domain.py:4-7",
+      "apps/api/src/push_kids/families/service.py:421-422",
+      "tests/integration/test_family_onboarding.py:298-320"
+    ],
+    "verification": "完整静态分支核对；未运行新用例。",
+    "code_snippet": "    def remove_member(cls, db: Session, context: RequestContext, member_id: str) -> None:\n        cls._require_manager(context)\n        member = db.scalar(\n            select(FamilyMember)\n            .where(\n                FamilyMember.id == member_id,\n                FamilyMember.family_id == context.family_id,\n                FamilyMember.status == MemberStatus.active.value,\n            )\n            .with_for_update()\n        )\n        if member is None:\n            raise NotFoundError(\"没有找到这个家庭成员\")\n        manager_count = db.scalar(\n            select(func.count())\n            .select_from(FamilyMember)\n            .where(\n                FamilyMember.family_id == context.family_id,\n                FamilyMember.status == MemberStatus.active.value,\n                FamilyMember.role == MemberRole.manager.value,\n            )\n            .with_for_update()\n        )\n        if requires_last_manager_protection(str(member.role), None, int(manager_count or 0)):\n            raise ConflictError(\"家庭至少需要一位管理员\")\n        member.status = MemberStatus.removed.value\n        member.removed_at = utcnow()"
+  },
+  {
+    "id": "CORE-004",
+    "title": "孩子更新允许显式null进入非空字段，导致服务器错误",
+    "file": "apps/api/src/push_kids/children/service.py",
+    "start_line": 223,
+    "end_line": 230,
+    "severity": "P2",
+    "category": "ROBUSTNESS",
+    "confidence": 10,
+    "scope": "full_file",
+    "origin": "存量；初始工作区children/service.py及schemas.py无修改",
+    "trigger": "已授权调用 PATCH /api/v1/children/{active_child_id}，请求体为 {\"name\":null} 或 {\"daily_budget_minutes\":null}。",
+    "rationale": "ChildUpdate 将两字段声明为可空；model_dump(exclude_unset=True)保留显式null。name为None仅跳过名称检查，随后循环仍将None赋值。Child.name及daily_budget_minutes为nullable=False，在autoflush/commit时违反数据库约束。应用只为AppError和ValueError注册处理器，IntegrityError不会成为有效的422输入拒绝。数据库回滚保护避免永久损坏，但合法通过schema的输入触发500。",
+    "suggestion": "区分字段缺省和显式null：对不可清空字段显式拒绝null并返回422；grade继续按它自身的可空业务语义处理。补充两字段null和缺省patch测试，验证没有业务副作用。",
+    "references": [
+      "apps/api/src/push_kids/children/schemas.py:20-25",
+      "apps/api/src/push_kids/persistence/models.py:337-341",
+      "apps/api/src/push_kids/bootstrap/app.py:321-334"
+    ],
+    "verification": "请求schema、service赋值、持久层非空约束与异常映射静态闭环；未运行新请求。",
+    "code_snippet": "        if \"name\" in values and values[\"name\"] is not None:\n            values[\"name\"] = cls._require_free_name(\n                db, family_id, values[\"name\"], exclude_child_id=child_id\n            )\n        for key, value in values.items():\n            setattr(child, key, value)\n        cls.invalidate_review_inventory(db, family_id, child_id)\n        db.commit()"
+  },
+  {
+    "id": "DOC-001",
+    "title": "README仍将题单概括为仅本地实现，遗漏已交付的新题库及同服务备题路径",
+    "file": "README.md",
+    "start_line": 16,
+    "end_line": 47,
+    "severity": "P2",
+    "category": "QUALITY",
+    "confidence": 10,
+    "scope": "full_file",
+    "origin": "当前入口文档落后于2026-11-16的Feature与ADR",
+    "trigger": "开发者从README了解现有题单能力或按它配置备题功能。",
+    "rationale": "README把今日题单写成“已在本地实现”，启动说明只介绍PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED并称“微信云托管尚无题单执行器，当前版本不能在云端开启题单”。FEAT-014 CURRENT-20261116-06却区分042新题库交付、043零流量同服务备题、新开关PUSH_KIDS_REVIEW_MATERIALS_ENABLED和作为回退的旧local-only路径。bootstrap已经在云环境将ReviewMaterialWorker.process_one接入AnalysisWorker。旧开关仍被config禁止在云端启用，因此问题是README以旧路径代表整项能力；不能据此反推生产应立即打开开关，真实云验证和正式流量仍待完成。",
+    "suggestion": "在README区分新题库路径与旧local-only现场出题；列出新开关和同服务运行条件，链接FEAT-014及ADR。保留042正式流量题库关闭、043零流量及云验证未完成的真实阶段，不把代码交付改写为云验收通过。",
+    "references": [
+      "docs/domain/features/FEAT-014-daily-review-worksheet.md:3-19",
+      "docs/architecture/decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md:13-19",
+      "specs/STATUS.md:3-7",
+      "apps/api/src/push_kids/bootstrap/app.py:85-98",
+      "apps/api/src/push_kids/platform/config.py:133-146"
+    ],
+    "verification": "README、当前Feature、ADR、状态索引与实际装配分支交叉核对；未查询真实云状态。",
+    "code_snippet": "- [今日复习题单](docs/domain/features/FEAT-014-daily-review-worksheet.md)已在本地实现，默认关闭。家长从今日计划进入，可看题、展开答案及解析、临时改题；匹配到的公开题型参考会显示来源。\n- AI 仅从当前 Todo 候选中建议匹配；家长可移除，确认后才完成。\n- 活动固定星期与完整时间段、练习记录、上次练习与非强制建议。\n- 设置按孩子维护每周出行安排；出行只投影到日程，全部明确时段的冲突会同时标红并给出文字说明。\n- 今日、日程、记录、报表、设置五个原生小程序 Tab；7/30/100 天报表。\n- 微信云托管 transport、MySQL/Alembic、可信 actor binding 和私有云存储 ticket/claim；真实云\n  环境验收尚未完成。\n\n## 本地启动\n\n```bash\ncp .env.example .env\nuv sync --all-groups\nnpm install\nuv run uvicorn push_kids.bootstrap.app:create_app --factory --app-dir apps/api/src --reload --port 8011\n```\n\n默认运行时使用 Ark；未配置 `ARK_API_KEY` 时服务和非 AI 页面仍可用，分析任务会以可重试\n失败结束，绝不会返回模拟结果。API 文档位于 `http://127.0.0.1:8011/docs`。首次使用由开发者\n通过后台命令配置真实档案，不会生成示例人物或学习数据：\n\n```bash\nuv run python tools/configure_local_profile.py \\\n  --child-name \"真实昵称\" --grade \"小学二年级\" \\\n  --learning 语文 数学 英语 --activities 游泳\n```\n\n小程序默认配置为微信云托管。纯本地调试时由开发者把 `apps/miniprogram/config.js` 的\n`useCloud` 临时改为 `false`，随后用微信开发者工具导入 `apps/miniprogram`；本地调试需勾选\n“不校验合法域名”，提交前必须恢复云配置和 `urlCheck=true`。\n\n本地试用题单时，以 `PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED=true` 启动 API，并保持 `PUSH_KIDS_RUN_WORKER=true`。同一个 Ark 密钥用于拟题和可选的公开检索。用 `PUSH_KIDS_REVIEW_WORKSHEET_SEARCH_ENABLED=false` 可单独关闭搜索。微信云托管尚无题单执行器，当前版本不能在云端开启题单。"
+  }
+]

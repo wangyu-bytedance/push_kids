@@ -1,0 +1,39 @@
+{
+  "key": "tech--questions-empty",
+  "route": "pages/knowledge-questions/index",
+  "theme": "tech",
+  "screen": [
+    390,
+    844
+  ],
+  "window": [
+    390,
+    753
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 234.03125,
+      "width": 390,
+      "height": 234.03125
+    },
+    {
+      "selector": ".worksheet-state-title",
+      "host": "page",
+      "left": 37,
+      "right": 353,
+      "top": 121.4375,
+      "bottom": 148.03125,
+      "width": 316,
+      "height": 26.59375
+    }
+  ],
+  "screenshot": "tech--questions-empty.png",
+  "screenshotSha256": "af76fa596bff57516a9e2ef6fcef7aa5bab3cc3fce81af9f5188af9099c68894",
+  "failures": []
+}

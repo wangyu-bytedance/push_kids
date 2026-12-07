@@ -1,0 +1,39 @@
+{
+  "key": "ocean--questions-needs-confirmation",
+  "route": "pages/knowledge-questions/index",
+  "theme": "ocean",
+  "screen": [
+    390,
+    844
+  ],
+  "window": [
+    390,
+    753
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 264.4296875,
+      "width": 390,
+      "height": 264.4296875
+    },
+    {
+      "selector": ".worksheet-state-title",
+      "host": "page",
+      "left": 37,
+      "right": 353,
+      "top": 121.4375,
+      "bottom": 148.03125,
+      "width": 316,
+      "height": 26.59375
+    }
+  ],
+  "screenshot": "ocean--questions-needs-confirmation.png",
+  "screenshotSha256": "57492a4da8b9aca41237ac2db0df1da578709759f0dd4b1b3bf5e36493a171c9",
+  "failures": []
+}

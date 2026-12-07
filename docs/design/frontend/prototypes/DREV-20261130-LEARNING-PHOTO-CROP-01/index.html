@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习照片 · 上传前裁剪</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--pk-canvas); color: var(--pk-ink); font: 16px/1.45 var(--pk-sans); }
+button, select, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--pk-primary); outline-offset: 2px; }
+.settings { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 12px 16px; margin: 0 auto; max-width: 480px; }
+.settings label { display: grid; gap: 4px; font-size: 14px; }
+.settings select { min-height: 44px; background: var(--pk-surface); color: inherit; }
+[hidden] { display: none !important; }
+.phone { max-width: 480px; min-height: 100svh; margin: 0 auto; display: flex; flex-direction: column; }
+header { background: var(--pk-nav-bg); color: var(--pk-nav-ink); }
+.system { display: flex; align-items: center; height: 48px; padding: 0 28px; font-size: 15px; font-weight: 650; }
+.nav { padding: 0 16px 0 8px; min-height: 48px; display: grid; grid-template-columns: 78px 1fr 78px; gap: 8px; align-items: center; }
+.nav button { border: 0; background: transparent; color: inherit; min-height: 44px; font-size: 15px; }
+h1 { text-align: center; margin: 0; font-size: 18px; }
+.capsule { width: 76px; height: 30px; justify-self: end; border: 1px solid currentColor; border-radius: 30px; text-align: center; line-height: 27px; }
+main { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; min-width: 0; }
+.meta { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; font-size: 14px; color: var(--pk-text-muted); }
+.status { font-weight: 650; color: var(--pk-ink); }
+.stage { min-height: 175px; flex: 1; display: grid; justify-items: center; align-items: center; padding: 22px; background: var(--pk-surface-sunken); border-radius: var(--pk-r-lg); overflow: hidden; }
+.photo { position: relative; width: min(100%, 246px); aspect-ratio: 246 / 360; }
+.photo[data-preview="cropped"] { aspect-ratio: var(--preview-ratio); }
+.paper { position: absolute; inset: 0; overflow: hidden; background: #fff; color: #24354c; border-radius: 3px; }
+.sheet { width: 100%; height: 100%; position: absolute; padding: 10% 8%; font-size: 14px; display: grid; align-content: space-between; gap: 5px; }
+[data-preview="cropped"] .sheet { width: var(--sheet-width); height: var(--sheet-height); left: var(--sheet-left); top: var(--sheet-top); }
+.subject { font-weight: 700; color: #264976; }
+.problem { border-top: 1px solid #d6e1ec; padding: 9px 0; }
+.noise { font-size: 11px; color: #566a84; background: #edf3fa; padding: 4px; }
+.shape { height: 47px; width: 50%; border: 2px solid #5179aa; margin: 0 auto; }
+.crop-shade { position: absolute; inset: 0; background: var(--pk-photo-mask); clip-path: polygon(evenodd,
+  0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+  var(--crop-l) var(--crop-t), var(--crop-r) var(--crop-t), var(--crop-r) var(--crop-b), var(--crop-l) var(--crop-b), var(--crop-l) var(--crop-t)); }
+.crop { position: absolute; z-index: 1; border: 2px solid var(--pk-photo-ink); outline: 1px solid var(--pk-photo-mask); }
+.crop::before, .crop::after { content: ""; position: absolute; inset: 0 33.33%; border-inline: 1px solid rgb(255 255 255 / 52%); pointer-events: none; }
+.crop::after { inset: 33.33% 0; border: 0; border-block: 1px solid rgb(255 255 255 / 52%); }
+.handle { position: absolute; width: 44px; height: 44px; background: transparent; border: 0; padding: 0; touch-action: none; }
+.handle::before { content: ""; display: block; width: 12px; height: 12px; margin: auto; background: var(--pk-photo-ink); border: 1px solid var(--pk-photo-mask); border-radius: 50%; }
+.tl { top: -22px; left: -22px; } .tr { top: -22px; right: -22px; }
+.bl { bottom: -22px; left: -22px; } .br { bottom: -22px; right: -22px; }
+.thumbnails { display: flex; gap: 8px; overflow-x: auto; padding: 3px; }
+.thumbnail { display: flex; gap: 6px; align-items: center; justify-content: center; min-width: 56px; min-height: 48px; border-radius: 12px; border: 1px solid var(--pk-line); background: var(--pk-surface); color: var(--pk-ink); }
+.thumbnail[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--pk-primary); font-weight: 700; }
+.thumbnail span { width: 18px; height: 24px; border: 1px solid var(--pk-line); background: repeating-linear-gradient(#fff 0 4px, #cbd7e6 4px 5px); border-radius: 2px; }
+.notice { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--pk-surface); color: var(--pk-ink); font-size: 14px; }
+.notice[role="alert"] { border-inline-start: 3px solid var(--pk-danger); }
+.adjust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; padding: 0 2px; }
+.adjust label { display: grid; font-size: 14px; }
+.adjust input { min-height: 44px; width: 100%; margin: 0; accent-color: var(--pk-primary-strong); }
+.edit-tools { display: flex; justify-content: space-between; gap: 8px; }
+.quiet { min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: transparent; color: var(--pk-ink); font-size: 14px; }
+footer { background: var(--pk-surface); border-top: 1px solid var(--pk-line); padding: 12px 16px max(22px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+footer button { min-height: 48px; border-radius: var(--pk-r-pill); padding: 6px 12px; font-size: 16px; font-weight: 650; }
+footer .secondary { color: var(--pk-ink); background: var(--pk-surface-sunken); border: 1px solid var(--pk-line); }
+footer .primary { color: var(--pk-on-primary); background: var(--pk-primary-strong); border: 1px solid transparent; }
+footer button:disabled { opacity: .65; }
+@media (max-height: 870px) { .phone:has(.adjust:not([hidden])) .photo { width: min(100%, 178px); } }
+@media (max-height: 780px) { .phone:has(.adjust:not([hidden])) .photo { width: min(100%, 150px); } }
+</style>
+</head>
+<body>
+<form class="settings" aria-label="原型查看设置">
+  <label>主题<select id="theme"></select></label>
+  <label>状态<select id="scene"></select></label>
+</form>
+<article class="phone">
+  <header>
+    <div class="system" aria-hidden="true">9:41</div>
+    <div class="nav"><button id="back" type="button">‹ 返回</button><h1 id="title">添加照片</h1><div class="capsule" aria-hidden="true">···　◉</div></div>
+  </header>
+  <main>
+    <div class="meta"><span id="count"></span><span class="status" id="status" aria-live="polite"></span></div>
+    <div class="stage"><div class="photo" id="photo" role="group" aria-label="模拟学习截图">
+      <div class="paper" aria-hidden="true"><div class="sheet">
+        <div class="noise">课后练习 · 学习材料示例</div>
+        <div class="subject" id="subject">数学 · 图形练习</div>
+        <div class="problem">1. 量一量下面图形的长和宽。<div class="shape"></div></div>
+        <div class="problem">2. 写出这个图形的周长。<br>答：＿＿＿＿＿＿</div>
+        <div class="noise">第 1 页　/　共 3 页</div>
+      </div></div>
+      <div class="crop-shade" hidden></div>
+      <div class="crop" hidden>
+        <button type="button" class="handle tl" data-corner="lt" aria-label="拖动左上角"></button>
+        <button type="button" class="handle tr" data-corner="rt" aria-label="拖动右上角"></button>
+        <button type="button" class="handle bl" data-corner="lb" aria-label="拖动左下角"></button>
+        <button type="button" class="handle br" data-corner="rb" aria-label="拖动右下角"></button>
+      </div>
+    </div><p class="notice" id="placeholder" hidden></p></div>
+    <p class="notice" id="message" hidden></p>
+    <div class="thumbnails" role="group" aria-label="本批照片"></div>
+    <div class="edit-tools" hidden><button class="quiet" id="reset">重置选区</button><button class="quiet" id="toggle" aria-expanded="false" aria-controls="adjust">精确调整</button></div>
+    <div class="adjust" id="adjust" hidden>
+      <label>左边界<input type="range" data-edge="l" min="0" max="100"></label>
+      <label>上边界<input type="range" data-edge="t" min="0" max="100"></label>
+      <label>右边界<input type="range" data-edge="r" min="0" max="100"></label>
+      <label>下边界<input type="range" data-edge="b" min="0" max="100"></label>
+    </div>
+  </main>
+  <footer><button type="button" class="secondary" id="secondary"></button><button type="button" class="primary" id="primary"></button></footer>
+</article>
+<script id="theme-data" type="application/json">
+{"original": {"name": "原始风格", "tokens": {"pk-canvas": "#FAF7F0", "pk-danger": "#A85742", "pk-ink": "#22261F", "pk-line": "#EBE5D7", "pk-nav-bg": "var(--pk-canvas)", "pk-nav-ink": "var(--pk-primary)", "pk-on-primary": "#FFFDF8", "pk-photo-ink": "#ffffff", "pk-photo-mask": "rgba(24,28,20,.62)", "pk-primary": "#1F5B45", "pk-primary-strong": "#14402F", "pk-r-lg": "32rpx", "pk-r-pill": "999rpx", "pk-sans": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "pk-surface": "#FFFDF8", "pk-surface-sunken": "#F3EFE4", "pk-text-muted": "#626D5C"}}, "garden": {"name": "成长花园", "tokens": {"pk-canvas": "#eef2dc", "pk-danger": "#A85742", "pk-ink": "#293f29", "pk-line": "#e0e5c8", "pk-nav-bg": "#f9f7e9", "pk-nav-ink": "#233d29", "pk-on-primary": "#ffffff", "pk-photo-ink": "#ffffff", "pk-photo-mask": "rgba(24,28,20,.62)", "pk-primary": "#527a21", "pk-primary-strong": "#375c21", "pk-r-lg": "32rpx", "pk-r-pill": "999rpx", "pk-sans": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "pk-surface": "#fffbee", "pk-surface-sunken": "#f0efdb", "pk-text-muted": "#5d6c4b"}}, "space": {"name": "星际探索", "tokens": {"pk-canvas": "#dfe8fb", "pk-danger": "#A85742", "pk-ink": "#20355d", "pk-line": "#d4dff4", "pk-nav-bg": "#192953", "pk-nav-ink": "#ffffff", "pk-on-primary": "#ffffff", "pk-photo-ink": "#ffffff", "pk-photo-mask": "rgba(24,28,20,.62)", "pk-primary": "#405dd0", "pk-primary-strong": "#3047a1", "pk-r-lg": "32rpx", "pk-r-pill": "999rpx", "pk-sans": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "pk-surface": "#f7faff", "pk-surface-sunken": "#e6edfa", "pk-text-muted": "#52658c"}}, "midnight": {"name": "深海夜色", "tokens": {"pk-canvas": "#10262e", "pk-danger": "#ffb1a4", "pk-ink": "#edf4f4", "pk-line": "#3a535a", "pk-nav-bg": "#10262e", "pk-nav-ink": "#f5f5ec", "pk-on-primary": "#21343a", "pk-photo-ink": "#ffffff", "pk-photo-mask": "rgba(24,28,20,.62)", "pk-primary": "#e8c592", "pk-primary-strong": "#edd4ad", "pk-r-lg": "32rpx", "pk-r-pill": "999rpx", "pk-sans": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "pk-surface": "#1b343c", "pk-surface-sunken": "#233f46", "pk-text-muted": "#b3c6ca"}}, "ocean": {"name": "海洋风格", "tokens": {"pk-canvas": "#e2f5f8", "pk-danger": "#A85742", "pk-ink": "#204454", "pk-line": "#d3e9ef", "pk-nav-bg": "#f2fbfd", "pk-nav-ink": "#164554", "pk-on-primary": "#ffffff", "pk-photo-ink": "#ffffff", "pk-photo-mask": "rgba(24,28,20,.62)", "pk-primary": "#087e9c", "pk-primary-strong": "#086780", "pk-r-lg": "32rpx", "pk-r-pill": "999rpx", "pk-sans": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "pk-surface": "#fafdff", "pk-surface-sunken": "#e1f0f4", "pk-text-muted": "#526e7b"}}, "tech": {"name": "科技风格", "tokens": {"pk-canvas": "#eaf2f6", "pk-danger": "#A85742", "pk-ink": "#193b49", "pk-line": "#d4e7ed", "pk-nav-bg": "#f5fafc", "pk-nav-ink": "#173c49", "pk-on-primary": "#ffffff", "pk-photo-ink": "#ffffff", "pk-photo-mask": "rgba(24,28,20,.62)", "pk-primary": "#007d84", "pk-primary-strong": "#005e68", "pk-r-lg": "32rpx", "pk-r-pill": "999rpx", "pk-sans": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "pk-surface": "#ffffff", "pk-surface-sunken": "#eaf2f6", "pk-text-muted": "#506d79"}}}
+</script>
+<script>
+const themes = JSON.parse(document.querySelector("#theme-data").textContent);
+const scenes = {
+  add: "新增 · 三张照片", resume: "补传 · 三张照片", single: "新增 · 单张照片",
+  cropped: "已应用裁剪", crop: "拖动裁剪框", adjust: "精确调整",
+  loading: "读取图片", exporting: "生成裁剪图", failure: "生成失败", unavailable: "裁剪不可用"
+};
+const $ = (selector) => document.querySelector(selector);
+const themeSelect = $("#theme");
+const sceneSelect = $("#scene");
+const params = new URLSearchParams(location.search);
+const preview = $(".photo");
+const crop = $(".crop");
+const secondary = $("#secondary");
+const primary = $("#primary");
+const full = { l: 0, t: 0, r: 100, b: 100 };
+let entry, selected, count, saved, rect, initial, mode;
+
+function options(select, values) {
+  for (const [id, name] of Object.entries(values)) select.add(new Option(name, id));
+}
+
+function setTheme() {
+  const theme = themes[themeSelect.value];
+  for (const [key, value] of Object.entries(theme.tokens)) {
+    const radius = value.replace(/^(\d+)rpx$/, (_, units) => `calc(${units} * min(100vw, 480px) / 750)`);
+    document.body.style.setProperty("--" + key, radius);
+  }
+}
+
+function drawRect() {
+  for (const [edge, value] of Object.entries(rect)) preview.style.setProperty("--crop-" + edge, value + "%");
+  crop.style.inset = `${rect.t}% ${100 - rect.r}% ${100 - rect.b}% ${rect.l}%`;
+  for (const slider of document.querySelectorAll("[data-edge]")) slider.value = rect[slider.dataset.edge];
+}
+
+function updateEdge(edge, amount, snapshot = rect) {
+  const box = preview.getBoundingClientRect();
+  const minX = Math.ceil(52 / box.width * 100);
+  const minY = Math.ceil(52 / box.height * 100);
+  const bounds = { l: [0, snapshot.r - minX], r: [snapshot.l + minX, 100], t: [0, snapshot.b - minY], b: [snapshot.t + minY, 100] };
+  rect[edge] = Math.round(Math.max(bounds[edge][0], Math.min(bounds[edge][1], amount)));
+}
+
+function showPreview(selection) {
+  preview.dataset.preview = selection ? "cropped" : "";
+  if (!selection) return;
+  const { l, r, t, b } = selection;
+  preview.style.setProperty("--preview-ratio", `${246 * (r - l)} / ${360 * (b - t)}`);
+  preview.style.setProperty("--sheet-width", `${10000 / (r - l)}%`);
+  preview.style.setProperty("--sheet-height", `${10000 / (b - t)}%`);
+  preview.style.setProperty("--sheet-left", `${-l * 100 / (r - l)}%`);
+  preview.style.setProperty("--sheet-top", `${-t * 100 / (b - t)}%`);
+}
+
+function render() {
+  const editing = ["crop", "adjust", "loading", "exporting", "failure"].includes(mode);
+  const busy = ["loading", "exporting"].includes(mode);
+  $("#title").textContent = editing ? "裁剪照片" : (entry === "resume" ? "补传照片" : "添加照片");
+  $("#count").textContent = `${selected + 1} / ${count}`;
+  $("#status").textContent = !editing && saved[selected] ? "已裁剪" : "";
+  showPreview(!editing && saved[selected]);
+  $("#subject").textContent = ["数学 · 图形练习", "数学 · 长度练习", "数学 · 周长练习"][selected];
+  $("#photo").hidden = mode === "loading";
+  $("#placeholder").hidden = mode !== "loading";
+  $("#placeholder").textContent = mode === "loading" ? "正在读取照片…" : "";
+  $("#message").hidden = !["failure", "unavailable"].includes(mode);
+  $("#message").textContent = mode === "failure" ? "未能生成裁剪图，可重试或取消裁剪。" : "当前设备暂时无法裁剪，可以继续使用整图。";
+  $("#message").setAttribute("role", mode === "failure" ? "alert" : "status");
+  crop.hidden = !editing || mode === "loading";
+  $(".crop-shade").hidden = crop.hidden;
+  for (const handle of crop.querySelectorAll("button")) handle.disabled = busy;
+  $(".edit-tools").hidden = !editing || busy;
+  $("#adjust").hidden = mode !== "adjust";
+  $("#toggle").setAttribute("aria-expanded", mode === "adjust");
+  $("#toggle").textContent = mode === "adjust" ? "收起调整" : "精确调整";
+  $(".thumbnails").hidden = editing || count < 2;
+  $(".thumbnails").replaceChildren();
+  for (let index = 0; index < count; index += 1) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "thumbnail";
+    button.setAttribute("aria-pressed", index === selected);
+    button.setAttribute("aria-label", `第 ${index + 1} 张${saved[index] ? "，已裁剪" : ""}`);
+    button.innerHTML = `<span aria-hidden="true"></span>${index + 1}`;
+    button.addEventListener("click", () => {
+      selected = index;
+      render();
+      $(".thumbnails").children[index].focus();
+    });
+    $(".thumbnails").append(button);
+  }
+  secondary.textContent = editing ? "取消裁剪" : (saved[selected] ? "重新裁剪" : "裁剪");
+  secondary.disabled = mode === "unavailable";
+  primary.textContent = editing
+    ? ({ loading: "读取中…", exporting: "生成中…", failure: "重试" }[mode] || "使用裁剪图")
+    : (entry === "resume" ? "上传照片" : "添加照片");
+  primary.disabled = busy;
+  drawRect();
+}
+
+function loadScene(scene) {
+  entry = scene === "resume" ? "resume" : "add";
+  mode = ["add", "resume", "single", "cropped"].includes(scene) ? "review" : scene;
+  selected = 0;
+  count = scene === "single" ? 1 : 3;
+  saved = {};
+  initial = ["crop", "adjust", "exporting", "failure", "cropped"].includes(scene)
+    ? { l: 4, t: 15, r: 96, b: 83 } : full;
+  if (scene === "cropped") saved[0] = initial;
+  rect = { ...initial };
+  render();
+}
+
+options(themeSelect, Object.fromEntries(Object.entries(themes).map(([id, theme]) => [id, theme.name])));
+options(sceneSelect, scenes);
+themeSelect.value = params.get("theme") || "original";
+sceneSelect.value = params.get("scene") || "add";
+$(".settings").hidden = params.has("export");
+themeSelect.addEventListener("change", setTheme);
+sceneSelect.addEventListener("change", () => loadScene(sceneSelect.value));
+setTheme();
+loadScene(sceneSelect.value);
+
+$("#back").addEventListener("click", () => {
+  if (["review", "unavailable"].includes(mode)) loadScene(sceneSelect.value);
+  else { mode = "review"; render(); }
+});
+secondary.addEventListener("click", () => {
+  if (mode === "review") { rect = { ...(saved[selected] || full) }; mode = "crop"; }
+  else mode = "review";
+  render();
+});
+primary.addEventListener("click", () => {
+  if (["review", "unavailable"].includes(mode)) {
+    $("#status").textContent = "已确认本批";
+    return;
+  }
+  if (mode === "failure") { mode = "crop"; render(); return; }
+  if (Object.keys(full).every((edge) => full[edge] === rect[edge])) delete saved[selected];
+  else saved[selected] = { ...rect };
+  mode = "review";
+  render();
+});
+$("#reset").addEventListener("click", () => { rect = { ...full }; drawRect(); });
+$("#toggle").addEventListener("click", () => { mode = mode === "adjust" ? "crop" : "adjust"; render(); });
+for (const slider of document.querySelectorAll("[data-edge]")) {
+  slider.addEventListener("input", () => { updateEdge(slider.dataset.edge, Number(slider.value)); drawRect(); });
+}
+for (const handle of crop.querySelectorAll("button")) {
+  let drag;
+  handle.addEventListener("pointerdown", (event) => {
+    handle.setPointerCapture(event.pointerId);
+    drag = { x: event.clientX, y: event.clientY, rect: { ...rect }, box: preview.getBoundingClientRect() };
+  });
+  handle.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const [x, y] = handle.dataset.corner;
+    updateEdge(x, drag.rect[x] + (event.clientX - drag.x) / drag.box.width * 100, drag.rect);
+    updateEdge(y, drag.rect[y] + (event.clientY - drag.y) / drag.box.height * 100, drag.rect);
+    drawRect();
+  });
+  for (const end of ["pointerup", "pointercancel"]) handle.addEventListener(end, () => { drag = null; });
+}
+</script>
+</body>
+</html>

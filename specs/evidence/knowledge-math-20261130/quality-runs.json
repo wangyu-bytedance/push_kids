@@ -1,0 +1,306 @@
+{
+  "specs": [
+    "KG-MATH-01",
+    "KG-MATH-02"
+  ],
+  "model": "doubao-seed-2-1-pro-260628",
+  "final_source_aggregate_sha256": "762523e1f024d468669a6546cf927dedb8330c334b43c18ee4a927262c90dbb8",
+  "final_verified_file_count": 200,
+  "fixed40_fixture_sha256": "37b2edb278d381702365f9a663e6a62407c7474677693b3e4cd52ee50a8646ac",
+  "fixed40_single_rounds": {
+    "baseline": {
+      "pipeline": "staged-20261101-13",
+      "first_passed": 38,
+      "final_passed": 38,
+      "total": 40,
+      "photos_first_final_total": [
+        29,
+        29,
+        30
+      ],
+      "text_first_final_total": [
+        9,
+        9,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        14.809,
+        18.383
+      ],
+      "failed_case_ids": [
+        "multi-02",
+        "math-08"
+      ],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "candidate": {
+      "pipeline": "staged-20261130-14",
+      "first_passed": 40,
+      "final_passed": 40,
+      "total": 40,
+      "photos_first_final_total": [
+        30,
+        30,
+        30
+      ],
+      "text_first_final_total": [
+        10,
+        10,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        14.721,
+        25.225
+      ],
+      "failed_case_ids": [],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "candidate02": {
+      "pipeline": "staged-20261130-15",
+      "first_passed": 39,
+      "final_passed": 39,
+      "total": 40,
+      "photos_first_final_total": [
+        29,
+        29,
+        30
+      ],
+      "text_first_final_total": [
+        10,
+        10,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        13.728,
+        25.005
+      ],
+      "failed_case_ids": [
+        "en-09"
+      ],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "release-candidate03": {
+      "pipeline": "staged-20261130-15",
+      "first_passed": 39,
+      "final_passed": 39,
+      "total": 40,
+      "photos_first_final_total": [
+        30,
+        30,
+        30
+      ],
+      "text_first_final_total": [
+        9,
+        9,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        12.944,
+        17.816
+      ],
+      "failed_case_ids": [
+        "multi-02"
+      ],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "release-candidate04": {
+      "pipeline": "staged-20261130-16",
+      "first_passed": 39,
+      "final_passed": 40,
+      "total": 40,
+      "photos_first_final_total": [
+        29,
+        30,
+        30
+      ],
+      "text_first_final_total": [
+        10,
+        10,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        13.898,
+        17.161
+      ],
+      "failed_case_ids": [],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "release-candidate05": {
+      "pipeline": "staged-20261130-17",
+      "first_passed": 37,
+      "final_passed": 37,
+      "total": 40,
+      "photos_first_final_total": [
+        27,
+        27,
+        30
+      ],
+      "text_first_final_total": [
+        10,
+        10,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        13.375,
+        22.17
+      ],
+      "failed_case_ids": [
+        "math-08",
+        "en-09",
+        "math-10"
+      ],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "release-candidate06": {
+      "pipeline": "staged-20261130-19",
+      "first_passed": 40,
+      "final_passed": 40,
+      "total": 40,
+      "photos_first_final_total": [
+        30,
+        30,
+        30
+      ],
+      "text_first_final_total": [
+        10,
+        10,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        12.116,
+        22.566
+      ],
+      "failed_case_ids": [],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "release-candidate07": {
+      "pipeline": "staged-20261130-20",
+      "first_passed": 39,
+      "final_passed": 40,
+      "total": 40,
+      "photos_first_final_total": [
+        30,
+        30,
+        30
+      ],
+      "text_first_final_total": [
+        9,
+        10,
+        10
+      ],
+      "all_seconds_p50_p95": [
+        13.741,
+        19.309
+      ],
+      "failed_case_ids": [],
+      "empty_pending_remaining_pending_formal_writes": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "complex_fixture_sha256": "fa8fc974d55102f30a94d76e76af495500858fabd7937352dcf3f3a035602c9e",
+  "complex_reports": {
+    "staged17": {
+      "total_contract_passed": 7,
+      "total": 8,
+      "complete_positive_drafts": [
+        6,
+        6
+      ],
+      "explicit_negative_rejections": [
+        1,
+        2
+      ],
+      "required_targets_covered_total": [
+        12,
+        12
+      ],
+      "formal_writes": 0,
+      "failed_case_ids": [
+        "development-ordinary-note"
+      ],
+      "report_sha256": "a60e32df5c38bc5f90f08833e9e4a769c32ac9f11bde887b7fb98411e961aae0"
+    },
+    "staged19": {
+      "total_contract_passed": 7,
+      "total": 8,
+      "complete_positive_drafts": [
+        5,
+        6
+      ],
+      "explicit_negative_rejections": [
+        2,
+        2
+      ],
+      "required_targets_covered_total": [
+        10,
+        12
+      ],
+      "formal_writes": 0,
+      "failed_case_ids": [
+        "holdout-cross-subject"
+      ],
+      "report_sha256": "17c4888fd2a06a1c4f9a3cf7b984a8129f36a45917c4518985945c9fb4a85bd6"
+    },
+    "staged20": {
+      "total_contract_passed": 7,
+      "total": 8,
+      "complete_positive_drafts": [
+        6,
+        6
+      ],
+      "explicit_negative_rejections": [
+        1,
+        2
+      ],
+      "required_targets_covered_total": [
+        12,
+        12
+      ],
+      "formal_writes": 0,
+      "failed_case_ids": [
+        "development-ordinary-note"
+      ],
+      "report_sha256": "21ee9e90ba76709dfa96fcbe299753c86ffe24dafc4ef1fd96818ee631f345ce"
+    }
+  },
+  "production_observed_prechange": {
+    "unique_submitted": 41,
+    "cancelled": 3,
+    "verified_final_drafts": 36,
+    "denominator": 38,
+    "failed": 2,
+    "still_processing": 0
+  },
+  "production_postchange": "not_deployed"
+}

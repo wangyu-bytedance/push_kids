@@ -1,6 +1,6 @@
 # CLOUD-002 — 前后端确定性发布脚本
 
-- Status: `APPROVED`
+- Status: `VERIFYING`
 - Risk: R3，脚本可在显式执行后创建微信开发版或生产后端灰度版本。
 - Spec revision: `CLOUD-002-SPEC-02`，接替未批准的 `CLOUD-SPEC-RELEASE-AUTOMATION-20260913-01`。
 - Architecture revision: `ARCH-RELEASE-AUTOMATION-20261108-02`
@@ -26,7 +26,7 @@ uv run python tools/release/frontend.py --execute --description "用户可见变
 uv run python tools/release/backend.py --execute
 ```
 
-不带 `--execute` 时预检或输出计划，无生产写入。每次运行输出精简终态和证据目录，完整日志留在本机。授权编写并测试脚本与实际发布是两步。本轮实现验收采用假 CLI 和本地预检，生产发布另由调用方明确执行。
+不带 `--execute` 时预检或输出计划，无生产写入。每次运行输出精简终态和证据目录，完整日志留在本机。用户本轮授权前端开发上传，后端生产灰度需要单独授权。
 
 以[当前前端手册](../../docs/deploy/FRONTEND-RELEASE.md)和[当前后端手册](../../docs/deploy/BACKEND-RELEASE.md)为准。相比旧提案，本修订聚焦两个独立入口和普通同 Schema 的后端发布。自动生产迁移、自动备份/删除、组合发布和自动切流暂缓，已有数据库、平台账号和管理员门禁照常执行。
 
@@ -136,3 +136,9 @@ stateDiagram-v2
 | TP-REL-06 | 适用全量测试、lint/format、架构和发布手册交叉核对。真实生产写入为 NOT_RUN，直到另行发布 |
 
 先批准此 Spec/Architecture，再用假 CLI 实现安全路径和回归，最后运行本地影子预检并更新文档。回退为停用脚本并按手册使用已有不可变产物，生产状态由相应管理员核实。
+
+## 5. 当前验证与交付
+
+前端已用发布入口实传 0.1.20，保存官方回执并推进版本一次，重复预检识别同一摘要并跳过。此次由已登录的官方开发者工具 CLI 上传，官方 SDK 凭证路径待实测。[上传记录](../../docs/deploy/releases/20261108-client-0.1.20-upload.md)
+
+11 月 8 日本地预检与假命令回归冻结了 160 个文件，Schema 为 `20261105_0027`，该次 Ruff 失败留在历史证据。11 月 30 日的 045 发布在隔离源码中完成真实 MySQL 双身份核验、Docker、Ruff、官方 dry run，并复用当前发布工具的确认表、互斥和轮询完成零流量灰度。独立验证完整的 `--execute` 入口、045 定向 smoke 和本 Spec 的独立 R3 Review 仍待执行。Spec 保留在 `active/`。[历史验证矩阵](../evidence/EVD-20261108-CLOUD002-RELEASE.md) · [045 发布记录](../../docs/deploy/releases/20261130-knowledge-generation-backend.md)

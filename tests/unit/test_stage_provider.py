@@ -7,7 +7,12 @@ import httpx
 import pytest
 from openai import APIConnectionError, APIStatusError, APITimeoutError
 from push_kids.agent_processing.failures import StageFailure
-from push_kids.agent_processing.stage_contracts import MatchingResult
+from push_kids.agent_processing.review_material_provider import skill_instructions, skill_version
+from push_kids.agent_processing.stage_contracts import (
+    ConsolidatedResult,
+    MatchingResult,
+    QualityReviewResult,
+)
 from push_kids.agent_processing.stage_provider import StagedArkProvider
 from push_kids.agent_processing.telemetry import AnalysisTrace
 from push_kids.platform.config import Settings
@@ -68,6 +73,76 @@ async def call(provider, seconds=2):
         monotonic() + seconds,
         AnalysisTrace.disabled(),
     )
+
+
+@pytest.mark.parametrize(
+    ("stage", "schema", "response", "skill"),
+    [
+        (
+            "merge",
+            ConsolidatedResult,
+            {
+                "summary": "查找字典",
+                "items": [],
+                "omissions": [],
+                "uncertainties": [],
+                "evidence": [],
+                "source_checks": [],
+            },
+            "push-kids-identify-knowledge",
+        ),
+        (
+            "match",
+            MatchingResult,
+            {"decisions": [{"candidate": "i0", "match": None, "uncertain": False}]},
+            "push-kids-match-knowledge",
+        ),
+        ("review", QualityReviewResult, {"passed": True, "issues": []}, None),
+    ],
+)
+def test_review_material_skills_follow_feature_flag_and_preserve_stage_contract(
+    monkeypatch, stage, schema, response, skill
+):
+    client = install_client(monkeypatch, output=json.dumps(response))
+
+    def run(enabled):
+        settings = Settings(ARK_API_KEY="synthetic", PUSH_KIDS_REVIEW_MATERIALS_ENABLED=enabled)
+        provider = StagedArkProvider(settings)
+        parsed = asyncio.run(
+            provider.generate_stage(
+                stage,
+                "current state instructions",
+                {"subject": "语文"},
+                schema,
+                [],
+                monotonic() + 2,
+                AnalysisTrace.disabled(),
+            )
+        )
+        assert parsed.model_dump() == response
+        return provider.parameter_revision, client.requests[-1]
+
+    baseline_revision, baseline = run(False)
+    enabled_revision, enabled = run(True)
+    for name in ("push-kids-identify-knowledge", "push-kids-match-knowledge"):
+        assert skill_version(name) not in baseline_revision
+        assert skill_version(name) in enabled_revision
+    expected = dict(baseline)
+    if skill:
+        expected["instructions"] = f"{baseline['instructions']}\n\n{skill_instructions(skill)}"
+    elif stage == "review":
+        guide = skill_instructions("push-kids-identify-knowledge")
+        naming = guide.split("\n## 输出粒度\n", 1)[1].split("\n## 输出\n", 1)[0].strip()
+        assert naming in enabled["instructions"]
+        assert "## 执行步骤" not in enabled["instructions"]
+        assert "## 输出\n" not in enabled["instructions"]
+        assert "原始材料" in enabled["instructions"]
+        assert enabled["instructions"].startswith(baseline["instructions"])
+        expected["instructions"] = enabled["instructions"]
+    assert enabled == expected
+    assert baseline["instructions"] == "current state instructions"
+    assert baseline["text"]["format"]["schema"] == schema.model_json_schema()
+    assert all(0 < timeout <= 2 for timeout in client.timeouts)
 
 
 @pytest.mark.parametrize(

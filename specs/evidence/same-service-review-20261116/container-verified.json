@@ -1,0 +1,16 @@
+{
+  "cpu_limit": 0.25,
+  "memory_limit_mib": 512,
+  "sampled_memory": "141.4MiB / 512MiB",
+  "provider": "synthetic local Ark-compatible HTTP",
+  "manual_flow": "PASS",
+  "working_after_response_seconds": 6.74,
+  "lease_recovery": "PASS",
+  "lease_expiry_simulated_in_isolated_database": true,
+  "backend_p95_review_off_ms": 41.66,
+  "backend_p95_review_in_flight_ms": 27.2,
+  "questions_written": 1,
+  "provider_calls": 3,
+  "backend_source_sha256": "daa4598e746c0e1da91c4c0c7cfba540c2808276171ab263224e6b0fcccf2d21",
+  "schema": "20261115_0030"
+}

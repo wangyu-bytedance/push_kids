@@ -1,0 +1,229 @@
+{
+  "key": "ocean--edit-exam-invalid",
+  "route": "pages/record-detail/index",
+  "theme": "ocean",
+  "screen": [
+    390,
+    844
+  ],
+  "window": [
+    390,
+    753
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": -1212,
+      "bottom": 766.7265625,
+      "width": 390,
+      "height": 1978.7265625
+    },
+    {
+      "selector": ".review-material-card",
+      "host": "page",
+      "left": 33,
+      "right": 357,
+      "top": -0.0390625,
+      "bottom": 323.1328125,
+      "width": 324,
+      "height": 323.171875
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 33,
+      "right": 61,
+      "top": 19.109375,
+      "bottom": 40.8046875,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 33,
+      "right": 61,
+      "top": 154.1953125,
+      "bottom": 175.890625,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 18,
+      "right": 56.359375,
+      "top": 368.7578125,
+      "bottom": 390.453125,
+      "width": 38.359375,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 56.9609375,
+      "bottom": 100.3515625,
+      "width": 312,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 105.3515625,
+      "bottom": 127.046875,
+      "width": 312,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 192.046875,
+      "bottom": 235.4375,
+      "width": 312,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 240.4375,
+      "bottom": 262.1328125,
+      "width": 312,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-link",
+      "host": "page",
+      "left": 313,
+      "right": 357,
+      "top": 7.9609375,
+      "bottom": 51.9609375,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".review-material-link",
+      "host": "page",
+      "left": 313,
+      "right": 357,
+      "top": 143.046875,
+      "bottom": 187.046875,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".review-material-link",
+      "host": "page",
+      "left": 328,
+      "right": 372,
+      "top": 357.609375,
+      "bottom": 401.609375,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".review-material-open",
+      "host": "page",
+      "left": 33,
+      "right": 357,
+      "top": 274.1328125,
+      "bottom": 323.1328125,
+      "width": 324,
+      "height": 49
+    },
+    {
+      "selector": ".material-editor",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": 251.0234375,
+      "bottom": 753,
+      "width": 390,
+      "height": 501.9765625
+    },
+    {
+      "selector": ".material-editor-input",
+      "host": "page",
+      "left": 18,
+      "right": 372,
+      "top": 401.609375,
+      "bottom": 449.609375,
+      "width": 354,
+      "height": 48
+    },
+    {
+      "selector": ".material-editor-input",
+      "host": "page",
+      "left": 18,
+      "right": 372,
+      "top": 479.3046875,
+      "bottom": 527.3046875,
+      "width": 354,
+      "height": 48
+    },
+    {
+      "selector": ".material-editor-input",
+      "host": "page",
+      "left": 18,
+      "right": 372,
+      "top": 557,
+      "bottom": 605,
+      "width": 354,
+      "height": 48
+    },
+    {
+      "selector": ".material-editor-error",
+      "host": "page",
+      "left": 18,
+      "right": 372,
+      "top": 605,
+      "bottom": 634,
+      "width": 354,
+      "height": 29
+    },
+    {
+      "selector": ".material-editor-actions .btn",
+      "host": "page",
+      "left": 18,
+      "right": 191,
+      "top": 656,
+      "bottom": 705,
+      "width": 173,
+      "height": 49
+    },
+    {
+      "selector": ".material-editor-actions .btn",
+      "host": "page",
+      "left": 199,
+      "right": 372,
+      "top": 656,
+      "bottom": 705,
+      "width": 173,
+      "height": 49
+    },
+    {
+      "selector": ".material-editor .icon-btn",
+      "host": "page",
+      "left": 328,
+      "right": 372,
+      "top": 273.0234375,
+      "bottom": 317.0234375,
+      "width": 44,
+      "height": 44
+    }
+  ],
+  "screenshot": "ocean--edit-exam-invalid.png",
+  "screenshotSha256": "74b482ad35a7bf5c1bda4f384d7f2039616539d62deac7c9d9fffe0e4df8f2d8",
+  "failures": []
+}

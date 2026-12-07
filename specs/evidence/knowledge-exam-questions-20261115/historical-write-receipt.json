@@ -1,0 +1,77 @@
+{
+  "execution_completed_at": "2026-11-15T23:08:12+08:00",
+  "deployment": "flask-ik19-042",
+  "schema": "20261115_0030",
+  "backup": {
+    "reference": "wxcloud-snapshot:11450292",
+    "state": "success",
+    "completed_at": "2026-11-15T21:48:18+08:00"
+  },
+  "approval_index_sha256": "c942eabbf4838a5a43ff932d15ada12a0bc1d6aba2eb6ddb3a45c9a66c4b16bb",
+  "approved_batches": 46,
+  "approved_knowledge_points": 270,
+  "applied_original_sequences_inclusive": [[1, 35], [37, 46]],
+  "applied_batches": 45,
+  "written_knowledge_points": 264,
+  "held_batch": {
+    "sequence": 36,
+    "knowledge_points": 6,
+    "reason": "review_progress_baseline_changed",
+    "replacement_sha256": "ae62ea65cd995e9f3121a120b51cfdb3ca82a52adb93d0b4e7d3c0901374a488",
+    "replacement_approved": false
+  },
+  "post_freeze_catchup": {
+    "knowledge_points": 6,
+    "exact_confirmed_rules": 13,
+    "earliest_topic_created_at": "2026-11-15T21:59:44+08:00",
+    "latest_topic_created_at": "2026-11-15T22:01:38+08:00",
+    "sha256": "f338ea0a899afe80630cedd348d179da5f784ab085978f5d8976cd828c6aa4c7",
+    "approved": false
+  },
+  "domain_validation": {
+    "completed_at": "2026-11-15T23:09:36+08:00",
+    "persisted_knowledge_identities_checked": 264,
+    "persisted_approved_rules_checked": 264,
+    "rule_mismatches": 0,
+    "existing_aliases_verified": 28,
+    "existing_aliases_pending_identity_review": 2,
+    "review_progress_differences_for_applied_scope": 0,
+    "new_topic_renames": 0,
+    "new_topic_merges": 0,
+    "scope_records_observed": {
+      "learning_records": 150,
+      "knowledge_occurrences": 306,
+      "review_feedback": 595
+    },
+    "replay": {
+      "sequence": 1,
+      "state": "already_applied",
+      "validated_material_count": 264
+    }
+  },
+  "generation_validation": {
+    "completed_at": "2026-11-16T00:24:47+08:00",
+    "approved_written_knowledge_points": 264,
+    "status": {
+      "ready": 256,
+      "needs_confirmation": 7,
+      "failed": 1,
+      "queued": 0,
+      "running": 0
+    },
+    "topics_with_validated_questions": 257,
+    "exam_points": 591,
+    "exam_points_with_two_questions": 579,
+    "exam_points_without_questions": 12,
+    "persisted_validated_questions": 1158,
+    "questions_on_ready_materials": 1156,
+    "questions_on_failed_materials": 2,
+    "question_links_verified": 1158,
+    "materials_with_explicit_retry": 18,
+    "terminal_failure_stage_and_code": "questions:validation",
+    "scoped_internal_reads_verified": 3,
+    "synthetic_out_of_scope_internal_rejections_verified": 3,
+    "real_dual_wechat_and_photo_owner": "NOT_RUN",
+    "persistent_cloud_worker": "NOT_VERIFIED"
+  }
+}

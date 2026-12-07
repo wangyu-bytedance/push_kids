@@ -29,15 +29,14 @@ flowchart LR
 - 图片不经过 `callContainer`，也不写容器磁盘。前端向后端申请一次性路径后直传私有对象存储，
   后端验证上传者、bucket、路径和文件内容后 claim。
 - 正式数据只进 MySQL；容器启动只校验 Alembic revision，不自动建表或迁移。
-- 当前拓扑包含单实例进程内 Worker；相关决策只引用
-  `docs/decisions/ADR-001-WECHAT-CLOUD-HOSTING-MYSQL.md` 的 `TD-001`。
+- 已有分析 Worker 随服务实例启动。通用决策见 `docs/decisions/ADR-001-WECHAT-CLOUD-HOSTING-MYSQL.md` 的 `TD-001`，复用该 Worker 的备题增量见[同服务备题 ADR](../architecture/decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md)。目前生产 042 的题库开关关闭。
 - 模型继续使用 `ARK_MODEL=doubao-seed-2-1-pro-260628`；Ark 密钥只放云环境变量。
 
 ## 2. 微信云托管必须遵守的平台边界
 
 | 平台边界 | 本项目做法 | 开发注意事项 |
 |---|---|---|
-| `callContainer` 最长请求约 15 秒 | API 可以持久化 Job 后快速响应 | 长任务必须交给受支持的请求驱动任务或独立执行器，不得依赖云托管容器在响应后的后台执行 |
+| `callContainer` 最长请求约 15 秒 | API 可以持久化 Job 后快速响应 | 请求承诺的结果须在返回前完成；允许延后恢复的备题适用 §2.1 专用条款 |
 | `callContainer` 请求体最大 100 KB | JSON 只传字段和 ticket/fileID | 图片必须 `wx.cloud.uploadFile`，禁止 base64、multipart 进容器 |
 | 一个服务只监听一个 HTTP 端口 | 非 root 容器监听 `PORT`，默认 8000 | 不启动第二端口，不使用低于 1024 的特权端口，不使用 TCP/UDP/MQTT 或 Docker Compose |
 | 容器文件系统不持久 | 云环境禁用本地媒体接口 | WebShell 修改、临时下载和运行时文件都不可作为数据源 |
@@ -85,10 +84,11 @@ flowchart LR
   使用完成后立即清理。
 - 不在 FastAPI lifespan、响应回调或请求作用域外启动永久后台线程、进程或轮询协程；响应返回前
   必须完成本次请求承诺的异步工作。长任务使用平台支持的任务触发方式或独立常驻执行器。
+- [获批备题条款](../architecture/decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md)仅适用于现有分析 Worker 内可延迟的持久化备题。请求以保存或入队成功为准。每实例并行备题至多一步，图片分析优先领取，Ark 限流暂停该实例的备题领取。缩到 0 时任务延后；重启只使用数据库中的状态和有效租约。真实云端验证通过后才能开启这一执行方式。
 - 使用精简依赖和镜像；内容变化必须重新构建不可变镜像，禁止把 WebShell 热修改当作发布。
 
 评审时如果任一身份 Header 来自客户端自报、公网仍开启、监听端口不一致、正式状态落到本地文件，
-或业务完成依赖响应后的容器后台活动，结论必须是阻断发布，而不是通过放宽校验绕过。
+或请求承诺的业务完成依赖响应后的容器后台活动，结论必须是阻断发布。前述备题条款的交付范围仅为已持久化、允许延后恢复的任务，开启前须实测留存和恢复。
 
 ## 3. 小程序接入
 

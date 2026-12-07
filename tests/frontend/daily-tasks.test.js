@@ -28,6 +28,8 @@ function harness(name, request) {
       if (module.includes("/ui")) return { subjectClass: () => "", subjectMark: () => "",
         readPreference() { throw Error("old folding preference must not be read"); },
         writePreference() { throw Error("folding must not persist"); } };
+      if (module.includes("/date")) return require("../../apps/miniprogram/utils/date");
+      if (module.includes("/review-materials")) return require("../../apps/miniprogram/utils/review-materials");
       return { request: async (...args) => { calls.push(args); return request(...args); } };
     },
     Page(value) { definition = value; },

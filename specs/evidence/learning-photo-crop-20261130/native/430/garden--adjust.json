@@ -1,0 +1,196 @@
+{
+  "route": "pages/learning-photo-crop/index",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "theme": "garden",
+  "state": "edit",
+  "entry": "add",
+  "images": 3,
+  "cropped": 0,
+  "notice": "",
+  "adjusting": true,
+  "sliderValues": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "nodes": {
+    ".crop-main": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 0,
+        "right": 430,
+        "top": 0,
+        "bottom": 739,
+        "width": 430,
+        "height": 739
+      }
+    ],
+    ".crop-stage": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 16,
+        "right": 414,
+        "top": 50.3984375,
+        "bottom": 518.203125,
+        "width": 398,
+        "height": 467.8046875
+      }
+    ],
+    ".crop-frame": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 73.7265625,
+        "right": 356.2578125,
+        "top": 72.3984375,
+        "bottom": 496.203125,
+        "width": 282.53125,
+        "height": 423.8046875
+      }
+    ],
+    ".crop-handle": [
+      {
+        "id": "",
+        "dataset": {
+          "corner": "lt"
+        },
+        "left": 51.7265625,
+        "right": 95.7265625,
+        "top": 50.3984375,
+        "bottom": 94.3984375,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "",
+        "dataset": {
+          "corner": "rt"
+        },
+        "left": 334.2578125,
+        "right": 378.2578125,
+        "top": 50.3984375,
+        "bottom": 94.3984375,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "",
+        "dataset": {
+          "corner": "lb"
+        },
+        "left": 51.7265625,
+        "right": 95.7265625,
+        "top": 474.203125,
+        "bottom": 518.203125,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "",
+        "dataset": {
+          "corner": "rb"
+        },
+        "left": 334.2578125,
+        "right": 378.2578125,
+        "top": 474.203125,
+        "bottom": 518.203125,
+        "width": 44,
+        "height": 44
+      }
+    ],
+    ".crop-footer": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 0,
+        "right": 430,
+        "top": 739,
+        "bottom": 834,
+        "width": 430,
+        "height": 95
+      }
+    ],
+    ".crop-primary": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 219,
+        "right": 414,
+        "top": 752,
+        "bottom": 800,
+        "width": 195,
+        "height": 48
+      }
+    ],
+    ".crop-secondary": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 16,
+        "right": 211,
+        "top": 752,
+        "bottom": 800,
+        "width": 195,
+        "height": 48
+      }
+    ],
+    ".crop-tools button": [],
+    ".crop-edge": [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 209,
+        "top": 586.203125,
+        "bottom": 652.6015625,
+        "width": 191,
+        "height": 66.3984375
+      },
+      {
+        "id": "",
+        "dataset": {},
+        "left": 221,
+        "right": 412,
+        "top": 586.203125,
+        "bottom": 652.6015625,
+        "width": 191,
+        "height": 66.3984375
+      },
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 209,
+        "top": 656.6015625,
+        "bottom": 723,
+        "width": 191,
+        "height": 66.3984375
+      },
+      {
+        "id": "",
+        "dataset": {},
+        "left": 221,
+        "right": 412,
+        "top": 656.6015625,
+        "bottom": 723,
+        "width": 191,
+        "height": 66.3984375
+      }
+    ],
+    ".crop-thumbs": [],
+    ".crop-thumb": [],
+    ".crop-status": [],
+    ".crop-notice": [],
+    ".crop-progress": []
+  }
+}

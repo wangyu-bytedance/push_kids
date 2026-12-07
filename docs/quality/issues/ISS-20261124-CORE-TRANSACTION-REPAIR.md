@@ -9,7 +9,7 @@ owner: 项目维护者
 severity: BLOCKER
 disposition: confirmed
 observed_revision: "a1ea8f61e642271b906575c5b4d202b21a2b0fe3 + 修复前工作树"
-source_evidence: specs/evidence/EVD-20261124-CORE-REVIEW-DISCOVERY.md
+source_evidence: deliverables/review-20261124/REVIEW.md
 regression_case: docs/quality/regressions/REG-20261124-CORE-TRANSACTION-REPAIR.md
 closure_evidence: specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md
 observation_evidence: NEEDS_VERIFICATION

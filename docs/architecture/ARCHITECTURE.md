@@ -1,8 +1,16 @@
 # Push Kids current architecture
 
-受控三科目录刷新由 knowledge 维护知识身份、确认来源和恢复清单，planning 管理复习来源链接、初始化、撤排和早复习版本恢复。0031 增加有家庭和孩子范围的原复习关联表。048 含兼容运行代码，当前承载普通流量。现网保持 0030，目录数据维护待执行。[ADR](decisions/ADR-20261206-THREE-SUBJECT-REFRESH.md) · [发布记录](../deploy/releases/20261207-core-and-catalog-backend.md)
+当前限定清旧重建由data_management编排，learning、planning、knowledge、agent_processing、media、footprints及notifications各自拥有有界清理/导入/保护合同，依赖DAG保持。新增纯catalog_release政策只初始化此次126项的分批首检。生产0031已执行：旧学习、反馈、历史链接、提交及学习媒体删除，重建126项。持锁冻结→精确媒体删除→单事务重建/pending_verify→独立存储与数据库复验→材料激活/verified/解冻；回执只存无旧正文的摘要与新IDs。覆盖任务登记parent_catalog_fixed终态，避免额外AI合并固定目录。048/100%保持，无新runtime部署、Schema/API/客户端变更。[ADR02](decisions/ADR-20261207-CLEAN-REBUILD.md) · [交付记录](../deploy/releases/20261207-clean-rebuild-learning-catalog.md)。此前保留历史刷新见[历史ADR](decisions/ADR-20261206-THREE-SUBJECT-REFRESH.md)。
 
-2026-11-08 [DESIGN-005 Spec01](../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md) 将共用标题行几何放在 `styles/theme.wxss`，日程和报表背景继续读取 Registry 的既有资源角色。足迹 controller 使用 `child-context` 的现有档案装饰函数生成头像。各宿主拥有选择处理和状态，继续沿用 Architecture01 的依赖方向。
+修订 `KG-GEN-ARCH-02` 已随 045 零流量灰度交付，在 `agent_processing` 内按首审标记的知识点和原始证据将独立问题归组。同一请求返回各组的修改，服务端校验成员与证据归属，再核对整页及所有来源。涉及整张来源或摘要的问题继续联合纠正。若初稿的依据与提取候选冲突，或同一张图上的归属无法确定，同样联合纠正，以便恢复正确关联。缓存版本 staged-20，调用与时限预算沿用既有流程。[复杂照片修订](../../specs/completed/BUG-20261130-COMPLEX-PHOTO-GENERATION.md) · [045 发布记录](../deploy/releases/20261130-knowledge-generation-backend.md)
+
+修订 `KG-MATH-ARCH-01` 由 `agent_processing` 校验逐项纠正并依据服务端保留的提案重建复核输入。`knowledge` 拥有 10 以内数的分合规则。`learning` 在家长确认事务里按家庭、孩子和数学科目重验身份并绑定每次范围。`planning` 与 `review_worksheets` 按同一知识 ID 安排复习和选题。045 交付该修订，044 为当前承载版本及回退点。[获批设计及回退](../../specs/completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md)
+
+`ARCH-20261116-SAME-SERVICE-REVIEW-01` 已获批准并随 043 零流量灰度交付。`bootstrap` 在云端开关开启时将现有 `ReviewMaterialWorker.process_one` 接入 `AnalysisWorker` 空闲轮询。每实例最多一步，并使用既有 Ark 和 MySQL 租约。Ark 限流在同实例备题队列退避，停机立即取消在途备题并等待已开始的数据库事务结束。11 月 16 日生产由 042 承载且题库关闭。11 月 30 日查得 044 全量且题库开启。[同服务备题 ADR](decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md)
+
+[CLOUD-002 Spec02](../../specs/active/CLOUD-002-DETERMINISTIC-RELEASE-AUTOMATION.md) 将开发上传和同 Schema 灰度拆为 `tools/release/` 的两个入口。共用目标互斥和原子回执，复用现有冻结工具及官方平台接口，无业务运行时依赖。前端已用该入口上传 0.1.20，后端确认和状态轮询已用于 045。完整后端执行入口的独立验收待完成。
+
+2026-11-08 [DESIGN-005 Spec01](../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) 将共用标题行几何放在 `styles/theme.wxss`，日程和报表背景继续读取 Registry 的既有资源角色。足迹 controller 使用 `child-context` 的现有档案装饰函数生成头像。各宿主拥有选择处理和状态，继续沿用 Architecture01 的依赖方向。
 
 2026-11-07 [DESIGN-004 Spec01](../../specs/completed/DESIGN-004-HEADER-BLEND.md) 在 Architecture01 内把页头画面收拢到 `presentation/theme/header-art.wxml` 和 `styles/theme.wxss`。页面只传递已有主题数据，业务标题、控件和记录菜单由原宿主管理。Registry 继续拥有本地插画、颜色及前序 DREV09 的装饰边界角色。运行时依赖方向、扩展点、后端、API 和 Schema 沿用 Architecture01。[0.1.19 验证](../../specs/evidence/client-release-20261108/README.md)
 
@@ -12,11 +20,11 @@
 
 当前工作日架构`ARCH-20261105-WORKDAY-02`已随[Spec02](../../specs/completed/FEAT-001-CHINA-WORKDAY-SCHEDULES.md)获用户“完成这个方案的落地”批准。activities拥有纯`workday.py`和唯一有效日期/时段判定；离线精确依赖`chinesecalendar==1.11.0`，不联网、不引入通用recurrence抽象。CalendarEvent与ActivitySchedule加法字段`workday_only`；现有星期slots保持，工作日不写slots。reporting/notifications通过ActivitiesService消费投影与occurrence，依赖方向不反转。覆盖外跳过并返回静态warning/安全日志码；警告读取最多两次family/child限定的`limit(1)`查询，既有安排容量上限保持。迁移`20261105_0026`接`20261024_0025`，本地升级及旧数据兼容通过；生产已在本次受控窗口升级0027，040/0.1.18交付。架构检查5 policies/152 modules通过；原本地SQLite Alembic check的四索引漂移FAIL仍保留；本次生产MySQL current/check/strict schema及隔离MySQL新库/0025→0027均PASS，不把历史SQLite结论改标。[证据与限制](../quality/evidence/china-workday-20261105/README.md)。
 
-当前生成架构`ARCH-20261101-KNOWLEDGE-SUCCESS-04`经2026-11-05用户明确批准[Spec04/Prompt06](../../specs/completed/BUG-036-FIXED40-SUCCESS-REPAIR.md)，实现13/16。pipeline将无法构组的单份未解来源交给原merge/correction/review，审查后空items不可自动重试；stage_contracts仍是技能/对象边界的唯一规则owner。原来源SHA/证据/局部纠正/历史、缓存02、事务及预算保持。无模块、共享抽象、依赖方向、扩展点、API、Schema或前端变化。[本轮EVD](../../specs/evidence/EVD-20261105-BUG036-SUCCESS04.md)绑定实际源码和测试；040已覆盖本增量，Spec开发DONE，内容验收独立。
+前序生成架构`ARCH-20261101-KNOWLEDGE-SUCCESS-04`经2026-11-05用户明确批准[Spec04/Prompt06](../../specs/completed/BUG-036-FIXED40-SUCCESS-REPAIR.md)，实现13/16。pipeline将无法构组的单份未解来源交给原merge/correction/review，审查后空items不可自动重试；stage_contracts仍是技能/对象边界的唯一规则owner。原来源SHA/证据/局部纠正/历史、缓存02、事务及预算保持。无模块、共享抽象、依赖方向、扩展点、API、Schema或前端变化。[本轮EVD](../../specs/evidence/EVD-20261105-BUG036-SUCCESS04.md)绑定实际源码和测试；040已覆盖本增量，Spec开发DONE，内容验收独立。
 
 历史10/13候选灰度发布范围：039基线＋批准10文件冻结为154payload的10/13候选，
 [OPS发布Spec01](../../specs/active/OPS-20261101-BUG036-CACHE02-DEPLOYMENT.md)已明确批准；运行Schema/配置只读核验和工具维护通过。
-固定40case质量34/40FAIL后BLOCKED，未创建新实例/云版本，当时生产039/100%及Schema0025保持；当前040/0027来自独立全栈OPS，旧候选发布状态仍BLOCKED。
+固定40case质量34/40FAIL后BLOCKED，未创建新实例/云版本，当时生产039/100%及Schema0025保持；后续独立全栈 OPS 曾交付040/0027，旧候选发布状态仍BLOCKED。
 同数据库Worker不受HTTP0%控制，质量门禁失败时未让新实例消费生产任务。[停止记录](../deploy/releases/20261101-knowledge-cache-gray-blocked.md)保留边界；当时活动12/15不在该10/13候选。
 
 历史本地内容基线revision `ARCH-20261101-KNOWLEDGE-CONTENT-03`由[BUG-036内容Spec03 / Prompt05](../../specs/completed/BUG-036-SOURCE-GROUNDED-CONTENT-REPAIR.md)明确批准，代码为12/15。原图/原文字进入合并、纠正与完整提案复审；stage_contracts拥有正式证据目录、置信度和逐素材账本，pipeline验证来源、别名、64KiB及授权纠正范围，再从已审查证据装配和核验历史。item素材归属只用正式证据，omission沿候选lineage；运输字节用HTTPX request hook计已序列化body长度。Provider接口/调用预算、模块/依赖、公开API、Schema、Worker/retry事务不变，缓存02政策保持。[12 EVD](../../specs/evidence/EVD-20261101-BUG036-CONTENT03-ACCEPTANCE.md)166专项/896全量PASS、52条件skip、全库lint/format、mypy及架构4/151PASS；两项发现已修复、第二轮0新确认问题。完整原30严格9PASS＋1正确拒绝、补充0/3、边界7/10，内容FAIL；资源及51/61表审计PARTIAL。原图可见和确定性账本未证明模型语义可靠；该合同现由040继承交付，原内容FAIL保持。
@@ -104,12 +112,13 @@ media through the same bounded infrastructure ports.
 | `learning` | submissions and confirmed learning records | submission lifecycle service |
 | `knowledge` | normalized identity, occurrences and permanent review supersession | normalization, content snapshots and scoped terminal-state contract |
 | `planning` | versioned Review event projection, minute-bounded daily plans, Todo grouping and single-knowledge deletion | pure curve/heat policy + pure selection policy + application service; deletion.py owns atomic association cleanup |
+| `review_worksheets` | bounded dated selections linked to valid plan items and confirmed bank questions | HTTP service consumes Planning and Knowledge projections; expired picks are swept in bounded batches |
 | `activities` | schedules and practice records | activity service |
 | `daily_tasks` | bounded parent configuration and Shanghai-day completion snapshots | daily task service + HTTP routes; child-locked writes and owned purge contract |
 | `footprints` | parent-confirmed photo visits, fixed draft expiry, member AI preferences and private album resources | commands/imports/media services, bounded reads, pure policies, metadata subprocess, durable lease/cleanup worker; five owned tables and owner purge |
 | `travel` | child-scoped recurring travel arrangements | travel service and HTTP routes; calendar projection contract |
 | `reporting` | read models for dashboard/report/calendar | reporting service |
-| `agent_processing` | provider contract, analysis jobs, retries, deterministic subject routing (`subject_routing.py`, pure) | analysis service and worker |
+| `agent_processing` | provider contracts, analysis jobs, retries, deterministic subject routing (`subject_routing.py`, pure); worksheet lookup and generation contract | analysis service and worker; worksheet adapter owns public lookup fields, generation validation, and provenance |
 | `media` | validated local/cloud files, cloud ownership claim and temporary materialization | media store port |
 | `notifications` | notification copy, member preferences and renewal CAS, per-type consent/cooldown, bounded grant attempts with idempotent quota registration, encrypted receiver, durable outbox, planner and tick | notification services + HTTP routes + scheduler; public planning cursor consumer |
 | `data_management` | durable child/family deletion requests, freeze/retry/tombstone lifecycle and cross-domain purge orchestration | deletion service + worker; each domain retains its own purge contract |
@@ -124,17 +133,21 @@ Daily plan creation uses current locking reads after the child lock to avoid MyS
 snapshots reinserting a concurrently deleted review. Notifications dispatch calls the family/child-bounded
 PlanningService pending-load contract under the existing child locks before rendering/sending a digest.
 Source projections validate stored evidence against the original submission's confirmed proposal;
-learning never replaces old source evidence with an unrelated later submission's index. No migration,
-generic deletion framework or planning → learning/agent dependency is introduced.
+learning never replaces old source evidence with an unrelated later submission's index. Planning does not depend on learning, agent processing or worksheets. Worksheet migration `20261114_0028` adds parent and question tables, including the plan-item cascade; Planning's deletion does not call the worksheet package. `data_management` invokes the worksheet owner purge before deleting plans or profiles.
+
+`KNOWLEDGE-EXAM-QUESTIONS-ARCH-01` defines the behavior delivered in backend 042 and development client 0.1.21 under the [approved knowledge and question Spec](../../specs/completed/FEAT-001-FEAT-014-KNOWLEDGE-EXAM-QUESTIONS.md). Knowledge owns scoped materials and versioned exam IDs. Learning binds draft materials in its parent-confirmation transaction. Agent Processing sanitizes inputs, runs one provider step per lease outside the transaction, and checks scope and revision again when writing. The backend release allowlist includes only the runtime Skill manifest and its hash-verified asset files. Worksheet assembly reads confirmed bank projections and persists at most six picks from the fixed plan. The existing local-only flag retains the prior worksheet path for rollout rollback. Knowledge, submission and child foreign keys cascade to bank rows and selections. Historical changes have a transactional recovery journal.
+
+The 2026-11-16 delivery record places production and local schema at `20261115_0030`, with backend 042 serving traffic and the bank flag off. Local development uses the in-process worker. Backend 043 delivered bounded preparation within the existing analysis worker at zero traffic. Cloud activation is pending runtime verification of recovery after scale-to-zero. [Same-service preparation ADR](decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md)
 
 ## Data and invariants
 
 - Every business row includes `family_id`; all lookups enforce it. Cloud family scope comes from an active
   HMAC actor binding, never from the client's `X-Family-ID`.
-- Family mutations authorize the current binding and membership after locking the active family. The
-  mutation holds the lock until commit. File SQLite starts its write transaction before resolving identity.
-  Notification dispatch locks the family, member and relevant children before checking the current
-  delivery attempt. Lease recovery updates only matching expired leases. [Transaction ADR](decisions/ADR-20261124-CORE-TRANSACTION-BOUNDARIES.md) Backend 048 serves production traffic with these changes. [Release record](../deploy/releases/20261207-core-and-catalog-backend.md)
+- Family mutation authorization uses the current binding and membership after acquiring the active family
+  lock. The same transaction holds the lock through the business write. Local SQLite takes its writer
+  transaction before resolving the identity. Notification dispatch locks the family, member and relevant
+  children before verifying the current delivery attempt. Recovery updates only matching expired leases.
+  Backend 048 contains these changes and serves production traffic. [Transaction ADR](decisions/ADR-20261124-CORE-TRANSACTION-BOUNDARIES.md) · [Release record](../deploy/releases/20261207-core-and-catalog-backend.md)
 - Timestamp columns use persistence-owned `UTCDateTime`: normalize aware input to UTC on bind, restore
   UTC on read on SQLite/MySQL. Existing naive timestamps retain the previous UTC interpretation; no schema
   migration or speculative correction of historical offsets is performed (`BUG-SPEC-20260905-05`).
@@ -198,7 +211,7 @@ generic deletion framework or planning → learning/agent dependency is introduc
 
 ## Async analysis sequence
 
-### Current staged pipeline (BUG-036 delivered in cloud040)
+### Staged pipeline delivery
 
 System One now checks the already-valid final proposal only. The flag defaults on in040; disabling it leaves the same Pro pipeline. The dedicated Lite checker adds neutral, grouped uncertainties for parent review, with explicit no_finding/needs_review/unavailable/skipped/disabled outcomes. No outcome replaces facts, rejects a valid proposal, calls Pro again, or confirms learning. Questions/state are bounded to96KiB, each call to128 questions and9 images, each streamed response to64KiB; at most2 calls/256 questions share a5-second deadline including queueing and the original2 request slots. The Worker reserves30 seconds for writeback and skips acceptance below0.5 seconds of remaining budget. Provider I/O occurs outside DB transactions and the existing writeback locks revalidate family/child deletion, lease, attempt and state. Archived children retain existing-job completion semantics. Internal bounded acceptance metadata is stored in the pending proposal JSON and is hidden from the public proposal contract; parent confirmation retains its existing overwrite behavior. The Spec05 coverage fields decision_revision/review_state_version remain solely for pre-existing drafts, with no new producer of that version; the original Pro propose_coverage path can still produce legacy coverage_matches under its unchanged flag. The single-family zero count is insufficient to prove a global zero of Spec05 drafts. Owner: agent_processing/learning maintainers; review2026-11-12 and remove only after an authorized all-tenant zero audit and compatibility tests. Migration0027 remains in the chain without a runtime recent-pool consumer. UI routes, parent approval and deterministic planning policy are unchanged.
 
@@ -210,9 +223,9 @@ The provider factory selects `StagedArkProvider`. The retained recovery-policy b
 `ARCH-20261101-KNOWLEDGE-CACHE-02`, approved in [BUG-036 cache Spec02](../../specs/completed/BUG-036-CHECKPOINT-RETRY-STRATEGY.md),
 on top of the approved Spec01 generation design. Content architecture03 owns source-grounded DTOs;
 approved success architecture04 runs pipeline `staged-20261101-13` with legacy parity `child-aware-history-agent-20261101-16`.
-The frozen cloud040 package contains this implementation and advisory acceptance; source hashes and actual deployment are bound in the20261106 release evidence. Cloud039 was the prior staged06 package and cannot run against schema0027.
+The frozen cloud040 package contains that implementation and advisory acceptance. The 2026-11-06 release evidence binds its source hashes and actual deployment. Cloud039 was the prior staged06 package and cannot run against schema0027. Cloud045 delivers staged-20 at 0% traffic with Schema `20261115_0030`. The grouped correction and confirmation boundaries above apply to 045. Cloud044 serves 100% of regular traffic.
 `pipeline.py` owns extraction → consolidation and omission accounting → independent quality review
-(at most one semantic correction) → scoped history search → alias matching → one final selected-history
+(at most one semantic correction) → optional curriculum research in the local textbook revision → scoped history search → alias matching → one final selected-history
 name/scope/skill review → canonical assembly. Each original image is extracted independently with at most two concurrent requests per job
 and process; exact duplicate image bytes retain the first original index. At most two adjacent-page
 groups (up to three images each) resolve incomplete context, with explicit source coverage. A readable
@@ -259,7 +272,27 @@ Shared general knowledge rules are owned once by `stage_contracts.py`; examples 
 keeps its trusted-ID transport while stages emit only aliases. Final history accept alone permits
 copying an identity/name; explicit reject or null keeps the reviewed current target, including name
 collisions through an internal `verified_new_keys` projection argument. Uncertain reuse fails safely.
-The public DTO/Schema, formal parent-confirmation identity policy and deterministic planning are unchanged.
+Formal parent-confirmation identity and deterministic planning remain in `learning` and `planning`.
+
+The local `ARCH-20261114-TEXTBOOK-KNOWLEDGE-01` adds `curriculum.py` between material review and history search.
+`curriculum_catalog.py` owns the reviewed public query vocabulary, subject and edition rules. `curriculum_search.py`
+uses the fixed Custom Web API, allowlisted hosts, at most six distinct queries and six results per query. The two
+process request slots are shared with the model, and the optional stage has 15 seconds including queueing. The
+pipeline leaves 100 seconds for history and final matching within the existing deadline, with the Worker retaining
+its 30-second writeback reserve separately. The search receives public terms alone. Two bounded Ark calls can select
+catalogue IDs and summarize validated excerpts. Source identity, grade, content and citation checks govern output;
+evidence stays attached to the material-backed target. The original name and an approved equivalent share one history
+request and the original query ledger. The configuration defaults to disabled and also requires the dedicated
+search credential. [Approved ADR](decisions/ADR-20261114-TEXTBOOK-SOURCE-ALIGNMENT.md)
+
+The Worker writes `_curriculum_notes` with the existing proposal after rechecking lease, attempt and scope.
+`learning` bounds the snapshot to 20 notes and 16 KiB, exposes details with additive `curriculum_notes`, accepts
+text edits or removal through `curriculum_changes`, and binds the snapshot in the confirmation transaction.
+History uses the confirmed record/knowledge identities and adds at most one scoped set query for notes attached to
+reviews. Collection reads retain their existing shape. The change serializes JSON into the existing `proposal_json`
+TEXT column within its byte limit and uses the current schema head. The shared confirmation form sends the fields
+defined by the original request DTO and the optional text edits or removals.
+[Verification and delivery state](../../specs/evidence/EVD-20261114-TEXTBOOK-KNOWLEDGE-01.md)
 
 `checkpoints.py` owns validated temporary DTOs in additive migration `20261006_0015_analysis_stages`:
 18 rows/job,64KiB/row,512KiB/job,24-hour TTL,revision/input/model/history fingerprints. Eligible validated
@@ -415,6 +448,8 @@ shared abstraction, dependency direction, schema migration or historical deletio
 | Review date policy | closed in MVP | `curve_heat_v1` pure function | version vectors, event/projection and migration tests |
 | Daily selection ordering | open, bounded | `daily-plan-v1` pure selection function | deterministic/budget/oldest-first and 10k SQL evidence |
 | History search provider | closed | indexed `search_history_items` contract | tenant, subject, term/result/tool-budget contract tests |
+| Curriculum search provider and public vocabulary | closed | `agent_processing` curriculum catalogue, fixed search adapter and source validation | outbound privacy, source support, deadlines and fallback contracts |
+| Worksheet generation and optional public lookup | closed | `agent_processing` worksheet adapter, typed output and public topic vocabulary | privacy, exact citation and timeout/fallback tests; new provider or cloud executor requires an approved revision |
 | Auth provider | closed for staging | Cloud Hosting gateway + HMAC binding | real two-account and forged/public-entry tests |
 | Notification channel | deferred | none | explicit product requirement |
 
@@ -471,6 +506,7 @@ tests; indirect and test-only cycles are forbidden.
 | Child profile lifecycle | `children` | learning, activities, families, routers | `require_active_child` / `list_children(include_archived)`; archived profiles resolve for reads only |
 | Travel calendar projection | `travel` | activities calendar query | normalized active arrangements for one family/child/day; no Today, Todo, report or practice consumer |
 | Mini Program child context | `apps/miniprogram/utils/child-context.js` | today / calendar / records / reports / settings / activity edit | decorate, resolve-with-fallback, global selection sync, profile-limit hint; presentation only, no business rules |
+| Learning photo preparation | `apps/miniprogram/pages/learning-photo-crop/` | Records and interrupted learning-submission detail | Closed client-side workflow: preview and export one selection at a time, transfer confirmed temporary files through a page EventChannel, then use the existing file upload contracts. [FEAT-016](../domain/features/FEAT-016-learning-photo-crop.md) |
 | Bounded read cursor | `platform.pagination` | planning, learning, activities | opaque versioned payload, signed against route scope/filter/snapshot; authorization is re-evaluated on every page |
 
 No global `common`, `utils`, or service locator may own business semantics. A new

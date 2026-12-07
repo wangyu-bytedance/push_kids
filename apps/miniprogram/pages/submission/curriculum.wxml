@@ -1,0 +1,57 @@
+<template name="curriculum-note">
+  <view class="curriculum-note" wx:if="{{note && !note.hidden}}">
+    <text wx:if="{{!note.available}}" class="curriculum-status">{{note.statusLabel}}</text>
+    <view class="curriculum-panel curriculum-actions" wx:elif="{{note.removed}}">
+      <text class="curriculum-status">说明已移除</text>
+      <button class="link-btn curriculum-action" data-id="{{note.id}}" bindtap="restoreCurriculum" disabled="{{saving}}">撤销</button>
+    </view>
+    <block wx:else>
+      <button class="curriculum-trigger" data-id="{{note.id}}" bindtap="toggleCurriculum" aria-expanded="{{note.open}}"
+        aria-label="{{note.open ? '收起' : '展开'}}知识点总结与拓展，{{note.targetName}}，{{note.statusLabel}}">
+        <text class="curriculum-title">知识点总结与拓展</text>
+        <view class="curriculum-trail">
+          <text class="curriculum-status">{{note.statusLabel}}</text>
+          <view class="chev {{note.open ? 'up' : ''}}" aria-hidden="true"></view>
+        </view>
+      </button>
+      <view class="curriculum-panel" wx:if="{{note.open}}">
+        <block wx:if="{{editable && note.editFields && !saving}}">
+          <view class="pk-field curriculum-field" wx:for="{{note.editFields}}" wx:key="key" wx:for-item="field">
+            <text class="curriculum-label">{{field.label}}</text>
+            <textarea class="pk-textarea curriculum-textarea" value="{{field.value}}" maxlength="{{field.limit * 2}}"
+              aria-label="{{field.label}}" focus="{{field.key === 'summary'}}" adjust-position="{{true}}" cursor-spacing="24"
+              auto-height="{{true}}" data-id="{{note.id}}" data-field="{{field.key}}" bindinput="inputCurriculum" />
+          </view>
+          <view class="curriculum-actions">
+            <button class="link-btn curriculum-action" data-id="{{note.id}}" bindtap="finishCurriculum">完成</button>
+            <button class="link-btn curriculum-action" data-id="{{note.id}}" bindtap="cancelCurriculum">取消</button>
+            <button class="link-btn curriculum-action curriculum-remove" data-id="{{note.id}}" bindtap="removeCurriculum">移除说明</button>
+          </view>
+        </block>
+        <block wx:else>
+          <text class="curriculum-status" wx:if="{{note.edited}}">家长编辑</text>
+          <block wx:for="{{note.editFields || note.fields}}" wx:key="key" wx:for-item="section">
+            <view class="curriculum-section" wx:if="{{section.value}}">
+              <text class="curriculum-label">{{section.label}}</text>
+              <text class="curriculum-copy">{{section.value}}</text>
+            </view>
+          </block>
+          <view class="curriculum-sources" wx:if="{{note.hasSources}}">
+            <text class="curriculum-label">{{note.sourceHeading}}</text>
+            <view class="curriculum-source" wx:for="{{note.sources}}" wx:key="url" wx:for-item="citation" wx:for-index="citationIndex">
+              <view class="curriculum-source-text">
+                <text class="curriculum-copy">{{citation.title}}</text>
+                <text class="curriculum-status">{{citation.kind}}{{citation.metadata ? ' · ' + citation.metadata : ''}}</text>
+              </view>
+              <button class="link-btn curriculum-action" data-id="{{note.id}}" data-source="{{citationIndex}}"
+                aria-label="复制出处链接 · {{citation.title}}" bindtap="copyCurriculumSource">复制链接</button>
+            </view>
+          </view>
+          <text class="curriculum-copy" wx:if="{{note.copyFallback}}" user-select="{{true}}">{{note.copyFallback}}</text>
+          <button class="link-btn curriculum-action" wx:if="{{editable}}" data-id="{{note.id}}"
+            bindtap="editCurriculum" disabled="{{saving}}" aria-label="编辑知识点说明">编辑说明</button>
+        </block>
+      </view>
+    </block>
+  </view>
+</template>

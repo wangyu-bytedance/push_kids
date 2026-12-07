@@ -1,0 +1,223 @@
+{
+  "captured_utc": "2026-11-24T00:07:44.949125+00:00",
+  "base_commit": "760adeed5169c0ff53a8f145544c9de56499b497",
+  "initial_snapshot_sha256": "df0f3d56b646e87ef88b5ac036fd59fcd21e2c1fa8450a3dabd8f9aa34dbc3c0",
+  "scope_note": "Referenced evidence files; some were read partially. This is not a complete-file audit count.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f904e662bf58e968171655fceac7065cd82e1557ee3472df66ebbf0a8c364160",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/review_material_worker.py",
+      "sha256": "1be51ae2be93599a0b3847b488e8bf8f6f133cabcd83f6586f789855cb5c7677",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/worker.py",
+      "sha256": "f10eb305b4d065c11edc31a69fac963404f6a249aefb5e388bc6c858b064862a",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/bootstrap/app.py",
+      "sha256": "f159c55d5b955ecf705ac391fb08902197567a4e1c016d1d108b7d6b1161cad8",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/children/router.py",
+      "sha256": "7a0365e6ceff37b737d40364edb9c2b90e0bc7415464f830bece0be1f73adc3b",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/children/schemas.py",
+      "sha256": "6f9117784f28a44ce205b650ee3cded248b1213f8f86c6fdbe8d13bf8fe60bf5",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/children/service.py",
+      "sha256": "703c90b0f973a48ce4a294f4a2c567b8b42103849086b7ffaf03165b2b304abd",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/data_management/service.py",
+      "sha256": "1e1788658e648e1b3524584b9c0e3b5b5f3963ee2c78cf37a284c09a1c8ab579",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/data_management/worker.py",
+      "sha256": "7ca1d4458b21b19a0177a60ce85c0608db261b22e232679f102c31b4f57ad77d",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/families/domain.py",
+      "sha256": "470752b7272082370743afa75f7f73c6aa8c20d3f1cd9a54b769a472536c42d8",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/families/service.py",
+      "sha256": "2578fed60ae9c1b3927460d2aa8ae9d239018ea099e82b7d7f60ec40549a8220",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/footprints/access.py",
+      "sha256": "a9166a10bb4138cc68b60edcac1ac1e38de8fae648ee2f5c48ef3a166e97d718",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/footprints/imports.py",
+      "sha256": "e595977c51bdd68e359b6d965ad273412fab67aa6ba98e52dee3a11a1fa23e93",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/footprints/worker.py",
+      "sha256": "5862edf3abf336ff66e9c528ea74574a1f8dfe86c787dae7108973717bb6106e",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_materials.py",
+      "sha256": "4ef2dbf5ae51055949b00b424c643330bc97cab813228300b6d6388c2d0f1531",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_queries.py",
+      "sha256": "10ee8ac5e157de1ad54c0194b5f9fea06eb57ac5e10f76149f4c92aefb323a35",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_router.py",
+      "sha256": "5df45f3c1056b05576569901404a778696066033f9f96667847857e2aac89be9",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/notifications/providers.py",
+      "sha256": "f1ef6a63003936784e3af9446cfb9a63155fbed7ae2407a2e14c528146fd7058",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/notifications/scheduler.py",
+      "sha256": "c8de45a2e42317869eb6aef3e7da5a096d91b72e7a977cff06aefecb0258a153",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/notifications/service.py",
+      "sha256": "08deb1b06ae1deacc72bb68d5867e523372f9279c9df42f947c33d191eda9e05",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/persistence/models.py",
+      "sha256": "424a8f45601a64e6b6578f3f16aecb71126ee9bd57f115eb51c87f1811268f5f",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/config.py",
+      "sha256": "58fe5b5b4391a91a71c291e02b76b4410643fe8d7fc8942c70bf5d9f30a13661",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/context.py",
+      "sha256": "f0e06ce1928cb2f76023caf6ce7ae73c01bb9d517a627cde38d06d459aaddc2c",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/database.py",
+      "sha256": "719575ccf96400a6f6d437edfe5240993feb087f149a200addfd788685f6aa90",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/review_worksheets/bank.py",
+      "sha256": "499a3e5e0b6f6ff5e7c50892b894ea5dd08b4ac67a102c870d382d294559f48c",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/review_worksheets/router.py",
+      "sha256": "c740a83f91bf2dcb38772701f0f804dc14f5dbfc0ac3a4ef757a8e16a838a044",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/api/src/push_kids/review_worksheets/service.py",
+      "sha256": "f5cfb1753f4842e8812328528c8a4e6747709abc7cea4dba4233d96342c8790a",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/miniprogram/pages/knowledge-questions/index.js",
+      "sha256": "1734870ed59ca7201e56ac8fe96be14e349611f89a045ef9caf8684c8e573a7b",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/miniprogram/pages/review-worksheet/index.js",
+      "sha256": "0f88ee51526ed88f2bd7b176304c32447230da201c2eea4c896e62436d3c5b81",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/miniprogram/pages/submission/review-material.js",
+      "sha256": "71dfd2d0ec35d00b5bf4c2cf0ca94137cf9a79a50b4e13ea34d6bb2865156499",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/miniprogram/utils/api.js",
+      "sha256": "24ef2ed783a33662a4e630695e53de0d6a7aa10b752f38b50d260a06c803797c",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "apps/miniprogram/utils/review-materials.js",
+      "sha256": "e30ba645e6bc42510dda6bf205ca1f2eaf7ce4aff9754955618c3639a18acd01",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md",
+      "sha256": "c385b3fb1cb22fa7196f7fa724eb613bf5cae3c19639d0c80a00c58debd520b2",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "docs/deploy/README.md",
+      "sha256": "c0b03d0ad73420ba2677d45498d33e32c0696584e19e87df272778b782c0a93b",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "docs/domain/features/FEAT-002-family-collaboration.md",
+      "sha256": "91f9fbebb15ff71122cd9732527a24432c8d7ad7883102b81dea3532d6fb22f3",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "docs/domain/features/FEAT-014-daily-review-worksheet.md",
+      "sha256": "be2831d444b6aa343a09ef7c0c593e09f6a3f7ab9584270be1d73631ae62661d",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "specs/STATUS.md",
+      "sha256": "8c41b8e01a7c816382e4a271071fa3be47747eae25adc42343b4d846b616631f",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "tests/integration/test_family_onboarding.py",
+      "sha256": "73488d2318235304a1a24739705fba590e23b5a1f5b9ce1aaa7c9004014c0938",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "tests/integration/test_notification_channel_lifecycle.py",
+      "sha256": "48b15bf5fab074add4394bf563b17b157076973a0e17a58ed74b7c7d6e4a0688",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "tests/integration/test_notification_resilience.py",
+      "sha256": "3edc43c033af80f210b9ab30ae79f129fc3f8cf5c0e8a0ee6f219403d84de01d",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "tools/release/backend.py",
+      "sha256": "ce5056d68d3d647ac9521f91f278ff9fb94ab7f4db24086294e80af89d0e24b5",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "tools/release/frontend.py",
+      "sha256": "7d3ed2e990a85c2560a49ba5d170b76076532dcef699c731cf97348d6f17a113",
+      "matches_initial_snapshot": true
+    },
+    {
+      "path": "tools/release/release_state.py",
+      "sha256": "b832fce5a3b7d3e62f77862801a9c8bd4692a72e12e060ddec11808cdd9a2767",
+      "matches_initial_snapshot": true
+    }
+  ]
+}

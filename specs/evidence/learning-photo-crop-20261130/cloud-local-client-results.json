@@ -1,0 +1,229 @@
+{
+  "transport": "wx.cloud.callContainer + wx.cloud.uploadFile",
+  "synthetic": true,
+  "scenarios": {
+    "add": {
+      "beforeSaveWrites": 0,
+      "crop": {
+        "v": [
+          120,
+          180
+        ],
+        "owns": true,
+        "wholeSecond": true
+      },
+      "cloud": {
+        "draftStatus": 200,
+        "detailStatus": 200,
+        "awaiting": false,
+        "state": "analyzing",
+        "media": 2,
+        "formal": false,
+        "previewStatuses": [
+          200,
+          200
+        ],
+        "images": [
+          {
+            "width": 120,
+            "height": 180,
+            "sha256": "46a135bf5c9fb9864529dd790e2aa72de0b8b44180b35fd78e5be5a1a1a2cd54"
+          },
+          {
+            "width": 300,
+            "height": 220,
+            "sha256": "d051d87a5c742e96a8f8c0e5d2f2ba890d29c50544e68ba6d71e1d83717b31a0"
+          }
+        ],
+        "croppedPixelsMatchSourceSelection": true,
+        "uncroppedSha256MatchesSource": true
+      }
+    },
+    "resume": {
+      "cancelWrites": 0,
+      "cancelMedia": 0,
+      "beforeConfirmWrites": 0,
+      "crop": {
+        "v": [
+          120,
+          180
+        ],
+        "owns": true,
+        "wholeSecond": true
+      },
+      "cloud": {
+        "draftStatus": 200,
+        "detailStatus": 200,
+        "awaiting": false,
+        "state": "queued",
+        "media": 2,
+        "formal": false,
+        "previewStatuses": [
+          200,
+          200
+        ],
+        "images": [
+          {
+            "width": 120,
+            "height": 180,
+            "sha256": "46a135bf5c9fb9864529dd790e2aa72de0b8b44180b35fd78e5be5a1a1a2cd54"
+          },
+          {
+            "width": 300,
+            "height": 220,
+            "sha256": "d051d87a5c742e96a8f8c0e5d2f2ba890d29c50544e68ba6d71e1d83717b31a0"
+          }
+        ],
+        "croppedPixelsMatchSourceSelection": true,
+        "uncroppedSha256MatchesSource": true
+      }
+    }
+  },
+  "cleanup": [
+    {
+      "role": "add",
+      "guard": true,
+      "status": 200,
+      "state": "cancelled",
+      "revokedCount": 2,
+      "revoked": true
+    },
+    {
+      "role": "resume",
+      "guard": true,
+      "status": 200,
+      "state": "cancelled",
+      "revokedCount": 2,
+      "revoked": true
+    }
+  ],
+  "runtime": {
+    "ok": true,
+    "role": "editor",
+    "source": [
+      [
+        240,
+        360
+      ],
+      [
+        300,
+        220
+      ]
+    ],
+    "viewport": [
+      320,
+      568
+    ]
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "route": "/api/v1/submissions/photo-drafts",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/upload-tickets",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/upload-tickets",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/submissions/:id/finalize",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/submissions/photo-drafts",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/upload-tickets",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/upload-tickets",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/media/claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/submissions/:id/finalize",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/submissions/:id/cancel",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/submissions/:id/cancel",
+      "status": 200
+    }
+  ],
+  "clientSource": {
+    "apps/miniprogram/pages/learning-photo-crop/canvas.js": "c14c656a155dac90ccb5f238b20c87f33c2c37f17782a5a4217283898cc9f2b4",
+    "apps/miniprogram/pages/learning-photo-crop/geometry.js": "cc0530853c9861f25d29b23c7a302ebdd27e6a26afa2f64063f60324857410c0",
+    "apps/miniprogram/pages/learning-photo-crop/index.js": "e7606b19383ab55cf61a585dfdfc0d63cde57e2cd1eb458007890a64da192d64",
+    "apps/miniprogram/pages/learning-photo-crop/index.json": "5df4a63b9666d334a45a5337a94533734a97f3eab1fa497a2c4f07e5df432d26",
+    "apps/miniprogram/pages/learning-photo-crop/index.wxml": "58155f78e8adc83b23e2501c2eaf59ed5b7638072fed1775de8c5ad2e9a64362",
+    "apps/miniprogram/pages/learning-photo-crop/index.wxss": "94186c46a6869cf6336a2451a7318072e6cf344de59529a4c6d5ba7b04ec9c78",
+    "apps/miniprogram/pages/learning-photo-crop/selection.js": "5542844a9449f641531159826f650cae6c9b7ef0bd5fc8fb205ff4e5de8fe4f4",
+    "apps/miniprogram/pages/records/index.js": "78177025358acdb09ff199289a1977c3afbf9a98a6e83a02cb2dbf25cab6d7ca",
+    "apps/miniprogram/pages/record-detail/index.js": "970740b71c0e96739d59c9647f85e2fef627c5c2ea181c04c7e060b47305d5c1",
+    "apps/miniprogram/pages/submission/detail.js": "3da913899b8934b652209bdca09e343bc66d708746d0d46d1e54251c74e582c0",
+    "apps/miniprogram/utils/cloud-media.js": "a6aa35760d9de765813c22186192903e79eebc6a29d5f4bb31097d06f0407a89",
+    "apps/miniprogram/app.js": "06c75c4827a4f260198ecc1215a49b28acf5ea53afc924b38f340e1fc9519660",
+    "apps/miniprogram/config.js": "07fffb51fccdf09b4fdc88f086fccabc2b66c1ac517603b3cecf7fc34051395d"
+  },
+  "cloudControl": {
+    "service": "flask-ik19",
+    "servingVersion": "flask-ik19-044",
+    "trafficPercent": 100,
+    "status": "normal",
+    "public": false
+  },
+  "healthAndAuthenticatedReads": {
+    "live": 200,
+    "ready": 200,
+    "me": 200,
+    "children": 200,
+    "today": 200,
+    "calendar": 200,
+    "report": 200
+  },
+  "verificationScope": {
+    "localClient": true,
+    "publishedFrontend": false,
+    "fixture": "Synthetic selector files; production host handlers, native Canvas and cloud API/upload; filtered response observer in isolated copy",
+    "formalRecords": 0,
+    "cloudMediaPreviewAfterCancel": "No fresh preview access; COS object deletion was not checked independently"
+  },
+  "date": "2026-11-30"
+}

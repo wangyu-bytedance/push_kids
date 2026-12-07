@@ -19,6 +19,13 @@ ENV_ID = "prod-d2g14rwoycac6b45d"
 SERVICE = "flask-ik19"
 TARGET = ["-e", ENV_ID, "-s", SERVICE]
 DEVTOOLS = "/Applications/wechatwebdevtools.app/Contents/MacOS/cli"
+BACKUP_HANDOFF = f"""【需要人工操作】核对数据库备份保留
+原因：备份清单和删除结果需要云账号管理员在控制台核对。
+操作入口：https://cloud.weixin.qq.com/
+导航路径：目标环境 {ENV_ID} → MySQL → 备份/恢复
+需要填写/选择：按创建时间保留最新 3 份，超过 3 份时从最旧开始删除。
+完成标志：重新核对备份列表，记录实际保留和删除数量。
+完成后回复：已完成数据库备份保留核对"""
 
 
 class ReleaseError(RuntimeError):

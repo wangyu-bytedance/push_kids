@@ -44,49 +44,26 @@ npm run check:miniapp
 
 ## 3. 预览与上传
 
-macOS 默认 CLI：
+在仓库根目录运行：
 
 ```bash
-WECHAT_DEVTOOLS_CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli
-MINIPROGRAM_PATH=/Users/bytedance/Documents/push_kids/apps/miniprogram
-
-"$WECHAT_DEVTOOLS_CLI" islogin --project "$MINIPROGRAM_PATH" --lang zh
-"$WECHAT_DEVTOOLS_CLI" preview --project "$MINIPROGRAM_PATH" --qr-format terminal --lang zh
+uv run python tools/release/frontend.py
+uv run python tools/release/frontend.py --execute --description "用户可见变化"
 ```
 
-登录状态、预览编译和包体均正常后，用版本工具计算本次上传版本号（禁止手工复用旧号）。
-版本基准记录在 `tools/release/miniprogram_version.json`，`next` 恒为“已上传给微信的最新
-版本号（体验版基准）”的第三位（patch）+1：
+默认冻结并预检候选包，`--execute` 才上传开发版。同一源码摘要已有回执时直接跳过。上传入口先校验匹配的设计、原生与安全证据，再执行微信专用链路只读 smoke 和官方预览，最后保存上传回执并原子推进开发版版本号。版本基准记录在 `tools/release/miniprogram_version.json`。
+
+已配置 `WECHAT_MINIPROGRAM_CI_KEY_PATH` 和官方 SDK 时优先使用 SDK，密钥文件放在仓库之外。否则使用已登录的微信开发者工具 CLI。真实微信只读 smoke 也使用本机开发者工具。非默认安装位置可用 `WECHAT_DEVTOOLS_CLI` 指定。CLI 登录需要开发者本人扫码时，按[人工门禁格式](README.md#人工操作输出约定)输出。
+
+每个新候选需保存与源码摘要匹配的批准设计、差异清单、原生矩阵与后端版本。新证据沿用 [0.1.20 门禁格式](../../specs/evidence/design005-20261108/frontend-release-gates.json)；涉及账号或图片权限时补同摘要的双账号回执。
+
+上传结果未知时，脚本保留预留版本。先到公众平台核对匹配的版本、说明、上传时间及官方包体回执。确认后执行以下命令恢复版本记录：
 
 ```bash
-npm run release:version        # 打印当前基准（即微信后台体验版版本号）
-npm run release:version:next   # 打印本次上传版本号（patch+1）
-
-RELEASE_VERSION=$(npm run --silent release:version:next)
-RELEASE_DESCRIPTION='修复说明或功能摘要'
-
-"$WECHAT_DEVTOOLS_CLI" upload \
-  --project "$MINIPROGRAM_PATH" \
-  --version "$RELEASE_VERSION" \
-  --desc "$RELEASE_DESCRIPTION" \
-  --lang zh
+uv run python tools/release/frontend.py --confirm-uploaded VERSION --official-info /path/to/official-upload-info.json
 ```
 
-上传成功后，把基准推进到刚上传的版本号，供下次发布继续 +1：
-
-```bash
-npm run release:version:bump   # 将 tools/release/miniprogram_version.json 的 released 推进到本次版本
-```
-
-要求：
-
-- 版本号不可复用；`next` 由工具在体验版基准上递增 patch，例如 `0.1.5` → `0.1.6`。
-  微信开发者工具 CLI 无法读取后台版本号，`tools/release/miniprogram_version.json` 是唯一基准，
-  必须与微信后台的体验版版本号保持一致；如后台被人工改动，先据实修正该文件再计算 `next`。
-- 说明必须描述用户可见变化或修复，不得写成“测试”“随便改改”。
-- 上传报告记录版本、说明、包体、AppID、配置环境和检查结果。
-- 上传后执行[数据库备份保留](README.md#数据库备份保留)，在发布报告中记录实际保留和删除结果。
-- CLI 登录需要开发者本人扫码时，按本目录的“需要人工操作”格式输出。
+上传后按[数据库备份保留规则](README.md#数据库备份保留)记录实际保留和删除结果。体验版另按下一节操作。
 
 ## 4. 体验版人工门禁
 
@@ -112,6 +89,8 @@ npm run release:version:bump   # 将 tools/release/miniprogram_version.json 的 
 5. 历史记录、今日、日历、报表和设置可用。
 6. 涉及租户/媒体权限时，两个家庭互相不可读写；非 owner 不可读取图片。
 7. iOS、Android 均验证相册、相机、隐私授权和后台恢复。iOS 选用 iPhone 14 或更新的非 mini 机型，Android 选用非华为代表机型。
+   候选包包含 [FEAT-016](../domain/features/FEAT-016-learning-photo-crop.md) 时，验证新增和补传的整图、
+   自由选区、长截图、带方向照片、取消和失败重试。回看应显示当次确认的上传版本。
 8. 提醒设置（`设置 → 提醒设置`）：通道不可用时明确说明且不出现授权入口；通道可用时点击授权真的弹出
    微信订阅消息弹窗；同意与拒绝分别落到「已开启」与仍需授权，且拒绝后界面不显示「已开启」；一次性
    模板发出一条后如实提示需要再次授权；最近的提醒里成功与失败都能看到，失败带可行动的原因。

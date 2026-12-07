@@ -1,0 +1,101 @@
+{
+  "spec": "SPEC-20261207-CLEAN-REBUILD-02",
+  "phase": "verified",
+  "manifest_digest": "2d2e99653af21a872a1dd1e806dae73d4a5cd6e03adbddb97284baa55e1ba75f",
+  "confirmed_at": "2026-12-07T06:27:03.346784+00:00",
+  "start_on": "2026-12-08",
+  "db": {
+    "receipt": "verified",
+    "frozen": false,
+    "counts": {
+      "KnowledgeItem": 126,
+      "ReviewItem": 126,
+      "LearningSubmission": 3,
+      "LearningRecord": 3,
+      "ReviewQueueEntry": 126,
+      "DailyReviewPlan": 1,
+      "HistoricalReviewBatch": 1
+    },
+    "old_ids_remaining": {
+      "knowledge": 0,
+      "reviews": 0,
+      "records": 0,
+      "submissions": 0
+    },
+    "subjects": {
+      "数学": 19,
+      "英语": 55,
+      "语文": 52
+    },
+    "progress_zero": true,
+    "dates_match": true,
+    "first_due": "2026-12-08",
+    "last_first_due": "2027-01-24",
+    "occurrences": 126,
+    "feedback": 0,
+    "protected_matches": true,
+    "media_rows_remaining": 0,
+    "material_states": {
+      "queued": 125,
+      "running": 1
+    }
+  },
+  "media_apply": [
+    {
+      "abandonedChecked": 1,
+      "absent": 203,
+      "checked": 203,
+      "exactPrefixVerified": true,
+      "headVerified": true,
+      "mode": "delete",
+      "present": 0
+    },
+    {
+      "abandonedChecked": 0,
+      "absent": 203,
+      "checked": 203,
+      "exactPrefixVerified": true,
+      "headVerified": true,
+      "mode": "verify",
+      "present": 0
+    }
+  ],
+  "native_pages": {
+    "total": 126,
+    "pages": 3,
+    "unique": 126,
+    "hasMore": false,
+    "history": 3,
+    "submissionDetailStatuses": [
+      200,
+      200,
+      200
+    ]
+  },
+  "native_report": {
+    "days": 100,
+    "subjects": {
+      "语文": 52,
+      "数学": 19,
+      "英语": 55
+    },
+    "error": ""
+  },
+  "private_evidence_sha256": {
+    "catalog-reset02-last-result.private.json": "14a546b61820aeaff912fa8999b3071caed304953366318cad2f237d4a742440",
+    "catalog-storage02-last-receipts.private.json": "56d35c0705b1fdbcbfc19eda5bd0fbdd0461a8063a932f9ce15047a4e4269490",
+    "catalog-reset02-db-verification.private.json": "e61db61236840f42ae9b86a237c0f98c3b833aa6fd7e9f54a6448a9377ee0e1b",
+    "catalog-reset02-native-report.private.json": "8b5c1ae26dda995720ddce2d18e87db414c9279b357c430c8a714a74a8039e73",
+    "catalog-reset02-native-api.private.json": "01620e5fcdc46cfdd2efa5093fc1876f03c834d2300bc244d70673da2b3b7689",
+    "catalog-reset02-native-pages.private.json": "68ebde40651a93b9aaa47e506f2f324c5f009860a4de9831bcf3887f9eb21135",
+    "小程序-清理后-最近100天-52-55-19.png": "6bb7f634e21b2632a8c4c75559894a03f551f4cff2f2a3e350d1c93d36b00c15",
+    "旺仔-126项新目录与复习计划-已执行02.md": "294d467ac8f1a630664bce4900d506e2194e099ec4e630867125003450af6967",
+    "catalog-reset02-idempotent-result.private.json": "86a49af5f3c045d844c11eb6471895b39ba7130e7e1904b1224e200f9b3007df"
+  },
+  "restore_test": "NOT_RUN",
+  "content_acceptance": "PARTIAL",
+  "device_acceptance": "NOT_RUN",
+  "runtime": "048 normal 100% 1, public false, schema0031 unchanged",
+  "idempotency": "already_applied",
+  "production_source_hashes_unchanged": 22
+}

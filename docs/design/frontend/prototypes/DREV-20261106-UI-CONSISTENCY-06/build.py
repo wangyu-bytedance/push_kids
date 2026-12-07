@@ -1,4 +1,5 @@
 """Assemble the review-only design into one portable HTML file."""
+
 import base64
 import json
 from pathlib import Path
@@ -17,16 +18,21 @@ def build():
     for theme in ["garden", "space", "midnight", "ocean", "tech"]:
         raw = base64.b64encode((HERE / "assets" / f"{theme}.png").read_bytes()).decode()
         images[theme] = f"data:image/png;base64,{raw}"
-    html = "\n".join([
-        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        '<title>知芽 · 五主题全界面</title><style>',
-        css, (HERE / "themes.css").read_text(),
-        '</style></head><body><div id="app"></div><script>',
-        "const THEME_ART=" + json.dumps(images) + ";",
-        script, (HERE / "screens.js").read_text(), (HERE / "gallery.js").read_text(),
-        '</script></body></html>',
-    ])
+    html = "\n".join(
+        [
+            '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width,initial-scale=1">',
+            "<title>知芽 · 五主题全界面</title><style>",
+            css,
+            (HERE / "themes.css").read_text(),
+            '</style></head><body><div id="app"></div><script>',
+            "const THEME_ART=" + json.dumps(images) + ";",
+            script,
+            (HERE / "screens.js").read_text(),
+            (HERE / "gallery.js").read_text(),
+            "</script></body></html>",
+        ]
+    )
     (HERE / "index.html").write_text(html)
     print(f"Built {HERE / 'index.html'} ({len(html.encode()):,} bytes; design-only)")
 

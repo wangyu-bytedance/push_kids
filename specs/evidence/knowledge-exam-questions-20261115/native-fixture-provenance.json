@@ -1,0 +1,23 @@
+{
+  "candidate_source_sha256": "443232bb1a91fd6d01da909950929f3dd467599b0c9d1736aeeb6f3ff999f1bc",
+  "matching_files": 198,
+  "test_overrides": {
+    "app.json": {
+      "purpose": "Omit the production voice plug-in for loopback QA.",
+      "fixture_sha256": "a0b06679e4b443b0c2ccbf7e7d30f283c4cf1412e9a12e63460edeca0546e495"
+    },
+    "config.js": {
+      "purpose": "Connect to the isolated API bound to localhost.",
+      "fixture_sha256": "251385125db6de7bb421769fa4b4c4fdb8c47153654a352d52a342a86e0dc740"
+    },
+    "project.config.json": {
+      "purpose": "Permit localhost in the isolated DevTools project.",
+      "fixture_sha256": "36a789d95021cf750d43df036cddc9dfb4d5e3925ecd0426d602d0e1ee609ae1"
+    },
+    "presentation/theme/adapters.js": {
+      "purpose": "Add one capture-only setData method to set synthetic screen state.",
+      "fixture_sha256": "ac7e9437d0573b55c66d41a79b400da781c9087180c3b0edb3492df1699196e7"
+    }
+  },
+  "content": "Synthetic state. No production records. Core interactions exercised separately with unmodified page controllers and local HTTP."
+}

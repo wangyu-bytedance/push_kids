@@ -221,7 +221,10 @@ test("pending polling covers off-page jobs and stops in confirmed history or on 
 test("resuming an upload in detail retains the same submission identity", async () => {
   const calls = [];
   const { page } = harness("pages/submission/confirm.js", async (url, options) => { calls.push({ url, method: options.method }); },
-    { chooseMedia({ success }) { success({ tempFiles: [{ tempFilePath: "synthetic-local-path" }] }); } },
+    { chooseMedia({ success }) { success({ tempFiles: [{ tempFilePath: "synthetic-local-path" }] }); },
+      navigateTo({ success, events }) {
+        success({ eventChannel: { emit(_event, { paths }) { events.learningPhotosDone({ paths, owned: [] }); } } });
+      } },
     { appendSubmissionMedia: async (id) => calls.push({ appended: id }) });
   page.data.submission = { id: "original", child_id: "child", media_count: 0, awaiting_upload: true };
   page.load = async () => {};
@@ -346,7 +349,7 @@ test("unified record form keeps optional text on the existing photo upload path"
   assert.equal(calls[0].url, "/submissions/photo-submission/finalize");
 });
 
-test("every photo add entry offers camera and album and can append repeated captures", () => {
+test("every photo add entry offers camera and album and can append repeated captures", async () => {
   const mediaCalls = [];
   const responses = [
     [{ tempFilePath: "camera-1" }],
@@ -357,12 +360,15 @@ test("every photo add entry offers camera and album and can append repeated capt
     chooseMedia(options) {
       mediaCalls.push(options);
       options.success({ tempFiles: responses.shift() });
+    },
+    navigateTo({ success, events }) {
+      success({ eventChannel: { emit(_event, { paths }) { events.learningPhotosDone({ paths, owned: [] }); } } });
     }
   });
 
-  page.addPhotos();
-  page.addPhotos();
-  page.addPhotos();
+  await page.addPhotos();
+  await page.addPhotos();
+  await page.addPhotos();
 
   assert.deepEqual(Array.from(page.data.photos), [
     "camera-1", "camera-2", "album-1", "album-2", "album-3",
@@ -370,11 +376,11 @@ test("every photo add entry offers camera and album and can append repeated capt
   ]);
   assert.deepEqual(mediaCalls.map((call) => call.count), [9, 8, 7]);
   mediaCalls.forEach((call) => assert.deepEqual(Array.from(call.sourceType), ["camera", "album"]));
-  page.addPhotos();
+  await page.addPhotos();
   assert.equal(mediaCalls.length, 3);
 });
 
-test("photo picker cancellation, empty results and failures preserve the form", () => {
+test("photo picker cancellation, empty results and failures preserve the form", async () => {
   const toasts = [];
   let mode = "cancel";
   let calls = 0;
@@ -390,11 +396,11 @@ test("photo picker cancellation, empty results and failures preserve the form", 
   page.data.text = "保留学习内容";
   page.data.submissionKey = "original-key";
 
-  page.addPhotos();
+  await page.addPhotos();
   mode = "empty";
-  page.addPhotos();
+  await page.addPhotos();
   mode = "failure";
-  page.addPhotos();
+  await page.addPhotos();
 
   assert.deepEqual(Array.from(page.data.photos), ["existing"]);
   assert.equal(page.data.text, "保留学习内容");
@@ -402,7 +408,7 @@ test("photo picker cancellation, empty results and failures preserve the form", 
   assert.equal(toasts.length, 1);
   assert.equal(toasts[0].title, "暂时无法选择照片，可继续填写学习内容");
   page.data.saving = true;
-  page.addPhotos();
+  await page.addPhotos();
   assert.equal(calls, 3);
 });
 

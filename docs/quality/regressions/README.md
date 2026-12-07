@@ -6,6 +6,10 @@ Owner：项目维护者。用[REG模板](REGRESSION-TEMPLATE.md)关联[ISS](../i
 
 ## Verification targets
 
+[限定目录清理失败与并发](REG-20261207-CATALOG-RESET.md)关联独立Review实际复现及隔离行为测试；坏版本可执行归档尚不完整，REG记draft，不冒称审查器评测通过。
+
+[照片生成与数学分合复习](REG-20261130-KG-MATH.md) 覆盖局部纠正、实际历史检索、确认范围和复习身份。
+
 | kind | 证明目标 | active所需证据 |
 |---|---|---|
 | behavior | 原缺陷不再发生 | test_path、精确命令、bad/fixed revision、真实Red与Green EVD |
@@ -32,7 +36,9 @@ Owner和期限且不计通过；retired注明不再适用的契约/替代案例�
 
 ## Current cases
 
-[家庭写入与通知状态回放](REG-20261124-CORE-TRANSACTION-REPAIR.md)覆盖成员撤权、自移除、档案边界、租约竞争、旧规划快照及授权额度竞争。
+[家庭写入与通知状态回放](REG-20261124-CORE-TRANSACTION-REPAIR.md)绑定真实 Red/Green，覆盖撤权和本人与跨家庭档案边界、租约竞争、旧规划快照及授权额度竞争。
+
+[今日题单回归 REG](REG-20261114-DAILY-REVIEW-WORKSHEET.md)绑定 FEAT-014 独立评审反例及最终测试。覆盖拟题输入、两数据库竞争、状态撤回、24 KiB 回复预算及两视口原生导航。真机与上线证据分开。
 
 [System One辅助验收REG](REG-20261105-SYSTEM-ONE-ACCEPTANCE.md)为当前可执行消费者，绑定Spec06事实保持、降级/阈值/资源、事务与迟到写回及原Pro路由。旧[判定与确认REG](REG-20261105-SYSTEM-ONE-DECISIONS.md)已retired，仅保留Spec05历史；其固定40/关系召回FAIL不重标，旧覆盖/迁移兼容和match缓存仍有当前回归。
 

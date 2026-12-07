@@ -1,0 +1,69 @@
+<view class="{{theme.classes}} theme-page" style="{{theme.style}}">
+<view class="photo-page">
+  <view class="crop-main">
+    <view class="crop-meta" wx:if="{{images.length}}">
+      <text aria-label="第 {{selected + 1}} 张，共 {{images.length}} 张">{{selected + 1}} / {{images.length}}</text>
+      <text class="crop-status" wx:if="{{(state === 'review' || state === 'unavailable') && images[selected].cropped}}">已裁剪</text>
+    </view>
+    <view class="crop-stage">
+      <block wx:if="{{state === 'review' || state === 'unavailable'}}">
+        <image wx:if="{{images.length}}" class="crop-preview-image" mode="aspectFit"
+          src="{{images[selected].path}}" aria-label="{{images[selected].label}}预览"
+          data-index="{{selected}}" binderror="previewError"></image>
+      </block>
+      <block wx:else>
+        <canvas type="2d" id="crop-preview" class="crop-canvas" aria-hidden="true"
+          catchtouchstart="startDrag" catchtouchmove="moveDrag" catchtouchend="endDrag" catchtouchcancel="endDrag"></canvas>
+        <canvas type="2d" id="crop-output" class="crop-output" aria-hidden="true"></canvas>
+        <text class="crop-progress" wx:if="{{state === 'loading'}}" aria-role="status">正在读取照片…</text>
+        <view class="crop-image-box" wx:else style="{{fitStyle}}" aria-hidden="true">
+          <view class="crop-frame" style="{{frame}}">
+            <block wx:if="{{state !== 'exporting'}}">
+              <view wx:for="{{corners}}" wx:key="*this" class="crop-handle corner-{{item}}" data-corner="{{item}}"
+                catchtouchstart="startDrag" catchtouchmove="moveDrag" catchtouchend="endDrag" catchtouchcancel="endDrag"></view>
+            </block>
+          </view>
+        </view>
+      </block>
+    </view>
+    <text wx:if="{{notice}}" class="crop-notice {{state === 'error' ? 'crop-notice-error' : ''}}"
+      aria-role="{{state === 'error' ? 'alert' : 'status'}}">{{notice}}</text>
+    <scroll-view wx:if="{{(state === 'review' || state === 'unavailable') && images.length > 1}}"
+      class="crop-thumbs" scroll-x enable-flex aria-label="本批照片">
+      <view class="crop-thumb-row">
+        <button wx:for="{{images}}" wx:key="key"
+          class="crop-thumb {{index === selected ? 'crop-thumb-current' : ''}}"
+          aria-label="{{item.label}}" aria-pressed="{{index === selected}}"
+          data-index="{{index}}" disabled="{{closing}}" bindtap="choosePhoto">
+          <image src="{{item.path}}" mode="aspectFill" aria-hidden="true"></image>
+          <text>{{index + 1}}</text>
+        </button>
+      </view>
+    </scroll-view>
+    <view wx:if="{{state === 'edit' || state === 'error' || state === 'exporting'}}" class="crop-tools">
+      <button bindtap="resetSelection" disabled="{{state === 'exporting'}}">重置选区</button>
+      <button bindtap="toggleAdjust" disabled="{{state === 'exporting'}}" aria-expanded="{{adjusting}}">{{adjusting ? '收起调整' : '精确调整'}}</button>
+    </view>
+    <view wx:if="{{adjusting && (state === 'edit' || state === 'error' || state === 'exporting')}}" class="crop-adjust">
+      <view class="crop-edge" wx:for="{{sliders}}" wx:key="id">
+        <text>{{item.name}}</text>
+        <slider min="0" max="{{range}}" value="{{item.value}}" step="1" data-edge="{{item.id}}" aria-label="{{item.name}}" disabled="{{state === 'exporting'}}"
+          activeColor="{{theme.colors.primary}}" backgroundColor="{{theme.colors.line}}"
+          block-color="{{theme.colors.primary}}" block-size="18" bindchanging="changeEdge" bindchange="changeEdge">
+        </slider>
+      </view>
+    </view>
+  </view>
+  <view class="crop-footer">
+    <block wx:if="{{state === 'review' || state === 'unavailable'}}">
+      <button class="crop-secondary" disabled="{{state === 'unavailable' || closing || !images.length}}" bindtap="beginCrop">{{images[selected].cropped ? '重新裁剪' : '裁剪'}}</button>
+      <button class="crop-primary" disabled="{{closing || !images.length}}" bindtap="confirmBatch">{{entry === 'resume' ? '上传照片' : '添加照片'}}</button>
+    </block>
+    <block wx:else>
+      <button class="crop-secondary" bindtap="cancelCrop">取消裁剪</button>
+      <button class="crop-primary" loading="{{state === 'loading' || state === 'exporting'}}"
+        disabled="{{state === 'loading' || state === 'exporting'}}" bindtap="useCrop">{{state === 'loading' ? '读取中…' : (state === 'exporting' ? '生成中…' : (state === 'error' ? '重试' : '使用裁剪图'))}}</button>
+    </block>
+  </view>
+</view>
+</view>

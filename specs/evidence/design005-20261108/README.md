@@ -1,6 +1,6 @@
 # DESIGN-005 Spec01 本地验证
 
-用户于 2026-11-08 批准 DESIGN-005-SPEC-01 与 DREV-20261108-CHILD-SWITCH-01。批准的 HTML 源和 252 张导出按原 SHA-256 冻结。此处为生产 WXML/WXSS 的模拟器与静态证据。[Spec](../../active/DESIGN-005-CHILD-SWITCH-HEADER.md) · [批准清单](../../../docs/design/frontend/snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)
+用户于 2026-11-08 批准 DESIGN-005-SPEC-01 与 DREV-20261108-CHILD-SWITCH-01。批准的 HTML 源和 252 张导出按原 SHA-256 冻结。此处为生产 WXML/WXSS 的模拟器与静态证据。[Spec](../../completed/DESIGN-005-CHILD-SWITCH-HEADER.md) · [批准清单](../../../docs/design/frontend/snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)
 
 ## 原生验证
 
@@ -30,6 +30,6 @@
 
 ## 现状和交付
 
-已核对并同步 UI-001、UI-018、FEAT-001、FEAT-012、行为目录、架构、测试策略与发布手册。当前文档区分 0.1.19 已上传范围和本地标题行增量。原设计快照只加局部接管指针，部署状态和版本基准沿用已有记录。自动化发布的官方 API 或 SDK 优先规则同步到 AGENTS.md 和发布手册。
+已核对并同步 UI-001、UI-018、FEAT-001、FEAT-012、行为目录、架构、测试策略与发布手册。原设计快照只加局部接管指针。自动化发布的官方 API 或 SDK 优先规则同步到 AGENTS.md 和发布手册。
 
-本地 Spec 位于 `active/`，状态 VERIFYING。匹配源码取得微信开发上传回执后按 GOV-002 归档 DONE，验收记录独立保留。
+相同源码已由 [0.1.20 开发版](../../../docs/deploy/releases/20261108-client-0.1.20-upload.md)上传，Spec 按 GOV-002 归档 DONE，验收为 PARTIAL。

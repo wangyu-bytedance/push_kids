@@ -128,6 +128,9 @@ def _build_report(
 ) -> dict[str, object]:
     """Aggregate the availability and semantic quality gates without case content."""
     passed = sum(result.failure_code is None for result in results)
+    first_attempt_passed = sum(
+        result.failure_code is None and result.attempts == 1 for result in results
+    )
     semantic_passed: Counter[str] = Counter()
     semantic_total: Counter[str] = Counter()
     operational_codes: Counter[str] = Counter()
@@ -167,7 +170,7 @@ def _build_report(
     overall_rate = round(passed / len(results), 4) if results else 0.0
     gate_passed = (
         bool(results)
-        and passed * 100 >= len(results) * 95
+        and passed * 100 >= len(results) * 99
         and all(
             subject_semantic[subject]["total"] > 0 and subject_semantic[subject]["rate"] >= 0.9
             for subject in PRESETS
@@ -181,6 +184,11 @@ def _build_report(
         "case_count": len(results),
         "passed": passed,
         "overall_rate": overall_rate,
+        "first_attempt": {
+            "passed": first_attempt_passed,
+            "total": len(results),
+            "rate": round(first_attempt_passed / len(results), 4) if results else 0.0,
+        },
         "end_to_end": {
             "passed": passed,
             "total": len(results),

@@ -1,0 +1,42 @@
+{
+  "observed_on": "2026-11-16",
+  "cloud": {
+    "environment": "prod-d2g14rwoycac6b45d",
+    "operator_confirmed_environment": true,
+    "observed_services": ["flask-ik19"],
+    "observed_functions_count": 0,
+    "production_api_version": "flask-ik19-042",
+    "production_api_traffic_percent": 100,
+    "production_api_public_ingress": false,
+    "production_review_materials_enabled": false,
+    "runner_service": "review-runner",
+    "runner_service_state": "NOT_CREATED"
+  },
+  "bundle": {
+    "filename": "review-runner-042-scheduled.zip",
+    "sha256": "4d766af7114eab4159a433b1b6168c5d7aac54e35f31ea7bd0b46f4c105392d1",
+    "bytes": 591277,
+    "files": 202,
+    "frozen_runtime_source_sha256": "125f5aff17b6de44c955d84624551f6ad346fb833efe2e914f7853bdf97a07da",
+    "local_image_id": "sha256:dec425b1ceaf89df46622901c4f42dc788dcab37c033ae15024ea2c36d83a511",
+    "platform": "linux/amd64",
+    "runtime_uid": 10001
+  },
+  "checks": {
+    "official_wxcloud_dry_run": "PASS",
+    "package_build": "PASS",
+    "archive_integrity_and_frozen_source_checks": "PASS",
+    "scheduler_lint_and_format": "PASS",
+    "reject_non_rfc1918_database_address": "PASS",
+    "isolated_scheduler_mysql_schema": "20261115_0030",
+    "isolated_mysql_permissions": "CRUD only",
+    "isolated_timed_batches_processed": [1, 0],
+    "isolated_exhausted_lease_released": "PASS",
+    "isolated_health_and_no_business_routes": "PASS",
+    "isolated_graceful_stop": "PASS",
+    "final_scheduler_format_only_ast_match": "PASS",
+    "production_database_private_network_from_runner": "NOT_RUN",
+    "production_timer_and_ark": "NOT_RUN",
+    "production_feature_activation": "NOT_RUN"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "pytest": {
+    "passed": 1301,
+    "conditional_skips": 94,
+    "warnings": 128,
+    "seconds": 187.6,
+    "status": "PASS"
+  },
+  "mysql57": {
+    "server": "5.7.44",
+    "revision": "20261115_0030",
+    "migration": "PASS",
+    "alembic_current": "PASS",
+    "alembic_check": "PASS",
+    "knowledge_worker_review": 28,
+    "identity_idempotency_schema_media": 14
+  },
+  "frontend": {
+    "passed": 435,
+    "lint": "PASS",
+    "miniprogram": "PASS",
+    "design_policy": "PASS"
+  },
+  "static": {
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "mypy": "PASS",
+    "architecture": "PASS"
+  },
+  "docker": {
+    "user": 10001,
+    "live": 200,
+    "ready": 200,
+    "sigterm": "PASS",
+    "runtime_skills_loaded": 4,
+    "base_image": "public.ecr.aws/docker/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  },
+  "wxcloud": {
+    "version": "2.3.3",
+    "dry_run": "PASS",
+    "archive_file_hash_checks": 203,
+    "archive_paths_observed_at_extraction": 203
+  },
+  "native_active_044_after_deploy": {
+    "live": 200,
+    "ready": 200
+  },
+  "native_candidate_045": {
+    "status": "NOT_RUN",
+    "reason": "定向微信测试路由待配置"
+  },
+  "production_success_rate": {
+    "status": "NOT_RUN",
+    "reason": "045 仍为零流量"
+  },
+  "next_backup_retention_check": {
+    "status": "NOT_RUN",
+    "reason": "平台管理员核对实际备份数"
+  }
+}

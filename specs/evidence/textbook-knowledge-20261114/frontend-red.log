@@ -1,0 +1,86 @@
+TAP version 13
+# Subtest: both editable hosts preserve note identity through draft row removal and do not submit view metadata
+not ok 1 - both editable hosts preserve note identity through draft row removal and do not submit view metadata
+  ---
+  duration_ms: 9.418334
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'target'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'target'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:52:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+not ok 2 - failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+  ---
+  duration_ms: 3.33025
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:71:1'
+  failureType: 'testCodeFailure'
+  error: 'page.toggleCurriculum is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:79:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+not ok 3 - subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+  ---
+  duration_ms: 6.316375
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:97:1'
+  failureType: 'testCodeFailure'
+  error: 'fresh.page.toggleCurriculum is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:112:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+not ok 4 - confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+  ---
+  duration_ms: 3.871
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:140:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.449125

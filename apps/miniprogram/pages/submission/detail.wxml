@@ -1,4 +1,6 @@
 <!-- PKDS-1.0 · 学习记录只读视图（D7）与待处理出口（D8）的共享模板：确认页与详情页共用同一套结构与文案。 -->
+<import src="curriculum.wxml" />
+<import src="review-material.wxml" />
 
 <template name="rec-summary">
   <view class="pk-card rec-card">
@@ -27,9 +29,25 @@
         <text class="ev-line">证据：{{item.evidence}}</text>
         <text class="ev-note">证据仅供你核对，不代表模型判断孩子已掌握。</text>
       </view>
+      <template is="review-material-card" data="{{material: item.reviewMaterial, name: item.name}}" />
+      <template is="curriculum-note" data="{{note: item.curriculum}}" />
     </view>
     <view class="pk-empty inline" wx:if="{{!view.knowledgeCount}}">
       <text class="et">这条记录没有单独的知识点</text>
+    </view>
+  </view>
+</template>
+
+<template name="rec-curriculum-reviews">
+  <view class="pk-card rec-card mt3" wx:if="{{view.hasCurriculumReviews}}">
+    <text class="rec-eyebrow">本次复习</text>
+    <view class="rec-kn" wx:for="{{view.curriculumReviews}}" wx:key="key">
+      <view class="kn-top">
+        <text class="tag-sub" wx:if="{{item.subjectName}}">{{item.subjectName}}</text>
+        <text class="kn-name grow">{{item.name}}</text>
+      </view>
+      <template is="review-material-card" data="{{material: item.reviewMaterial, name: item.name}}" />
+      <template is="curriculum-note" data="{{note: item.curriculum}}" />
     </view>
   </view>
 </template>

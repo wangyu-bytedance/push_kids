@@ -97,6 +97,37 @@ For every request that changes behavior, APIs, data, architecture, tests, or doc
 5. Merge verified final facts into Feature/UI current-state documents and check architecture cleanliness before completion.
 6. On finishing, evaluate the Spec's lifecycle status and relocate it — do not leave finished work in `specs/active/`. Under the user-approved 2026-10-26 rule, verified cloud delivery of the corresponding implemented scope establishes development completion: set `Status: DONE` and move it to `specs/completed/`. Record incomplete acceptance separately with its actual result and follow-up conditions. If cancelled or rejected, record the reason and move it to `specs/rejected/`. A Spec stays in `active/` only while its development is genuinely unfinished or its scope has not been delivered.
 
+### Codex 按风险和成本选择工作方式
+
+主代理先用已有上下文核对目标、影响范围、回退难度和验证路径，按 [开发协议](docs/ai/DEVELOPMENT-PROTOCOL.md#3-change-classification) 分级。已有批准和有效证据可直接接续。按风险执行适用的 Spec、设计、测试、[评审](REVIEW.md) 和发布门禁。
+
+| 任务 | 处理方式 |
+| --- | --- |
+| 答疑、简短只读查询、R0 机械变更 | 主代理直接完成。R0 用 diff 和适用的自动检查验证。 |
+| 范围明确、可回退、有定向验证的简单 R1 | 适用的 Spec Lite 获批后，由主会话直接实现和验证。定向核对 diff、调用边界和测试结果。 |
+| 实现工作量较大、可以清楚交接的 R1 | 预期节省总开销时，派发 `local_implementer` 处理可独立验收的切片。主代理按评审规则核对结果。 |
+| R2/R3 | 按协议完成适用的 Spec、设计和批准。按预计总开销选择主代理或实现角色。实现验证后必做独立评审。 |
+
+可选委派前，比较主代理继续做的开销与子代理的模型用量、重复读取、交接、等待、主代理复核及可能返工的开销。实现委派要有清楚的验收、胜任的模型和可独立验证的工作量。收益难判断时，主代理直接做。R1 定向验证后仍有实质不确定性，或适用规则要求独立评审时，只补派 `reviewer`。发现实际影响超出原范围或涉及 API、数据、权限、跨模块契约等边界时，先重新分级并执行相应门禁。简单任务在结果中简述所选方式和依据即可。
+
+### Codex 按需委派与交接
+
+受信任的本地 Codex 项目从 [项目配置](.codex/config.toml) 加载新会话默认值 `gpt-6.1-sol` / `high`，速度为 Standard。已有聊天或客户端手动选择可以覆盖默认值。明确的时效要求如果需要换速度，单独记录所用档位。只有主代理派发子代理。项目的开发分流、代理派发和回退均排除 GPT-6.0 Sol（`gpt-6-sol`）和 Astra（`gpt-6-astra`）的所有档位。当前不把 Terra 纳入默认角色。
+
+| 工作 | 模型（推理档位） | 处理方式 |
+| --- | --- | --- |
+| 答疑、R0、清楚的 R1 小修 | 主会话当前档位；可在原聊天选择 Sol 6.1 Medium（`medium`） | 直接做，能用搜索、diff、脚本和测试确定的结果取工具证据。不为换档重开聊天。 |
+| 调研、设计、跨模块实现、联调和收尾 | Sol 6.1 High（`gpt-6.1-sol` / `high`） | 优先用同一主会话。确需分开分析或实现且预期省总开销时，选同档位的 [`spec_analyst`](.codex/agents/spec_analyst.toml) 或 [`boundary_implementer`](.codex/agents/boundary_implementer.toml)。主会话负责接口、联调和证据总汇。 |
+| 工作量足够、可独立验收的低风险切片 | Luna High（`gpt-6-luna` / `high`） | 确认有净收益时派发 [`local_implementer`](.codex/agents/local_implementer.toml)。规则明确的夹具、结构化材料和局部 R1 修正可用；需要重新判断契约或反复纠正语义时交回主会话。 |
+| 独立评审 | Sol 6.1 High（`gpt-6.1-sol` / `high`） | R2 用 [`reviewer`](.codex/agents/reviewer.toml)，R3 用 [`critical_reviewer`](.codex/agents/critical_reviewer.toml)，在新上下文只读审查。R1 按风险和适用规则补评审。 |
+| 常规档位尚未解决的具体判断 | Sol 6.1 Max（`gpt-6.1-sol` / `max`） | 记录卡点、已验证证据和待回答问题，只对该点升档。原聊天可在下一轮调档；需要新上下文时，只交接该点。解决后回默认档。工具、权限或批准缺项分别按原规则处理。 |
+
+可选委派先比较主会话继续做与委派的总开销，计入模型、重复读取、交接、复核和返工。收益不明时主会话继续做。并行只拆能单独验收的任务，给出获批修订、相关文件与接口、验收命令和回传格式；实施者回传改动、Red/Baseline 和实际检查结果。工具结果先看退出状态、数量和失败位置，按需读日志。适用的检查和证据完整执行并保留。
+
+独立评审前固定提交或完整任务快照（基线、相关路径、内容哈希及任务新增的未跟踪文件），交给 Reviewer 获批 Spec、风险点和证据索引。按[评审报告模板](specs/_templates/REVIEW-REPORT.md)回传结论。修改后按 `REVIEW.md` 复评；涉及范围或验收变更时回到 Spec。主会话汇总证据、同步文档与 Spec 状态。
+
+无法按角色名派发时，在允许派发且工具支持的情况下，用通用子代理显式指定对应模型和档位，保留角色范围并核对实际派发。Luna 或可选委派不可用时由主会话接手；无法实现必需的独立评审时按 `REVIEW.md` 记录缺项及恢复条件。对可比较的实际任务，记录主会话和子代理的模型、档位、速度、未缓存/缓存输入及输出用量，连同验收、返工次数和耗时。收益未经同等验收对照时记 `NOT_MEASURED`。
+
 ### Development completion and acceptance
 
 - 用户于2026-10-26明确要求：“如果已经发布到云端就认为需求已经开发完成，你来更新”。`DONE`表示需求开发完成，验收状态与发布阶段独立记录。

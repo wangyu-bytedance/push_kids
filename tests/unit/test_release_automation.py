@@ -45,6 +45,58 @@ def test_failed_tool_does_not_persist_or_echo_secrets(tmp_path: Path) -> None:
     assert "secret-sentinel" not in log.read_text()
 
 
+def test_frontend_evidence_accepts_both_approved_viewports(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(frontend, "EVIDENCE", tmp_path)
+    release_folder = tmp_path / "candidate"
+    release_folder.mkdir()
+    source = {"app.js": "a" * 64}
+    digest = release_state.source_sha(source)
+    gates = {
+        "source_sha256": digest,
+        "changed_paths": ["app.js"],
+        "security_gate": "NOT_APPLICABLE",
+    }
+    gates["security_reason"] = "layout only"
+    release_state.atomic_json(release_folder / "frontend-release-gates.json", gates)
+    verification = []
+    for width, height in ((390, 844), (430, 932)):
+        native = release_folder / "native" / str(width)
+        native.mkdir(parents=True)
+        source_path = native / "source-sha256.json"
+        release_state.atomic_json(source_path, source)
+        source_sha = release_state.sha(source_path)
+        screenshot = native / "today.png"
+        screenshot.write_bytes(b"test screenshot")
+        release_state.atomic_json(native / "today.json", {})
+        release_state.atomic_json(
+            native / "matrix.json",
+            {
+                "source_manifest_sha256": source_sha,
+                "width": width,
+                "results": [
+                    {
+                        "name": "today",
+                        "nodes": 1,
+                        "validation_errors": [],
+                        "horizontal_overflow": [],
+                        "screenshot_errors": [],
+                        "screenshot_sha256": release_state.sha(screenshot),
+                    }
+                ],
+            },
+        )
+        verification.append(
+            {"width": width, "height": height, "groups": 1, "source_manifest_sha256": source_sha}
+        )
+    verification_path = release_folder / "verification.json"
+    release_state.atomic_json(verification_path, verification)
+    assert frontend.frontend_evidence(digest, ["app.js"]) == gates
+
+    release_state.atomic_json(verification_path, verification[:1])
+    with pytest.raises(release_state.ReleaseError, match="批准视口"):
+        frontend.frontend_evidence(digest, ["app.js"])
+
+
 @pytest.mark.parametrize("execute", [False, True])
 def test_frontend_fake_cli_orders_preview_upload_and_recovery(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, execute: bool

@@ -1,0 +1,129 @@
+{
+  "key": "original--draft-record-host",
+  "route": "pages/record-detail/index",
+  "theme": "original",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 430,
+      "top": -1054,
+      "bottom": 834.03125,
+      "width": 430,
+      "height": 1888.03125
+    },
+    {
+      "selector": ".review-material-card",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 48.9609375,
+      "bottom": 360.4375,
+      "width": 356,
+      "height": 311.4765625
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 69.109375,
+      "bottom": 90.8046875,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 37,
+      "right": 65,
+      "top": 184.5,
+      "bottom": 206.1953125,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 106.9609375,
+      "bottom": 128.65625,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 133.65625,
+      "bottom": 155.3515625,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 222.3515625,
+      "bottom": 265.7421875,
+      "width": 343,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 50,
+      "right": 393,
+      "top": 270.7421875,
+      "bottom": 292.4375,
+      "width": 343,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-link",
+      "host": "page",
+      "left": 349,
+      "right": 393,
+      "top": 57.9609375,
+      "bottom": 101.9609375,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".review-material-link",
+      "host": "page",
+      "left": 349,
+      "right": 393,
+      "top": 173.3515625,
+      "bottom": 217.3515625,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".review-material-open",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 305.4375,
+      "bottom": 360.4375,
+      "width": 356,
+      "height": 55
+    }
+  ],
+  "screenshot": "original--draft-record-host.png",
+  "screenshotSha256": "385bb6c5461703b09044b52bbaece14b9dca579bf47bedd1eb1b9fd197e1d2aa",
+  "failures": []
+}

@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: a packed twenty-target confirmation fits the 100 KB body budget with edits and evidence intact
+not ok 1 - a packed twenty-target confirmation fits the 100 KB body budget with edits and evidence intact
+  ---
+  duration_ms: 38.347792
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:72:1'
+  failureType: 'testCodeFailure'
+  error: 'confirmation body is 196486 bytes'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/curriculum-notes.test.js:98:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 124.899958

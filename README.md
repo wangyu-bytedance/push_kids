@@ -13,6 +13,7 @@
 - Ark Provider、数据库异步 Job、真实状态、重试和取消；测试适配器只允许 test/e2e 环境。
 - AI 可编辑草稿、知识点去重与每次出现留痕、家长确认门禁。
 - 1/3/7/14/30/60 天复习政策、四类反馈、必做/可选 Todo 分组。
+- [知识点题库与今日复习题](docs/domain/features/FEAT-014-daily-review-worksheet.md)支持草稿阶段提前备题。开启后，家长可从复习卡查看已确认知识点的有效建议题，或从今日复习安排抽取最多六道题并展开答案及解析。
 - AI 仅从当前 Todo 候选中建议匹配；家长可移除，确认后才完成。
 - 活动固定星期与完整时间段、练习记录、上次练习与非强制建议。
 - 设置按孩子维护每周出行安排；出行只投影到日程，全部明确时段的冲突会同时标红并给出文字说明。
@@ -42,6 +43,10 @@ uv run python tools/configure_local_profile.py \
 小程序默认配置为微信云托管。纯本地调试时由开发者把 `apps/miniprogram/config.js` 的
 `useCloud` 临时改为 `false`，随后用微信开发者工具导入 `apps/miniprogram`；本地调试需勾选
 “不校验合法域名”，提交前必须恢复云配置和 `urlCheck=true`。
+
+本地试用新题库时，设置 `PUSH_KIDS_REVIEW_MATERIALS_ENABLED=true`、`PUSH_KIDS_RUN_WORKER=true` 并配置 Ark 密钥，再启动 API。旧的现场拟题由 `PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED` 控制，仅供本地回退验证。
+
+截至 2026-11-16 的交付记录，后端 042 承载正式流量，题库开关关闭。043 以零流量版本交付同服务备题，云端运行与正式启用仍待验证。小程序 0.1.21 已设为体验版，审核和正式发布状态待核验。[交付记录](docs/deploy/releases/20261116-client-0.1.21-upload.md)
 
 完整发布入口见 [部署手册](docs/DEPLOYMENT.md)，微信云托管的环境变量、身份、MySQL、对象
 存储、灰度、回滚和排障见 [云托管上线手册](docs/operations/WECHAT-CLOUD-HOSTING.md)。

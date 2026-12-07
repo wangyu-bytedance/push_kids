@@ -14,6 +14,7 @@ from pathlib import Path
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from tools.prepare_cloud_release import SOURCE_DIRECTORY, release_file_paths
 from tools.release import miniprogram_version as versions
 from tools.release import release_state as release
 
@@ -174,8 +175,21 @@ def frontend_evidence(digest: str, changed: list[str]) -> dict:
         elif gates["security_gate"] != "NOT_APPLICABLE" or not gates["security_reason"]:
             raise release.ReleaseError("敏感边界变更需按发布手册完成双账号和图片 owner 验收")
         verification = release.read_json(path.parent / "verification.json")
-        if not {390, 430} <= {item["width"] for item in verification if item["groups"] > 0}:
-            raise release.ReleaseError("缺少两档必需原生布局证据")
+        actual_viewports = {
+            (item["width"], item["height"]) for item in verification if item["groups"] > 0
+        }
+        baseline = release.read_json(ROOT / "tools/frontend_viewports.json")
+        by_baseline = baseline["byBaseline"]
+        required_viewports = {
+            (int(width), height) for width, height in by_baseline[baseline["current"]].items()
+        }
+        allowed_viewports = required_viewports | {
+            (int(width), height) for width, height in by_baseline[baseline["legacy"]].items()
+        }
+        if not required_viewports <= actual_viewports <= allowed_viewports or len(
+            verification
+        ) != len(actual_viewports):
+            raise release.ReleaseError("缺少批准视口的原生布局证据")
         for row in verification:
             native = path.parent / "native" / str(row["width"])
             source = native / "source-sha256.json"
@@ -186,15 +200,22 @@ def frontend_evidence(digest: str, changed: list[str]) -> dict:
             results = {}
             for matrix_path in native.glob("matrix*.json"):
                 matrix = release.read_json(matrix_path)
-                if matrix["source_manifest_sha256"] != row["source_manifest_sha256"]:
+                if (
+                    matrix["source_manifest_sha256"] != row["source_manifest_sha256"]
+                    or matrix["width"] != row["width"]
+                ):
                     raise release.ReleaseError("原生矩阵来源与发布证据不一致")
                 for item in matrix["results"]:
-                    if any(
+                    name = item["name"]
+                    failed = any(
                         item[key]
                         for key in ("validation_errors", "horizontal_overflow", "screenshot_errors")
-                    ):
+                    )
+                    if name in results or item["nodes"] < 1 or failed:
                         raise release.ReleaseError("候选原生布局或截图校验失败")
-                    results[item["name"]] = item["screenshot_sha256"]
+                    results[name] = item["screenshot_sha256"]
+                    if not (native / f"{name}.json").is_file():
+                        raise release.ReleaseError("缺少候选原生节点证据")
             if len(results) != row["groups"] or any(
                 release.sha(native / f"{name}.png") != expected
                 for name, expected in results.items()
@@ -212,7 +233,11 @@ def backend_compatibility(gates: dict, live: dict) -> int:
     if not files or any(release.sha(ROOT / item["path"]) != item["sha256"] for item in files):
         raise release.ReleaseError("后端源文件与已部署版本不一致")
     known = {item["path"] for item in files if item["path"].startswith("apps/api/src/")}
-    current = {path.relative_to(ROOT).as_posix() for path in (ROOT / "apps/api/src").rglob("*.py")}
+    current = {
+        path.relative_to(ROOT).as_posix()
+        for path in release_file_paths(ROOT)
+        if path.relative_to(ROOT).is_relative_to(SOURCE_DIRECTORY)
+    }
     if current != known:
         raise release.ReleaseError("后端源码清单与已部署版本范围不一致")
     return len(files)
@@ -436,6 +461,8 @@ def main() -> int:
         result = {"state": "BLOCKED", "reason": type(exc).__name__}
     release.atomic_json(folder / "result.json", result)
     print(f"{result['state']} {result.get('version', result.get('reason', ''))} {folder}")
+    if result["state"] in {"UPLOADED_DEVELOPMENT", "RECONCILED_UPLOAD"}:
+        print(release.BACKUP_HANDOFF)
     return int(result["state"] == "BLOCKED")
 
 

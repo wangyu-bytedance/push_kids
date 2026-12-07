@@ -1,8 +1,24 @@
 # Test strategy — FEAT-001
 
-三科目录刷新以 SQLite 和隔离 MySQL 5.7 检查精确来源、重复提交、快照漂移、在途题单、历史反馈归属、撤排和回滚。按完整目录规模复演，新旧生产运行就绪切换另行核验。[验证证据](../../specs/evidence/EVD-20261207-THREE-SUBJECT-CATALOG-REFRESH.md)
+2026-12-07清旧重建最终新增82项、相关回归85项及真实MySQL5.7七项均通过，无skip；覆盖跨租户引用拒绝、冻结/双基线、SQL与媒体失败、提交后恢复、材料hold、真实coverage discover及幂等不重置新进度。R3固定31文件快照复评APPROVE。生产0031严格结构/17触发器、savepoint完整演练、实际清理重建、独立连接保护摘要及日期逐项核对通过；真实微信报表100天52/55/19、库存三页126唯一项、superseded0、历史3及3份提交详情200。实际备份隔离恢复、完整题库/缺图内容和真机仍未完成。[本次证据](../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)。此前134条保留历史刷新验证仅为[历史阶段](../../specs/evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)，不代表当前数据。
 
-孩子切换标题行按 [DESIGN-005 Spec01](../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md) 用 `node tools/theme_native.js <width> <port> --child-heading` 检查六主题，每档 90 组。常用两档之外，本 Spec 加验 320×568。用 `--child-sheet-actions` 检查今日、日程、报表及设置的切换弹层，用 `--header-actions` 验证记录类型菜单。原生节点、截图、哈希、操作及未运行项分列。[本地验证](../../specs/evidence/design005-20261108/README.md)
+2026-11-30 学习照片裁剪检查新增和补传的确认、取消、重试与临时文件生命周期，并用合成 PNG、JPEG 和长截图核对实际导出像素。0.1.22 的 390×844 和 430×932 各通过六主题十态，保留 120 组原生节点及截图，覆盖缩略图、滑杆同步、导出及异常布局。系统选图、真机与可访问性待验。[FEAT-016 验证证据](../../specs/evidence/EVD-20261130-LEARNING-PHOTO-CROP-01.md)
+
+2026-11-15 知识考点和题库验证分开记录正式学习确认、建议题有效性、当日抽样以及历史改写与回退。使用 SQLite 功能和规模回归、隔离 MySQL 5.7 迁移及查询计划、前端交互测试与 390×844、430×932 两档六主题原生快照。真实模型内容回放、生产历史数据和实际设备验收独立。见[本地实施证据](../../specs/evidence/EVD-20261115-KNOWLEDGE-EXAM-QUESTIONS-01.md)。
+
+0.1.21 最终候选通过上述两视口的实际本地 API 主路径和六主题 180 组原生节点及截图校验。生产 0030 的迁移与实际运行账号只读校验通过。042 接管后的真实 AppID 健康和既有七项读取通过。获批历史清单已回填 45 批，核验 264 个知识点身份、要点与复习进度，重跑第 1 批验证幂等。生产备题终态已记录。0.1.21 按用户指令直接上传开发版，真实双账号和图片所有者验收为 NOT_RUN_USER_WAIVED，题库开启后的主路径与真机验收待完成。[发布记录](../../specs/evidence/EVD-20261115-KNOWLEDGE-RELEASE-PREFLIGHT.md)
+
+同服务备题候选以隔离 MySQL 5.7 测量两个实例同时领取、租约过期接管与迟到结果，以 0.25 vCPU／512 MiB 容器复现保存返回后继续备题及停机重启恢复。真实微信云托管启用、实际缩零后的恢复及生产资源观察仍单列。[同服务备题验证记录](../../specs/evidence/EVD-20261116-SAME-SERVICE-REVIEW-RUNNER.md)
+
+本次回填后复跑历史改写、题库、题单、模型接口和发布门禁定向集，共 78 项通过。架构和批准设计证据校验通过。
+
+执行多执行器的 readiness 合同用例时，在临时 SQLite 文件中使用独立连接事务，启动后等待各执行器完成首次轮询，再断言分析执行器故障和恢复的 HTTP 状态。Skill 包验收核对清单、改动拒绝和冻结镜像中的运行时加载。
+
+[FEAT-014](../../specs/active/FEAT-014-DAILY-REVIEW-WORKSHEET.md) 增量的题单权威、租约、角色/删除隔离、迁移/索引和预算在 SQLite 与隔离 MySQL 5.7 验证；真实 Ark 只用公开合成案例验证出题、实际引用与降级。角色测试使用真实认证，两种 SQLite 写入顺序及 MySQL 锁前角色变化均需验证。原生按主题注册表和当前两视口，以保留生产页面控制器的合成传输副本取证，并独立检查题单页的原生标题与返回图标；前台跨日另用非上海设备时区和精确时钟的测试核对。模型结果、模拟器、家长语义验收、真机和云端实测分别记为实际状态。[本地证据](../../specs/evidence/EVD-20261114-FEAT014-IMPLEMENTATION-01.md)
+
+发布入口回归覆盖候选包、默认预检、确认边界、未知回执的只读核对、版本恢复和日志脱敏。测试用假平台命令，无生产写入。[CLOUD-002 验证记录](../../specs/evidence/EVD-20261108-CLOUD002-RELEASE.md)
+
+孩子切换标题行按 [DESIGN-005 Spec01](../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) 用 `node tools/theme_native.js <width> <port> --child-heading` 检查六主题，每档 90 组。常用两档之外，本 Spec 加验 320×568。用 `--child-sheet-actions` 检查今日、日程、报表及设置的切换弹层，用 `--header-actions` 验证记录类型菜单。原生节点、截图、哈希、操作及未运行项分列。[本地验证](../../specs/evidence/design005-20261108/README.md)
 
 获批的六主题统一页头运行 `node tools/theme_native.js <width> <port> --header-blend`，按当前两档各执行 108 组。单次用例保留原生节点、截图和哈希，覆盖 13 路由、缺图、长标题、子页分支与菜单；另用 `--header-actions` 执行记录菜单真实点击。0.1.19 候选的两档各 108 组通过，每档六组记录菜单和主题切换通过，430×932 另有 30 组照片入口与异常状态通过。370 项前端测试通过，真机与系统辅助功能待验。设计 HTML 的 216 张批准导出单独归档。[版本证据](../../specs/evidence/client-release-20261108/README.md)
 
@@ -134,12 +150,18 @@ EVD绑定Spec和被测对象版本，版本变化需重新验证，旧证据对�
   durable exhaustion, non-empty guarded writeback, and dry-run/idempotent/tenant-scoped legacy repair. Release also
   requires the fixed deidentified 40-case live Ark gate: 12 Chinese, 12 mathematics, 12 English and 4 multi-subject
   cases, at least 30 rendered images, scheduled in a deterministic Chinese/mathematics/English round-robin with one
-  multi-subject case after every three rounds. Every failure remains in the end-to-end denominator and at least 38/40
-  must pass. Subject-semantic rates exclude only the exact infrastructure terminal code `analysis_failed`; output,
+  multi-subject case after every three rounds. Under [KG-MATH-01](../../specs/completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md)
+  every failure remains in the end-to-end denominator and at least 99% must pass (40/40 on this fixture).
+  The report also counts successes on the first attempt. Subject-semantic rates exclude only the exact infrastructure terminal code `analysis_failed`; output,
   schema, subject, evidence, empty-proposal and all other failures stay in each affected subject denominator. Every
   subject denominator must be non-zero and at least 90%, with zero empty/remaining pending and zero formal writes.
   Reports may contain only case IDs, static codes, attempt counts and aggregates. Missing `ARK_API_KEY` is NOT_RUN
-  and cannot be represented as 95% success.
+  and must be reported separately. The production photo-submission rate is measured separately for the deployed version.
+- [KG-MATH-02](../../specs/completed/BUG-20261130-COMPLEX-PHOTO-GENERATION.md) also uses eight frozen synthetic
+  complex pages, four development and four held out. Score each required target with its local evidence,
+  prohibited additions, independent target pairs, and expected rejection of non-learning material.
+  Report complete drafts and correct rejections separately. Use `tools/evaluate_complex_photo_quality.py`
+  with the same input and evaluator for both frozen application versions.
 - Staged analysis (`BUG-028`): provider tests cover transport/HTTP/auth/incomplete/schema categories, absolute
   deadlines and process concurrency. Durable tests cover validated cache reuse, poison-cache rejection,
   full candidate/source coverage, manual confirmation/cancel/TTL/deletion, and late-result guards. MySQL 5.7
@@ -149,6 +171,11 @@ EVD绑定Spec和被测对象版本，版本变化需重新验证，旧证据对�
   human semantic truth. Historical replay reads one authorized family in a read-only transaction, excludes
   knowledge created after the submission, omits unversioned present-day Todo state, cleans temporary images and
   reports only case aliases/metrics. Interrupted/failed runs remain in evidence and cannot be silently replaced.
+- 教材校准 [Spec01](../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) 的定向测试覆盖材料复核后出站、
+  公开词和来源校验、错版降级、时间/字节限制、原名和教材名匹配、编辑与删除、SQLite/MySQL5.7 确认事务、
+  旧端及六主题双宿主。通过共享确认入口实测 20 条目标的请求体，并在两种数据库统计历史详情的字节和查询次数。
+  真实 Ark 固定40 v2 保持历史分母。启用后的真实搜索、同样本回归、家长内容评阅独立留证。
+  模拟器节点、截图及故障重试与物理设备键盘、系统大字和读屏分别验收。[本轮证据](../../specs/evidence/EVD-20261114-TEXTBOOK-KNOWLEDGE-01.md)
 - BUG-036 cache Spec02: [approved revision](../../specs/completed/BUG-036-CHECKPOINT-RETRY-STRATEGY.md)
   `BUG-SPEC-20261101-KNOWLEDGE-CACHE-02` requires review1 refusal/reuse uncertain cache read/write
   rejection, terminal Worker cleanup, review0 correction recovery and explicit parent retry's fixed

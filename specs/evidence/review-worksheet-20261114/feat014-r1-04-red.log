@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: lost initial reservation retries only after explicit refresh still reads idle
+not ok 1 - lost initial reservation retries only after explicit refresh still reads idle
+  ---
+  duration_ms: 6.64925
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/review-worksheet.test.js:305:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/review-worksheet.test.js:321:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: accepted reservation with lost response remains one POST when refresh reads queued
+ok 2 - accepted reservation with lost response remains one POST when refresh reads queued
+  ---
+  duration_ms: 2.661875
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.898417

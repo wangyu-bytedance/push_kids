@@ -3,24 +3,26 @@ const api = require("../../utils/api");
 const ui = require("../../utils/ui");
 const childContext = require("../../utils/child-context");
 const renewal = require("../../utils/notification-renewal");
+const { dayLabel } = require("../../utils/date");
+const reviewMaterials = require("../../utils/review-materials");
 
-const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
 const KIND_LABELS = { class: "课外活动", activity: "自主活动", other: "其他安排" };
 const DEFAULT_SECTIONS = { review: false, daily: false, learning: false, activity: false };
 const TODO_PREVIEW = 3;
 const RING_TICKS = 12;
+const WORKSHEET_POLL_LIMIT = 10;
+
+function worksheetStatus(snapshot) {
+  if (snapshot.state === "succeeded") return snapshot.question_count > 0 ? `${snapshot.question_count} 道题` : "";
+  if (snapshot.state === "failed") return snapshot.available_retry ? "待重试" : "暂不可用";
+  if (snapshot.state === "queued" || snapshot.state === "running") return "正在准备";
+  return "";
+}
 
 function canWriteToday() {
   const context = getApp().globalData;
   const member = context.currentMember;
   return member ? ["manager", "editor"].includes(member.role) : !context.useCloud;
-}
-
-function dayLabel(iso) {
-  const parts = String(iso || "").split("-");
-  if (parts.length !== 3) return "";
-  const value = new Date(`${iso}T12:00:00`);
-  return `${Number(parts[1])} 月 ${Number(parts[2])} 日 ${WEEKDAYS[value.getDay()] || ""}`;
 }
 
 /* 安排环：12 个刻度只描述今天到期复习的构成（必做 / 有余力），不是完成率，也不是评价。
@@ -130,20 +132,24 @@ Page(withThemePage({
     showSourceSheet: false, sourceSheet: null,
     canWrite: false, deleteTarget: null, deleting: false, deleteError: "",
     dailyTaskPendingId: "", dailyTaskError: "",
+    worksheetEntryVisible: false, worksheetEntryStatus: "", worksheetDay: "", worksheetPlanId: "",
     showRenewalGuide: false, renewalGuideSaving: false, showLearningSheet: false,
     sectionMeta: { review: "", daily: "", learning: "", activity: "" }
   },
   onShow() {
     if (this.renewalController) this.renewalController.show();
-    this.manualSections = {};
+    const returning = reviewMaterials.isCurrent(this.questionReturnScope, getApp().globalData);
+    this.questionReturnScope = null;
+    if (!returning) this.manualSections = {};
     this.resetDailyTaskRequest();
     this.setData({ canWrite: canWriteToday() });
     const tabBar = this.getTabBar && this.getTabBar();
     if (tabBar) tabBar.setData({ selected: 0 });
-    this.load();
+    this.load(returning);
   },
   onHide() {
     this.closeSourceSheet();
+    this.resetWorksheet(reviewMaterials.isCurrent(this.questionReturnScope, getApp().globalData));
     const learning = this.selectComponent && this.selectComponent("#today-learning");
     if (learning) learning.hide();
     if (this.data.showRenewalGuide && this.renewalController) {
@@ -157,6 +163,11 @@ Page(withThemePage({
     this.resetDailyTaskRequest();
   },
   onUnload() { this.onHide(); },
+  onFamilyScopeChanged() {
+    if (!this.reviewMaterialScope || reviewMaterials.isCurrent(this.reviewMaterialScope, getApp().globalData)) return;
+    this.reviewMaterialScope = null;
+    if (this.data.dashboard?.review_materials_enabled) this.setData({ "dashboard.review_materials_enabled": false });
+  },
   learningModal(event) {
     const open = !!event.detail.open;
     this.setData({ showLearningSheet: open });
@@ -169,9 +180,10 @@ Page(withThemePage({
     await this.load();
     if (wx.stopPullDownRefresh) wx.stopPullDownRefresh();
   },
-  async load() {
+  async load(preserveWorksheet = false) {
     const generation = (this.loadGeneration || 0) + 1;
     this.loadGeneration = generation;
+    this.resetWorksheet(preserveWorksheet === true);
     this.setData({ loading: true, error: "", loadingMoreTodos: false });
     try {
       const app = getApp();
@@ -236,6 +248,7 @@ Page(withThemePage({
       const sectionScope = `${app.globalData.familyId || ""}:${childId}:${dashboard.day}`;
       if (this.sectionScope !== sectionScope) this.manualSections = {};
       this.sectionScope = sectionScope;
+      this.reviewMaterialScope = reviewMaterials.scope(app.globalData);
       const sections = { ...defaultSections(dashboard), ...this.manualSections };
       const planCompleted = !!(plan && plan.plannedCount > 0 && plan.selectedCount === 0);
       const planNote = !planCompleted && dashboard.review_selection
@@ -271,6 +284,8 @@ Page(withThemePage({
         },
         todoCards: view.cards, hiddenTodoCount: view.hidden + remoteTodoCount,
         loadingMoreTodos: false });
+      // 题单请求在今日首屏落地之后启动，Ark 的时延不阻塞复习和其他卡片。
+      this.loadWorksheet(dashboard, childId, generation);
       if (app.setTabBadge) app.setTabBadge("records", dashboard.pending_confirmation_count);
       const back = app.globalData.reviewReturn;
       if (back && back.childId === childId) {
@@ -296,6 +311,80 @@ Page(withThemePage({
     const sections = { ...this.data.sections, [section]: !this.data.sections[section] };
     this.manualSections = { ...this.manualSections, [section]: sections[section] };
     this.setData({ sections });
+  },
+  resetWorksheet(preserveEntry = false) {
+    this.worksheetGeneration = (this.worksheetGeneration || 0) + 1;
+    if (this.worksheetTimer) clearTimeout(this.worksheetTimer);
+    this.worksheetTimer = null;
+    this.worksheetPollCount = 0;
+    if (!preserveEntry) {
+      this.worksheetFamilyId = "";
+      this.setData({ worksheetEntryVisible: false, worksheetEntryStatus: "", worksheetDay: "", worksheetPlanId: "" });
+    }
+  },
+  loadWorksheet(dashboard, childId, loadGeneration) {
+    const selection = dashboard.review_selection;
+    const bank = dashboard.review_materials_enabled === true;
+    if (dashboard.review_worksheet_enabled !== true || !selection || !selection.plan_id
+        || (!bank && Number(selection.planned_count) < 1)) {
+      if (this.data.worksheetEntryVisible) this.resetWorksheet();
+      return;
+    }
+    const familyId = getApp().globalData.familyId;
+    const memberRole = getApp().globalData.currentMember && getApp().globalData.currentMember.role;
+    this.worksheetFamilyId = familyId;
+    const day = dashboard.day;
+    const planId = selection.plan_id;
+    const canWrite = this.data.canWrite;
+    const generation = this.worksheetGeneration;
+    const current = () => generation === this.worksheetGeneration && loadGeneration === this.loadGeneration
+      && familyId === getApp().globalData.familyId && childId === this.data.childId
+      && memberRole === (getApp().globalData.currentMember && getApp().globalData.currentMember.role)
+      && getApp().globalData.selectedChildId === childId && this.data.dashboard
+      && this.data.dashboard.day === day && this.data.dashboard.review_selection
+      && this.data.dashboard.review_selection.plan_id === planId;
+    const base = `/children/${encodeURIComponent(childId)}/review-worksheets/today`;
+    const body = { day, plan_id: planId };
+    const canGenerate = !bank && canWrite && Number(selection.selected_count) > 0;
+    if (canGenerate || bank) this.setData({ worksheetEntryVisible: true, worksheetEntryStatus: bank ? "查看题单" : "正在准备",
+      worksheetDay: day, worksheetPlanId: planId });
+    const read = () => api.request(`${base}?day=${encodeURIComponent(day)}&plan_id=${encodeURIComponent(planId)}&include_questions=false`);
+    const apply = (snapshot) => {
+      if (!current()) return;
+      if (!snapshot || snapshot.day !== day || snapshot.plan_id !== planId) return;
+      const status = bank && ["succeeded", "empty"].includes(snapshot.state)
+        ? `${Number(snapshot.question_count) || 0} 道题` : worksheetStatus(snapshot);
+      const visible = bank || (!!status && (canWrite || (snapshot.state === "succeeded" && snapshot.question_count > 0)));
+      this.setData({ worksheetEntryVisible: visible, worksheetEntryStatus: status,
+        worksheetDay: day, worksheetPlanId: planId });
+      if ((snapshot.state === "queued" || snapshot.state === "running") && this.worksheetPollCount < WORKSHEET_POLL_LIMIT) {
+        this.worksheetTimer = setTimeout(async () => {
+          this.worksheetTimer = null;
+          if (!current()) return;
+          this.worksheetPollCount += 1;
+          try { apply(await read()); }
+          catch { if (current()) this.setData({ worksheetEntryStatus: "查看进度" }); }
+        }, 3000);
+      }
+    };
+    const initial = canGenerate ? api.request(base, { method: "POST", data: body }) : read();
+    initial.then(apply).catch((error) => {
+      if (!current()) return;
+      if (error.statusCode === 403 || error.statusCode === 404 || error.statusCode === 409) {
+        this.setData({ worksheetEntryVisible: false, worksheetEntryStatus: "" });
+        return;
+      }
+      this.setData({ worksheetEntryVisible: bank || canWrite, worksheetEntryStatus: bank ? "查看题单" : "查看进度",
+        worksheetDay: day, worksheetPlanId: planId });
+    });
+  },
+  openWorksheet() {
+    if (!this.data.worksheetEntryVisible || !this.data.childId || !this.data.worksheetPlanId
+        || this.worksheetFamilyId !== getApp().globalData.familyId
+        || this.data.childId !== getApp().globalData.selectedChildId) return;
+    const mode = this.data.dashboard?.review_materials_enabled === true ? "&bank=1" : "";
+    wx.navigateTo({ url: `/pages/review-worksheet/index?childId=${encodeURIComponent(this.data.childId)}`
+      + `&day=${encodeURIComponent(this.data.worksheetDay)}&planId=${encodeURIComponent(this.data.worksheetPlanId)}${mode}` });
   },
   resetDailyTaskRequest() {
     this.dailyTaskGeneration = (this.dailyTaskGeneration || 0) + 1;
@@ -371,6 +460,15 @@ Page(withThemePage({
   openReviewSource(event) {
     const submissionId = event.currentTarget.dataset.submissionId;
     if (submissionId) wx.navigateTo({ url: `/pages/record-detail/index?id=${submissionId}` });
+  },
+  openReviewQuestions(event) {
+    const { knowledgeId, reviewId } = event.detail || {};
+    if (!knowledgeId || this.data.dashboard?.review_materials_enabled !== true
+        || !reviewMaterials.isCurrent(this.reviewMaterialScope, getApp().globalData)
+        || this.data.childId !== getApp().globalData.selectedChildId
+        || !this.data.todoCards.some((group) => group.items.some((item) => item.review_id === reviewId && item.knowledge_id === knowledgeId))) return;
+    this.questionReturnScope = this.reviewMaterialScope;
+    reviewMaterials.openQuestions("knowledgeId", knowledgeId, { fail: () => { this.questionReturnScope = null; } });
   },
   openSourceSheet(event) {
     if (this.data.deleting) return;

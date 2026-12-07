@@ -1,0 +1,129 @@
+{
+  "key": "garden--draft-confirm",
+  "route": "pages/submission/confirm",
+  "theme": "garden",
+  "screen": [
+    390,
+    844
+  ],
+  "window": [
+    390,
+    753
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 390,
+      "top": -972,
+      "bottom": 766.9453125,
+      "width": 390,
+      "height": 1738.9453125
+    },
+    {
+      "selector": ".review-material-card",
+      "host": "page",
+      "left": 33,
+      "right": 357,
+      "top": 0.1796875,
+      "bottom": 323.3515625,
+      "width": 324,
+      "height": 323.171875
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 33,
+      "right": 61,
+      "top": 19.328125,
+      "bottom": 41.0234375,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-heading",
+      "host": "page",
+      "left": 33,
+      "right": 61,
+      "top": 154.4140625,
+      "bottom": 176.109375,
+      "width": 28,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 57.1796875,
+      "bottom": 100.5703125,
+      "width": 312,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 105.5703125,
+      "bottom": 127.265625,
+      "width": 312,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 192.265625,
+      "bottom": 235.65625,
+      "width": 312,
+      "height": 43.390625
+    },
+    {
+      "selector": ".review-material-item",
+      "host": "page",
+      "left": 45,
+      "right": 357,
+      "top": 240.65625,
+      "bottom": 262.3515625,
+      "width": 312,
+      "height": 21.6953125
+    },
+    {
+      "selector": ".review-material-link",
+      "host": "page",
+      "left": 313,
+      "right": 357,
+      "top": 8.1796875,
+      "bottom": 52.1796875,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".review-material-link",
+      "host": "page",
+      "left": 313,
+      "right": 357,
+      "top": 143.265625,
+      "bottom": 187.265625,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".review-material-open",
+      "host": "page",
+      "left": 33,
+      "right": 357,
+      "top": 274.3515625,
+      "bottom": 323.3515625,
+      "width": 324,
+      "height": 49
+    }
+  ],
+  "screenshot": "garden--draft-confirm.png",
+  "screenshotSha256": "8d4554a27be6a8399166344199eb8ea731ad478c39a0326ccf77eb7245800893",
+  "failures": []
+}

@@ -10,7 +10,7 @@ issue: docs/quality/issues/ISS-20261124-CORE-TRANSACTION-REPAIR.md
 bad_revision: "a1ea8f61e642271b906575c5b4d202b21a2b0fe3 + 2026-11-24 修复前工作树，评审增量 Red 见 EVD"
 fixed_revision: "BUG-SPEC-20261124-CORE-REVIEW-01 对应的冻结源码，见 EVD"
 test_path: tests/integration/test_notification_resilience.py
-command: "uv run --no-sync pytest -q tests/integration/test_mysql_runtime.py tests/integration/test_notification_resilience.py tests/integration/test_notification_channel.py tests/integration/test_family_onboarding.py tests/integration/test_multi_child_profiles.py tests/contract/test_api_contract.py"
+command: "uv run --no-sync pytest -q tests/integration/test_mysql_runtime.py tests/integration/test_review_worksheet_mysql.py tests/integration/test_notification_resilience.py tests/integration/test_notification_channel.py tests/integration/test_family_onboarding.py tests/integration/test_multi_child_profiles.py tests/integration/test_review_worksheets.py"
 red_evidence: specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md
 green_evidence: specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md
 reviewer_fixture: N/A
@@ -22,7 +22,7 @@ retirement_reason: N/A
 
 # 家庭写权限与通知当前状态回放
 
-使用合成家庭、档案、投递和授权。设置 `PUSH_KIDS_TEST_MYSQL_URL` 指向环回地址上刚迁移至检出版本 head 的临时 MySQL 5.7 库。SQLite 并发回归使用文件库。本地假渠道只计数。主分支结果见[主分支验证](../../../specs/evidence/EVD-20261124-CORE-REVIEW-MAIN.md)。首败及题单路由的附加验证见[原工作区证据](../../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)。
+使用合成家庭、档案、投递和授权。设置 `PUSH_KIDS_TEST_MYSQL_URL` 指向环回地址上刚迁移到 `20261115_0030` 的临时 MySQL 5.7 测试库。SQLite 并发回归使用文件库。本地假渠道只计数。首次失败、结果和工作树归属见[版本证据](../../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)。
 
 | 覆盖 | 稳定回放与观察结果 |
 | --- | --- |

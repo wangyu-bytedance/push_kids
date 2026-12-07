@@ -1,0 +1,72 @@
+<view class="{{theme.classes}} theme-page" style="{{theme.style}}">
+  <view class="page worksheet-page">
+    <view class="worksheet-overview">
+      <text class="pg-title">{{dateLabel}}</text>
+      <text class="worksheet-count" wx:if="{{state === 'succeeded'}}">{{questionCount}} 道题 · 覆盖 {{questionCount}} / {{eligibleCount}} 项</text>
+      <view class="worksheet-draft" wx:if="{{state === 'succeeded'}}"><theme-icon class="ico sm" name="sparkle" tone="primary" size="sm"></theme-icon><text>AI 整理草稿</text></view>
+      <text class="worksheet-search" wx:if="{{state === 'succeeded' && searchStatus === 'unavailable'}}">联网参考暂不可用，已用 AI 出题</text>
+    </view>
+
+    <view class="pk-card worksheet-state" wx:if="{{loading && !questions.length}}" aria-live="polite">
+      <text class="worksheet-state-title">正在读取题单…</text>
+    </view>
+    <view class="pk-card worksheet-state" wx:elif="{{errorKind}}" aria-live="polite">
+      <text class="worksheet-state-title">{{error}}</text>
+      <button class="btn secondary worksheet-action" wx:if="{{errorKind === 'read-error'}}" bindtap="refreshProgress">重新加载</button>
+      <button class="btn secondary worksheet-action" wx:else bindtap="backToday">返回复习安排</button>
+    </view>
+    <view class="pk-card worksheet-state" wx:elif="{{state !== 'succeeded'}}" aria-live="polite">
+      <text class="worksheet-state-title">{{stateTitle}}</text>
+      <text class="worksheet-state-detail">{{stateDetail}}</text>
+      <text class="worksheet-field-error" wx:if="{{error}}" aria-live="polite">{{error}}</text>
+      <button class="btn worksheet-action" wx:if="{{state === 'failed' && canWrite && availableRetry}}" disabled="{{retrying}}" loading="{{retrying}}" bindtap="retry">{{retrying ? '重试中…' : '再试一次'}}</button>
+      <button class="btn secondary worksheet-action" wx:elif="{{(state === 'queued' || state === 'running') && pollStopped || state === 'idle'}}" bindtap="refreshProgress">刷新进度</button>
+      <button class="btn secondary worksheet-action" wx:elif="{{state === 'failed' || state === 'cancelled' || state === 'empty'}}" bindtap="backToday">返回复习安排</button>
+    </view>
+
+    <view class="pk-card question-sheet" wx:if="{{state === 'succeeded' && questions.length}}" aria-label="今日复习题目">
+      <view class="worksheet-question" wx:for="{{questions}}" wx:for-item="question" wx:key="id" id="worksheet-question-{{question.id}}">
+        <text class="worksheet-topic">{{question.subject_name}} · {{question.knowledge_name}}</text>
+        <text class="worksheet-prompt">{{index + 1}}. {{question.prompt}}</text>
+        <button class="worksheet-reveal" data-id="{{question.id}}" aria-label="{{question.expanded ? '收起' : '看'}}第{{index + 1}}题答案与解析" aria-expanded="{{question.expanded}}" bindtap="toggleAnswer">
+          <text>{{question.expanded ? '收起答案与解析' : '看答案与解析'}}</text><view class="chev {{question.expanded ? 'up' : ''}}"></view>
+        </button>
+        <view class="worksheet-solution" wx:if="{{question.expanded}}">
+          <block wx:if="{{editingId === question.id}}">
+            <view class="worksheet-field">
+              <text class="worksheet-label">题干</text>
+              <textarea class="worksheet-input" value="{{editPrompt}}" maxlength="240" auto-height aria-label="题干" data-field="prompt" bindinput="editField"></textarea>
+              <text class="worksheet-field-error" wx:if="{{editErrors.prompt}}" aria-live="polite">{{editErrors.prompt}}</text>
+            </view>
+            <view class="worksheet-field">
+              <text class="worksheet-label">参考答案</text>
+              <textarea class="worksheet-input" value="{{editAnswer}}" maxlength="120" auto-height aria-label="参考答案" data-field="answer" bindinput="editField"></textarea>
+              <text class="worksheet-field-error" wx:if="{{editErrors.answer}}" aria-live="polite">{{editErrors.answer}}</text>
+            </view>
+            <view class="worksheet-field">
+              <text class="worksheet-label">解析</text>
+              <textarea class="worksheet-input" value="{{editExplanation}}" maxlength="240" auto-height aria-label="解析" data-field="explanation" bindinput="editField"></textarea>
+              <text class="worksheet-field-error" wx:if="{{editErrors.explanation}}" aria-live="polite">{{editErrors.explanation}}</text>
+            </view>
+            <view class="worksheet-edit-actions">
+              <button class="btn secondary" bindtap="cancelEdit">取消</button><button class="btn" bindtap="applyEdit">应用本次</button>
+            </view>
+          </block>
+          <block wx:else>
+            <text class="worksheet-answer-label">参考答案</text><text class="worksheet-answer">{{question.answer}}</text>
+            <text class="worksheet-answer-label">解析</text><text class="worksheet-answer">{{question.explanation}}</text>
+            <view class="worksheet-source" wx:if="{{question.source}}">
+              <view class="worksheet-source-copy"><text class="worksheet-source-title">题型参考 · {{question.source.title}}</text><text class="worksheet-source-domain">{{question.source.domain}}</text></view>
+              <button class="worksheet-text-action" data-id="{{question.id}}" bindtap="copySource">{{copiedId === question.id ? '已复制' : '复制链接'}}</button>
+            </view>
+            <button class="worksheet-text-action worksheet-edit-link" wx:if="{{canWrite}}" data-id="{{question.id}}" bindtap="startEdit">改这道题</button>
+          </block>
+        </view>
+      </view>
+    </view>
+    <view class="pk-card worksheet-state" wx:if="{{state === 'succeeded' && !questions.length && !loading && !errorKind}}">
+      <text class="worksheet-state-title">今天没有可用的复习题</text>
+      <button class="btn secondary worksheet-action" bindtap="backToday">返回复习安排</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,69 @@
+{
+  "key": "tech--questions-ready-answer",
+  "route": "pages/knowledge-questions/index",
+  "theme": "tech",
+  "screen": [
+    430,
+    932
+  ],
+  "window": [
+    430,
+    834
+  ],
+  "base": "3.17.6",
+  "nodes": [
+    {
+      "selector": ".page",
+      "host": "page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 663.921875,
+      "width": 430,
+      "height": 663.921875
+    },
+    {
+      "selector": ".worksheet-prompt",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 225.4375,
+      "bottom": 281.53125,
+      "width": 356,
+      "height": 56.09375
+    },
+    {
+      "selector": ".worksheet-reveal",
+      "host": "page",
+      "left": 123,
+      "right": 307,
+      "top": 293.53125,
+      "bottom": 337.53125,
+      "width": 184,
+      "height": 44
+    },
+    {
+      "selector": ".worksheet-solution",
+      "host": "page",
+      "left": 37,
+      "right": 393,
+      "top": 342.53125,
+      "bottom": 501.921875,
+      "width": 356,
+      "height": 159.390625
+    },
+    {
+      "selector": ".worksheet-action",
+      "host": "page",
+      "left": 123,
+      "right": 307,
+      "top": 538.921875,
+      "bottom": 593.921875,
+      "width": 184,
+      "height": 55
+    }
+  ],
+  "screenshot": "tech--questions-ready-answer.png",
+  "screenshotSha256": "7b62f395600046c14fa7f5a8a8e26733b8776bc36ffe06312156af1d4b7c13cb",
+  "failures": []
+}

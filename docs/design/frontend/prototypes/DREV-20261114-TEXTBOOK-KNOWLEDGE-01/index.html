@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知芽 · 知识点总结与拓展</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    .toolbar { max-width: 880px; margin: auto; padding: 22px 20px 4px; }
+    .toolbar h1 { margin: 0 0 18px; font-size: 22px; }
+    .toolbar label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 14px 12px 0; font-size: 14px; }
+    select { max-width: 100%; font: inherit; padding: 7px; }
+    .device { position: relative; display: flex; flex-direction: column; margin: 12px auto 28px; overflow: hidden; max-width: 100%; outline: 1px solid var(--pk-line); border-radius: 18px; }
+    .capture .toolbar { display: none; }
+    .capture .device { margin: 0; border-radius: 0; outline: 0; }
+    .device { color: var(--pk-ink); background: var(--pk-canvas); font: 14px/1.55 var(--pk-sans); }
+    header { flex: none; background: var(--pk-nav-bg); color: var(--pk-nav-ink); padding: 0 7cqw; }
+    .system-bar { display: flex; align-items: center; justify-content: space-between; height: 32px; font-size: 12px; font-weight: 650; }
+    .system-icons { display: flex; align-items: center; gap: 5px; }
+    .signal { width: 12px; height: 9px; background: currentColor; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+    .battery { box-sizing: content-box; width: 13px; height: 6px; padding: 1px; border: 1px solid currentColor; border-radius: 3px; background: currentColor content-box; }
+    nav { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 16px; font-weight: 650; }
+    nav .back { position: absolute; left: 0; width: 9px; height: 9px; transform: rotate(45deg); border-left: 1.5px solid; border-bottom: 1.5px solid; }
+    main { flex: 1; min-height: 0; overflow: auto; padding: 15px 4.5cqw 24px; scrollbar-width: none; }
+    .page-kicker { color: var(--pk-text-muted); font-size: 13px; margin: 0; }
+    .heading { margin: 2px 0 13px; font: 650 26px/1.3 var(--pk-serif); }
+    .card { padding: 4cqw; background: var(--pk-surface); border: 1px solid var(--pk-line); border-radius: var(--pk-r-xl); }
+    .card + .card, .card + .below { margin-top: 12px; }
+    .heading-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 25px; }
+    .section-title { margin: 12px 0 6px; font-size: 17px; font-weight: 650; }
+    .point-title { margin: 6px 0 8px; font: 650 17px/1.5 var(--pk-sans); overflow-wrap: anywhere; }
+    .pill { color: var(--pk-primary-strong); background: var(--pk-primary-tint); padding: 2px 8px; border-radius: var(--pk-r-pill); font-size: 12px; font-weight: 600; }
+    .meta { color: var(--pk-text-muted); font-size: 13px; }
+    .summary { margin: 7px 0 0; font-size: 15px; }
+    .field-value { margin: 6px 0 8px; min-height: 44px; padding: 9px 10px; border: 1px solid var(--pk-line); border-radius: var(--pk-r-md); overflow-wrap: anywhere; }
+    .subject { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }
+    .subject strong { font-weight: 600; }
+    .material { margin: 0; padding: 8px 10px; background: var(--pk-surface-warm); border-left: 2px solid var(--pk-line-strong); border-radius: var(--pk-r-sm); color: var(--pk-ink-2); overflow-wrap: anywhere; }
+    .note { margin-top: 12px; border-top: 1px solid var(--pk-line); }
+    .note-trigger { width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 9px; text-align: left; color: var(--pk-ink); padding: 0; }
+    .note-title { font-weight: 650; }
+    .note-end { display: flex; align-items: center; justify-content: flex-end; gap: 9px; flex: none; margin-right: 3px; }
+    .chevron { width: 7px; height: 7px; color: var(--pk-primary-strong); border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    [aria-expanded="true"] .chevron { transform: translateY(2px) rotate(225deg); }
+    .note-empty { margin-bottom: 0; }
+    .note-panel { padding: 12px 12px 5px; border-radius: var(--pk-r-md); background: var(--pk-primary-wash); }
+    .copy-heading { display: block; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+    .paragraph { margin: 0 0 12px; color: var(--pk-ink-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+    .source { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--pk-line); min-height: 46px; color: var(--pk-ink-2); }
+    .source span { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 5px 0; font-size: 14px; line-height: 1.45; }
+    button { border: 0; background: transparent; font: inherit; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .66; }
+    button:focus-visible, textarea:focus-visible { outline: 2px solid var(--pk-primary-strong); outline-offset: 2px; }
+    .action { min-width: 44px; min-height: 44px; color: var(--pk-primary-strong); padding: 0 2px; font-weight: 650; }
+    .cut { color: var(--pk-danger-ink); }
+    .note-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .feedback { margin: 0; color: var(--pk-ink-2); font-size: 13px; overflow-wrap: anywhere; user-select: text; }
+    .editor { padding: 8px 0 0; }
+    .editor label { display: block; margin: 0 0 8px; font-weight: 650; }
+    textarea { display: block; width: 100%; margin-top: 3px; min-height: 54px; resize: none; field-sizing: content; padding: 7px 9px; border: 1px solid var(--pk-line); border-radius: var(--pk-r-md); background: var(--pk-surface); color: var(--pk-ink); font: 400 14px/1.45 var(--pk-sans); }
+    .below { padding: 12px 0; border-top: 1px solid var(--pk-line); }
+    .below h2 { margin: 0 0 4px; font: 650 15px/1.5 var(--pk-sans); }
+    .below p { margin: 0; }
+    footer { flex: none; border-top: 1px solid var(--pk-line); padding: 10px 4.5cqw 8px; background: var(--pk-surface); }
+    .main-button { width: 100%; min-height: 46px; border-radius: var(--pk-r-pill); background: var(--pk-primary-strong); color: var(--pk-on-primary); font-weight: 650; font-size: 15px; }
+    .footer-hint { display: flex; justify-content: space-between; gap: 12px; margin-top: 2px; }
+    .footer-hint button { font-size: 13px; min-height: 44px; }
+    .alert { margin: 0 0 6px; color: var(--pk-danger-ink); }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) { .toolbar { padding-top: 15px; } .device { margin-top: 0; } }
+  </style>
+</head>
+<body>
+  <aside class="toolbar" aria-label="原型预览选项">
+    <h1>知芽 · 知识点总结与拓展</h1>
+    <label>主题 <select id="theme"></select></label>
+    <label>视口 <select id="size"></select></label>
+    <label>状态 <select id="scene"></select></label>
+  </aside>
+  <div id="device" class="device" style="container-type: inline-size">
+    <header>
+      <div class="system-bar" aria-hidden="true"><span>9:41</span><span class="system-icons"><i class="signal"></i><i class="battery"></i></span></div>
+      <nav><span class="back" aria-hidden="true"></span><span id="nav-title"></span></nav>
+    </header>
+    <main id="screen"></main>
+    <footer id="footer"></footer>
+  </div>
+  <script>
+  // Frozen from the miniapp theme registry and the current design viewport policy.
+  const themes = [
+    {"id":"original","name":"原始风格","style":"--pk-canvas:#FAF7F0;--pk-surface:#FFFDF8;--pk-surface-warm:#FDFBF5;--pk-ink:#22261F;--pk-ink-2:#464E43;--pk-text-muted:#626D5C;--pk-line:#EBE5D7;--pk-line-strong:#DDD6C4;--pk-primary-strong:#14402F;--pk-primary-tint:#E4EDE6;--pk-primary-wash:#F0F5F0;--pk-danger-ink:#87432F;--pk-r-xl:5.333333333333333cqw;--pk-r-md:3.2cqw;--pk-r-sm:2.1333333333333333cqw;--pk-r-pill:999px;--pk-serif:\"Songti SC\", \"Noto Serif SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"STSong\", serif;--pk-sans:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-nav-bg:#FAF7F0;--pk-nav-ink:#1F5B45;--pk-on-primary:#FFFDF8"},
+    {"id":"garden","name":"成长花园","style":"--pk-canvas:#eef2dc;--pk-surface:#fffbee;--pk-surface-warm:#fffbee;--pk-ink:#293f29;--pk-ink-2:#5d6c4b;--pk-text-muted:#5d6c4b;--pk-line:#e0e5c8;--pk-line-strong:#e0e5c8;--pk-primary-strong:#375c21;--pk-primary-tint:#e2ecc3;--pk-primary-wash:#f2f5e4;--pk-danger-ink:#87432F;--pk-r-xl:5.866666666666666cqw;--pk-r-md:3.2cqw;--pk-r-sm:2.1333333333333333cqw;--pk-r-pill:999px;--pk-serif:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-sans:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-nav-bg:#f9f7e9;--pk-nav-ink:#233d29;--pk-on-primary:#ffffff"},
+    {"id":"space","name":"星际探索","style":"--pk-canvas:#dfe8fb;--pk-surface:#f7faff;--pk-surface-warm:#f7faff;--pk-ink:#20355d;--pk-ink-2:#52658c;--pk-text-muted:#52658c;--pk-line:#d4dff4;--pk-line-strong:#d4dff4;--pk-primary-strong:#3047a1;--pk-primary-tint:#e2e8ff;--pk-primary-wash:#edf2ff;--pk-danger-ink:#87432F;--pk-r-xl:5.866666666666666cqw;--pk-r-md:3.2cqw;--pk-r-sm:2.1333333333333333cqw;--pk-r-pill:999px;--pk-serif:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-sans:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-nav-bg:#192953;--pk-nav-ink:#ffffff;--pk-on-primary:#ffffff"},
+    {"id":"midnight","name":"深海夜色","style":"--pk-canvas:#10262e;--pk-surface:#1b343c;--pk-surface-warm:#1b343c;--pk-ink:#edf4f4;--pk-ink-2:#b3c6ca;--pk-text-muted:#b3c6ca;--pk-line:#3a535a;--pk-line-strong:#3a535a;--pk-primary-strong:#edd4ad;--pk-primary-tint:#344a49;--pk-primary-wash:#243e43;--pk-danger-ink:#ffb1a4;--pk-r-xl:3.7333333333333334cqw;--pk-r-md:3.2cqw;--pk-r-sm:2.1333333333333333cqw;--pk-r-pill:999px;--pk-serif:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-sans:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-nav-bg:#10262e;--pk-nav-ink:#f5f5ec;--pk-on-primary:#21343a"},
+    {"id":"ocean","name":"海洋风格","style":"--pk-canvas:#e2f5f8;--pk-surface:#fafdff;--pk-surface-warm:#fafdff;--pk-ink:#204454;--pk-ink-2:#526e7b;--pk-text-muted:#526e7b;--pk-line:#d3e9ef;--pk-line-strong:#d3e9ef;--pk-primary-strong:#086780;--pk-primary-tint:#d5f0f6;--pk-primary-wash:#edf8fa;--pk-danger-ink:#87432F;--pk-r-xl:6.4cqw;--pk-r-md:3.2cqw;--pk-r-sm:2.1333333333333333cqw;--pk-r-pill:999px;--pk-serif:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-sans:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-nav-bg:#f2fbfd;--pk-nav-ink:#164554;--pk-on-primary:#ffffff"},
+    {"id":"tech","name":"科技风格","style":"--pk-canvas:#eaf2f6;--pk-surface:#ffffff;--pk-surface-warm:#ffffff;--pk-ink:#193b49;--pk-ink-2:#506d79;--pk-text-muted:#506d79;--pk-line:#d4e7ed;--pk-line-strong:#d4e7ed;--pk-primary-strong:#005e68;--pk-primary-tint:#d9f4f3;--pk-primary-wash:#eff8fa;--pk-danger-ink:#87432F;--pk-r-xl:3.2cqw;--pk-r-md:3.2cqw;--pk-r-sm:2.1333333333333333cqw;--pk-r-pill:999px;--pk-serif:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-sans:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;--pk-nav-bg:#f5fafc;--pk-nav-ink:#173c49;--pk-on-primary:#ffffff"},
+  ];
+  const viewports = {"390":844,"430":932};
+
+  const pinyin = {
+    title: "复韵母 ai、ei、ui", subject: "语文", entry: "统编语文一年级上册 2024 修订版，练习 ai、ei、ui。",
+    material: "学习了 ai、ei、ui 的读音和拼读。",
+    status: "已匹配教材",
+    paragraph: "ai、ei、ui 是三个复韵母。拼读时把韵母连贯地读出来，还可以用同一个韵母练习四声。",
+    extension: "和 ao、ou、iu 放在一起对照。可先用「白 bái」「北 běi」「对 duì」听一听三个韵母有什么区别。",
+    prompt: "读一读 bái、běi、duì，再说出各自的韵母。",
+    sources: [["统编语文一年级上册《ai ei ui》· 人教社修订研究", "https://www.pep.com.cn/bks/xxyw/jzjd/202512/W020251202580887481487.pdf"]]
+  };
+  const character = {
+    title: "汉字「船」的识读和组词", subject: "语文", entry: "《小小的船》里学了「船」。",
+    material: "今天学习《小小的船》里的「船」字。",
+    status: "同年级参考",
+    paragraph: "「船」读 chuán，指水上的交通工具。《小小的船》有课内示例「小小的船」。",
+    extension: "还可以组词「小船」「船头」「轮船」。用「轮船在海上」说一说你在哪里见过船。",
+    prompt: "指一指图片里的船头，再说一个带「船」的词。",
+    sources: [["一年级语文《小小的船》· 人教社修订版教学建议", "https://www.pep.com.cn/bks/xxyw/jzjd/202505/W020250531413853679016.pdf"]]
+  };
+  const english = {
+    title: "可数名词变复数", subject: "英语", entry: "复习了英语名词的单数变复数。",
+    material: "今天用 cat 和 bus 练习了名词复数。",
+    status: "通用参考",
+    paragraph: "表示多个时，常见名词加 -s（cat → cats）。以 s 结尾的常见规则词加 -es（bus → buses）。",
+    extension: "y 前是辅音字母，去掉 y 加 -ies（baby → babies）。y 前是元音字母，直接加 -s（toy → toys）。不规则形式 tooth → teeth、child → children 可单独记。",
+    prompt: "把 cat、bus、baby、toy 分组，再说出各自的复数。",
+    sources: [
+      ["British Council · Count nouns", "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/count-nouns"],
+      ["Cambridge Dictionary · tooth", "https://dictionary.cambridge.org/dictionary/english/tooth"]
+    ]
+  };
+  const scenes = {
+    collapsed: { label: "收起 · 确认页", sample: pinyin },
+    textbook: { label: "展开 · 统编拼音", sample: pinyin, open: true, focus: true },
+    "grade-reference": { label: "展开 · 同年级汉字", sample: character, open: true, focus: true, detail: true },
+    "general-reference": { label: "展开 · 英语历史复习", sample: english, open: true, focus: true, review: true, detail: true },
+    unverified: { label: "教材待核对", sample: { ...english, status: "教材待核对" }, detail: true },
+    editing: { label: "编辑说明", sample: pinyin, open: true, focus: true, editing: true },
+    removed: { label: "移除说明，可撤销", sample: pinyin, open: true, focus: true, removed: true },
+    saving: { label: "正在保存", sample: character, open: true, focus: true, saving: true },
+    retry: { label: "确认失败后重试", sample: { ...character, prompt: "读一读「小船」和「轮船」，再用「船」说一句话。" }, open: true, focus: true, retry: true, revised: true },
+    history: { label: "已确认记录回看", sample: english, open: true, focus: true, history: true, detail: true }
+  };
+  const params = new URLSearchParams(location.search);
+  const device = document.getElementById("device");
+  const screen = document.getElementById("screen");
+  const footer = document.getElementById("footer");
+  const chooseTheme = document.getElementById("theme");
+  const chooseSize = document.getElementById("size");
+  const chooseScene = document.getElementById("scene");
+
+  function selectOptions(select, entries, selection) {
+    for (const [key, label] of entries) select.add(new Option(label, key));
+    if (Array.from(select.options).some((entry) => entry.value === selection)) select.value = selection;
+  }
+
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value) node.textContent = value;
+    return node;
+  }
+
+  function action(label, onClick, style = "action") {
+    const button = element("button", style, label);
+    button.type = "button";
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  function buildNote(sample, state, readOnly) {
+    const note = element("section", "note");
+    if (sample.status === "教材待核对") {
+      note.append(element("p", "meta note-empty", sample.status));
+      return note;
+    }
+
+    const body = element("div", "note-panel");
+    body.id = "curriculum-note";
+    const trigger = action("", () => {
+      state.open = !state.open;
+      update();
+    }, "note-trigger");
+    trigger.setAttribute("aria-controls", body.id);
+    const trail = element("span", "note-end");
+    const status = element("span", "meta", sample.status);
+    const chevron = element("span", "chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    trail.append(status, chevron);
+    trigger.append(element("span", "note-title", "知识点总结与拓展"), trail);
+
+    function update() {
+      trigger.setAttribute("aria-expanded", String(Boolean(state.open && !state.removed)));
+      body.hidden = !state.open && !state.removed;
+      body.replaceChildren();
+      status.textContent = sample.status;
+      trigger.hidden = Boolean(state.removed);
+      if (state.removed) {
+        const bar = element("div", "note-actions");
+        const undo = action("撤销", () => {
+          state.removed = false;
+          state.open = true;
+          update();
+          trigger.focus();
+        });
+        undo.disabled = Boolean(state.saving);
+        bar.append(element("span", "meta", "说明已移除"), undo);
+        body.append(bar);
+        return;
+      }
+      const fields = [
+        ["paragraph", "知识点总结", 120],
+        ["extension", "拓展", 200],
+        ["prompt", "接着可以", 75]
+      ];
+
+      if (state.editing) {
+        const editor = element("div", "editor");
+        const controls = fields.map(([key, labelText, maxLength]) => {
+          const label = element("label", "", labelText);
+          const input = element("textarea");
+          input.value = sample[key];
+          input.maxLength = maxLength;
+          input.rows = 2;
+          label.append(input);
+          editor.append(label);
+          return [key, input];
+        });
+        const buttons = element("div", "note-actions");
+        buttons.append(action("完成", () => {
+          controls.forEach(([key, input]) => { sample[key] = input.value.trim(); });
+          state.editing = false;
+          state.revised = true;
+          update();
+          trigger.focus();
+        }), action("取消", () => {
+          state.editing = false;
+          update();
+          trigger.focus();
+        }), action("移除说明", () => {
+          state.editing = false;
+          state.removed = true;
+          update();
+          body.querySelector("button").focus();
+        }, "action cut"));
+        editor.append(buttons);
+        body.append(editor);
+        return;
+      }
+
+      if (state.revised) body.append(element("p", "meta", "家长编辑"));
+      for (const [key, label] of fields) {
+        if (sample[key]) body.append(element("h3", "copy-heading", label), element("p", "paragraph", sample[key]));
+      }
+      body.append(element("h3", "copy-heading", sample.status === "已匹配教材" ? "教材出处" : "参考出处"));
+      const feedback = element("p", "feedback");
+      feedback.setAttribute("role", "status");
+      for (const [title, url] of sample.sources) {
+        const source = element("div", "source");
+        const copy = action("复制链接", async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            feedback.textContent = "已复制链接";
+          } catch {
+            feedback.textContent = url;
+          }
+        }, "action copy");
+        copy.setAttribute("aria-label", "复制出处链接 · " + title);
+        source.append(element("span", "", title), copy);
+        body.append(source);
+      }
+      body.append(feedback);
+      if (!readOnly) {
+        const edit = action("编辑说明", () => {
+          state.editing = true;
+          update();
+          body.querySelector("textarea").focus();
+        });
+        edit.setAttribute("aria-label", "编辑知识点说明");
+        edit.disabled = Boolean(state.saving);
+        body.append(edit);
+      }
+    }
+
+    note.append(trigger, body);
+    update();
+    return note;
+  }
+
+  function render() {
+    const theme = themes.find((item) => item.id === chooseTheme.value) || themes[0];
+    const [width, height] = chooseSize.value.split("x");
+    device.style.cssText = theme.style;
+    device.style.width = width + "px";
+    device.style.height = height + "px";
+    device.style.containerType = "inline-size";
+    const state = { ...scenes[chooseScene.value] };
+    const sample = { ...state.sample };
+    document.getElementById("nav-title").textContent = state.history ? "学习记录详情" : state.detail ? "待处理记录" : "确认学习记录";
+    screen.replaceChildren();
+    if (!state.focus) {
+      screen.append(element("p", "page-kicker", "学习于 11 月 14 日 19:20"));
+      screen.append(element("h2", "heading", "文字记录"));
+      const summary = element("div", "card");
+      const summaryTop = element("div", "heading-row");
+      summaryTop.append(element("span", "pill", "AI 草稿 · 待确认"), element("span", "meta", "可修改"));
+      summary.append(summaryTop, element("p", "summary", sample.material));
+      screen.append(summary);
+    }
+    const areaTitle = state.review ? "已识别的复习" : "知识点";
+    screen.append(element("h2", "section-title", areaTitle));
+    const card = element("article", "card");
+    const cardHead = element("div", "heading-row");
+    cardHead.append(element("span", "pill", state.history ? "已确认" : state.review ? "历史复习" : "新知识"), element("span", "meta", sample.subject));
+    card.append(cardHead);
+    card.append(element(state.history || state.review ? "h3" : "div", state.history || state.review ? "point-title" : "field-value", sample.title));
+    card.append(element("p", "material", "家长文字　" + sample.entry));
+    card.append(buildNote(sample, state, Boolean(state.history)));
+    screen.append(card);
+
+    if (state.history) {
+      const below = element("section", "below");
+      below.append(element("h2", "", "数字与数量表达"), element("p", "meta", "家长文字　用数字说明有多少个。"));
+      screen.append(below);
+    } else if (!state.focus) {
+      const below = element("section", "below");
+      below.append(element("h2", "", "复习方式"), element("p", "meta", "口头回顾 · 3 分钟"));
+      screen.append(below);
+    }
+
+    footer.hidden = Boolean(state.history);
+    footer.replaceChildren();
+    if (!state.history) {
+      const controls = element("div", "footer-hint");
+      const alert = element("p", "alert", "保存失败，已保留这次修改。");
+      alert.hidden = !state.retry;
+      alert.setAttribute("role", "status");
+      const mainButton = action("确认并保存学习记录", () => {
+        setSaving(true);
+        setTimeout(() => {
+          state.retry = true;
+          setSaving(false);
+        }, 650);
+      }, "main-button");
+      controls.append(action("先保留草稿", () => { alert.hidden = true; }), action("删除这份草稿", () => {}, "action cut"));
+      footer.append(alert, mainButton, controls);
+      function setSaving(saving) {
+        state.saving = saving;
+        alert.hidden = saving || !state.retry;
+        mainButton.textContent = saving ? "正在保存…" : state.retry ? "重试确认" : "确认并保存学习记录";
+        mainButton.disabled = saving;
+        const writeControls = ".note button:not(.note-trigger, .copy), .note textarea, .footer-hint button";
+        device.querySelectorAll(writeControls).forEach((control) => { control.disabled = saving; });
+      }
+      setSaving(Boolean(state.saving));
+    }
+    screen.scrollTop = 0;
+    document.documentElement.dataset.ready = "true";
+  }
+
+  if (params.has("capture")) document.body.classList.add("capture");
+  selectOptions(chooseTheme, themes.map(({ id, name }) => [id, name]), params.get("theme"));
+  selectOptions(chooseSize, Object.entries(viewports).map(([width, height]) => [width + "x" + height, width + " × " + height]), params.get("size"));
+  selectOptions(chooseScene, Object.entries(scenes).map(([key, scene]) => [key, scene.label]), params.get("state"));
+  chooseTheme.addEventListener("change", () => {
+    const theme = themes.find((item) => item.id === chooseTheme.value);
+    const width = device.style.width;
+    const height = device.style.height;
+    device.style.cssText = theme.style;
+    Object.assign(device.style, { width, height, containerType: "inline-size" });
+  });
+  chooseSize.addEventListener("change", () => {
+    const [width, height] = chooseSize.value.split("x");
+    device.style.width = width + "px";
+    device.style.height = height + "px";
+  });
+  chooseScene.addEventListener("change", render);
+  render();
+  </script>
+</body>
+</html>

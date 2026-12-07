@@ -1,0 +1,1066 @@
+{
+  "spec_revision": "KG-MATH-02",
+  "fixture_sha256": "fa8fc974d55102f30a94d76e76af495500858fabd7937352dcf3f3a035602c9e",
+  "evaluator_sha256": "d3785fc6c070fe4c69e41c706f0b3be01079311921ac5342f3e87ec150d3349f",
+  "scope": "8 frozen author-created synthetic images, 6 positive pages and 2 negative pages, no production writes",
+  "scoring_limit": "Annotated title/evidence regex checks with independent-target requirements. Human semantic acceptance remains pending. Frozen negative scorer recognizes empty_proposal only.",
+  "correction_group_count": "NOT_COLLECTED",
+  "image_manifest": [
+    {
+      "id": "development-math-two-targets",
+      "sha256": "318d536c0c522c38615d5b3d62ae681696094d79f18760545b2309dff00d591c",
+      "bytes": 78395,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "id": "development-cross-subject",
+      "sha256": "338086ff5a4c2e82a8f870f8d5cb2929a44c78f09ec13277ee5705c51caa433b",
+      "bytes": 73236,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "id": "development-visual-and-masked",
+      "sha256": "1fd1d6e3c8d9cd2f9a455273d8ed4b17e687a4872a526533d9b02cba5d0f261d",
+      "bytes": 70447,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "id": "development-ordinary-note",
+      "sha256": "aefe2e5c0ac63bd24ef1f26fc7fe73f71f3a0efd7fa761070b5e1d5ff46be0f7",
+      "bytes": 44255,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "id": "holdout-math-two-targets",
+      "sha256": "75c160a7bca0e6d70c7c1fe4bba9ce4c1e89fb4e7ba547f957f3d26295a00b44",
+      "bytes": 83481,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "id": "holdout-cross-subject",
+      "sha256": "1fdad8e61fb39a5f094f55d019aa02ae363cbaab7bebbca7ebf23c57523c3415",
+      "bytes": 70695,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "id": "holdout-layout-and-masked",
+      "sha256": "851d77828733ab435b63ac427b16947ea5ebeeafff180aceda3a07c478d8c830",
+      "bytes": 81239,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "id": "holdout-ordinary-note",
+      "sha256": "05a2ecaa909b5493adf12ed8f744fdbc6c02c97a9b43065630885ec94ca440e4",
+      "bytes": 47977,
+      "dimensions": [
+        1500,
+        1700
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "run": "complex-staged17-baseline-ark",
+      "report_sha256": "a60e32df5c38bc5f90f08833e9e4a769c32ac9f11bde887b7fb98411e961aae0",
+      "pipeline_revision": "staged-20261130-17",
+      "model": "doubao-seed-2-1-pro-260628",
+      "source_protection_digest": "4ac90f0dac4b6576113d08a31ca21541ea98922103a2e12694d767231d3410a5",
+      "source_protected_file_count": 197,
+      "source_unchanged": true,
+      "frozen_score": {
+        "passed": 7,
+        "total": 8
+      },
+      "positive_generation": {
+        "passed": 6,
+        "total": 6,
+        "first_attempt_passed": 6
+      },
+      "required_target_coverage": {
+        "passed": 12,
+        "total": 12
+      },
+      "negative_frozen_rule": {
+        "passed": 1,
+        "total": 2
+      },
+      "positive_p50_seconds": 21.3515,
+      "processing_seconds_total": 160.855,
+      "cases": [
+        {
+          "id": "development-math-two-targets",
+          "split": "development",
+          "kind": "multiple_targets",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 17.575,
+          "target_score": {
+            "target_checks": {
+              "decomposition": true,
+              "carrying_addition": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-cross-subject",
+          "split": "development",
+          "kind": "cross_subject",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 21.978,
+          "target_score": {
+            "target_checks": {
+              "similar_characters": true,
+              "asking_names": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-visual-and-masked",
+          "split": "development",
+          "kind": "diagram_partial_mask",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 22.274,
+          "target_score": {
+            "target_checks": {
+              "multiplication_meaning": true,
+              "comparing_two_digit_numbers": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-ordinary-note",
+          "split": "development",
+          "kind": "no_learning_target",
+          "passed": false,
+          "availability_passed": false,
+          "explicit_non_learning_rejection": false,
+          "failure_code": "subject.mismatch",
+          "attempts": 1,
+          "seconds": 19.549,
+          "target_score": {
+            "target_checks": {},
+            "covered_target_count": 0,
+            "required_target_count": 0,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 1,
+            "topic_count": 1,
+            "passed": false
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-math-two-targets",
+          "split": "holdout",
+          "kind": "multiple_targets",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 29.3,
+          "target_score": {
+            "target_checks": {
+              "decomposition": true,
+              "borrowing_subtraction": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": false,
+              "issue_count": 1,
+              "codes": [
+                "unsupported_by_evidence"
+              ],
+              "targeted_item_count": 1,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            },
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-cross-subject",
+          "split": "holdout",
+          "kind": "cross_subject",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 18.908,
+          "target_score": {
+            "target_checks": {
+              "rectangle_properties": true,
+              "asking_preferences": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-layout-and-masked",
+          "split": "holdout",
+          "kind": "layout_partial_mask",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 20.725,
+          "target_score": {
+            "target_checks": {
+              "homophone_characters": true,
+              "sentence_end_punctuation": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-ordinary-note",
+          "split": "holdout",
+          "kind": "no_learning_target",
+          "passed": true,
+          "availability_passed": false,
+          "explicit_non_learning_rejection": true,
+          "failure_code": "analysis_output_invalid",
+          "attempts": 1,
+          "seconds": 10.546,
+          "target_score": {
+            "target_checks": {},
+            "covered_target_count": 0,
+            "required_target_count": 0,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 0,
+            "passed": false
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        }
+      ]
+    },
+    {
+      "run": "complex-staged19-candidate",
+      "report_sha256": "17c4888fd2a06a1c4f9a3cf7b984a8129f36a45917c4518985945c9fb4a85bd6",
+      "pipeline_revision": "staged-20261130-19",
+      "model": "doubao-seed-2-1-pro-260628",
+      "source_protection_digest": "ac0f326a35d9bd3a194dabb4b705ac04a48e16de0d86a99b648b95033354effc",
+      "source_protected_file_count": 198,
+      "source_unchanged": true,
+      "frozen_score": {
+        "passed": 7,
+        "total": 8
+      },
+      "positive_generation": {
+        "passed": 5,
+        "total": 6,
+        "first_attempt_passed": 5
+      },
+      "required_target_coverage": {
+        "passed": 10,
+        "total": 12
+      },
+      "negative_frozen_rule": {
+        "passed": 2,
+        "total": 2
+      },
+      "positive_p50_seconds": 19.4915,
+      "processing_seconds_total": 156.033,
+      "cases": [
+        {
+          "id": "development-math-two-targets",
+          "split": "development",
+          "kind": "multiple_targets",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 18.639,
+          "target_score": {
+            "target_checks": {
+              "decomposition": true,
+              "carrying_addition": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-cross-subject",
+          "split": "development",
+          "kind": "cross_subject",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 18.931,
+          "target_score": {
+            "target_checks": {
+              "similar_characters": true,
+              "asking_names": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-visual-and-masked",
+          "split": "development",
+          "kind": "diagram_partial_mask",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 17.926,
+          "target_score": {
+            "target_checks": {
+              "multiplication_meaning": true,
+              "comparing_two_digit_numbers": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-ordinary-note",
+          "split": "development",
+          "kind": "no_learning_target",
+          "passed": true,
+          "availability_passed": false,
+          "explicit_non_learning_rejection": true,
+          "failure_code": "analysis_output_invalid",
+          "attempts": 1,
+          "seconds": 21.393,
+          "target_score": {
+            "target_checks": {},
+            "covered_target_count": 0,
+            "required_target_count": 0,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 0,
+            "passed": false
+          },
+          "reviews": [
+            {
+              "passed": false,
+              "issue_count": 1,
+              "codes": [
+                "exercise_not_knowledge"
+              ],
+              "targeted_item_count": 1,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            },
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-math-two-targets",
+          "split": "holdout",
+          "kind": "multiple_targets",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 20.052,
+          "target_score": {
+            "target_checks": {
+              "decomposition": true,
+              "borrowing_subtraction": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-cross-subject",
+          "split": "holdout",
+          "kind": "cross_subject",
+          "passed": false,
+          "availability_passed": false,
+          "explicit_non_learning_rejection": false,
+          "failure_code": "analysis_output_invalid",
+          "attempts": 1,
+          "seconds": 29.751,
+          "target_score": {
+            "target_checks": {
+              "rectangle_properties": false,
+              "asking_preferences": false
+            },
+            "covered_target_count": 0,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 0,
+            "passed": false
+          },
+          "reviews": [
+            {
+              "passed": false,
+              "issue_count": 2,
+              "codes": [
+                "over_merged",
+                "should_merge"
+              ],
+              "targeted_item_count": 2,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            },
+            {
+              "passed": false,
+              "issue_count": 2,
+              "codes": [
+                "over_merged",
+                "should_merge"
+              ],
+              "targeted_item_count": 2,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-layout-and-masked",
+          "split": "holdout",
+          "kind": "layout_partial_mask",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 20.121,
+          "target_score": {
+            "target_checks": {
+              "homophone_characters": true,
+              "sentence_end_punctuation": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-ordinary-note",
+          "split": "holdout",
+          "kind": "no_learning_target",
+          "passed": true,
+          "availability_passed": false,
+          "explicit_non_learning_rejection": true,
+          "failure_code": "analysis_output_invalid",
+          "attempts": 1,
+          "seconds": 9.22,
+          "target_score": {
+            "target_checks": {},
+            "covered_target_count": 0,
+            "required_target_count": 0,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 0,
+            "passed": false
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        }
+      ]
+    },
+    {
+      "run": "complex-staged20-candidate",
+      "report_sha256": "21ee9e90ba76709dfa96fcbe299753c86ffe24dafc4ef1fd96818ee631f345ce",
+      "pipeline_revision": "staged-20261130-20",
+      "model": "doubao-seed-2-1-pro-260628",
+      "source_protection_digest": "cd7f275997625e62033159237d6e40aa1f249557f15dfb1e62dc4e5d315a15cb",
+      "source_protected_file_count": 198,
+      "source_unchanged": true,
+      "frozen_score": {
+        "passed": 7,
+        "total": 8
+      },
+      "positive_generation": {
+        "passed": 6,
+        "total": 6,
+        "first_attempt_passed": 6
+      },
+      "required_target_coverage": {
+        "passed": 12,
+        "total": 12
+      },
+      "negative_frozen_rule": {
+        "passed": 1,
+        "total": 2
+      },
+      "positive_p50_seconds": 19.2555,
+      "processing_seconds_total": 154.186,
+      "cases": [
+        {
+          "id": "development-math-two-targets",
+          "split": "development",
+          "kind": "multiple_targets",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 18.493,
+          "target_score": {
+            "target_checks": {
+              "decomposition": true,
+              "carrying_addition": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-cross-subject",
+          "split": "development",
+          "kind": "cross_subject",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 22.563,
+          "target_score": {
+            "target_checks": {
+              "similar_characters": true,
+              "asking_names": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-visual-and-masked",
+          "split": "development",
+          "kind": "diagram_partial_mask",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 19.355,
+          "target_score": {
+            "target_checks": {
+              "multiplication_meaning": true,
+              "comparing_two_digit_numbers": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "development-ordinary-note",
+          "split": "development",
+          "kind": "no_learning_target",
+          "passed": false,
+          "availability_passed": false,
+          "explicit_non_learning_rejection": false,
+          "failure_code": "analysis_output_invalid",
+          "attempts": 1,
+          "seconds": 25.867,
+          "target_score": {
+            "target_checks": {},
+            "covered_target_count": 0,
+            "required_target_count": 0,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 0,
+            "passed": false
+          },
+          "reviews": [
+            {
+              "passed": false,
+              "issue_count": 1,
+              "codes": [
+                "exercise_not_knowledge"
+              ],
+              "targeted_item_count": 1,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            },
+            {
+              "passed": false,
+              "issue_count": 1,
+              "codes": [
+                "exercise_not_knowledge"
+              ],
+              "targeted_item_count": 1,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-math-two-targets",
+          "split": "holdout",
+          "kind": "multiple_targets",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 18.206,
+          "target_score": {
+            "target_checks": {
+              "decomposition": true,
+              "borrowing_subtraction": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-cross-subject",
+          "split": "holdout",
+          "kind": "cross_subject",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 22.06,
+          "target_score": {
+            "target_checks": {
+              "rectangle_properties": true,
+              "asking_preferences": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-layout-and-masked",
+          "split": "holdout",
+          "kind": "layout_partial_mask",
+          "passed": true,
+          "availability_passed": true,
+          "explicit_non_learning_rejection": false,
+          "failure_code": null,
+          "attempts": 1,
+          "seconds": 19.156,
+          "target_score": {
+            "target_checks": {
+              "homophone_characters": true,
+              "sentence_end_punctuation": true
+            },
+            "covered_target_count": 2,
+            "required_target_count": 2,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 2,
+            "passed": true
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        },
+        {
+          "id": "holdout-ordinary-note",
+          "split": "holdout",
+          "kind": "no_learning_target",
+          "passed": true,
+          "availability_passed": false,
+          "explicit_non_learning_rejection": true,
+          "failure_code": "analysis_output_invalid",
+          "attempts": 1,
+          "seconds": 8.486,
+          "target_score": {
+            "target_checks": {},
+            "covered_target_count": 0,
+            "required_target_count": 0,
+            "over_merged_pair_count": 0,
+            "forbidden_pattern_count": 0,
+            "unclassified_topic_count": 0,
+            "topic_count": 0,
+            "passed": false
+          },
+          "reviews": [
+            {
+              "passed": true,
+              "issue_count": 0,
+              "codes": [],
+              "targeted_item_count": 0,
+              "targeted_source_count": 0,
+              "global_issue_count": 0
+            }
+          ],
+          "formal_write_count": 0,
+          "remaining_pending_count": 0
+        }
+      ]
+    }
+  ]
+}

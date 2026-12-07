@@ -1,8 +1,18 @@
 # FEAT-001 — 家庭学习持续跟进系统 MVP
 
-三科存量目录刷新由有界维护入口执行。范围等价的原知识保留一份进度，含共同考点的原复习通过数据库关系追溯，原反馈日期及归属保留。产物中的缺图练习仍待原页核实。048 含兼容运行代码，生产仍为 0030，目录刷新未写入。[计划及证据](../../../specs/active/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)
+当前修订 `FEAT-STATE-20261207-CATALOG-02` 已按用户“执行02”在生产0031清除该孩子旧学习存量，仅保留重建的126项（语文52、数学19、英语55）。旧365知识/复习身份、120学习、270关联、449反馈、131提交及其学习媒体和旧历史链接已删除；原8个待核旧项也不保留。新建3份明确标注的目录登记、126关联及126份零进度复习。首检由固定政策分布于2026-12-08至2027-01-24，30分钟预算、7周分批首检，后续按真实反馈滚动。真实微信报表100天52/55/19、库存126/已替代0和历史3份均通过。048/100%保持，题库完整内容与缺图练习待验。[已交付Spec](../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md) · [执行证据](../../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)
 
-当前本地呈现修订 `FEAT-STATE-20261108-CHILD-SWITCH-01` 将五个主 Tab 已有的孩子切换移到标题右侧。原始风格的日程和报表使用右下角背景装饰。各页继续按既有档案范围、选择和保存保护处理切换。该增量待开发上传。[DESIGN-005 Spec01](../../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md)
+此前12:50的[保留历史刷新](../../../specs/completed/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)是历史执行事实，其数据保留决定已被本次用户批准的清理重建取代。
+
+2026-12-07 10:43 核验，048 正常且承载 100% 普通流量。前端 0.1.21 已于 11 月 16 日确认为体验版。[发布状态](../../deploy/README.md)
+
+本地 staged-20 固定评测最终 40/40，6 份含学习内容的复杂页均首轮出稿。普通跨日 6→7 已复用旧进度；同批 6 和 7 写成描述式副标题时，旧 6 仍可能另生一份复习。线上 99% 和这个确认场景尚未验收。[实测边界](../../../specs/evidence/EVD-20261130-KG-MATH-01.md)
+
+修订 `FEAT-STATE-20261130-KG-MATH-02` 对复杂材料中被分别点名的知识目标做一次批量纠正，逐组核对候选和证据再审查整页。共用证据的目标一起处理。学习“数的分与合：7的分解与组成”等主副标题时，确认服务也能继承旧分合进度。两个修订已随 045 灰度交付，真实微信定向检查待验。[复杂材料修订](../../../specs/completed/BUG-20261130-COMPLEX-PHOTO-GENERATION.md) · [045 发布记录](../../deploy/releases/20261130-knowledge-generation-backend.md)
+
+修订 `FEAT-STATE-20261130-KG-MATH-01` 让分析只纠正复核指出的内容，服务端保留其他证据与知识点并再次核对整份草稿。开启题库时，生成与复核使用相同的命名约定。若局部纠正标题超过 120 字，既有重试允许引用当前可编辑目标的原名，系统逐项检查科目和来源。数学里，孩子先后学习「6 的分解」和「7 的分解」时，确认后共用「数的分与合」的一份复习进度，各自保存学习范围。独立加减法和位值分解使用各自的目标。若已有多份活动进度，确认须明确选择原有目标。[修复 Spec](../../../specs/completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md)
+
+当前呈现修订 `FEAT-STATE-20261108-CHILD-SWITCH-01` 将五个主 Tab 已有的孩子切换移到标题右侧。原始风格的日程和报表使用右下角背景装饰。各页继续按既有档案范围、选择和保存保护处理切换。该增量随 0.1.20 开发版上传。[DESIGN-005 Spec01](../../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md)
 
 已交付呈现修订 `FEAT-STATE-20261107-THEMES-03` 实施获批的六主题统一页头。带横幅的主 Tab 使用自然比例的无框插画，子页让标题先排版，缺图态回到主题底色。主题偏好和记录类型切换沿用现有业务合同。[DESIGN-004 Spec01](../../../specs/completed/DESIGN-004-HEADER-BLEND.md) · [0.1.19 发布记录](../../deploy/releases/20261108-client-0.1.19-upload.md)
 
@@ -86,7 +96,7 @@ Spec06当前15份真实材料×3轮×启闭的90次只读对照：开启首轮/�
 - Local report panel refinement: `SPEC-20261013-REPORT-PANELS-01 / DREV-20261013-REPORT-PANELS-01` 已获用户批准并本地实现。历史和编辑计划统一展开容器，明确展开/收起及调整入口；查询与计划策略不变，外层背景由统一卡片样式负责。236项前端测试、三视口36态原生数字几何及静态校验通过；已随0.1.14开发上传，完整截图、字体放大与真机验收待补。证据：`docs/quality/evidence/REPORT-PANELS-20261013.md`。
 
 - Status: `CURRENT`
-- 当前发布状态以[040/0.1.18交付记录](../../deploy/releases/20261106-fullstack-040-client-0.1.18.md)为准，生产Schema0027、PUBLIC关闭；实际开放类型MINIAPP+OA。037/038/039和0.1.16/0.1.17均是历史交付；后续验收与体验/审核/正式发布独立。
+- 11 月 16 日由 042 承载线上流量，生产 Schema 为 0030、PUBLIC 关闭，真实微信七项读取通过。题库开关关闭，产品负责人确认 0.1.21 已设为体验版。旧版复习与历史展示通过兼容回放，真机及微信审核和正式发布状态待核验。[当前发布记录](../../deploy/releases/20261116-client-0.1.21-upload.md)
 - Local complete card backgrounds: SPEC-20261013-CARD-BACKGROUNDS-01已按用户明确指令本地实现，设置三块插画、每日任务同款卡片与新位置、报表背景均已接入；238测试和CLI预览通过，已随0.1.14开发上传，原生/真机/用户验收待补。证据docs/quality/evidence/CARD-BACKGROUNDS-20261013.md，未设体验版/正式版。
 - Local illustrations: `SPEC-20261013-RECORD-CALENDAR-ILLUSTRATIONS-01 / DREV-20261013-RECORD-CALENDAR-ILLUSTRATIONS-01` 已获用户批准并本地实现；记录/日程使用不同纸艺插画，原业务不变。233项前端测试及静态校验通过；原生三视口、真机及预览包预算保留原待验事实；对应插画已随0.1.16开发上传。证据：`docs/quality/evidence/RECORD-CALENDAR-ILLUSTRATIONS-20261013.md`。
 - Local daily tasks: `SPEC-20261012-DAILY-TASKS-01 / DREV-20261012-DAILY-TASKS-01` 已获用户批准并实现前后端。
@@ -115,7 +125,7 @@ Spec06当前15份真实材料×3轮×启闭的90次只读对照：开启首轮/�
   Successful stage DTOs resume across retries; cancellation/manual confirmation/delete clean temporary data.
   This implementation is now included in deployed backend037; remaining acceptance stays separate. Original evidence is in
   `specs/completed/BUG-028-STAGED-ANALYSIS-RELIABILITY.md`.
-- Revision: `FEAT-STATE-20261105-KNOWLEDGE-SUCCESS-12`（成功率Spec04本地13/16，保留内容03/缓存02边界；实际测试及家长内容review见20261105 EVD；旧FAIL独立保留，无本增量云交付）
+- Revision: `FEAT-STATE-20261130-LEARNING-PHOTO-CROP-02`，0.1.22 开发版交付学习照片预览与裁剪。知识生成历史范围及结果见对应验证记录。
 - Review management: `SPEC-20261006-REVIEW-MANAGEMENT-03` 已获用户“落地并实现”批准并本地实现。
   报表独立条目页按明天/后天、单科学习科目、精确复习次数查看；删除清理相关历史和计划，手动改期不计复习。
   今日下一次复习入口移除；后端兼容字段暂保留。预约优先且显式提示预算超量，120项硬上限、幂等及状态冲突由服务端控制。
@@ -161,6 +171,14 @@ DREV-20261021-HERO-ARC-REMOVAL-01，所有共享卡片去掉右下角细弧线�
 
 家长记录小学阶段孩子真实学过的内容。照片、手动文字或语音转成的可编辑文字创建异步分析任务；AI 只生成可编辑草稿，
 家长确认实际已学后才写入学习记录、知识点出现历史和复习计划。复习仅安排已经学过的知识；FEAT-004独立提供一项可编辑增量提案，采纳只建立待学，不宣称下一课必须学什么，不自动批改或判断掌握。活动只进入日程、练习记录和温和提醒，不进入记忆曲线。
+
+本地修订 `FEAT-STATE-20261114-TEXTBOOK-KNOWLEDGE-01` 给小学语文、数学、英语的学习分析增加教材查证。系统先核对本次材料，再用现有档案年级、材料明确的版本和服务端公开主题词搜索。跨学年补录使用材料明确的年级。查证结果按「已匹配教材」「同年级参考」「通用参考」「教材待核对」显示。权威资料可支持同一学习范围的等价命名，历史匹配同时查原名和教材名。草稿保留本次材料证据与事实摘要；每条知识或复习的补充说明显示总结、拓展、可选练习及出处。
+
+家长可在确认前编辑或移除说明。确认保存与实际新增知识或生效复习关联的快照，说明中的例子和练习只供回看。知识删除后详情隐藏对应说明。旧客户端可照常确认，手填继续直接使用家长提供的内容。首批查证覆盖拼音、生字、英语名词复数及部分小学数学等公开目录主题，目录外和证据不足时保留材料草稿。该增量尚在本地，搜索默认关闭。[获批 Spec](../../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) · [本轮证据](../../../specs/evidence/EVD-20261114-TEXTBOOK-KNOWLEDGE-01.md)
+
+修订 `FEAT-STATE-20261115-KNOWLEDGE-EXAM-QUESTIONS-01` 在单个知识点下展示材料支持的要点和可检验的考点。后台自动准备建议题，家长在草稿里可修改或移除要点和考点，仍一次确认学习。考点修订使对应旧题失效。确认后可从学习详情或今日卡查该知识点的建议题。手填先确认并保存，系统再整理明确提供的内容。材料不足的项目显示待补充。教材扩展继续供回看，题库采用家长确认的范围。已随生产后端 042 和开发版 0.1.21 交付。11 月 16 日交付时生产题库关闭，45 批历史要点和备题任务已写入，另有第 36 批和新增补充批待批准。[获批 Spec](../../../specs/completed/FEAT-001-FEAT-014-KNOWLEDGE-EXAM-QUESTIONS.md) · [发布取证](../../../specs/evidence/EVD-20261115-KNOWLEDGE-RELEASE-PREFLIGHT.md)
+
+执行修订 `FEAT-STATE-20261116-SAME-SERVICE-REVIEW-01` 让后续题库在 `flask-ik19` 的已有分析 Worker 备题。缩到 0 后待办随下次服务唤醒恢复。043 已零流量灰度交付，11 月 16 日生产使用题库关闭的 042。11 月 30 日查得 044 全量且题库已启用。[同服务备题 Spec](../../../specs/completed/FEAT-001-FEAT-014-IN-SERVICE-REVIEW-RUNNER.md)
 
 原生微信小程序有五个 Tab：今日、日程、记录、报表、设置，共 15 个已注册页面。五个一级页使用
 共享 `components/primary-nav`，按状态栏和右上胶囊几何在导航中央显示唯一“芽图标 + 知芽”，内容区
@@ -215,6 +233,7 @@ DREV-20261021-HERO-ARC-REMOVAL-01，所有共享卡片去掉右下角细弧线�
 - Dashboard 还嵌入最近一个未来 learning Review 日期的前 5 项、该日精确总量和分钟；续页接口每次
   最多 20 项，游标绑定家庭、孩子、查询日与快照。今日页把它作为只读计划透明度展示，不提供反馈或
   带练；有到期项时仍以今日 Todo 为主。缺少该新增字段的旧服务端只显示今日到期事实，不声称未来为空。
+- [FEAT-014 今日复习题](FEAT-014-daily-review-worksheet.md) 消费今天已固定的当日计划。启用后在「复习安排」提供一份独立题单，不改变未来计划预览、原始内容入口或家长手动反馈。当前为默认关闭的本地增量。
 - Dashboard 的 `review_selection` 来自每天一个幂等物化的 `DailyReviewPlan`。候选为
   自然到期`Review.active=true AND due_date<=today`及既有人工预约优先，正常自动候选要求Knowledge.review_status=normal，按现行fair-v2有界候选和孩子分钟预算装入，不固定限制6条。启用空白日开关且自然到期总量为0时，才使用最多3槽/条的索引投影选少量提前项；首次复习、手动日期、无效科目不提前，原due_date保留。只有初始空计划可按库存代次重判；完成/部分/巩固/稍后只改变原计划项，当天不补题；未入选
   积压不改 due_date、不写 Feedback。返回精确 `total_due/backlog_count/earliest_due`、计划/待复习数量
@@ -335,8 +354,10 @@ DREV-20261021-HERO-ARC-REMOVAL-01，所有共享卡片去掉右下角细弧线�
 - 今日在成功且全部为空时通过上方引导提供记录学习和添加日程入口；普通态由上方主卡提供添加日程。
   课外活动单栏为空时只显示居中空文案，不在下方重复显示添加按钮。日程七天、报表三档、基础科目和活动七星期不依赖横向滚动。
 - 报表四个概览指标是只读摘要，不承担跳转；7/30/100 天均由服务端按 `Asia/Shanghai` 当前日窗口返回 7 个连续等时间桶，桶内计数求和且与概览总量守恒。新版完整全零数据画零基线，旧后端缺字段或无效趋势只显示“暂无趋势”。
-- 单次照片学习记录支持 1–9 张：空态与已有照片后的“+”共用一个添加入口，每次由微信原生界面
-  选择拍摄或相册；拍摄返回后可再次添加，相册可多选，所有轮次共享 9 张上限；全部图片只创建一个 Job。
+- 单次照片学习记录支持 1–9 张。空态与“+”共用微信原生拍摄和相册选择。新增或补传的选图
+  先进入本批预览，可逐张在本机自由裁剪或保留整图。新增回到表单后可继续添加，补传确认后
+  上传到原草稿。AI 整理和回看使用家长选定版本。全部图片只创建一个 Job。
+  [FEAT-016 当前状态](FEAT-016-learning-photo-crop.md)
 - 新增记录不再要求选择“拍照/文字”模式：照片和学习内容始终同屏；有照片时沿用照片批次并携带
   可选文字，无照片但有文字时沿用 manual submission；两者皆空时客户端不发请求。历史中的
   照片/文字来源标签与筛选继续表示既有材料事实，不因入口合并而删除。
@@ -412,7 +433,8 @@ DREV-20261021-HERO-ARC-REMOVAL-01，所有共享卡片去掉右下角细弧线�
 | API composition | `apps/api/src/push_kids/bootstrap/app.py`, `/api/v1`, `/health/live`, `/health/ready` |
 | learning profiles/subjects | `children` module; profile creation is backend-only in the product UI |
 | submission lifecycle | `learning` module with local multipart or cloud ticket/claim multi-media finalize |
-| provider/jobs | `agent_processing`; Ark + test-only deterministic adapter |
+| provider/jobs | `agent_processing` 的 Ark 分阶段分析与测试适配器。教材查证启用时使用独立豆包搜索 API，资料摘要仍由 Ark 生成。 |
+| 教材说明 | `learning` 的草稿详情、家长确认和历史详情，说明绑定本次学习或复习，持久化使用受限的服务器快照。 |
 | deterministic review | pure curve/heat event policy in `planning/policies.py`; pure minute-budget selection in `planning/selection.py`; materialized plans in planning service |
 | schedule/activity | `activities`; CalendarEvent CRUD + ActivitySchedule projection, plus read-only TravelArrangement calendar projection and cross-source conflict metadata |
 | dashboard/report | `reporting`; bounded Today snapshot pages and SQL-owned 7/30/100-day aggregates, including exact activity subject totals |
@@ -481,6 +503,11 @@ BUG-010 本地实现已通过微信开发者工具 registered AppID preview 编�
 - 后续 Agent 按[GOV-004](../../../specs/completed/GOV-004-AGENT-DEVICE-CHECK-MATRIX.md)和[当前视口矩阵](../../design/frontend/FRONTEND-DESIGN.md#9-视口与适配)检查。各版本原生、字体放大、键盘及专项真机证据按各自任务记录补齐。
 
 ## Change references
+
+- 2026-11-30 — [FEAT-016 Spec01](../../../specs/completed/FEAT-016-LEARNING-PHOTO-CROP.md) 扩展学习照片新增和补传入口，
+  0.1.22 开发版交付选图后的批次预览与可选裁剪。[实施证据](../../../specs/evidence/EVD-20261130-LEARNING-PHOTO-CROP-01.md)
+
+- 2026-11-14 — [`SPEC-20261114-TEXTBOOK-KNOWLEDGE-01`](../../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) 的教材查证、可编辑说明与确认回看已本地实现。[自动化、内容、设备与发布证据](../../../specs/evidence/EVD-20261114-TEXTBOOK-KNOWLEDGE-01.md)
 
 - 2026-10-16 — [`BUG-SPEC-20261016-REVIEW-SUBJECT-ORDER-01`](../../../specs/completed/BUG-029-REVIEW-SUBJECT-ORDER.md)：恢复反馈后的科目组序，未改SQL/Schema/选题；[证据](../../quality/evidence/REVIEW-SUBJECT-ORDER-20261016.md)及[发布状态](../../deploy/releases/20261016-review-subject-order-backend.md)区分本地与云端。
 

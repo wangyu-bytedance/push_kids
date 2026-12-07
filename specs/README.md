@@ -1,14 +1,36 @@
 # Specs Directory
 
-[三科知识目录刷新与历史复习关联](active/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md) `SPEC-20261206-THREE-SUBJECT-REFRESH-01 / ARCH-20261206-THREE-SUBJECT-REFRESH-01` 为 VERIFYING。已观察 048 正常承载流量，生产 0030 到 0031 的升级和正式写入待执行。
+[旺仔旧学习清理与126项重建](completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md) `SPEC-20261207-CLEAN-REBUILD-02`已DONE/completed。2026-12-07用户明确“执行02”；R3复评APPROVE，生产已清旧学习/复习/提交及旧学习媒体，仅保留语文52/数学19/英语55，进度归零。12月8日起按30分钟预算和7周分批首检，真实微信报表与126项分页核验通过。完整题库/缺图材料PARTIAL，真机/隔离恢复NOT_RUN。[执行证据](evidence/EVD-20261207-CLEAN-REBUILD.md)
+
+[三科知识目录刷新与历史复习关联](completed/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)为DONE，原验收PARTIAL。12:50历史阶段写入126目标、259关系并保留8待核项与原历史；此数据保留决定已由后续清旧重建02取代，不代表当前库存。[历史执行证据](evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)
+
+[原拼音五类专项草案](rejected/OPS-20261206-PINYIN-FIVE-GROUP-REGROUP.md)未获本修订批准，也未独立实施，已被上述获批三科目录方案覆盖并移至rejected。五类的实际名称、来源及交付以已完成三科Spec为准，不追认旧草案。
+
+[数学按方法与直接证据确认](active/BUG-20261130-EVIDENCED-MATH-METHOD-IDENTITY.md)记录 staged-20 仍会复现的描述式标题和待批准的后续修订 KG-MATH-03。
+
+[照片知识生成失败与数学分合重复复习](completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md) `KG-MATH-01` 随后端 045 零流量交付，开发 DONE。照片生成成功率验收下限为 99%，真实线上指标待验。
+
+[复杂照片的逐目标纠正方案](completed/BUG-20261130-COMPLEX-PHOTO-GENERATION.md) `KG-MATH-02` 随后端 045 零流量交付，开发 DONE，验收 PARTIAL。[发布记录](../docs/deploy/releases/20261130-knowledge-generation-backend.md)
+
+[FEAT-016 学习截图上传前裁剪](completed/FEAT-016-LEARNING-PHOTO-CROP.md)的 Spec01 已随 0.1.22 开发版交付，状态为 DONE。两档六主题原生模拟器及 044 新增与补传的上传和回看已通过。体验版和真机验收待完成。[实施与云联调证据](evidence/EVD-20261130-LEARNING-PHOTO-CROP-01.md)
+
+[裁剪按钮文字对齐修正](completed/BUG-20261130-CROP-BUTTON-ALIGNMENT.md)随 0.1.23 开发版交付，状态为 DONE。批准的单机型单场景复测通过，体验版待设置。[上传记录](../docs/deploy/releases/20261130-client-0.1.23-upload.md)
 
 [2026-11-24 评审修复](completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md) 已随 048 交付，开发 DONE。双家庭授权、通知租约、成员自移除和档案 PATCH 的真实微信验收待补。[联合发布记录](../docs/deploy/releases/20261207-core-and-catalog-backend.md)
+
+[GOV-008 按验收总成本选择 Codex 模型](completed/GOV-008-CODEX-COST-BASED-MODEL-ROUTING.md)已在本地生效，记录当前分流、升档条件和教材案例复算。[本机验证](evidence/EVD-20261114-GOV008-CODEX-COST-ROUTING.md) · [GOV-007 原三阶段方案](completed/GOV-007-CODEX-STAGE-MODELS.md)
+
+[FEAT-001 教材校准的知识点总结与拓展](active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md)的 Spec01、Architecture01 和 DREV01 已获批准并本地实施，当前为 VERIFYING。[验证证据](evidence/EVD-20261114-TEXTBOOK-KNOWLEDGE-01.md) · [六主题交互原型](../docs/design/frontend/prototypes/DREV-20261114-TEXTBOOK-KNOWLEDGE-01/index.html)
+
+[FEAT-014 今日复习题单](active/FEAT-014-DAILY-REVIEW-WORKSHEET.md)的 Spec01、Architecture01 和 DREV01 已获批准，本地实施和验收记录见[当前证据](evidence/EVD-20261114-FEAT014-IMPLEMENTATION-01.md)。按当日固定复习计划生成最多六题；已实测本地 Ark 出题、引用和关闭搜索。云端未交付。
+
+[知识考点、建议题与今日抽样](completed/FEAT-001-FEAT-014-KNOWLEDGE-EXAM-QUESTIONS.md)增加要点、考点、提前备题与历史恢复批次，已随 042 和 0.1.21 开发版交付，开发 `DONE`。题库开关开启后，今日从已确认题库抽取最多六题。[发布记录](../docs/deploy/releases/20261116-client-0.1.21-upload.md)
 
 2026-11-06 [前次全栈交付](../docs/deploy/releases/20261106-fullstack-040-client-0.1.18.md)：040 normal/100%、Schema0027，客户端0.1.18官方上传1,200,417字节并bump；尚未设体验版、提审或正式发布。生产迁移0027、040真实微信读取和原生工作日主路径通过；获批v2固定40完整单轮40/40，原37/40及其他历史内容FAIL保持，家长内容PENDING。
 
 2026-11-08 [前端 0.1.19](../docs/deploy/releases/20261108-client-0.1.19-upload.md)开发上传覆盖 [DESIGN-002 Spec08](completed/DESIGN-002-GLOBAL-UI-CONSISTENCY.md)、[DESIGN-003 Spec01](completed/DESIGN-003-THEME-VISUAL-REFINEMENT.md) 和 [DESIGN-004 Spec01](completed/DESIGN-004-HEADER-BLEND.md)。三份已按 GOV-002 归档 DONE，完整验收为 PARTIAL。两档共 216 组页头原生验证及 370 项前端回归通过，真机与用户 Review 待验。[验证证据](evidence/client-release-20261108/README.md)
 
-[孩子切换标题右侧 DESIGN-005 Spec01](active/DESIGN-005-CHILD-SWITCH-HEADER.md)及 DREV-20261108-CHILD-SWITCH-01 已获批并本地实施，`VERIFYING`，待匹配开发上传。[本地证据](evidence/design005-20261108/README.md)。[前后端发布脚本 CLOUD-002 Spec02](active/CLOUD-002-DETERMINISTIC-RELEASE-AUTOMATION.md)仍待具体修订批准。
+[孩子切换标题右侧 DESIGN-005 Spec01](completed/DESIGN-005-CHILD-SWITCH-HEADER.md)及 DREV-20261108-CHILD-SWITCH-01 已随 [0.1.20](../docs/deploy/releases/20261108-client-0.1.20-upload.md) 开发上传，开发 DONE，验收 PARTIAL。[前后端发布脚本 CLOUD-002 Spec02](active/CLOUD-002-DETERMINISTIC-RELEASE-AUTOMATION.md)的前端入口已实传，后端确认和轮询已用于 045，完整执行入口与独立复评待验，保持 VERIFYING。
 
 [完整当前状态和归档清单](STATUS.md)。以下按原时点保留历史，不作为当前开发状态；历史链接只做归档路径修正，不追改结果或版本。
 

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: both editable hosts preserve note identity through draft row removal and do not submit view metadata
+ok 1 - both editable hosts preserve note identity through draft row removal and do not submit view metadata
+  ---
+  duration_ms: 11.997833
+  type: 'test'
+  ...
+# Subtest: failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+ok 2 - failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+  ---
+  duration_ms: 3.61725
+  type: 'test'
+  ...
+# Subtest: subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+ok 3 - subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+  ---
+  duration_ms: 6.538625
+  type: 'test'
+  ...
+# Subtest: normalized edits keep the association, saving guards write actions, and manual drafts ignore notes
+ok 4 - normalized edits keep the association, saving guards write actions, and manual drafts ignore notes
+  ---
+  duration_ms: 6.39725
+  type: 'test'
+  ...
+# Subtest: confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+ok 5 - confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+  ---
+  duration_ms: 6.513
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.86375

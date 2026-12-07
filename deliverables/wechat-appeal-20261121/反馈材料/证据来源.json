@@ -1,0 +1,163 @@
+{
+  "prepared_on": "2026-11-21",
+  "status": "申诉辅助材料；未提交",
+  "historical_review_approval": "用户说明此前每次审核通过；本次未取得平台历史审核通过回执",
+  "screenshot_scope": "归档原生渲染测试截图，使用测试数据；非本次线上或真机截图",
+  "sources": [
+    {
+      "path": "docs/quality/evidence/themes-20261106/native/390/original--family-members-index.png",
+      "metadata": "docs/quality/evidence/themes-20261106/native/390/original--family-members-index.json",
+      "sha256": "534d600c2484ffc28951d6eb2d9c397e08cb144ce1e024847e4a5c9f29dd9c10",
+      "original_size": [
+        780,
+        1506
+      ],
+      "route": "pages/family-members/index",
+      "source_description": "native wx.createSelectorQuery; synthetic fixtures; production WXML/WXSS exact; page loading lifecycles suppressed",
+      "modifications": "完整截图等比放置于说明画布，未改写页面、数据或控件"
+    },
+    {
+      "path": "specs/evidence/client-release-20261108/native/430/original--invite.png",
+      "metadata": "specs/evidence/client-release-20261108/native/430/original--invite.json",
+      "sha256": "b1cb3d07b871dba056e868f43961f31c6f8b1703001152534a0c0e2aae0f3e81",
+      "original_size": [
+        688,
+        1492
+      ],
+      "route": "pages/family-onboarding/index",
+      "source_description": "native selector bounds and DevTools Element.getStyles; isolated fixture, production WXML/WXSS exact",
+      "modifications": "完整截图等比放置于说明画布，未改写页面、数据或控件"
+    },
+    {
+      "path": "specs/evidence/client-release-20261108/native/430/original--requests.png",
+      "metadata": "specs/evidence/client-release-20261108/native/430/original--requests.json",
+      "sha256": "0da29dbac1a2d40acd58279d29655395eebb6f5e44d15c96c8a01b833f93951f",
+      "original_size": [
+        688,
+        1492
+      ],
+      "route": "pages/family-requests/index",
+      "source_description": "native selector bounds and DevTools Element.getStyles; isolated fixture, production WXML/WXSS exact",
+      "modifications": "完整截图等比放置于说明画布，未改写页面、数据或控件"
+    },
+    {
+      "path": "specs/evidence/client-release-20261108/native/430/original--today.png",
+      "metadata": "specs/evidence/client-release-20261108/native/430/original--today.json",
+      "sha256": "f079d62cf835129ee172490f2fd88e45e71c0035245105e0e8eacfea654b3e79",
+      "original_size": [
+        688,
+        1492
+      ],
+      "route": "pages/today/index",
+      "source_description": "native selector bounds and DevTools Element.getStyles; isolated fixture, production WXML/WXSS exact",
+      "modifications": "完整截图等比放置于说明画布，未改写页面、数据或控件"
+    },
+    {
+      "path": "specs/evidence/client-release-20261108/native/430/original--calendar.png",
+      "metadata": "specs/evidence/client-release-20261108/native/430/original--calendar.json",
+      "sha256": "c75dd12448f8267d460739d2dc3dd0c7bc18de0cd22aa8707a190a4efc20d4f3",
+      "original_size": [
+        688,
+        1492
+      ],
+      "route": "pages/calendar/index",
+      "source_description": "native selector bounds and DevTools Element.getStyles; isolated fixture, production WXML/WXSS exact",
+      "modifications": "完整截图等比放置于说明画布，未改写页面、数据或控件"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "01_版本功能对照说明.png",
+      "width": 1600,
+      "height": 2180,
+      "bytes": 368555,
+      "sha256": "7bbcbf7b9bd2666126e06741e3f3e42ead4ae83202f59099e12a8ca28748033f"
+    },
+    {
+      "file": "02_历史家庭成员页面.png",
+      "width": 1600,
+      "height": 2180,
+      "bytes": 372647,
+      "sha256": "e78b7001d7563933237f451a248c767b874c731bdf86896ab4fe6e3fa20af7de"
+    },
+    {
+      "file": "03_邀请与审批边界.png",
+      "width": 1600,
+      "height": 2180,
+      "bytes": 321940,
+      "sha256": "185ff3645c039a8955300d484917adac665d7cc9b02cd3102d379d749919a05d"
+    },
+    {
+      "file": "04_学习与日程管理用途.png",
+      "width": 1600,
+      "height": 2180,
+      "bytes": 388651,
+      "sha256": "761c2d7b01c8132993c9714e16fc197e2b23c27cbd9ee9019f1670933788a448"
+    }
+  ],
+  "version_comparison": {
+    "manifests": [
+      "specs/evidence/client-release-20261108/source-manifest.json",
+      "specs/evidence/client-0.1.20-upload/source-manifest.json",
+      "specs/evidence/client-0.1.21-upload/source-manifest.json"
+    ],
+    "method": "SHA-256 逐文件比较",
+    "rows": [
+      {
+        "feature": "家庭成员与邀请逻辑",
+        "file": "pages/family-members/index.js",
+        "sha256_by_version": {
+          "0.1.19": "8bf765b159424f9cc70b7e92817013aabf6b452053d0dcd100863be0e53f3c15",
+          "0.1.20": "8bf765b159424f9cc70b7e92817013aabf6b452053d0dcd100863be0e53f3c15",
+          "0.1.21": "8bf765b159424f9cc70b7e92817013aabf6b452053d0dcd100863be0e53f3c15"
+        }
+      },
+      {
+        "feature": "家庭成员页面",
+        "file": "pages/family-members/index.wxml",
+        "sha256_by_version": {
+          "0.1.19": "73cf3daf350cbe48b9f4e23df8a2f8138f796d3fd0995895c4968d5a0d231042",
+          "0.1.20": "73cf3daf350cbe48b9f4e23df8a2f8138f796d3fd0995895c4968d5a0d231042",
+          "0.1.21": "73cf3daf350cbe48b9f4e23df8a2f8138f796d3fd0995895c4968d5a0d231042"
+        }
+      },
+      {
+        "feature": "加入家庭申请逻辑",
+        "file": "pages/family-join/index.js",
+        "sha256_by_version": {
+          "0.1.19": "234d7b5afa9980fe0435578b4b228f52151fff6d80d7b02d980e147762805c2f",
+          "0.1.20": "234d7b5afa9980fe0435578b4b228f52151fff6d80d7b02d980e147762805c2f",
+          "0.1.21": "234d7b5afa9980fe0435578b4b228f52151fff6d80d7b02d980e147762805c2f"
+        }
+      },
+      {
+        "feature": "管理员审批逻辑",
+        "file": "pages/family-requests/index.js",
+        "sha256_by_version": {
+          "0.1.19": "9ab5b8ad7bb91c50d13da4d5f9ceb8434e2a02183b05bfd50c5fc7026c730552",
+          "0.1.20": "9ab5b8ad7bb91c50d13da4d5f9ceb8434e2a02183b05bfd50c5fc7026c730552",
+          "0.1.21": "9ab5b8ad7bb91c50d13da4d5f9ceb8434e2a02183b05bfd50c5fc7026c730552"
+        }
+      },
+      {
+        "feature": "邀请码与权限提示",
+        "file": "pages/family-onboarding/index.wxml",
+        "sha256_by_version": {
+          "0.1.19": "5d83aec04bee621173af00c16743bc3ae6e11d56bf9a9954744e4c9dfc2a2e2b",
+          "0.1.20": "5d83aec04bee621173af00c16743bc3ae6e11d56bf9a9954744e4c9dfc2a2e2b",
+          "0.1.21": "5d83aec04bee621173af00c16743bc3ae6e11d56bf9a9954744e4c9dfc2a2e2b"
+        }
+      },
+      {
+        "feature": "管理员审批页面",
+        "file": "pages/family-requests/index.wxml",
+        "sha256_by_version": {
+          "0.1.19": "e94405df80ceee78cdbbe32acbf58534c190ea695a7c8c783db23f4dc7718676",
+          "0.1.20": "e94405df80ceee78cdbbe32acbf58534c190ea695a7c8c783db23f4dc7718676",
+          "0.1.21": "e94405df80ceee78cdbbe32acbf58534c190ea695a7c8c783db23f4dc7718676"
+        }
+      }
+    ],
+    "limitation": "仅证明所列客户端文件在上传包之间一致，不证明平台历史审核通过或全部后端行为一致"
+  }
+}

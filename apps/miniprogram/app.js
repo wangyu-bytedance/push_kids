@@ -48,6 +48,7 @@ App({
       this.globalData.familyId = result.family ? result.family.id : "";
       /* 档案可能已被别的家长归档或删档，这里统一回落，避免各页面读到失效的 childId。 */
       childContext.syncSelection(this, result.children || []);
+      this.notifyVisibleFamilyScopeChanged();
       if (this.gradeConfirmation) this.gradeConfirmation.bootstrapChanged(result.children || []);
       if (redirect && result.state !== "bound" && wx.reLaunch) {
         wx.reLaunch({ url: "/pages/family-onboarding/index" });
@@ -62,6 +63,11 @@ App({
   selectChild(childId) {
     this.globalData.selectedChildId = childId;
     wx.setStorageSync("selectedChildId", childId);
+    this.notifyVisibleFamilyScopeChanged();
+  },
+  notifyVisibleFamilyScopeChanged() {
+    const visible = getCurrentPages().slice(-1)[0];
+    if (visible && typeof visible.onFamilyScopeChanged === "function") visible.onFamilyScopeChanged();
   },
   setTabBadge(key, count) {
     const value = Number(count) > 0 ? Number(count) : 0;

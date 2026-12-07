@@ -13,6 +13,7 @@ Component(withThemeComponent({
   options: { addGlobalClass: true },
   properties: {
     canWrite: { type: Boolean, value: true },
+    reviewMaterialsEnabled: { type: Boolean, value: false },
     group: {
       type: Object,
       value: {},
@@ -46,6 +47,7 @@ Component(withThemeComponent({
             reviewId: item.review_id,
             knowledgeId: item.knowledge_id || "",
             name: item.knowledge_name,
+            reviewMaterial: { rules: item.review_material?.rules || [], examPoints: item.review_material?.exam_points || [] },
             arrangementLabel: item.selection_kind === "early" ? `提前安排 · 原计划 ${item.original_due_date || item.due_date}` : (item.selection_kind && item.selection_kind !== "due" ? "今日安排" : ""),
             early: item.selection_kind === "early",
             actionAllowed: !item.selection_kind || ["due", "early"].includes(item.selection_kind),
@@ -67,6 +69,11 @@ Component(withThemeComponent({
       const item = this.data.view.items.find((entry) => entry.reviewId === reviewId);
       if (!item || !item.canOpenSource) return;
       this.triggerEvent("source", item);
+    },
+    openQuestions(event) {
+      if (!this.data.reviewMaterialsEnabled) return;
+      const item = this.data.view.items.find((entry) => entry.reviewId === event.currentTarget.dataset.reviewId);
+      if (item?.knowledgeId) this.triggerEvent("questions", item);
     },
     /* 卡面只留「完成」，其余三种主观反馈就地展开，选项旁写明它会怎么改复习安排。 */
     openMore(event) {

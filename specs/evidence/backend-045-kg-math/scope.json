@@ -1,0 +1,36 @@
+{
+  "running_version": "flask-ik19-044",
+  "rollback_files": 199,
+  "source_sha256": "04e8807d849ac64708c190f599603c23bbacd5cd4b877d33469ba99c14519044",
+  "files": 202,
+  "bytes": 2028510,
+  "manifest_sha256": "c9d842637f6caecb0af8fd947fa12b03ebda7d7a2c89a5e4c99250ddb816185e",
+  "task_paths": {
+    "apps/api/src/push_kids/agent_processing/contracts.py": "ff5af650f52e1f01395d73ff44fd8fd226034d8c0d72ad4f65bc2a930dfc1010",
+    "apps/api/src/push_kids/agent_processing/correction.py": "d05e3e58d331225f3ec4414da7ad8db41e178dac86b9b3d741e3f5df60d94225",
+    "apps/api/src/push_kids/agent_processing/correction_groups.py": "1d2ab83ba284a047ea9bad5a029ca51f3f5e707afc17586ce4afa463b45f0e8d",
+    "apps/api/src/push_kids/agent_processing/coverage_jobs.py": "277dc0339d69d91a499cc578b24c2120e70d8394f40db503a0e6a06f8fb51d6f",
+    "apps/api/src/push_kids/agent_processing/failures.py": "fa31f1d0b69d25b09a55a1fddc928687d56ad65228d1be01b26aa211656069e7",
+    "apps/api/src/push_kids/agent_processing/history_search.py": "934ca7456828b1123ded9268e85cf49e446e9d5cad9c1799406ed7a87a0129c1",
+    "apps/api/src/push_kids/agent_processing/pipeline.py": "07c7d42c4da882e48f721f9b545497a2aa30a8eca8c322351cf8d30b5a5991c7",
+    "apps/api/src/push_kids/agent_processing/review_material_input.py": "f9ad7426081fd2656f381ad42148bdb8810e54d7a7efc9b53ace4bb5647d9cb5",
+    "apps/api/src/push_kids/agent_processing/stage_contracts.py": "2f64b3cc1c3e0530944bded017e372c7584cf95d40e907332693f6bcb0e7a555",
+    "apps/api/src/push_kids/agent_processing/stage_provider.py": "4c9a2d1dcd987203f85e4c443b9fed6f25dfa8196f6d43df40b22161aa79b87a",
+    "apps/api/src/push_kids/agent_processing/telemetry.py": "e4bab1f32f2c82d3f4ffb99543cae8719b877904ec8688ec16f0dc7f69e1cd1a",
+    "apps/api/src/push_kids/knowledge/learning_context.py": "b2fee95db3ee9922b1520cb6296896a4fcfeb599357f8315865f36933e523bcf",
+    "apps/api/src/push_kids/knowledge/math_concepts.py": "c5312aaef020d1274cbb5ce32e6ce1c8c667e6bf7a0130b81429195c36878dde",
+    "apps/api/src/push_kids/learning/service.py": "598701ddf01e1398501d37a77df6dba817ef1246cabaa5cf343a2f1af24fbe2c"
+  },
+  "unrelated_workspace_paths_excluded": [
+    "apps/api/src/push_kids/children/schemas.py",
+    "apps/api/src/push_kids/children/service.py",
+    "apps/api/src/push_kids/families/service.py",
+    "apps/api/src/push_kids/knowledge/review_router.py",
+    "apps/api/src/push_kids/notifications/outbox.py",
+    "apps/api/src/push_kids/notifications/planner.py",
+    "apps/api/src/push_kids/notifications/service.py",
+    "apps/api/src/push_kids/platform/context.py",
+    "apps/api/src/push_kids/review_worksheets/router.py"
+  ],
+  "model_evaluation_reference_sha256": "762523e1f024d468669a6546cf927dedb8330c334b43c18ee4a927262c90dbb8"
+}
