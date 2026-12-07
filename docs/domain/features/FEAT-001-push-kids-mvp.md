@@ -1,5 +1,7 @@
 # FEAT-001 — 家庭学习持续跟进系统 MVP
 
+三科存量目录刷新由有界维护入口执行。范围等价的原知识保留一份进度，含共同考点的原复习通过数据库关系追溯，原反馈日期及归属保留。产物中的缺图练习仍待原页核实。048 含兼容运行代码，生产仍为 0030，目录刷新未写入。[计划及证据](../../../specs/active/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)
+
 当前本地呈现修订 `FEAT-STATE-20261108-CHILD-SWITCH-01` 将五个主 Tab 已有的孩子切换移到标题右侧。原始风格的日程和报表使用右下角背景装饰。各页继续按既有档案范围、选择和保存保护处理切换。该增量待开发上传。[DESIGN-005 Spec01](../../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md)
 
 已交付呈现修订 `FEAT-STATE-20261107-THEMES-03` 实施获批的六主题统一页头。带横幅的主 Tab 使用自然比例的无框插画，子页让标题先排版，缺图态回到主题底色。主题偏好和记录类型切换沿用现有业务合同。[DESIGN-004 Spec01](../../../specs/completed/DESIGN-004-HEADER-BLEND.md) · [0.1.19 发布记录](../../deploy/releases/20261108-client-0.1.19-upload.md)

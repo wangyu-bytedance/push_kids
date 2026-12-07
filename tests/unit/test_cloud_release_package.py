@@ -1,4 +1,6 @@
 import importlib.util
+import json
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -57,6 +59,33 @@ def test_prepare_release_rejects_runtime_secret_value(tmp_path: Path) -> None:
 
     assert sentinel not in str(error.value)
     assert not output.exists()
+
+
+def test_prepare_release_copies_only_manifested_skill_assets(tmp_path: Path) -> None:
+    _release_fixture(tmp_path)
+    relative = Path("apps/api/src/push_kids/agent_processing/review_material_skills")
+    bundle = tmp_path / relative
+    skill = bundle / "push-kids-test"
+    skill.mkdir(parents=True)
+    prompt = skill / "SKILL.md"
+    prompt.write_text("Approved runtime instructions\n")
+    (skill / "private-notes.md").write_text("Not listed in the runtime manifest\n")
+    (bundle / "manifest.json").write_text(
+        json.dumps(
+            {"push-kids-test": {"files": {"SKILL.md": sha256(prompt.read_bytes()).hexdigest()}}}
+        )
+    )
+    output = tmp_path / "dist/cloud-release"
+
+    paths = {item["path"] for item in prepare_release(tmp_path, output)}
+
+    assert (relative / "manifest.json").as_posix() in paths
+    assert (relative / "push-kids-test/SKILL.md").as_posix() in paths
+    assert not (output / relative / "push-kids-test/private-notes.md").exists()
+
+    prompt.write_text("Tampered instructions\n")
+    with pytest.raises(RuntimeError, match="Skill"):
+        prepare_release(tmp_path, output)
 
 
 def test_prepare_release_refuses_output_outside_dist(tmp_path: Path) -> None:

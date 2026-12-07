@@ -1,6 +1,8 @@
 # Behavior catalog — FEAT-001 / FEAT-004 / FEAT-002 / FEAT-005 / FEAT-007 / FEAT-012 / FEAT-013
 
-> 修订 `BHV-20261124-CORE-TRANSACTIONS-01` 更新 BHV-012、BHV-023 和 BHV-026。云端部署与真实账号验收待补。[修复 Spec](../../specs/active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)
+BHV-005、BHV-006、BHV-032、BHV-034 的一次性目录刷新兼容运行代码随 048 交付，生产批次待执行。旧反馈仍属于原复习项，部分考点通过有界历史关系追溯。新项以确定性策略计算首轮检查，原计划的终态保留。[执行修订](../../specs/active/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)
+
+> 修订 `BHV-20261124-CORE-TRANSACTIONS-01` 更新 BHV-012、BHV-023 和 BHV-026，已随 048 交付。双家庭与通知验收待补。[修复 Spec](../../specs/completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md) · [验证证据](../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)
 
 > 本地呈现修订 `BHV-20261108-CHILD-SWITCH-01` 在五个主 Tab 与独立足迹统一孩子入口的位置。记录类型、活动档案、权限与主题偏好继续走既有行为合同。[DESIGN-005 Spec01](../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md)
 

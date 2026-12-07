@@ -185,8 +185,7 @@ class Database:
             raise RuntimeError("云环境数据库必须是 MySQL")
         with self.engine.connect() as connection:
             revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
-            pre_refresh_revision = "20261115_0030"
-            if revision not in {pre_refresh_revision, self.expected_cloud_revision}:
+            if revision != self.expected_cloud_revision:
                 raise RuntimeError("数据库 Schema 未迁移到当前版本")
             schema = inspect(connection)
             required = {
@@ -239,9 +238,6 @@ class Database:
                 "review_worksheet_bank_picks": {"plan_item_id", "question_id", "plan_date"},
                 "historical_review_batches": {"family_id", "state", "rollback_json"},
             }
-            if revision == pre_refresh_revision:
-                # The catalog maintenance CLI still requires the strict 0031 build.
-                del required["review_history_links"]
             tables = set(schema.get_table_names())
             for table, fields in required.items():
                 if table not in tables or not fields <= {

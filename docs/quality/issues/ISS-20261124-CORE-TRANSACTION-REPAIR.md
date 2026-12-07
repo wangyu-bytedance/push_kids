@@ -13,7 +13,7 @@ source_evidence: specs/evidence/EVD-20261124-CORE-REVIEW-DISCOVERY.md
 regression_case: docs/quality/regressions/REG-20261124-CORE-TRANSACTION-REPAIR.md
 closure_evidence: specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md
 observation_evidence: NEEDS_VERIFICATION
-prevention_control: specs/active/BUG-20261124-CORE-REVIEW-REMEDIATION.md
+prevention_control: specs/completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md
 closure_reason: NEEDS_VERIFICATION
 ---
 
@@ -24,4 +24,4 @@ closure_reason: NEEDS_VERIFICATION
 - CORE-003 原单管理员回归只能命中最后一位管理员保护。两管理员场景检查本人被拒且可移除另一成员，核对绑定和审计记录。
 - CORE-004 旧部分更新 schema 接受数据库不可空的两个字段，触发持久层错误。真实请求检查两个 422、状态不变、字段省略以及合法年级清空。
 
-[批准的修复 Spec](../../../specs/active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)约束修复和回退。[回放步骤](../regressions/REG-20261124-CORE-TRANSACTION-REPAIR.md)和[分阶段证据](../../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)保留预期首败。生产受影响记录数量和历史变化待核验，问题保留 `triaged`。后续实际发布时核验双账号写权限、锁等待、调度互斥和真实通知恢复，再依据观察决定关闭。
+[批准的修复 Spec](../../../specs/completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md)约束修复和回退。[回放步骤](../regressions/REG-20261124-CORE-TRANSACTION-REPAIR.md)和[分阶段证据](../../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)保留预期首败。修复已随 048 交付。生产受影响记录数量、历史变化、双账号写权限、锁等待、调度互斥与真实通知恢复待核验，问题保留 `triaged`。

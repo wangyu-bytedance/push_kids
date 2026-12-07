@@ -1,5 +1,7 @@
 # Test strategy — FEAT-001
 
+三科目录刷新以 SQLite 和隔离 MySQL 5.7 检查精确来源、重复提交、快照漂移、在途题单、历史反馈归属、撤排和回滚。按完整目录规模复演，新旧生产运行就绪切换另行核验。[验证证据](../../specs/evidence/EVD-20261207-THREE-SUBJECT-CATALOG-REFRESH.md)
+
 孩子切换标题行按 [DESIGN-005 Spec01](../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md) 用 `node tools/theme_native.js <width> <port> --child-heading` 检查六主题，每档 90 组。常用两档之外，本 Spec 加验 320×568。用 `--child-sheet-actions` 检查今日、日程、报表及设置的切换弹层，用 `--header-actions` 验证记录类型菜单。原生节点、截图、哈希、操作及未运行项分列。[本地验证](../../specs/evidence/design005-20261108/README.md)
 
 获批的六主题统一页头运行 `node tools/theme_native.js <width> <port> --header-blend`，按当前两档各执行 108 组。单次用例保留原生节点、截图和哈希，覆盖 13 路由、缺图、长标题、子页分支与菜单；另用 `--header-actions` 执行记录菜单真实点击。0.1.19 候选的两档各 108 组通过，每档六组记录菜单和主题切换通过，430×932 另有 30 组照片入口与异常状态通过。370 项前端测试通过，真机与系统辅助功能待验。设计 HTML 的 216 张批准导出单独归档。[版本证据](../../specs/evidence/client-release-20261108/README.md)

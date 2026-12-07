@@ -1,6 +1,8 @@
 # Specs Directory
 
-[2026-11-24 评审修复](active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)已获批准。当前主分支候选包含家庭写入授权、通知租约、成员自移除和档案 PATCH 校验，待匹配云交付。[主分支验证](evidence/EVD-20261124-CORE-REVIEW-MAIN.md)
+[三科知识目录刷新与历史复习关联](active/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md) `SPEC-20261206-THREE-SUBJECT-REFRESH-01 / ARCH-20261206-THREE-SUBJECT-REFRESH-01` 为 VERIFYING。已观察 048 正常承载流量，生产 0030 到 0031 的升级和正式写入待执行。
+
+[2026-11-24 评审修复](completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md) 已随 048 交付，开发 DONE。双家庭授权、通知租约、成员自移除和档案 PATCH 的真实微信验收待补。[联合发布记录](../docs/deploy/releases/20261207-core-and-catalog-backend.md)
 
 2026-11-06 [前次全栈交付](../docs/deploy/releases/20261106-fullstack-040-client-0.1.18.md)：040 normal/100%、Schema0027，客户端0.1.18官方上传1,200,417字节并bump；尚未设体验版、提审或正式发布。生产迁移0027、040真实微信读取和原生工作日主路径通过；获批v2固定40完整单轮40/40，原37/40及其他历史内容FAIL保持，家长内容PENDING。
 

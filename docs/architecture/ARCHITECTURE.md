@@ -1,5 +1,7 @@
 # Push Kids current architecture
 
+受控三科目录刷新由 knowledge 维护知识身份、确认来源和恢复清单，planning 管理复习来源链接、初始化、撤排和早复习版本恢复。0031 增加有家庭和孩子范围的原复习关联表。048 含兼容运行代码，当前承载普通流量。现网保持 0030，目录数据维护待执行。[ADR](decisions/ADR-20261206-THREE-SUBJECT-REFRESH.md) · [发布记录](../deploy/releases/20261207-core-and-catalog-backend.md)
+
 2026-11-08 [DESIGN-005 Spec01](../../specs/active/DESIGN-005-CHILD-SWITCH-HEADER.md) 将共用标题行几何放在 `styles/theme.wxss`，日程和报表背景继续读取 Registry 的既有资源角色。足迹 controller 使用 `child-context` 的现有档案装饰函数生成头像。各宿主拥有选择处理和状态，继续沿用 Architecture01 的依赖方向。
 
 2026-11-07 [DESIGN-004 Spec01](../../specs/completed/DESIGN-004-HEADER-BLEND.md) 在 Architecture01 内把页头画面收拢到 `presentation/theme/header-art.wxml` 和 `styles/theme.wxss`。页面只传递已有主题数据，业务标题、控件和记录菜单由原宿主管理。Registry 继续拥有本地插画、颜色及前序 DREV09 的装饰边界角色。运行时依赖方向、扩展点、后端、API 和 Schema 沿用 Architecture01。[0.1.19 验证](../../specs/evidence/client-release-20261108/README.md)
@@ -132,7 +134,7 @@ generic deletion framework or planning → learning/agent dependency is introduc
 - Family mutations authorize the current binding and membership after locking the active family. The
   mutation holds the lock until commit. File SQLite starts its write transaction before resolving identity.
   Notification dispatch locks the family, member and relevant children before checking the current
-  delivery attempt. Lease recovery updates only matching expired leases. [Transaction ADR](decisions/ADR-20261124-CORE-TRANSACTION-BOUNDARIES.md)
+  delivery attempt. Lease recovery updates only matching expired leases. [Transaction ADR](decisions/ADR-20261124-CORE-TRANSACTION-BOUNDARIES.md) Backend 048 serves production traffic with these changes. [Release record](../deploy/releases/20261207-core-and-catalog-backend.md)
 - Timestamp columns use persistence-owned `UTCDateTime`: normalize aware input to UTC on bind, restore
   UTC on read on SQLite/MySQL. Existing naive timestamps retain the previous UTC interpretation; no schema
   migration or speculative correction of historical offsets is performed (`BUG-SPEC-20260905-05`).

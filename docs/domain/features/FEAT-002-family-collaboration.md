@@ -7,7 +7,7 @@
 - Feature ID: `FEAT-002`
 - Release gate policy: `SPEC-20261011-RISK-BASED-RELEASE-GATES-01` 已批准；身份、账号绑定、家庭成员/角色/邀请、租户权限或图片归属发生变化时，双账号隔离与 owner 验收仍是当次发布阻断项。其他发布不重复执行，但不能把未执行记为 `PASS`；本 Feature 未完成的角色生命周期验收状态不变。
 - Status: `APPROVED_SCOPE_DELIVERED / VERIFICATION_PENDING / MULTI_FAMILY_CANCELLED`
-- Current-state revision: `FEAT-STATE-20261124-FAMILY-WRITE-AUTH-01`（本地增量，云交付待补）
+- Current-state revision: `FEAT-STATE-20261124-FAMILY-WRITE-AUTH-01`（048 交付，双家庭验收待补）
 - Owner: 产品负责人（用户）
 - Last verified: 2026-11-24（本地写权限和自移除回归。[验证证据](../../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)）
 - Authoritative implementation: `apps/api/src/push_kids/families/`, family persistence models,
@@ -40,7 +40,7 @@
   `family-join`；已绑定但零孩子的家庭仍进入业务区空态，不会被误判为未绑定。
 - 云环境拒绝客户端家庭标识，并从可信微信 actor 解析 active membership；本地家庭流程可用
   `X-Debug-Actor`，旧的 `X-Family-ID` 仅保留给非家庭流程兼容测试。
-- 本地修复后的已绑定写请求先锁住 active 家庭，再核验同一 actor 绑定和成员的当前角色。成员降级或移除先提交时，请求按变更后的权限处理；active viewer 可继续修改本人的通知设置。
+- 修复后的已绑定写请求先锁住 active 家庭，再核验同一 actor 绑定和成员的当前角色。成员降级或移除先提交时，请求按变更后的权限处理；active viewer 可继续修改本人的通知设置。
 - active member 角色为 manager/editor/viewer；被移除成员保留历史记录，但 active 唯一投影被释放，
   因而可以再次加入原家庭或创建新家庭。
 - 创建家庭、邀请、申请、审批和拒绝具有服务端幂等语义；小程序在失败重试时复用同一幂等键。
@@ -76,14 +76,14 @@ only the nullable active actor projection is unique.
 ## Current contracts
 
 `SPEC-20260905-12` defines the collaboration API/UI contract delivered with 037/0.1.16. The current authorization
-and self-removal repairs are local under [the 2026-11-24 Spec](../../../specs/active/BUG-20261124-CORE-REVIEW-REMEDIATION.md).
+and self-removal repairs in [the 2026-11-24 Spec](../../../specs/completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md) are deployed to backend 048.
 
 ## Data and permissions
 
 The local target schema contains families, members, invites, join requests and audit events. A nullable unique
 `active_actor_binding_id` enforces one active family without preventing removed actors from rejoining. Active
 six-digit invite codes use a nullable unique HMAC digest plus a deterministic nonce; neither invite codes nor share
-tokens are stored in plaintext. The collaboration migrations were delivered in earlier releases. The local authorization
+tokens are stored in plaintext. The collaboration migrations were delivered in earlier releases. The authorization
 and self-removal repairs use the existing schema.
 
 ## Architecture mapping

@@ -9,7 +9,7 @@ owner: Push Kids maintainer
 # 2026-11-24 评审发现基线与原型脚本验证
 
 - Evidence ID: `EVD-20261124-CORE-REVIEW-DISCOVERY`。
-- Requirement: 本地原评审报告 Q-001。后端基线见 [Spec 发现阶段](../active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)。
+- Requirement: [原报告 Q-001](../../deliverables/review-20261124/REVIEW.md)；后端基线为 [Spec 发现阶段](../completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md)。
 - spec_revision: `BUG-SPEC-20261124-CORE-REVIEW-01`（待批准；Q-001 为独立机械修复）。
 - subject_revision: 基准 `760adeed5169c0ff53a8f145544c9de56499b497` 加既有工作区修改。脚本 SHA-256 首次 `cc602b7ad6e693805a4a2201996746a625624c7a80011d7c3066f8f6629a2841`，修订后 `296ab099c8c3ac03373a0d32a09eca9a81a43bf793a0029de6fb6c47bb45cca0`。
 - Result: `passed`，限 Q-001、一般后端及所列隔离 MySQL 基线。

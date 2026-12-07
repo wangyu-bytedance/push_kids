@@ -27,8 +27,7 @@ rg -n "expected_cloud_revision" apps/api/src/push_kids/platform/database.py
 wxcloud --version
 ```
 
-当前代码库的 Alembic head 和应用 `expected_cloud_revision` 必须完全一致。本文最近核对时二者均为
-`20260906_0005`；后续发布以命令输出为准，不复制历史文档中的旧值。
+当前维护源码的 Alembic head 和应用 `expected_cloud_revision` 均为 `20261206_0031`。生产数据库仍为 `20261115_0030`。后端 048 承载 100% 普通流量，运行源码兼容 0030 与 0031。生产升级须先完成验收和备份隔离恢复核对。[048 联合发布](releases/20261207-core-and-catalog-backend.md)
 
 有未提交改动时，必须在发布报告中列出并确认它们属于本次范围；不能无记录地把整个脏工作区发布。
 

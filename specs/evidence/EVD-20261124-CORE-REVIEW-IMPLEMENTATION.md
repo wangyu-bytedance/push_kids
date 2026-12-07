@@ -9,7 +9,7 @@ owner: 项目维护者
 # 家庭权限、通知租约与孩子档案修复验证
 
 - Evidence ID: `EVD-20261124-CORE-REVIEW-IMPLEMENTATION`
-- Requirement: [修复 Spec](../active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)，TP-01 至 TP-06。
+- Requirement: [修复 Spec](../completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md)，TP-01 至 TP-06。
 - spec_revision: `BUG-SPEC-20261124-CORE-REVIEW-01`，架构 `ARCH-20261124-CORE-TRANSACTION-01`。
 - subject_revision: Git 基线 `a1ea8f61e642271b906575c5b4d202b21a2b0fe3` 上的 2026-11-24 本地工作树。原工作树包含已交付但未纳入该 Git 基线的题库代码和其他无关增量。[最终源码与测试快照](core-review-20261124/review-snapshot-02.json) SHA-256 `ce7a46baa0b80a90718ec9fdb8e6fb6382afc9fc543205d0a88c2e512d91265d`。快照中的文档冻结在评审时点，当前 EVD 补记结果。[主分支的独立验证](EVD-20261124-CORE-REVIEW-MAIN.md)
 - 方法: 合成 API 数据、文件 SQLite 双连接屏障、Docker 隔离 MySQL 5.7.44 双连接屏障、只记录调用的 Provider、仓库静态检查和独立评审。

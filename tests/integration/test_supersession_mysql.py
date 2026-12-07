@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from push_kids.bootstrap.app import create_app
 from push_kids.persistence.models import KnowledgeItem, ReviewItem
 from push_kids.platform.config import Settings
+from push_kids.platform.database import Database
 from sqlalchemy import create_engine, event, inspect, text, update
 from sqlalchemy.engine import make_url
 
@@ -278,7 +279,9 @@ def test_mysql_guarded_downgrade_and_reupgrade(monkeypatch):
         }
         command.upgrade(config, "head")
         with engine.connect() as db:
-            assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261105_0027"
+            assert db.scalar(text("SELECT version_num FROM alembic_version")) == (
+                Database.expected_cloud_revision
+            )
             assert db.scalar(text("SELECT COUNT(*) FROM knowledge_items")) == 0
         assert "review_status" in {
             column["name"] for column in inspect(engine).get_columns("knowledge_items")

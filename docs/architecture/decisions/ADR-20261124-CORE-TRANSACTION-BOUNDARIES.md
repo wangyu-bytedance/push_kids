@@ -1,7 +1,7 @@
 # 家庭写入授权与通知租约事务边界
 
 - Revision: `ARCH-20261124-CORE-TRANSACTION-01`。
-- Status: Approved。产品负责人 2026-11-24 回复「批准，执行」。验收见[修复 Spec](../../../specs/active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)。
+- Status: Approved。产品负责人 2026-11-24 回复「批准，执行」。本修订随 048 交付。验收见[修复 Spec](../../../specs/completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md)。
 
 家庭锁是成员撤权、家庭冻结和已绑定请求写入的串行边界。身份初读只定位要锁定的家庭。事务取得家庭锁后，以当前读确认同一绑定和有效角色，才能创建写上下文。绑定改到另一家庭时拒绝当次写，避免陈旧请求切换租户。SQLite 用实际写事务提供等效的序列化，保留只读请求和本人通知设置的既有合同。权限拒绝不产生业务写入和成功审计。
 

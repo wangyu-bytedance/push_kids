@@ -1,13 +1,16 @@
 # BUG-20261124 — 家庭写入权限、通知投递与孩子档案校验
 
-- Status: VERIFYING（本地实现，匹配云交付待补）
+- Status: DONE（048 零流量灰度完成匹配代码交付）
+- Acceptance: PARTIAL。七项真实微信只读检查通过，客户端家庭标识拒绝为 403。双家庭与图片归属、真实通知以及管理员切换回执待核。
+- Cloud delivery: 2026-12-07 10:41（上海时间）核对 `flask-ik19-048` 为 `normal`、普通流量 0%，10:43 复查实际 100%。冻结包的九个 CORE 变更文件通过独立 R3 哈希复核。[联合发布记录](../../docs/deploy/releases/20261207-core-and-catalog-backend.md)
 - Spec revision: `BUG-SPEC-20261124-CORE-REVIEW-01`
 - Architecture revision: [`ARCH-20261124-CORE-TRANSACTION-01`](../../docs/architecture/decisions/ADR-20261124-CORE-TRANSACTION-BOUNDARIES.md)
 - Risk: R3（通用写入授权）；通知投递和档案输入为 R2；原型脚本为独立 R0。
 - Owner: 产品负责人。实现由当前会话负责，验证后由独立 `critical_reviewer` 复核固定版本。
 - User confirmation: 产品负责人，2026-11-24，本聊天回复「批准，执行」，对应确认请求中的 `BUG-SPEC-20261124-CORE-REVIEW-01` 和 `ARCH-20261124-CORE-TRANSACTION-01`。
-- First observed: 2026-11-24，工作区基准 `760adeed5169c0ff53a8f145544c9de56499b497`。[初始证据](../evidence/EVD-20261124-CORE-REVIEW-DISCOVERY.md)
-- 当前状态：[FEAT-002 家庭协作](../../docs/domain/features/FEAT-002-family-collaboration.md)、[FEAT-003 通知通道](../../docs/domain/features/FEAT-003-notification-channel.md)、[FEAT-005 多孩子档案](../../docs/domain/features/FEAT-005-multi-child-profiles.md)、[FEAT-013 升年级](../../docs/domain/features/FEAT-013-annual-grade-promotion.md)和本地工作区的 FEAT-014 今日复习题。兼容面包括 [FEAT-006 删除](../../docs/domain/features/FEAT-006-data-cleanup-and-family-reset.md)和[FEAT-011 通知续订](../../docs/domain/features/FEAT-011-notification-auto-renewal.md)。
+- Production release authorization: 2026-12-07 产品负责人回复「同意把 BUG-SPEC-20261124-CORE-REVIEW-01 一并发布」，纳入已批准的三科目录刷新发布。联合候选的独立验收见上。
+- First observed: 2026-11-24，工作区基准 `760adeed5169c0ff53a8f145544c9de56499b497`。[评审报告与初始证据](../../deliverables/review-20261124/REVIEW.md)
+- 当前状态：[FEAT-002 家庭协作](../../docs/domain/features/FEAT-002-family-collaboration.md)、[FEAT-003 通知通道](../../docs/domain/features/FEAT-003-notification-channel.md)、[FEAT-005 多孩子档案](../../docs/domain/features/FEAT-005-multi-child-profiles.md)、[FEAT-013 升年级](../../docs/domain/features/FEAT-013-annual-grade-promotion.md)、[FEAT-014 今日复习题](../../docs/domain/features/FEAT-014-daily-review-worksheet.md)。兼容面包括 [FEAT-006 删除](../../docs/domain/features/FEAT-006-data-cleanup-and-family-reset.md)和[FEAT-011 通知续订](../../docs/domain/features/FEAT-011-notification-auto-renewal.md)。
 - Frontend impact: 无小程序界面、交互或运行时代码变更；Design Revision、FEC、原生视口和六主题运行态复验不适用。Q-001 单独核对现有原型的两档视口、六主题和字节产物。
 
 ## 1. 症状、根因与验收
@@ -18,13 +21,11 @@
 | CORE-002 | 回收者普通读取过期 `sending`，持有投递锁的发送者先提交 `sent`，回收者再按旧对象 UPDATE；先批领后串行发送也会令队尾租约过期。 | 当前 `sending` 且租约仍属对应 attempt 时才能回收或发送。旧持有者不得发送、写回或扣额度；已提交终态不得被回收覆盖。未到实际发送的队尾保留 `pending`，以后可以正常发送。 |
 | CORE-003 | 两名有效管理员时，通过成员删除 API 删除本人，成员及身份绑定被解除。原测试仅建一名管理员，能被最后管理员保护拦截。 | 本人删除始终 409，成员、绑定、审计均保持。可按现行合同移除其他成员；[BUG-010 已批准合同](../completed/BUG-010-NATIVE-LAYOUT-AND-PARENT-FLOWS.md)继续适用。 |
 | CORE-004 | `PATCH /api/v1/children/{id}` 显式传入 `name: null` 或 `daily_budget_minutes: null`，通过旧 schema 并触发非空约束错误。 | 两种输入各返回 422，持久状态不变。字段省略保持原值，有限制的合法值继续支持。`grade: null` 仍按已批准的明确意图和版本条件清空。 |
-| DOC-001 | 题库工作区 README 把当前题库与旧现场拟题合并描述，架构正文仍把服务外执行器写成唯一云路径。 | 题库工作区区分新题库与当日抽样、旧现场拟题回退，以及 042/043/0.1.21 的历史交付阶段。阅读和启用说明随 FEAT-014 源码入库。 |
+| DOC-001 | README 把当前题库与旧现场拟题合并描述，架构正文仍把服务外执行器写成唯一云路径。 | README 改为指向新题库与当日抽样，列出本地开关 `PUSH_KIDS_REVIEW_MATERIALS_ENABLED=true` 和 `PUSH_KIDS_RUN_WORKER=true`。旧 `PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED` 单列本地回退。发布事实限定在已记录的 042 正式流量且题库关闭、043 同服务备题零流量、0.1.21 体验版，云运行和正式启用仍待核验。架构正文与`ARCH-20261116-SAME-SERVICE-REVIEW-01`对齐。 |
 
 Q-001 仅修改不参与运行时的 `render.py`。现有报告有 18 条 E501 和 1 条 B023。两次 Chromium 导出字节和原清单校验均通过。[机械修复与发现阶段证据](../evidence/EVD-20261124-CORE-REVIEW-DISCOVERY.md)
 
 CORE-001 至 CORE-004 的原始证据为源码与请求路径。正式 Red/Green 使用合成数据和真实 API 或后台入口。生产是否已有相关数据变化待核验，超出本轮的读写范围。
-
-本次 Git 主分支提交覆盖 CORE-001 至 CORE-004，保持现有 `20261105_0027` Schema。主分支尚无两个题库路由，相关重复授权删除及 DOC-001 留在题库工作区。共享 SQLite 写事务入口按原实现单独纳入。[主分支验证](../evidence/EVD-20261124-CORE-REVIEW-MAIN.md)
 
 ## 2. 修复设计
 
@@ -120,6 +121,6 @@ stateDiagram-v2
 | TP-03 | 两管理员测试，直调 API 自移除 409 后成员、绑定和成功审计保持。移除另一个有效成员成功并留审计。 | 本地通过。 |
 | TP-04 | 分别显式传两个 null 得 422，非法请求前后档案相同；省略、边界合法值、grade 清空且检查版本、跨家庭和 viewer 边界。 | 本地通过，核对 OpenAPI 可省略与可空属性。 |
 | TP-05 | 对照当前代码、配置与发布记录校验 README、架构改动及链接。 | 核对 042/043/0.1.21 和新题库配置，结果见 EVD。 |
-| TP-06 | 后端全量、Ruff 与格式、mypy、架构检查。固定版本后独立 R3 Review，跟踪全部发现。 | 原工作区后端 1,172 通过、90 条件跳过，隔离 MySQL 专项 36 通过，前端 424 通过，所有静态检查通过。R3 两项已修复，复评无新增。主分支单独验证，记载两处基线测试失败及原型 Ruff 基线问题。[主分支证据](../evidence/EVD-20261124-CORE-REVIEW-MAIN.md) · [原工作区证据](../evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md) · [R3 报告](../evidence/CORE-REVIEW-20261124-R3.md) |
+| TP-06 | `uv run pytest tests/unit tests/integration tests/contract -q`、全仓 Ruff 与格式、mypy、架构检查。固定版本后独立 R3 Review，跟踪全部发现。 | 后端 1,172 通过、90 条件跳过，隔离 MySQL 专项 36 通过，前端 424 通过，所有静态检查通过。R3 两项已修复，复评无新增。[验证证据](../evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md) · [R3 报告](../evidence/CORE-REVIEW-20261124-R3.md) |
 
 回归先运行预期失败的行为测试，记录真实 Red，再最小修复并保留 Green 与环境版本。核对 Feature／行为目录／架构／UI／测试及部署文档；合并已验证的本地事实，保留真实云端和原生验收状态。匹配实现的云交付后按 GOV-002 独立判断开发归档和业务验收。

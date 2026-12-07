@@ -8,7 +8,7 @@ owner: 项目维护者
 
 # 主分支修复提交验证
 
-- Spec: [BUG-SPEC-20261124-CORE-REVIEW-01](../active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)。
+- Spec: [BUG-SPEC-20261124-CORE-REVIEW-01](../completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md)。
 - Baseline: `a1ea8f61e642271b906575c5b4d202b21a2b0fe3`。源码及测试冻结树 `dcf18984d9e748a425720bb56c4e045eb405c644`，由 14 个 Python 文件的暂存区生成。最终提交另附本次文档和证据。
 - Scope: CORE-001 至 CORE-004。13 个文件与[已评审工作区快照](core-review-20261124/review-snapshot-02.json)逐字相同。第 14 个文件 `platform/database.py` 只加入同一 SQLite 事务入口。现有主分支 MySQL Schema head 为 `20261105_0027`。题库代码、依赖它的两个路由改动与 DOC-001 保留在原工作区。
 - Result: 本修复的定向检查通过。后端全量和全仓 Ruff 保留已复现的基线失败。云交付仍待补。

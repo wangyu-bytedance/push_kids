@@ -1,7 +1,7 @@
 # 家庭写入和通知租约独立评审
 
 - Applicable policy: `REVIEW-20261028-01`，R3。
-- Scope: [Spec01](../active/BUG-20261124-CORE-REVIEW-REMEDIATION.md)、[Architecture01](../../docs/architecture/decisions/ADR-20261124-CORE-TRANSACTION-BOUNDARIES.md)，产品负责人 2026-11-24 批准。
+- Scope: [Spec01](../completed/BUG-20261124-CORE-REVIEW-REMEDIATION.md)、[Architecture01](../../docs/architecture/decisions/ADR-20261124-CORE-TRANSACTION-BOUNDARIES.md)，产品负责人 2026-11-24 批准。
 - Reviewer: 独立只读 `critical_reviewer`，`gpt-6.1-sol` / high。主会话执行实现和测试，未测量委派收益。
 - Base: `a1ea8f61e642271b906575c5b4d202b21a2b0fe3`。
 - Round 1: [manifest](core-review-20261124/review-snapshot-01.json)，SHA-256 `73e12cdc0ef30c3fbac2a5fa5043a3bd9984967c3fb0b0930f1b897d239d66b0`，28 条验证过的路径。结论 `REQUEST_CHANGES`，MAJOR 1，MINOR 1。
