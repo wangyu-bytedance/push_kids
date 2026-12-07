@@ -7,8 +7,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from push_kids.agent_processing.contracts import DisplayKind, ReviewMethod
+from push_kids.knowledge.math_concepts import DECOMPOSITION_RULES
 
-PIPELINE_REVISION = "staged-20261101-13"
+PIPELINE_REVISION = "staged-20261130-20"
 CONSOLIDATED_MAX_BYTES = 64 * 1024
 
 
@@ -69,6 +70,46 @@ class ConsolidatedResult(StageModel):
     uncertainties: list[str] = Field(max_length=20)
     evidence: list[AuditedEvidence] = Field(max_length=40)
     source_checks: list[SourceCheck] = Field(max_length=10)
+
+
+class CorrectedSourceCheck(StageModel):
+    material: str = Field(pattern=r"^(?:t|m[1-9])$")
+    disposition: Literal["covered", "non_learning", "indeterminate"]
+    basis: str = Field(min_length=1, max_length=80)
+
+
+class CorrectionResult(StageModel):
+    """Only replacements for the server-declared editable part of a proposal."""
+
+    summary: str = Field(min_length=1, max_length=60)
+    uncertainties: list[str] = Field(max_length=20)
+    items: list[MergedPoint] = Field(max_length=20)
+    omissions: list[OmittedCandidates] = Field(max_length=20)
+    evidence: list[AuditedEvidence] = Field(max_length=40)
+    source_checks: list[CorrectedSourceCheck] = Field(max_length=10)
+
+
+GROUPED_CORRECTION_INSTRUCTIONS = """
+按 target_groups 中每一组的 editable_aliases 对应首审问题，对照原图和本组已有证据，
+逐组确定应复习的知识以及对应依据。每组只处理本组 members、evidence_keys 及 materials；
+所有组的修订放在同一份 items、omissions、evidence 列表中。每项的 members（拆分时可用原证据）
+标明归属；新证据编号各组独立。不能把同页相邻题的数字、规则或另一目标的证据写到本组。
+""".strip()
+
+
+CORRECTION_INSTRUCTIONS = """
+当前为局部纠正阶段，输出 CorrectionResult，仅提供 correction_scope 指定的可编辑部分。
+items 与 omissions 完整交代 allowed_members 的去向，不能重述或改写受保护条目。
+未改动的条目和证据由服务端保留。可沿用 previous_evidence 中的证据编号。
+evidence 仅返回需改动或新增的证据。
+修改证据不得改动 protected_evidence_keys，其余证据只能来自 allowed_materials。
+可将有材料依据的部分缩小成可独立复习的目标，删除无依据的说法。
+没有可信学习对象时用有理由的 omissions。
+source_checks 只返回需要修改的来源结论，不返回 item_aliases，服务端会根据最终证据生成它。
+若某来源的覆盖状态发生变化，必须返回相应的 covered、non_learning 或 indeterminate 及真实理由。
+仅摘要或不确定性有问题时，items、omissions、evidence、source_checks 均为空。
+summary 与 uncertainties 返回纠正后的完整文本，仍遵守知识和来源规则。
+""".strip()
 
 
 class MatchDecision(StageModel):
@@ -217,8 +258,11 @@ summary只概括本次学习事实，不写任何数量、纠正过程、排除�
 材料不确定性只描述材料缺口；接口、数据库、系统和调用错误交由安全遥测记录。
 """.strip()
 
+KNOWLEDGE_RULES += "\n\n" + DECOMPOSITION_RULES
+
 HISTORY_RULES = """历史只用于匹配，不能补造本次学过的内容。
 逐项比较本次已审查知识与历史候选：科目、核心规则、具体对象集合、数值范围、条件和实际复习技能须一致。
+其中“数的分与合”遵循共同数学概念约定，允许追加本次有来源的新数和范围。
 仅题型、例子和非教学情境变化可以等价；范围更宽或更窄、规则不同、词表部分交集、认读与书写差异、
 肯定句与额外语法形式差异均不等价。关键词、主题、相同review_method或前置关系不能证明等价。
 本次名称、范围、具体复习动作及直接证据，与历史名称、复习方式、有界证据都参加判断。
@@ -359,6 +403,7 @@ REUSE_INSTRUCTIONS = "\n\n".join(
         """核验每个拟复用项：current为已经质量审查的本次知识，selected为实际将展示的历史知识。
 每个candidate和match组合恰好返回一次，只输出短编号、verdict、basis，不提供新名称，不改历史。
 确认范围/规则/复习技能一致且旧名称合格才accept，basis为空字符串。
+“数的分与合”按共同数学约定检查教学概念一致，本次具体数和已学范围保留直接证据，新增范围可复用该概念身份。
 明确不等价或旧名称违反共同命名规则时reject，basis简述具体差异或命名违例。
 证据不足无法可靠判断时uncertain，basis写明缺口，不能将不确定误写为reject来猜新项。""",
         KNOWLEDGE_RULES,

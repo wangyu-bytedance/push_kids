@@ -19,11 +19,18 @@ from openai import (
 from pydantic import BaseModel, ValidationError
 
 from push_kids.agent_processing.contracts import AnalysisCapabilityError
+from push_kids.agent_processing.curriculum import CurriculumResearch
 from push_kids.agent_processing.failures import StageFailure, schema_diagnostics
 from push_kids.agent_processing.request_limits import REQUEST_SLOTS as _REQUEST_SLOTS
+from push_kids.agent_processing.review_material_provider import skill_instructions, skill_version
 from push_kids.agent_processing.system_one_provider import SystemOneDecisionProvider
 from push_kids.agent_processing.telemetry import AnalysisTrace
 from push_kids.platform.config import Settings
+
+_REVIEW_MATERIAL_SKILLS = {
+    "merge": "push-kids-identify-knowledge",
+    "match": "push-kids-match-knowledge",
+}
 
 
 class StagedArkProvider:
@@ -36,11 +43,39 @@ class StagedArkProvider:
         self.acceptance_provider = (
             SystemOneDecisionProvider(settings) if settings.system_one_enabled else None
         )
+        search_key = (
+            settings.curriculum_search_api_key.get_secret_value().strip()
+            if settings.curriculum_search_api_key is not None
+            else ""
+        )
+        self.curriculum_research = (
+            CurriculumResearch(search_key) if settings.curriculum_enabled and search_key else None
+        )
         self.concurrency = settings.analysis_concurrency
         self.parameter_revision = (
             f"{self.model}:disabled:4096:8192:"
             "review8192:match2048:reuse2048:queue-deadline:execute45-30"
         )
+        self._review_material_instructions: dict[str, str] = {}
+        if settings.review_materials_enabled:
+            self._review_material_instructions = {
+                stage: skill_instructions(name) for stage, name in _REVIEW_MATERIAL_SKILLS.items()
+            }
+            guide = self._review_material_instructions["merge"]
+            _, heading, section = guide.partition("\n## 输出粒度\n")
+            naming, end, _ = section.partition("\n## 输出\n")
+            if not heading or not end or not naming.strip():
+                raise StageFailure("config", retryable=False)
+            self._review_material_instructions["review"] = (
+                "核对知识名称时使用与生成阶段相同的题库命名约定。先从原始材料辨明实际考查目标，再对照名称和直接证据。"
+                "约定允许将具体对象放在范围时，逐项核验这些对象都在本次证据中且能定位；"
+                "名称含糊到无法区分目标、具体对象缺失、事实扩大或遗漏仍须指出。"
+                "表里的示例只解释命名，不能证明本次学过的内容。仍仅返回当前复核 Schema。\n\n"
+                + naming.strip()
+            )
+            self.parameter_revision += ":" + ":".join(
+                f"{stage}-{skill_version(name)}" for stage, name in _REVIEW_MATERIAL_SKILLS.items()
+            )
 
     async def generate_stage(
         self,
@@ -65,6 +100,9 @@ class StagedArkProvider:
             raise StageFailure("capacity", retryable=False)
         if any(path.stat().st_size > self.settings.upload_max_bytes for _, path in images):
             raise StageFailure("capacity", retryable=False)
+        skill = self._review_material_instructions.get(stage)
+        if skill:
+            instructions = f"{instructions}\n\n{skill}"
         acquired = False
         try:
             # Queueing consumes the absolute budget; the network limit starts at acquisition.
@@ -129,6 +167,8 @@ class StagedArkProvider:
                                 "match": 2048,
                                 "reuse": 2048,
                                 "coverage": 4096,
+                                "curriculum_select": 1024,
+                                "curriculum_summarize": 4096,
                             }[stage],
                             extra_body={"thinking": {"type": "disabled"}},
                             text={

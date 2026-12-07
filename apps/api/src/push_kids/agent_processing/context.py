@@ -14,6 +14,7 @@ from push_kids.agent_processing.contracts import (
     SameDayKnowledgeContext,
     TodoCandidate,
 )
+from push_kids.children.grade_policy import canonical_grade, school_year
 from push_kids.children.service import PRESET_LEARNING_SUBJECTS, ChildrenService
 from push_kids.persistence.models import (
     KnowledgeItem,
@@ -114,6 +115,11 @@ def build_analysis_input(
         text=submission.input_text,
         occurred_at=submission.occurred_at.isoformat(),
         grade=child.grade,
+        curriculum_grade=(
+            canonical_grade(child.grade)
+            if school_year(occurrence_day) == school_year(today)
+            else None
+        ),
         image_paths=paths,
         existing_subjects=configured_subjects,
         analysis_subjects=analysis_subjects,

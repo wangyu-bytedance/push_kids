@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 from collections.abc import Mapping
 from pathlib import Path
@@ -11,6 +12,7 @@ from pathlib import Path
 ROOT_FILES = ("Dockerfile", "pyproject.toml", "uv.lock", "wxcloud.config.json")
 SECRET_ENV_NAMES = ("ARK_API_KEY", "MYSQL_PASSWORD", "PUSH_KIDS_ACTOR_HMAC_KEY")
 SOURCE_DIRECTORY = Path("apps/api/src")
+SKILL_DIRECTORY = SOURCE_DIRECTORY / "push_kids/agent_processing/review_material_skills"
 
 
 def _digest(path: Path) -> str:
@@ -19,6 +21,36 @@ def _digest(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def release_file_paths(project_root: Path) -> list[Path]:
+    """Select Python code and only the runtime Skill assets named by their manifest."""
+    source = project_root / SOURCE_DIRECTORY
+    if not source.is_dir() or source.is_symlink() or any(p.is_symlink() for p in source.rglob("*")):
+        raise RuntimeError("发布源码目录无效或包含符号链接")
+    paths = [project_root / name for name in ROOT_FILES]
+    paths.extend(path for path in source.rglob("*.py") if "__pycache__" not in path.parts)
+    bundle = project_root / SKILL_DIRECTORY
+    if bundle.exists():
+        manifest = bundle / "manifest.json"
+        paths.append(manifest)
+        try:
+            manifest_data = json.loads(manifest.read_text(encoding="utf-8"))
+            if not isinstance(manifest_data, dict) or not manifest_data:
+                raise ValueError
+            for skill, item in manifest_data.items():
+                if not re.fullmatch(r"[a-z][a-z0-9-]*", skill):
+                    raise ValueError
+                for name, digest in item["files"].items():
+                    if not re.fullmatch(r"SKILL\.md|references/[a-z0-9-]+\.md", name):
+                        raise ValueError
+                    path = bundle / skill / name
+                    if _digest(path) != digest:
+                        raise ValueError
+                    paths.append(path)
+        except (AttributeError, KeyError, OSError, TypeError, ValueError):
+            raise RuntimeError("发布 Skill 文件缺失或与运行时清单不一致") from None
+    return sorted(paths)
 
 
 def _secret_values(environ: Mapping[str, str]) -> dict[str, bytes]:
@@ -61,21 +93,10 @@ def prepare_release(
     output_dir.mkdir(parents=True)
 
     try:
-        for relative_name in ROOT_FILES:
-            source = project_root / relative_name
-            if not source.is_file():
-                raise FileNotFoundError(f"缺少发布必需文件：{relative_name}")
-            target = output_dir / relative_name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, target)
-
-        source_root = project_root / SOURCE_DIRECTORY
-        if not source_root.is_dir():
-            raise FileNotFoundError(f"缺少发布源码目录：{SOURCE_DIRECTORY}")
-        for source in sorted(source_root.rglob("*.py")):
-            if "__pycache__" in source.parts:
-                continue
+        for source in release_file_paths(project_root):
             relative_path = source.relative_to(project_root)
+            if not source.is_file() or source.is_symlink():
+                raise FileNotFoundError(f"发布文件缺失或为符号链接：{relative_path}")
             target = output_dir / relative_path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)

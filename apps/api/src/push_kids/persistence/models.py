@@ -856,6 +856,26 @@ class ReviewFeedback(Base):
     occurred_at = Column(UTCDateTime(), nullable=False, default=utcnow)
 
 
+class ReviewHistoryLink(Base):
+    """One evidenced source of related review history for a catalog knowledge identity."""
+
+    __tablename__ = "review_history_links"
+    __table_args__ = (
+        Index("ix_review_history_target", "family_id", "child_id", "target_knowledge_id"),
+        Index("ix_review_history_source", "source_review_id"),
+    )
+
+    target_knowledge_id = Column(
+        String(36), ForeignKey("knowledge_items.id", ondelete="CASCADE"), primary_key=True
+    )
+    source_review_id = Column(
+        String(36), ForeignKey("review_items.id", ondelete="CASCADE"), primary_key=True
+    )
+    family_id = Column(String(80), nullable=False)
+    child_id = Column(String(36), nullable=False)
+    related_scope = Column(String(240), nullable=False)
+
+
 class DailyReviewPlan(Base):
     __tablename__ = "daily_review_plans"
     __table_args__ = (

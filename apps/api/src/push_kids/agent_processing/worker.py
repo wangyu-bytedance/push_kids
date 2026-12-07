@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 import re
+from collections.abc import Awaitable, Callable
 from contextlib import ExitStack, suppress
 from datetime import timedelta
 from time import monotonic
@@ -28,8 +28,10 @@ from push_kids.agent_processing.contracts import (
     AnalysisProvider,
     analysis_failure_disposition,
 )
+from push_kids.agent_processing.curriculum_contracts import curriculum_snapshot_json
 from push_kids.agent_processing.failures import StageFailure
 from push_kids.agent_processing.proposal_acceptance import ACCEPTANCE_KEY, accept_proposal
+from push_kids.agent_processing.review_material_input import prepare_review_materials
 from push_kids.agent_processing.runner import AnalysisAgentRunner
 from push_kids.agent_processing.stage_contracts import PIPELINE_REVISION
 from push_kids.agent_processing.telemetry import AnalysisTrace, safe_validation_codes
@@ -52,6 +54,7 @@ logger = logging.getLogger("push_kids.worker")
 
 JOB_LEASE_DURATION = timedelta(minutes=5)
 JOB_LEASE_WRITEBACK_RESERVE_SECONDS = 30
+REVIEW_IDLE_POLL_SECONDS = 5.0
 
 
 def _lock_active_scope(db, family_id: str, child_id: str) -> bool:
@@ -108,11 +111,15 @@ class AnalysisWorker:
         provider: AnalysisProvider,
         media_store: MediaStore,
         poll_seconds: float = 0.25,
+        *,
+        review_step: Callable[[], Awaitable[bool]] | None = None,
     ) -> None:
         self.database = database
         self.provider = provider
         self.media_store = media_store
         self.poll_seconds = poll_seconds
+        self._review_step = review_step
+        self._review_task: asyncio.Task[tuple[float, int]] | None = None
         self._stop = asyncio.Event()
         self._last_cleanup = 0.0
         self._healthy = False
@@ -126,6 +133,8 @@ class AnalysisWorker:
     async def run(self) -> None:
         self._running = True
         self._healthy = False
+        review_poll_at = 0.0
+        review_failures = 0
         logger.info("worker_runtime_started")
         try:
             while not self._stop.is_set():
@@ -145,11 +154,44 @@ class AnalysisWorker:
                 self._healthy = True
                 self._consecutive_failures = 0
                 if not processed:
+                    if self._review_step is not None and not self._stop.is_set():
+                        review_task = self._review_task
+                        if review_task is not None and review_task.done():
+                            if review_task.cancelled():
+                                review_poll_at = monotonic() + REVIEW_IDLE_POLL_SECONDS
+                            else:
+                                review_poll_at, review_failures = review_task.result()
+                            self._review_task = None
+                        if self._review_task is None and monotonic() >= review_poll_at:
+                            self._review_task = asyncio.create_task(
+                                self._process_review_step(self._review_step, review_failures)
+                            )
                     await self._wait(self.poll_seconds)
         finally:
             self._running = False
             self._healthy = False
+            if self._review_task is not None:
+                self._cancel_review_step()
+                with suppress(asyncio.CancelledError):
+                    await self._review_task
+                self._review_task = None
             logger.info("worker_runtime_stopped")
+
+    async def _process_review_step(
+        self, process_one: Callable[[], Awaitable[bool]], failures: int
+    ) -> tuple[float, int]:
+        try:
+            processed = await process_one()
+        except Exception as exc:
+            failures += 1
+            delay = min(30.0, REVIEW_IDLE_POLL_SECONDS * 2 ** min(failures - 1, 3))
+            logger.warning(
+                "review_material_iteration_failed error_type=%s consecutive_failures=%s",
+                type(exc).__name__,
+                failures,
+            )
+            return monotonic() + delay, failures
+        return monotonic() + (0.0 if processed else REVIEW_IDLE_POLL_SECONDS), 0
 
     async def _wait(self, delay: float) -> None:
         with suppress(asyncio.TimeoutError):
@@ -157,6 +199,12 @@ class AnalysisWorker:
 
     def stop(self) -> None:
         self._stop.set()
+        self._cancel_review_step()
+
+    def _cancel_review_step(self) -> None:
+        task = self._review_task
+        if task is not None and not task.done() and not task.cancelling():
+            task.cancel()
 
     def process_one(self) -> bool:
         if monotonic() - self._last_cleanup >= 60:
@@ -420,9 +468,11 @@ class AnalysisWorker:
                 # not turn an otherwise valid result into an empty confirmable proposal.
                 data.validate_proposal(proposal)
                 stored = proposal.model_dump()
+                curriculum_notes = proposal.curriculum_notes()
                 stored[ACCEPTANCE_KEY] = acceptance.model_dump(mode="json")
                 stored[MATERIAL_FINGERPRINT_KEY] = fingerprint
-                submission.proposal_json = json.dumps(stored, ensure_ascii=False)
+                submission.proposal_json = curriculum_snapshot_json(stored, curriculum_notes)
+                prepare_review_materials(db, submission, proposal)
                 submission.state = SubmissionState.pending_confirmation.value
                 submission.error_code = None
                 submission.error_message = None

@@ -28,6 +28,7 @@ from push_kids.persistence.models import (
 from push_kids.planning.service import PlanningService
 from push_kids.platform.database import Database
 from push_kids.platform.time import utcnow
+from push_kids.review_worksheets.service import purge_data as purge_worksheets
 from push_kids.travel.service import TravelService
 
 logger = logging.getLogger("push_kids.data_deletion")
@@ -179,6 +180,7 @@ class DataDeletionWorker:
 
     def _purge_owned_rows(self, db, family_id: str, child_id: str | None) -> None:
         purge_suggestions(db, family_id, child_id)
+        purge_worksheets(db, family_id, child_id)
         submission_ids = LearningService.deletion_submission_ids(db, family_id, child_id)
         NotificationsService.purge_data(db, family_id, child_id)
         PlanningService.purge_data(db, family_id, child_id)

@@ -80,6 +80,10 @@ class AnalysisAgentRunner:
                 raise AnalysisOutputValidationError(["history_search.result_budget"])
             ledger.unique_result_ids.update(new_ids)
             ledger.searched_candidates.add((request.subject_name, candidate_name))
+            if request.original_name is not None:
+                ledger.searched_candidates.add(
+                    (request.subject_name, normalize_knowledge_name(request.original_name))
+                )
             known = {row.knowledge_id for row in data.existing_knowledge}
             data.existing_knowledge.extend(row for row in rows if row.knowledge_id not in known)
             return [row.model_dump() for row in rows]

@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from push_kids.agent_processing.failures import safe_stage_diagnostics
+from push_kids.agent_processing.failures import QUALITY_DIAGNOSTICS, safe_stage_diagnostics
 
 logger = logging.getLogger("push_kids.analysis")
 
@@ -44,6 +44,11 @@ _SAFE_FIELD_NAMES: Final = frozenset(
         "total_results",
         "turn",
         "validation_codes",
+        "issue_count",
+        "target_count",
+        "source_count",
+        "global_issue_count",
+        "group_count",
     }
 )
 _SAFE_TOKEN = re.compile(r"^[a-z0-9_.:-]{1,80}$")
@@ -68,14 +73,7 @@ _SAFE_CODES: Final = frozenset(
         "tool.arguments",
         "tool.batch_size",
         "tool.name",
-        "quality.exercise_not_knowledge",
-        "quality.missing_media_dependency",
-        "quality.ordinary_scene",
-        "quality.vague_name",
-        "quality.should_merge",
-        "quality.over_merged",
-        "quality.unsupported_by_evidence",
-        "quality.invalid_review_scope",
+        *QUALITY_DIAGNOSTICS,
     }
 )
 

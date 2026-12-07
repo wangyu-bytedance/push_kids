@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from push_kids.agent_processing.contracts import AnalysisProposal
+from push_kids.agent_processing.curriculum_contracts import CURRICULUM_MAX_NOTES, CurriculumNote
 from push_kids.agent_processing.presentation import DisplayGroup
 
 
@@ -74,6 +75,30 @@ class SubmissionView(BaseModel):
     updated_at: datetime
 
 
+class SubmissionDetailView(SubmissionView):
+    review_materials_enabled: bool = False
+    curriculum_notes: list[CurriculumNote] = Field(
+        default_factory=list, max_length=CURRICULUM_MAX_NOTES
+    )
+
+
+class CurriculumChange(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    id: str = Field(min_length=1, max_length=40)
+
+
+class CurriculumEdit(CurriculumChange):
+    action: Literal["edit"]
+    summary: str = Field(max_length=120)
+    extension: str = Field(max_length=200)
+    prompt: str = Field(max_length=75)
+
+
+class CurriculumRemoval(CurriculumChange):
+    action: Literal["remove"]
+
+
 class ConfirmGroup(BaseModel):
     """One subject worth of a confirmation; a batch spanning subjects sends several."""
 
@@ -95,6 +120,9 @@ class ConfirmSubmission(BaseModel):
     # When present this is authoritative for the records to create; `proposal` still carries the
     # batch-level Todo matches and source so older clients keep working unchanged.
     groups: list[ConfirmGroup] | None = Field(default=None, max_length=6)
+    curriculum_changes: list[
+        Annotated[CurriculumEdit | CurriculumRemoval, Field(discriminator="action")]
+    ] = Field(default_factory=list, max_length=CURRICULUM_MAX_NOTES)
 
 
 class ConfirmedRecord(BaseModel):

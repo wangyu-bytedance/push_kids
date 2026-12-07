@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import asyncio
 import json
+from collections import Counter
 from collections.abc import Callable
 from functools import partial
 from hashlib import sha256
 from pathlib import Path
 from time import monotonic
 from typing import Any, Protocol, TypeVar
+from uuid import uuid4
 
 from pydantic import BaseModel, ValidationError
 
@@ -23,30 +25,66 @@ from push_kids.agent_processing.contracts import (
     _has_runtime_uncertainty,
     _model_summary_errors,
     explicit_same_day_review,
+    review_candidate_key,
+)
+from push_kids.agent_processing.correction import (
+    apply_correction,
+    correction_scope,
+    resolve_retry_titles,
 )
 from push_kids.agent_processing.coverage import propose_coverage
+from push_kids.agent_processing.curriculum import MAX_SECONDS, unverified_alignments
+from push_kids.agent_processing.curriculum_contracts import (
+    CURRICULUM_MAX_BYTES,
+    CurriculumAlignment,
+    CurriculumContent,
+    CurriculumNote,
+    curriculum_note_bytes,
+)
 from push_kids.agent_processing.failures import StageFailure, schema_diagnostics
 from push_kids.agent_processing.history_search import HistorySearchRequest
 from push_kids.agent_processing.stage_contracts import (
     CONSOLIDATED_MAX_BYTES,
+    CORRECTION_INSTRUCTIONS,
     EXTRACT_INSTRUCTIONS,
+    GROUPED_CORRECTION_INSTRUCTIONS,
     MATCH_INSTRUCTIONS,
     MERGE_INSTRUCTIONS,
     PIPELINE_REVISION,
     REUSE_INSTRUCTIONS,
     REVIEW_INSTRUCTIONS,
     ConsolidatedResult,
+    CorrectionResult,
     ExtractedPoint,
     MatchingResult,
     MaterialResult,
+    MergedPoint,
     QualityReviewResult,
     ReuseReviewResult,
 )
 from push_kids.agent_processing.stage_io import stage_io
 from push_kids.agent_processing.telemetry import AnalysisTrace
+from push_kids.knowledge.math_concepts import (
+    DECOMPOSITION_CATEGORY,
+    DECOMPOSITION_NAME,
+    is_number_decomposition,
+)
 from push_kids.knowledge.normalization import normalize_knowledge_name
 
 T = TypeVar("T", bound=BaseModel)
+
+# Two history matching attempts at 30s each, one 30s reuse review, plus local query time.
+# The worker's lease/writeback reserve is already outside the pipeline deadline.
+CURRICULUM_HISTORY_RESERVE_SECONDS = 100
+CURRICULUM_MATERIAL_CONTEXT_RULE = """
+为后续教材查证保留已有目标的材料出处。若原图或家长文字清楚写出该目标所在教材的
+版本、起始年级、年级、册次、出版年份或课次，尽量在该目标关联的 evidence.detail
+简短保留可定位的原文标注。只从同一目标的来源提取，不从档案年级、月份、单元内容或其他目标猜测。
+只为已有证据补充原文标注，不把页眉、封面或目录本身当作已学对象。
+"""
+CURRICULUM_ALIAS_RULE = """
+curriculum_name 是同一目标的已核验教材术语，可辅助判等价。name 和直接材料证据仍决定本次范围，
+教材名相同本身不能证明已学对象、范围或技能相同。"""
 
 
 class StageProvider(Protocol):
@@ -75,6 +113,61 @@ class StagedPipeline:
         self.provider, self.trace, self.checkpoints = provider, trace, checkpoints
         self.calls = 0
         self._checkpoint_lock = asyncio.Lock()
+
+    async def _curriculum_alignments(
+        self, data: AnalysisInput, merged: ConsolidatedResult, deadline: float
+    ) -> dict[int, CurriculumAlignment]:
+        research = getattr(self.provider, "curriculum_research", None)
+        if research is None:
+            return {}
+        started = monotonic()
+        research_deadline = min(
+            deadline - CURRICULUM_HISTORY_RESERVE_SECONDS, started + MAX_SECONDS
+        )
+        if research_deadline <= started:
+            self.trace.info("analysis_curriculum_skipped", reason="history_reserve")
+            return unverified_alignments(data, merged)
+        try:
+            async with asyncio.timeout(research_deadline - started):
+                return await research.align(
+                    data, merged, self.provider, self.trace, research_deadline
+                )
+        except TimeoutError:
+            self.trace.info("analysis_curriculum_skipped", reason="local_deadline")
+        except StageFailure as exc:
+            self.trace.info("analysis_curriculum_skipped", reason=exc.reason)
+        return unverified_alignments(data, merged)
+
+    @staticmethod
+    def _curriculum_names(
+        items: list[MergedPoint], alignments: dict[int, CurriculumAlignment]
+    ) -> dict[int, str]:
+        original = {(item.subject, normalize_knowledge_name(item.name)) for item in items}
+        suggestions = {}
+        for index, alignment in alignments.items():
+            if alignment.content.status not in {"textbook", "grade_reference"}:
+                continue
+            name = (alignment.canonical_name or "").strip()
+            if (
+                0 < len(name) <= 120
+                and normalize_knowledge_name(name)
+                and name != items[index].name
+            ):
+                suggestions[index] = name
+        proposed = Counter(
+            (items[index].subject, normalize_knowledge_name(name))
+            for index, name in suggestions.items()
+        )
+        return {
+            index: name
+            for index, name in suggestions.items()
+            if (items[index].subject, normalize_knowledge_name(name))
+            == (items[index].subject, normalize_knowledge_name(items[index].name))
+            or (
+                (items[index].subject, normalize_knowledge_name(name)) not in original
+                and proposed[items[index].subject, normalize_knowledge_name(name)] == 1
+            )
+        }
 
     @staticmethod
     def _checkpoint_reusable(unit: str, value: BaseModel) -> bool:
@@ -130,6 +223,7 @@ class StagedPipeline:
             except (ValueError, StageFailure):
                 pass
         attempts = 1 if stage in {"review", "reuse"} else 2
+        retry_titles: dict[str, dict[str, Any]] | None = None
         for correction in range(attempts):
             if deadline <= monotonic():
                 raise StageFailure("local_deadline", stage=stage, unit=unit)
@@ -148,6 +242,8 @@ class StagedPipeline:
                         self.trace,
                     )
                 value = schema.model_validate(response.model_dump())
+                if retry_titles is not None and isinstance(value, CorrectionResult):
+                    resolve_retry_titles(value, retry_titles)
                 if (
                     expected_sources is not None
                     and {alias: sha256(path.read_bytes()).hexdigest() for alias, path in images}
@@ -199,15 +295,36 @@ class StagedPipeline:
                         unit=unit,
                         diagnostics=diagnostics,
                     ) from None
+                requirement = (
+                    "重读相同材料并返回完整有效对象；仅修正结构或引用约束，不补造或截断学习对象。"
+                )
+                if unit == "merge-correction" and any(
+                    code.startswith("stage.items.") and code.endswith(".name:string_too_long")
+                    for code in diagnostics
+                ):
+                    scope = payload["correction_scope"]
+                    retry_titles = {
+                        f"@{alias}": payload["previous_items"][alias]
+                        for alias in scope["editable_aliases"]
+                        if alias in payload["previous_items"]
+                    }
+                    payload = {
+                        **payload,
+                        "correction_scope": {**scope, "title_references": list(retry_titles)},
+                    }
+                    requirement = (
+                        "只返回获准修改的局部补丁。name最多120个字符。优先用简短的知识名称；"
+                        "当原来的标题仍准确且科目和成员相同，可以把对应的 @i 编号直接作为name，"
+                        "服务端会恢复该原名。需要更名时写新的短名。把对象、条件和例子完整保存在"
+                        "原材料支持的各条evidence中。长词表确需分组时保留每个学习对象与来源。"
+                        "不得截断标题、丢弃学习对象或改动未被点名的内容。"
+                    )
                 payload = {
                     **payload,
                     "correction": {
                         "reason": reason,
                         "diagnostics": list(diagnostics),
-                        "requirement": (
-                            "重读相同材料并返回完整有效对象；仅修正结构或引用约束，"
-                            "不补造或截断学习对象。"
-                        ),
+                        "requirement": requirement,
                     },
                 }
         raise StageFailure("validation", stage=stage, unit=unit)
@@ -403,12 +520,17 @@ class StagedPipeline:
                     raise StageFailure("validation", diagnostics=("stage.source_checks:reference",))
 
         candidate_payload = {k: v.model_dump() for k, v in candidates.items()}
+        with_curriculum = getattr(self.provider, "curriculum_research", None) is not None
+        merge_instructions = MERGE_INSTRUCTIONS + (
+            CURRICULUM_MATERIAL_CONTEXT_RULE if with_curriculum else ""
+        )
         source_payload = {
             **common,
             "materials": list(materials) + (["t"] if "t" in extracted else []),
             "excerpts": {a: result.excerpt for a, result in extracted.items()},
             "source_digests": material_digests,
             "unresolved_materials": unresolved_materials,
+            **({"curriculum_material_context": 1} if with_curriculum else {}),
         }
         source_images = list(materials.items())
 
@@ -421,7 +543,7 @@ class StagedPipeline:
         merged = await self._call(
             "merge",
             "merge",
-            MERGE_INSTRUCTIONS,
+            merge_instructions,
             {**source_payload, "candidates": candidate_payload},
             ConsolidatedResult,
             source_images,
@@ -459,7 +581,7 @@ class StagedPipeline:
                         raise StageFailure("validation")
                     identities.add(identity)
 
-            return await self._call(
+            result = await self._call(
                 "review",
                 unit,
                 REVIEW_INSTRUCTIONS,
@@ -479,108 +601,38 @@ class StagedPipeline:
                 deadline,
                 validate_review,
             )
+            named = {alias for issue in result.issues for alias in issue.items}
+            self.trace.info(
+                "analysis_quality_review",
+                stage="review",
+                unit=unit,
+                revision=PIPELINE_REVISION,
+                issue_count=len(result.issues),
+                target_count=len(named & item_aliases),
+                source_count=len(source_aliases),
+                global_issue_count=sum(
+                    bool(set(issue.items) & (source_aliases | {"q"})) for issue in result.issues
+                ),
+                validation_codes=[f"quality.{issue.code}" for issue in result.issues],
+            )
+            return result
 
         quality = await review_quality(merged, unit="review0")
         if not quality.passed:
             previous_items, previous_omissions = review_items(merged), review_omissions(merged)
-            previous = {**previous_items, **previous_omissions}
             previous_evidence = {entry.key: entry.model_dump() for entry in merged.evidence}
-            targets = {alias for issue in quality.issues for alias in issue.items}
-            target_materials = targets & source_aliases
+            scope = correction_scope(merged, quality, candidates)
+            self.trace.info(
+                "analysis_correction_scope",
+                stage="merge",
+                unit="merge-correction",
+                revision=PIPELINE_REVISION,
+                group_count=len(scope.groups),
+                target_count=len(scope.editable_aliases),
+            )
 
-            def entry_materials(entry: dict[str, Any]) -> set[str]:
-                if "evidence_keys" in entry:
-                    return {previous_evidence[key]["material"] for key in entry["evidence_keys"]}
-                # Omissions have no audited directory; their candidate lineage remains needed.
-                return {
-                    material
-                    for member in entry["members"]
-                    for material in candidates[member].materials
-                }
-
-            affected_entries = {
-                alias: entry
-                for alias, entry in previous.items()
-                if alias in targets or entry_materials(entry) & target_materials
-            }
-            affected_members = {
-                member for entry in affected_entries.values() for member in entry["members"]
-            }
-            affected_materials = target_materials | {
-                material
-                for entry in affected_entries.values()
-                for material in entry_materials(entry)
-            }
-            affected_keys = {
-                key for entry in affected_entries.values() for key in entry.get("evidence_keys", [])
-            } | {
-                key
-                for key, entry in previous_evidence.items()
-                if entry["material"] in target_materials
-            }
-            protected = {
-                alias: entry for alias, entry in previous.items() if alias not in affected_entries
-            }
-            protected_keys = {
-                key for entry in protected.values() for key in entry.get("evidence_keys", [])
-            }
-
-            def comparable(entry: dict[str, Any]) -> dict[str, Any]:
-                return {**entry, "members": sorted(entry["members"])}
-
-            def validate_correction(value: ConsolidatedResult) -> None:
-                validate_merge(value)
-                updated = [*review_items(value).values(), *review_omissions(value).values()]
-                directory = {entry.key: entry.model_dump() for entry in value.evidence}
-                for old in protected.values():
-                    match = next(
-                        (
-                            index
-                            for index, entry in enumerate(updated)
-                            if comparable(entry) == comparable(old)
-                        ),
-                        None,
-                    )
-                    if match is None:
-                        raise StageFailure("validation", diagnostics=("stage.members:reference",))
-                    updated.pop(match)
-                for entry in updated:
-                    if not set(entry["members"]) <= affected_members:
-                        raise StageFailure("validation", diagnostics=("stage.members:reference",))
-                    keys = entry.get("evidence_keys", [])
-                    sources = {directory[key]["material"] for key in keys}
-                    if not sources <= affected_materials or (
-                        keys
-                        and not entry["members"]
-                        and not (set(keys) & affected_keys or sources <= target_materials)
-                    ):
-                        raise StageFailure("validation", diagnostics=("stage.evidence:reference",))
-                for key, entry in previous_evidence.items():
-                    if (key not in affected_keys or key in protected_keys) and directory.get(
-                        key
-                    ) != entry:
-                        raise StageFailure("validation", diagnostics=("stage.evidence:reference",))
-                for key, entry in directory.items():
-                    if previous_evidence.get(key) != entry and (
-                        key in protected_keys or entry["material"] not in affected_materials
-                    ):
-                        raise StageFailure("validation", diagnostics=("stage.evidence:reference",))
-                previous_checks = {check.material: check for check in merged.source_checks}
-                for check in value.source_checks:
-                    if check.material in affected_materials:
-                        continue
-                    old_check = previous_checks[check.material]
-                    old_items = [previous_items[alias] for alias in old_check.item_aliases]
-                    new_items = [review_items(value)[alias] for alias in check.item_aliases]
-                    if (check.disposition, check.basis) != (
-                        old_check.disposition,
-                        old_check.basis,
-                    ) or sorted(fingerprint(comparable(entry)) for entry in old_items) != sorted(
-                        fingerprint(comparable(entry)) for entry in new_items
-                    ):
-                        raise StageFailure(
-                            "validation", diagnostics=("stage.source_checks:reference",)
-                        )
+            def validate_correction(value: CorrectionResult) -> None:
+                validate_merge(apply_correction(merged, scope, value))
 
             issues = [issue.model_dump() for issue in quality.issues]
             previous_review = {
@@ -592,10 +644,13 @@ class StagedPipeline:
                 "previous_uncertainties": merged.uncertainties,
                 "issues": issues,
             }
-            merged = await self._call(
+            replacement = await self._call(
                 "merge",
                 "merge-correction",
-                MERGE_INSTRUCTIONS,
+                "\n".join(
+                    [merge_instructions, CORRECTION_INSTRUCTIONS]
+                    + ([GROUPED_CORRECTION_INSTRUCTIONS] if scope.groups else [])
+                ),
                 {
                     **source_payload,
                     "candidates": candidate_payload,
@@ -608,16 +663,14 @@ class StagedPipeline:
                     "previous_summary": merged.summary,
                     "previous_uncertainties": merged.uncertainties,
                     "review_issues": issues,
-                    "correction_requirement": (
-                        "按相同编号定位问题；q仅改摘要/核对文案，素材仅改该来源关联内容，"
-                        "i/o仅改对应目标。无关item与e编号/内容保持；所有candidate完整交代去向。"
-                    ),
+                    "correction_scope": scope.model_payload(),
                 },
-                ConsolidatedResult,
+                CorrectionResult,
                 source_images,
                 deadline,
                 validate_correction,
             )
+            merged = apply_correction(merged, scope, replacement)
             quality = await review_quality(merged, unit="review1", previous_review=previous_review)
             if not quality.passed:
                 self.trace.warning(
@@ -628,9 +681,18 @@ class StagedPipeline:
                     reason="quality",
                     validation_codes=[f"quality.{issue.code}" for issue in quality.issues],
                 )
-                raise StageFailure("quality", retryable=False, stage="review", unit="review1")
+                raise StageFailure(
+                    "quality",
+                    retryable=False,
+                    stage="review",
+                    unit="review1",
+                    diagnostics=tuple(f"quality.{issue.code}" for issue in quality.issues),
+                )
         if not merged.items:
             raise StageFailure("coverage", retryable=False, stage="review", unit="empty_proposal")
+
+        alignments = await self._curriculum_alignments(data, merged, deadline)
+        curriculum_names = self._curriculum_names(merged.items, alignments)
 
         # Owner executes every required query; the model cannot skip or alter it.
         options: dict[str, dict[str, Any]] = {}
@@ -648,11 +710,18 @@ class StagedPipeline:
             if len({known.knowledge_id for known in data.existing_knowledge}) > 100:
                 raise StageFailure("capacity", stage="match", unit="history_results")
 
-        def current_facts(item) -> dict[str, Any]:
-            directory = {entry.key: entry for entry in merged.evidence}
+        directory = {entry.key: entry for entry in merged.evidence}
+
+        def current_facts(index: int) -> dict[str, Any]:
+            item = merged.items[index]
             return {
                 "subject": item.subject,
                 "name": item.name,
+                **(
+                    {"curriculum_name": curriculum_names[index]}
+                    if index in curriculum_names
+                    else {}
+                ),
                 "review_method": item.review_method,
                 "direct_evidence": [
                     {
@@ -701,10 +770,32 @@ class StagedPipeline:
                 longest["evidence_complete"] = False
 
         for index, item in enumerate(merged.items):
+            curriculum_name = curriculum_names.get(index)
+            keywords = tuple(
+                dict.fromkeys(
+                    name[:40]
+                    for name in (
+                        item.name,
+                        curriculum_name,
+                        *(
+                            (DECOMPOSITION_NAME, "分解", "分与合")
+                            if is_number_decomposition(item.subject, item.name, item.category)
+                            else ()
+                        ),
+                    )
+                    if name and normalize_knowledge_name(name[:40])
+                )
+            ) or (item.name[:40],)
             request = HistorySearchRequest(
-                candidate_key=item.name,
+                candidate_key=DECOMPOSITION_NAME
+                if is_number_decomposition(item.subject, item.name, item.category)
+                else curriculum_name or item.name,
                 subject_name=item.subject,
-                keywords=(item.name[:40],),
+                keywords=keywords,
+                original_name=item.name
+                if curriculum_name
+                or is_number_decomposition(item.subject, item.name, item.category)
+                else None,
             )
             await query_history(request)
             candidate_options: dict[str, Any] = {}
@@ -733,7 +824,7 @@ class StagedPipeline:
             decision_inputs.append(
                 {
                     "candidate": alias,
-                    **current_facts(item),
+                    **current_facts(index),
                     "options": list(candidate_options),
                 }
             )
@@ -751,7 +842,7 @@ class StagedPipeline:
         matched = await self._call(
             "match",
             "match",
-            MATCH_INSTRUCTIONS,
+            MATCH_INSTRUCTIONS + (CURRICULUM_ALIAS_RULE if curriculum_names else ""),
             matching_payload,
             MatchingResult,
             [],
@@ -822,7 +913,7 @@ class StagedPipeline:
                     {
                         "candidate": alias,
                         "match": match,
-                        "current": current_facts(merged.items[int(alias[1:])]),
+                        "current": current_facts(int(alias[1:])),
                         "selected": option_facts[match],
                     }
                     for alias, match in selected.items()
@@ -847,7 +938,7 @@ class StagedPipeline:
             reuse = await self._call(
                 "reuse",
                 "reuse",
-                REUSE_INSTRUCTIONS,
+                REUSE_INSTRUCTIONS + (CURRICULUM_ALIAS_RULE if curriculum_names else ""),
                 reuse_payload,
                 ReuseReviewResult,
                 [],
@@ -868,14 +959,23 @@ class StagedPipeline:
                     decisions[reuse_decision.candidate].match = None
         final: dict[str, list[ModelLearningItem]] = {s: [] for s in subjects}
         uncertainties = list(merged.uncertainties)
+        valid_new_names: set[tuple[str, str]] = set()
+        new_content: dict[tuple[str, str], CurriculumContent] = {}
+        review_content: dict[str, CurriculumContent] = {}
         for index, item in enumerate(merged.items):
             alias = f"i{index}"
             decision = decisions[alias]
             chosen = options[alias].get(decision.match or "")
-            if chosen and chosen["kind"] == "same_day":
+            decomposition = is_number_decomposition(item.subject, item.name, item.category)
+            if (
+                decomposition
+                and chosen
+                and not is_number_decomposition(item.subject, chosen["name"])
+            ):
+                chosen = None
+            if chosen and chosen["kind"] == "same_day" and not decomposition:
                 uncertainties.append(f"{item.name}当天已确认，已省略重复材料。")
                 continue
-            directory = {entry.key: entry for entry in merged.evidence}
             evidence = [
                 ModelEvidenceReference(
                     source="parent_text" if directory[key].material == "t" else "image",
@@ -886,14 +986,46 @@ class StagedPipeline:
                 )
                 for key in item.evidence_keys
             ]
+            # New decomposition evidence always reaches confirmation, including a later
+            # number on the same day. Identity resolution runs under the confirmation lock.
+            if decomposition:
+                chosen = None
             matched_review = chosen["value"] if chosen else None
+            name = item.name
+            if decomposition:
+                name = DECOMPOSITION_NAME
+            elif matched_review:
+                name = matched_review.knowledge_name
+            elif curriculum_name := curriculum_names.get(index):
+                # A history candidate can share the proposed alias yet differ in learning scope.
+                # Keep the original name so confirmation cannot silently reuse that older ID.
+                alias_key = normalize_knowledge_name(curriculum_name)
+                if not any(
+                    normalize_knowledge_name(option["name"]) == alias_key
+                    for option in options[alias].values()
+                ):
+                    name = curriculum_name
+            key = (item.subject, normalize_knowledge_name(name))
+            if matched_review is None:
+                valid_new_names.add(key)
+            if index in alignments:
+                content = alignments[index].content
+                if matched_review:
+                    review_key = review_candidate_key(matched_review)
+                    if (
+                        review_key not in review_content
+                        or review_content[review_key].status == "unverified"
+                    ):
+                        review_content[review_key] = content
+                else:
+                    new_content[key] = content
             final[item.subject].append(
                 ModelLearningItem(
                     kind=chosen["kind"] if chosen else "new",
-                    name=matched_review.knowledge_name if matched_review else item.name,
+                    name=name,
                     review_id=matched_review.review_id if matched_review else None,
                     existing_knowledge_id=matched_review.knowledge_id if matched_review else None,
-                    category=item.category,
+                    category=DECOMPOSITION_CATEGORY if decomposition else item.category,
                     display_kind=item.display_kind,
                     review_method=item.review_method,
                     estimated_minutes=item.estimated_minutes,
@@ -930,12 +1062,36 @@ class StagedPipeline:
             ),
             # This is an internal server-owned decision, never a model/transport field.
             # A name collision cannot overturn reviewed non-equivalence or null matching.
-            verified_new_keys=frozenset(
-                (item.subject, normalize_knowledge_name(item.name))
-                for index, item in enumerate(merged.items)
-                if decisions[f"i{index}"].match is None
-            ),
+            verified_new_keys=frozenset(valid_new_names),
         )
+        notes: list[CurriculumNote] = []
+        for index, point in enumerate(proposal.knowledge_points):
+            subject = point.subject_name or proposal.subject_name
+            if point_content := new_content.get((subject, normalize_knowledge_name(point.name))):
+                notes.append(
+                    CurriculumNote(
+                        **point_content.model_dump(),
+                        id=uuid4().hex,
+                        knowledge_index=index,
+                        name=point.name,
+                        subject_name=subject,
+                    )
+                )
+        for match in proposal.todo_matches:
+            if match_content := review_content.get(review_candidate_key(match)):
+                notes.append(
+                    CurriculumNote(
+                        **match_content.model_dump(),
+                        id=uuid4().hex,
+                        review_id=match.review_id,
+                        knowledge_id=match.knowledge_id,
+                        name=match.knowledge_name,
+                        subject_name=match.subject_name or proposal.subject_name,
+                    )
+                )
+        while curriculum_note_bytes(notes, reserve_confirmation=True) > CURRICULUM_MAX_BYTES:
+            notes.pop()
+        proposal._curriculum_notes = notes
         await propose_coverage(
             self.provider, proposal, data.existing_knowledge, deadline, self.trace
         )

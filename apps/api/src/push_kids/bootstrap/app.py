@@ -15,8 +15,10 @@ from push_kids.activities.router import router as activities_router
 from push_kids.agent_processing.coverage_worker import CoverageWorker
 from push_kids.agent_processing.footprint_provider import build_footprint_provider
 from push_kids.agent_processing.providers import build_provider
+from push_kids.agent_processing.review_material_worker import ReviewMaterialWorker
 from push_kids.agent_processing.suggestion_provider import build_suggestion_provider
 from push_kids.agent_processing.worker import AnalysisWorker
+from push_kids.agent_processing.worksheet_provider import build_worksheet_provider
 from push_kids.children.router import router as children_router
 from push_kids.daily_tasks.router import router as daily_tasks_router
 from push_kids.data_management.router import router as data_management_router
@@ -26,6 +28,7 @@ from push_kids.families.router import router as families_router
 from push_kids.footprints.map_provider import TencentPlaces
 from push_kids.footprints.router import router as footprints_router
 from push_kids.footprints.worker import FootprintWorker
+from push_kids.knowledge.review_router import router as review_material_router
 from push_kids.learning.router import router as learning_router
 from push_kids.learning_suggestions.router import router as suggestions_router
 from push_kids.learning_suggestions.worker import SuggestionWorker
@@ -39,6 +42,8 @@ from push_kids.platform.config import Settings, get_settings
 from push_kids.platform.database import Database
 from push_kids.platform.errors import AppError
 from push_kids.reporting.router import router as reporting_router
+from push_kids.review_worksheets.router import router as worksheet_router
+from push_kids.review_worksheets.worker import ReviewWorksheetWorker
 from push_kids.travel.router import router as travel_router
 
 logger = logging.getLogger("push_kids")
@@ -67,12 +72,42 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if config.is_cloud:
         configure_cloud_logging()
     config.validate_cloud_runtime()
+    if (
+        config.review_worksheets_enabled
+        and not config.review_materials_enabled
+        and not config.run_worker
+        and config.env != "test"
+    ):
+        raise ValueError("今日复习题单需要可用的本地执行器")
     database = Database(config)
     provider = build_provider(config)
     media_store = build_media_store(config)
-    worker = AnalysisWorker(database, provider, media_store, config.worker_poll_seconds)
+    review_material_worker = (
+        ReviewMaterialWorker(database, config) if config.review_materials_enabled else None
+    )
+    worker = AnalysisWorker(
+        database,
+        provider,
+        media_store,
+        config.worker_poll_seconds,
+        review_step=(
+            review_material_worker.process_one
+            if config.is_cloud and review_material_worker is not None
+            else None
+        ),
+    )
     coverage_worker = CoverageWorker(database, provider)
     suggestion_worker = SuggestionWorker(database, build_suggestion_provider(config))
+    worksheet_worker = (
+        ReviewWorksheetWorker(
+            database,
+            build_worksheet_provider(config),
+            search_enabled=config.review_worksheet_search_enabled,
+            poll_seconds=(config.worker_poll_seconds if config.review_worksheets_enabled else 30.0),
+        )
+        if not config.is_cloud and not config.review_materials_enabled
+        else None
+    )
     deletion_worker = DataDeletionWorker(database, media_store, config.worker_poll_seconds)
     footprint_places = TencentPlaces(
         config.footprint_map_key.get_secret_value() if config.footprint_map_key else None
@@ -115,12 +150,38 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             asyncio.create_task(suggestion_worker.run()) if config.run_worker else None
         )
         app.state.suggestion_worker_task = suggestion_task
+        worksheet_task = (
+            asyncio.create_task(worksheet_worker.run())
+            if config.run_worker
+            and worksheet_worker is not None
+            # A disabled ephemeral SQLite database has no old jobs to sweep and shares one
+            # physical connection with foreground requests. Keep maintenance for durable stores.
+            and (
+                config.review_worksheets_enabled
+                or config.resolved_database_url != "sqlite:///:memory:"
+            )
+            else None
+        )
+        app.state.worksheet_worker_task = worksheet_task
+        review_material_task = (
+            asyncio.create_task(review_material_worker.run())
+            if config.run_worker and not config.is_cloud and review_material_worker
+            else None
+        )
         deletion_task = asyncio.create_task(deletion_worker.run()) if config.run_worker else None
         footprint_task = asyncio.create_task(footprint_worker.run()) if config.run_worker else None
         app.state.footprint_worker_task = footprint_task
         app.state.worker_task = task
         app.state.deletion_worker_task = deletion_task
-        for running_task in (task, deletion_task, footprint_task, coverage_task, suggestion_task):
+        for running_task in (
+            task,
+            deletion_task,
+            footprint_task,
+            coverage_task,
+            suggestion_task,
+            worksheet_task,
+            review_material_task,
+        ):
             if running_task:
                 running_task.add_done_callback(worker_done)
         # Reminders are only scheduled where a channel exists, so an unconfigured deployment does
@@ -136,7 +197,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             yield
         finally:
+            if task:
+                worker.stop()
             try:
+                if review_material_task and review_material_worker:
+                    review_material_worker.stop()
+                    review_material_task.cancel()
+                    with suppress(asyncio.CancelledError, Exception):
+                        await review_material_task
+                if worksheet_task and worksheet_worker:
+                    worksheet_worker.stop()
+                    with suppress(asyncio.CancelledError, Exception):
+                        await worksheet_task
                 if suggestion_task:
                     suggestion_worker.stop()
                     with suppress(asyncio.CancelledError, Exception):
@@ -154,7 +226,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     with suppress(asyncio.CancelledError, Exception):
                         await scheduler_task
                 if task:
-                    worker.stop()
                     # The completion callback consumes and safely reports task failure.
                     with suppress(asyncio.CancelledError, Exception):
                         await task
@@ -176,6 +247,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = config
     app.state.suggestion_worker = suggestion_worker
+    app.state.worksheet_worker = worksheet_worker
+    app.state.review_material_worker = review_material_worker
+    app.state.worksheet_worker_task = None
     app.state.database = database
     app.state.analysis_provider = provider
     app.state.media_store = media_store
@@ -283,6 +357,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             or app.state.footprint_worker_task is None
             or app.state.footprint_worker_task.done()
             or not footprint_worker.is_ready
+            or (
+                config.review_worksheets_enabled
+                and not config.review_materials_enabled
+                and (
+                    app.state.worksheet_worker_task is None
+                    or app.state.worksheet_worker_task.done()
+                    or worksheet_worker is None
+                    or not worksheet_worker.is_ready
+                )
+            )
         ):
             return JSONResponse(
                 status_code=503,
@@ -308,4 +392,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(reporting_router, prefix=api_prefix)
     app.include_router(notifications_router, prefix=api_prefix)
     app.include_router(footprints_router, prefix=api_prefix)
+    app.include_router(worksheet_router, prefix=api_prefix)
+    app.include_router(review_material_router, prefix=api_prefix)
     return app

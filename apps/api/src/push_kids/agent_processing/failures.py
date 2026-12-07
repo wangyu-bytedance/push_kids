@@ -2,6 +2,20 @@
 
 from pydantic import ValidationError
 
+QUALITY_DIAGNOSTICS = frozenset(
+    "quality." + code
+    for code in (
+        "exercise_not_knowledge",
+        "missing_media_dependency",
+        "ordinary_scene",
+        "vague_name",
+        "should_merge",
+        "over_merged",
+        "unsupported_by_evidence",
+        "invalid_review_scope",
+    )
+)
+
 _SCHEMA_FIELDS = frozenset(
     {
         "fields",
@@ -69,6 +83,8 @@ _SCHEMA_ERRORS = frozenset(
         "byte_limit",
         "string_pattern_mismatch",
         "other",
+        "scope",
+        "protected",
     }
 )
 
@@ -93,6 +109,17 @@ def safe_stage_diagnostics(codes: list[str] | tuple[str, ...]) -> tuple[str, ...
         ):
             result.append(code)
     return tuple(result)
+
+
+def safe_failure_diagnostics(codes: list[str] | tuple[str, ...]) -> tuple[str, ...]:
+    """Keep closed quality categories as well as bounded structural diagnostics."""
+    return tuple(
+        dict.fromkeys(
+            code
+            for code in codes[:10]
+            if code in QUALITY_DIAGNOSTICS or safe_stage_diagnostics([code])
+        )
+    )
 
 
 def schema_diagnostics(error: ValidationError) -> tuple[str, ...]:
@@ -129,5 +156,5 @@ class StageFailure(Exception):
         self.retryable = retryable
         self.retry_after = max(0, min(60, retry_after))
         self.stage, self.unit = stage, unit
-        self.diagnostics = safe_stage_diagnostics(diagnostics)
+        self.diagnostics = safe_failure_diagnostics(diagnostics)
         super().__init__(reason)

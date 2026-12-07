@@ -5,9 +5,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
+from push_kids.agent_processing.curriculum_contracts import CurriculumNote
 from push_kids.agent_processing.failures import StageFailure
+from push_kids.knowledge.math_concepts import knowledge_identity
 from push_kids.knowledge.normalization import normalize_knowledge_name
 
 MATERIAL_FINGERPRINT_KEY = "_analysis_material_fingerprint"
@@ -60,6 +62,8 @@ def infer_display_kind(name: str, category: str) -> DisplayKind:
 
 class KnowledgeProposal(BaseModel):
     existing_knowledge_id: str | None = None
+    review_material_id: str | None = Field(default=None, max_length=36, exclude=True)
+    review_material_edit_version: int | None = Field(default=None, ge=1, exclude=True)
     name: str = Field(min_length=1, max_length=120)
     # Which subject this single point belongs to. Set when one batch of photos spans several
     # subjects; empty means "the batch subject". Never a merged label like "数学、语文".
@@ -80,6 +84,7 @@ class EvidenceReference(BaseModel):
 
 
 class TodoCandidate(BaseModel):
+    review_material_edit_version: int | None = Field(default=None, ge=1, exclude=True)
     review_id: str | None = None
     knowledge_name: str
     knowledge_id: str | None = None
@@ -295,11 +300,22 @@ class AnalysisProposal(BaseModel):
     knowledge_points: list[KnowledgeProposal] = Field(default_factory=list, max_length=20)
     todo_matches: list[TodoCandidate] = Field(default_factory=list, max_length=20)
     uncertainties: list[str] = Field(default_factory=list, max_length=20)
+    _curriculum_notes: list[CurriculumNote] = PrivateAttr(default_factory=list)
+
+    def curriculum_notes(self) -> list[CurriculumNote]:
+        """Server-generated notes for surviving proposal entries, outside the public proposal."""
+        matches = {(item.review_id, item.knowledge_id) for item in self.todo_matches}
+        return [
+            note
+            for note in self._curriculum_notes
+            if note.knowledge_index is not None or (note.review_id, note.knowledge_id) in matches
+        ]
 
 
 class AnalysisInput(BaseModel):
     occurred_at: str | None = None
     grade: str | None = None
+    curriculum_grade: str | None = None
     text: str | None = None
     image_paths: list[Path] = Field(default_factory=list)
     todo_candidates: list[TodoCandidate] = Field(default_factory=list)
@@ -619,15 +635,23 @@ def unique_knowledge_points(points: list[KnowledgeProposal]) -> list[KnowledgePr
     result: dict[tuple[str, str, str], KnowledgeProposal] = {}
     for point in points:
         # Same wording under two different subjects is two different things to review.
+        name, category = knowledge_identity(point.subject_name or "", point.name, point.category)
         key = (
-            normalize_knowledge_name(point.name),
-            point.category.strip(),
+            normalize_knowledge_name(name),
+            category.strip(),
             (point.subject_name or "").strip(),
         )
         if key not in result:
             result[key] = point.model_copy(deep=True)
             continue
         kept = result[key]
+        if (
+            kept.review_material_id
+            and point.review_material_id
+            and kept.review_material_id != point.review_material_id
+        ):
+            raise ValueError("两份复习资料归到了同一个知识点，请先移除重复条目")
+        kept.review_material_id = kept.review_material_id or point.review_material_id
         if kept.existing_knowledge_id and point.existing_knowledge_id not in (
             None,
             kept.existing_knowledge_id,

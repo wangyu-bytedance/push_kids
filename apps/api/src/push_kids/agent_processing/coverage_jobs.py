@@ -9,11 +9,13 @@ from push_kids.persistence.models import KnowledgeCoverageJob, KnowledgeItem
 def ensure_coverage_job(db: Session, knowledge: KnowledgeItem) -> None:
     if (
         db.scalar(
-            select(KnowledgeCoverageJob.id).where(
+            select(KnowledgeCoverageJob.id)
+            .where(
                 KnowledgeCoverageJob.knowledge_item_id == knowledge.id,
                 KnowledgeCoverageJob.family_id == knowledge.family_id,
                 KnowledgeCoverageJob.child_id == knowledge.child_id,
             )
+            .with_for_update()
         )
         is None
     ):

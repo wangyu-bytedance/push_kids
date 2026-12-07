@@ -30,6 +30,8 @@ class HistorySearchRequest:
     # Server-only fallback for a same-day identity already in scoped input. The
     # provider tool parser never accepts or supplies this field.
     knowledge_id: str | None = None
+    # Verified alternative name used by the staged pipeline. Tool clients cannot supply it.
+    original_name: str | None = None
 
 
 def knowledge_search_terms(name: str) -> list[tuple[str, str]]:
@@ -64,12 +66,14 @@ def add_search_terms(db: Session, knowledge: KnowledgeItem) -> None:
         raise RuntimeError("knowledge item must be flushed before indexing")
     existing = set(
         db.execute(
-            select(KnowledgeSearchTerm.term, KnowledgeSearchTerm.term_kind).where(
+            select(KnowledgeSearchTerm.term, KnowledgeSearchTerm.term_kind)
+            .where(
                 KnowledgeSearchTerm.family_id == knowledge.family_id,
                 KnowledgeSearchTerm.child_id == knowledge.child_id,
                 KnowledgeSearchTerm.subject_id == knowledge.subject_id,
                 KnowledgeSearchTerm.knowledge_item_id == knowledge.id,
             )
+            .with_for_update()
         ).tuples()
     )
     for term, kind in knowledge_search_terms(knowledge.name or ""):

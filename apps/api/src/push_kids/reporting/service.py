@@ -112,6 +112,21 @@ class ReportingService:
             target,
             known_child=child,
         )
+        review_materials_enabled = bool(db.info.get("review_materials_enabled"))
+        if review_materials_enabled:
+            from push_kids.knowledge.review_queries import summaries
+
+            cards = summaries(
+                db,
+                family_id,
+                child_id,
+                [item["knowledge_id"] for item in review_selection["all_items"]],
+            )
+            for item in review_selection["all_items"]:
+                item["review_material"] = cards.get(item["knowledge_id"])
+            for session in review_selection["sessions"]:
+                for item in session["items"]:
+                    item["review_material"] = cards.get(item["knowledge_id"])
         next_review = PlanningService.upcoming_review_page(
             db,
             family_id,
@@ -174,6 +189,8 @@ class ReportingService:
             "todo_remaining_count": todo_page["remaining_count"],
             "todo_next_cursor": todo_page["next_cursor"],
             "review_selection": review_selection,
+            "review_worksheet_enabled": bool(db.info.get("review_worksheets_enabled", False)),
+            "review_materials_enabled": review_materials_enabled,
             "next_review": next_review,
             "pending_confirmation_count": pending,
             "analyzing_count": analyzing,

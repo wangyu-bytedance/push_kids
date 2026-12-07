@@ -15,6 +15,7 @@ from push_kids.learning.schemas import (
     MediaUploadTicketRequest,
     PhotoDraftCreate,
     SubmissionCreate,
+    SubmissionDetailView,
     SubmissionView,
 )
 from push_kids.learning.service import LearningService
@@ -196,7 +197,7 @@ def list_submissions(
     return page["items"]
 
 
-@router.get("/submissions/{submission_id}", response_model=SubmissionView)
+@router.get("/submissions/{submission_id}", response_model=SubmissionDetailView)
 def get_submission(
     submission_id: str,
     family: Annotated[str, Depends(family_id)],

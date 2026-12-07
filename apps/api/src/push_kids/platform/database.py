@@ -10,13 +10,16 @@ from sqlalchemy.pool import StaticPool
 from push_kids.footprints import (
     models as footprint_models,  # noqa: F401 - explicit ORM registration
 )
+from push_kids.knowledge import historical_models  # noqa: F401
 from push_kids.knowledge import learning_context as knowledge_context_models  # noqa: F401
+from push_kids.knowledge import review_models as review_material_models  # noqa: F401
 from push_kids.learning_suggestions import models as suggestion_models  # noqa: F401
 from push_kids.persistence import early_review_slots_v1
 from push_kids.persistence.models import Base
 from push_kids.persistence.review_queue_v1 import uninstall as uninstall_review_queue_v1
 from push_kids.persistence.review_queue_v2 import install as install_review_queue
 from push_kids.platform.config import Settings
+from push_kids.review_worksheets import models as worksheet_models  # noqa: F401
 
 
 def begin_sqlite_write(db: Session) -> None:
@@ -26,7 +29,7 @@ def begin_sqlite_write(db: Session) -> None:
 
 
 class Database:
-    expected_cloud_revision = "20261105_0027"
+    expected_cloud_revision = "20261206_0031"
 
     _local_read_indexes = {
         "ix_learning_submissions_family_child_state_created_id",
@@ -68,6 +71,11 @@ class Database:
             info={
                 "empty_day_early_review_enabled": settings.empty_day_early_review_enabled,
                 "learning_suggestions_enabled": settings.learning_suggestions_enabled,
+                "review_worksheets_enabled": (
+                    settings.review_materials_enabled
+                    or (settings.review_worksheets_enabled and not settings.is_cloud)
+                ),
+                "review_materials_enabled": settings.review_materials_enabled,
             },
         )
 
@@ -177,7 +185,8 @@ class Database:
             raise RuntimeError("云环境数据库必须是 MySQL")
         with self.engine.connect() as connection:
             revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
-            if revision != self.expected_cloud_revision:
+            pre_refresh_revision = "20261115_0030"
+            if revision not in {pre_refresh_revision, self.expected_cloud_revision}:
                 raise RuntimeError("数据库 Schema 未迁移到当前版本")
             schema = inspect(connection)
             required = {
@@ -198,7 +207,41 @@ class Database:
                 "study_tasks": {"suggestion_id", "state"},
                 "study_task_record_intents": {"recovery_after", "mode"},
                 "study_task_records": {"confirmed_at", "created_at"},
+                "review_worksheets": {
+                    "family_id",
+                    "child_id",
+                    "plan_id",
+                    "plan_date",
+                    "state",
+                    "lease_token",
+                },
+                "review_worksheet_questions": {"worksheet_id", "plan_item_id", "ordinal"},
+                "review_history_links": {
+                    "family_id",
+                    "child_id",
+                    "target_knowledge_id",
+                    "source_review_id",
+                    "related_scope",
+                },
+                "knowledge_review_materials": {
+                    "knowledge_id",
+                    "submission_id",
+                    "revision",
+                    "lease_token",
+                    "exam_points_json",
+                },
+                "knowledge_review_questions": {
+                    "material_id",
+                    "knowledge_id",
+                    "exam_point_id",
+                    "ordinal",
+                },
+                "review_worksheet_bank_picks": {"plan_item_id", "question_id", "plan_date"},
+                "historical_review_batches": {"family_id", "state", "rollback_json"},
             }
+            if revision == pre_refresh_revision:
+                # The catalog maintenance CLI still requires the strict 0031 build.
+                del required["review_history_links"]
             tables = set(schema.get_table_names())
             for table, fields in required.items():
                 if table not in tables or not fields <= {
@@ -227,6 +270,24 @@ class Database:
                 },
                 "learning_suggestion_jobs": {"ix_suggestion_job_claim", "ix_suggestion_job_quota"},
                 "study_task_record_intents": {"ix_study_intent_recovery"},
+                "review_worksheets": {
+                    "ix_worksheet_claim",
+                    "ix_worksheet_lease",
+                    "ix_worksheet_expiry",
+                },
+                "review_worksheet_questions": {"ix_worksheet_questions_scope"},
+                "knowledge_review_materials": {
+                    "ix_kreview_knowledge",
+                    "ix_kreview_submission",
+                    "ix_kreview_claim",
+                    "ix_kreview_lease",
+                },
+                "knowledge_review_questions": {
+                    "ix_kquestion_material",
+                    "ix_kquestion_topic",
+                    "ix_kquestion_topic_label",
+                },
+                "review_worksheet_bank_picks": {"ix_bank_picks_history", "ix_bank_picks_expiry"},
             }.items():
                 if not names <= {i["name"] for i in schema.get_indexes(table)}:
                     raise RuntimeError("数据库索引不完整")

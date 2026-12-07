@@ -17,22 +17,40 @@ from push_kids.agent_processing.contracts import (
     MATERIAL_FINGERPRINT_KEY,
     AnalysisOutputExhaustedError,
     AnalysisProposal,
+    EvidenceReference,
     KnowledgeProposal,
     TodoCandidate,
     review_candidate_key,
     unique_knowledge_points,
 )
 from push_kids.agent_processing.coverage_jobs import ensure_coverage_job
+from push_kids.agent_processing.curriculum_contracts import curriculum_snapshot_json
 from push_kids.agent_processing.history_search import add_search_terms
 from push_kids.agent_processing.presentation import project_display_groups
+from push_kids.agent_processing.review_material_input import (
+    bind_review_materials,
+    combine_decomposition_materials,
+)
 from push_kids.agent_processing.subject_routing import (
     is_merged_subject_label,
     match_subject,
     route_subjects,
 )
 from push_kids.children.service import ChildrenService, is_custom_subject
+from push_kids.knowledge.learning_context import decomposition_identity
+from push_kids.knowledge.math_concepts import (
+    DECOMPOSITION_NAME,
+    is_number_decomposition,
+    knowledge_identity,
+)
 from push_kids.knowledge.normalization import normalize_knowledge_name
+from push_kids.knowledge.review_materials import enabled as review_materials_enabled
 from push_kids.learning.coverage import apply_confirmed_coverage
+from push_kids.learning.curriculum import (
+    apply_curriculum_changes,
+    bind_confirmed_curriculum,
+    stored_curriculum,
+)
 from push_kids.learning.schemas import (
     ConfirmationResult,
     ConfirmedRecord,
@@ -44,6 +62,7 @@ from push_kids.learning.schemas import (
     PhotoDraftCreate,
     SubjectGroupView,
     SubmissionCreate,
+    SubmissionDetailView,
     SubmissionView,
     UpdatedReview,
 )
@@ -73,6 +92,7 @@ from push_kids.persistence.models import (
 from push_kids.planning.policies import initial_review_state
 from push_kids.planning.service import PlanningService
 from push_kids.platform.context import RequestContext
+from push_kids.platform.database import begin_sqlite_write
 from push_kids.platform.errors import (
     ConflictError,
     ConsentRequiredError,
@@ -655,7 +675,7 @@ class LearningService:
         return views[:6], routing.needs_review
 
     @classmethod
-    def get_view(cls, db: Session, family_id: str, submission_id: str) -> SubmissionView:
+    def get_view(cls, db: Session, family_id: str, submission_id: str) -> SubmissionDetailView:
         submission = cls._submission(db, family_id, submission_id)
         media_count = (
             db.scalar(
@@ -665,11 +685,8 @@ class LearningService:
             )
             or 0
         )
-        proposal = (
-            AnalysisProposal.model_validate(json.loads(submission.proposal_json))
-            if submission.proposal_json
-            else None
-        )
+        stored = json.loads(submission.proposal_json) if submission.proposal_json else None
+        proposal = AnalysisProposal.model_validate(stored) if stored is not None else None
         subject_groups, subject_review_needed = cls._subject_groups(db, submission, proposal)
         job_count = (
             db.scalar(
@@ -692,7 +709,7 @@ class LearningService:
             if awaiting_upload
             else None
         )
-        return SubmissionView(
+        return SubmissionDetailView(
             id=submission.id,
             child_id=submission.child_id,
             occurred_at=submission.occurred_at,
@@ -700,6 +717,13 @@ class LearningService:
             source=submission.source,
             state=submission.state,
             proposal=proposal,
+            review_materials_enabled=review_materials_enabled(db),
+            curriculum_notes=(
+                stored_curriculum(stored)
+                if stored is not None
+                and submission.state == SubmissionState.pending_confirmation.value
+                else []
+            ),
             display_groups=(project_display_groups(proposal.knowledge_points) if proposal else []),
             subject_groups=subject_groups,
             subject_review_needed=subject_review_needed,
@@ -1090,6 +1114,8 @@ class LearningService:
         *,
         coverage_enabled: bool = True,
     ) -> ConfirmationResult:
+        if review_materials_enabled(db):
+            begin_sqlite_write(db)
         # Match checkpoint/deletion lock order, including conversion of a running job
         # to manual input. Read scope first, then re-read the submission under its lock.
         scope = cls._submission(db, family_id, submission_id)
@@ -1128,6 +1154,8 @@ class LearningService:
             )
             if data.proposal.todo_matches:
                 raise ValueError("人工录入不能自动标记Todo，请通过Todo反馈入口操作")
+            if data.curriculum_changes:
+                raise ValueError("人工录入不能提交原草稿的知识点说明")
         if submission.state not in allowed:
             raise ConflictError("只有待确认的草稿可以确认")
         # Serialize knowledge creation by child as well as confirmation by submission.
@@ -1135,6 +1163,10 @@ class LearningService:
         # exists may be finished even if the profile was archived meanwhile (`BHV-025`). New intake
         # is blocked earlier, in `create_manual` / `create_photo_draft` / `create_with_photos`.
         stored_proposal = json.loads(submission.proposal_json or "{}")
+        notes = apply_curriculum_changes(
+            stored_curriculum(stored_proposal) if not data.manual_entry else [],
+            data.curriculum_changes,
+        )
         original_matches = {
             review_candidate_key(TodoCandidate.model_validate(item)): item
             for item in stored_proposal.get("todo_matches", [])
@@ -1143,7 +1175,9 @@ class LearningService:
         # would shift the positions the client sent in `groups.knowledge_indexes`.
         catalogue = cls._learning_subjects(db, submission)
         plans = cls._confirmation_plans(db, family_id, submission, catalogue, data)
-        review_transitions: list[tuple[TodoCandidate, ReviewItem, bool]] = []
+        review_transitions: list[
+            tuple[tuple[str | None, str | None], TodoCandidate, ReviewItem, bool]
+        ] = []
         unique_matches = {review_candidate_key(item): item for item in data.proposal.todo_matches}
         reviewed_on = local_date(submission.occurred_at)
         for match in unique_matches.values():
@@ -1221,11 +1255,15 @@ class LearningService:
                 continue
             if not matched_review.active and match_kind != "history_item":
                 continue
-            review_transitions.append((match, matched_review, bool(not matched_review.active)))
+            original_identity = (snapshot.get("review_id"), snapshot.get("knowledge_id"))
+            review_transitions.append(
+                (original_identity, match, matched_review, bool(not matched_review.active))
+            )
 
         records: list[ConfirmedRecord] = []
         kept_points: list[KnowledgeProposal] = []
         coverage_confirmed: list[tuple] = []
+        occurrences: list[tuple[KnowledgeProposal, str, str]] = []
         for subject, summary, points in plans:
             record, knowledge_ids, review_ids = cls._create_learning_record(
                 db,
@@ -1247,13 +1285,21 @@ class LearningService:
             )
             kept_points.extend(points)
             coverage_confirmed.extend(zip(points, knowledge_ids, strict=True))
+            if notes:
+                assert record.id is not None
+                record_id = record.id
+                occurrences.extend(
+                    (point, record_id, knowledge_id)
+                    for point, knowledge_id in zip(points, knowledge_ids, strict=True)
+                )
         # The stored draft keeps exactly what was written, with every point carrying its subject.
         data.proposal.knowledge_points = kept_points
         if records:
             data.proposal.subject_name = records[0].subject_name
         data.proposal.todo_matches = []
         updated_reviews: list[UpdatedReview] = []
-        for match, matched_review, reactivate in review_transitions:
+        observed: dict[tuple[str | None, str | None], tuple[TodoCandidate, str, str]] = {}
+        for identity, match, matched_review, reactivate in review_transitions:
             transition = PlanningService.record_review_event(
                 db,
                 family_id=family_id,
@@ -1264,6 +1310,11 @@ class LearningService:
                 reactivate=reactivate,
             )
             data.proposal.todo_matches.append(match)
+            if notes or review_materials_enabled(db):
+                assert (
+                    matched_review.id is not None and matched_review.knowledge_item_id is not None
+                )
+                observed[identity] = (match, matched_review.id, matched_review.knowledge_item_id)
             updated_reviews.append(
                 UpdatedReview(
                     review_id=matched_review.id,
@@ -1291,9 +1342,26 @@ class LearningService:
             }:
                 job.state = JobState.cancelled.value
         stored = data.proposal.model_dump()
+        confirmed = (
+            bind_confirmed_curriculum(
+                notes, AnalysisProposal.model_validate(stored_proposal), occurrences, observed
+            )
+            if notes
+            else []
+        )
         if MATERIAL_FINGERPRINT_KEY in stored_proposal:
             stored[MATERIAL_FINGERPRINT_KEY] = stored_proposal[MATERIAL_FINGERPRINT_KEY]
-        submission.proposal_json = json.dumps(stored, ensure_ascii=False)
+        if review_materials_enabled(db):
+            bind_review_materials(
+                db,
+                submission,
+                AnalysisProposal.model_validate(stored_proposal)
+                if stored_proposal and not data.manual_entry
+                else None,
+                coverage_confirmed,
+                observed,
+            )
+        submission.proposal_json = curriculum_snapshot_json(stored, confirmed)
         submission.state = SubmissionState.confirmed.value
         submission.error_code = None
         submission.error_message = None
@@ -1357,7 +1425,7 @@ class LearningService:
                 if normalize_knowledge_name(points[index].name):
                     bucket.append(points[index])
             if bucket:
-                buckets.append((group, unique_knowledge_points(bucket)))
+                buckets.append((group, bucket))
         if data.groups is not None and len(assigned) != len(points):
             raise ValueError("每个知识点都要归到一个科目，请核对后再确认")
         if not buckets and not data.proposal.todo_matches:
@@ -1382,6 +1450,38 @@ class LearningService:
                 raise ValueError("请填写这次学习的总结")
             for point in bucket:
                 point.subject_name = subject.name
+            combine_decomposition_materials(db, submission, bucket)
+            for point in bucket:
+                # A parent can type a specific range directly into a blank knowledge card.
+                if point.direct_evidence or not is_number_decomposition(
+                    subject.name, point.name, point.category
+                ):
+                    continue
+                if data.manual_entry and len(points) == 1 and summary == submission.input_text:
+                    # Only a single, explicitly retained parent description belongs to this point.
+                    for start in range(0, len(summary), 200):
+                        point.direct_evidence.append(
+                            EvidenceReference(
+                                source="parent_text", detail=summary[start : start + 200]
+                            )
+                        )
+                if point.name != DECOMPOSITION_NAME and not any(
+                    entry.detail == point.name for entry in point.direct_evidence
+                ):
+                    point.direct_evidence.append(
+                        EvidenceReference(source="parent_text", detail=point.name)
+                    )
+            decomposition_evidence = {
+                (evidence.source, evidence.image_index, evidence.detail)
+                for point in bucket
+                if is_number_decomposition(point.subject_name, point.name, point.category)
+                for evidence in point.direct_evidence
+            }
+            if len(decomposition_evidence) > 20:
+                raise ValueError(
+                    "数的分合来源超过一次可完整保存的20条，请缩小本次范围，或分开提交确认；原草稿仍保留"
+                )
+            bucket = unique_knowledge_points(bucket)
             plans.append((subject, summary, bucket))
         return plans
 
@@ -1399,11 +1499,14 @@ class LearningService:
     ) -> Subject:
         if group.subject_id:
             subject = db.scalar(
-                select(Subject).where(
+                select(Subject)
+                .where(
                     Subject.id == group.subject_id,
                     Subject.family_id == family_id,
                     Subject.child_id == submission.child_id,
                 )
+                .with_for_update()
+                .execution_options(populate_existing=True)
             )
             if subject is None:
                 raise NotFoundError("没有找到所选科目")
@@ -1415,11 +1518,14 @@ class LearningService:
         if is_merged_subject_label(name, names):
             raise ValueError("科目里像是写了好几个科目，请分别归类后再确认")
         existing = db.scalar(
-            select(Subject).where(
+            select(Subject)
+            .where(
                 Subject.family_id == family_id,
                 Subject.child_id == submission.child_id,
                 Subject.name == name,
             )
+            .with_for_update()
+            .execution_options(populate_existing=True)
         )
         if existing is not None:
             return existing
@@ -1471,7 +1577,8 @@ class LearningService:
         knowledge_ids: list[str] = []
         review_ids: list[str] = []
         for point in points:
-            normalized = normalize_knowledge_name(point.name)
+            name, category = knowledge_identity(subject.name, point.name, point.category)
+            normalized = normalize_knowledge_name(name)
             if not normalized:
                 continue
             knowledge_query = select(KnowledgeItem).where(
@@ -1485,7 +1592,18 @@ class LearningService:
                 knowledge_query = knowledge_query.where(
                     KnowledgeItem.id == point.existing_knowledge_id
                 )
-            knowledge = db.scalar(knowledge_query)
+            knowledge = (
+                decomposition_identity(
+                    db,
+                    family_id=family_id,
+                    child_id=str(submission.child_id),
+                    subject_id=str(subject.id),
+                    name=point.name,
+                    selected_id=point.existing_knowledge_id,
+                )
+                if is_number_decomposition(subject.name, point.name, point.category)
+                else db.scalar(knowledge_query)
+            )
             if point.existing_knowledge_id and knowledge is None:
                 raise ValueError("关联知识点与所选科目或编辑内容不一致，请取消关联后重试")
             if knowledge is None:
@@ -1496,9 +1614,9 @@ class LearningService:
                     family_id=family_id,
                     child_id=submission.child_id,
                     subject_id=subject.id,
-                    name=point.name,
+                    name=name,
                     normalized_name=normalized,
-                    category=point.category,
+                    category=category,
                     review_method=point.review_method,
                     estimated_minutes=point.estimated_minutes,
                     confidence=point.confidence,

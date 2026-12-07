@@ -11,6 +11,8 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from push_kids.children.service import ChildrenService
+from push_kids.knowledge.review_queries import summaries as review_material_summaries
+from push_kids.learning.curriculum import confirmed_curriculum
 from push_kids.persistence.models import (
     AgentJob,
     KnowledgeItem,
@@ -18,6 +20,7 @@ from push_kids.persistence.models import (
     LearningRecord,
     LearningSubmission,
     MediaObject,
+    ReviewItem,
     Subject,
     SubmissionMedia,
 )
@@ -381,9 +384,87 @@ class LearningHistory:
             )
             .order_by(SubmissionMedia.sort_order, SubmissionMedia.created_at, SubmissionMedia.id)
         ).all()
+        notes = confirmed_curriculum(item.proposal_json) if item.state == "confirmed" else []
+        review_ids = {note.review_id for note in notes if note.record_id is None and note.review_id}
+        active_review_bindings = (
+            set(
+                db.execute(
+                    select(ReviewItem.id, KnowledgeItem.id)
+                    .join(KnowledgeItem, KnowledgeItem.id == ReviewItem.knowledge_item_id)
+                    .where(
+                        ReviewItem.family_id == family,
+                        ReviewItem.child_id == child,
+                        ReviewItem.id.in_(review_ids),
+                        KnowledgeItem.family_id == family,
+                        KnowledgeItem.child_id == child,
+                    )
+                    .limit(len(review_ids))
+                ).tuples()
+            )
+            if review_ids
+            else set()
+        )
+        record_bindings = {
+            (record["id"], point["id"]) for record in records for point in record["knowledge"]
+        }
+        visible_notes = [
+            note.model_dump(mode="json")
+            for note in notes
+            if note.knowledge_index is None
+            and (
+                (note.record_id, note.knowledge_id) in record_bindings
+                or (
+                    note.record_id is None
+                    and (note.review_id, note.knowledge_id) in active_review_bindings
+                )
+            )
+        ]
+        material_enabled = bool(db.info.get("review_materials_enabled"))
+        display_knowledge = [_knowledge_view(entry) for entry in knowledge_rows]
+        if material_enabled and knowledge_rows:
+            aliases = {
+                entry.id: entry.superseded_by_knowledge_id
+                for entry in knowledge_rows
+                if entry.review_status == "superseded" and entry.superseded_by_knowledge_id
+            }
+            replacements = (
+                {
+                    row.id: row
+                    for row in db.scalars(
+                        select(KnowledgeItem).where(
+                            KnowledgeItem.family_id == family,
+                            KnowledgeItem.child_id == child,
+                            KnowledgeItem.id.in_(set(aliases.values())),
+                            KnowledgeItem.review_status != "superseded",
+                        )
+                    )
+                }
+                if aliases
+                else {}
+            )
+            canonical = {
+                entry.id: replacements.get(aliases.get(entry.id), entry) for entry in knowledge_rows
+            }
+            cards = review_material_summaries(
+                db, family, child, [str(entry.id) for entry in canonical.values()]
+            )
+
+            def with_materials(entries):
+                unique = {entry.id: entry for entry in entries}
+                return [
+                    {**_knowledge_view(entry), "review_material": cards.get(entry.id)}
+                    for entry in unique.values()
+                ]
+
+            display_knowledge = with_materials(canonical.values())
+            for record in records:
+                record["knowledge"] = with_materials(
+                    canonical[entry["id"]] for entry in record["knowledge"]
+                )
         return {
             "submission_id": sid,
             "child_id": child,
+            "review_materials_enabled": material_enabled,
             "state": item.state,
             "occurred_at": item.occurred_at.isoformat(),
             "created_at": item.created_at.isoformat(),
@@ -395,7 +476,8 @@ class LearningHistory:
             "record": {key: value for key, value in records[0].items() if key != "knowledge"}
             if records
             else None,
-            "knowledge": [_knowledge_view(entry) for entry in knowledge_rows],
+            "knowledge": display_knowledge,
+            **({"curriculum_notes": visible_notes} if visible_notes else {}),
             "media": [
                 {
                     "id": m.id,

@@ -42,6 +42,15 @@ class Settings(BaseSettings):
     learning_suggestions_enabled: bool = Field(
         False, alias="PUSH_KIDS_LEARNING_SUGGESTIONS_ENABLED"
     )
+    curriculum_enabled: bool = Field(False, alias="PUSH_KIDS_CURRICULUM_ENABLED")
+    curriculum_search_api_key: SecretStr | None = Field(
+        None, alias="PUSH_KIDS_CURRICULUM_SEARCH_API_KEY"
+    )
+    review_worksheets_enabled: bool = Field(False, alias="PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED")
+    review_materials_enabled: bool = Field(False, alias="PUSH_KIDS_REVIEW_MATERIALS_ENABLED")
+    review_worksheet_search_enabled: bool = Field(
+        True, alias="PUSH_KIDS_REVIEW_WORKSHEET_SEARCH_ENABLED"
+    )
     run_worker: bool = Field(True, alias="PUSH_KIDS_RUN_WORKER")
     cors_origins: str = Field("", alias="PUSH_KIDS_CORS_ORIGINS")
     ark_api_key: SecretStr | None = Field(None, alias="ARK_API_KEY")
@@ -121,6 +130,8 @@ class Settings(BaseSettings):
     def validate_cloud_runtime(self) -> None:
         if not self.is_cloud:
             return
+        if self.review_worksheets_enabled:
+            raise ValueError("云环境今日复习题单需先配置受支持的持久执行器")
         if not self.actor_hmac_key or len(self.actor_hmac_key.get_secret_value()) < 32:
             raise ValueError("云环境 PUSH_KIDS_ACTOR_HMAC_KEY 至少需要 32 个字符")
         if not self.wechat_env_id:
