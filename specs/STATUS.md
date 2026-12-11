@@ -1,5 +1,11 @@
 # Spec 开发状态与独立验收清单 — 2026-12-07
 
+[今日补入三条Spec02](completed/OPS-20261208-ADD-THREE-REVIEWS-TODAY.md) DONE/completed：已生产提交，原3complete+新3pending，总30分钟；新连接verified、幂等already_applied及原服务READ ONLY 3卡/14题通过。最终全量1492PASS/146SKIP、真实MySQL15PASS、独立第二轮APPROVE。HTTP/原生/真机/家长review、备份恢复NOT_RUN，历史404根因PARTIAL，验收缺项独立保留。[交付EVD](evidence/EVD-20261208-ADD-THREE-TODAY.md)。旧Spec01过期零提交CANCELLED/rejected，不追认开发DONE。
+
+[旧前端/旧接口复用](completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) Spec02 / Architecture02 按用户最新批准撤回未发布增量，DONE/completed；最终源码精确覆盖于既有交付，无需重新发布。[Spec01](rejected/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS-SPEC01.md)已CANCELLED/rejected，历史测试/发布失败保持，不当作当前发布候选。客户端209文件匹配旧上传清单，原服务生产只读核验124摘要/354考点/648题；无本轮写入、上传或部署。当前核验/归档状态见[本轮证据](evidence/EVD-20261207-OLD-REVIEW-PATHS.md)，真机/HTTP未验。
+
+[逐项明细数据库切片](completed/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md)已DONE/completed：124材料/354考点/648题、118ready/6needs_confirmation，独立SQL后像与旧身份/日期/进度保护一致。六项指定资料缺口使内容验收PARTIAL；未发布UI/API已按用户要求撤回，旧前端/旧接口核验由上述Spec02记录。首检当前由[12月7日启动维护](completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md)分批释放，下方126条和12月8日起为旧清理时点的历史状态。[数据库证据](evidence/EVD-20261207-CATALOG-DETAILS-DATABASE.md)
+
 [旺仔旧学习清理与126项重建](completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md)修订02为DONE/completed，R3复评APPROVE；生产清旧存量verified并解冻。仅语文52/数学19/英语55，零进度，12月8日起30分钟预算/7周分批首检。真实微信100天报表52/55/19、库存126/已替代0、历史3通过；完整题库与缺图内容PARTIAL，真机/隔离恢复NOT_RUN。[证据](evidence/EVD-20261207-CLEAN-REBUILD.md)
 
 [三科目录刷新](completed/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)为DONE，原验收PARTIAL。12:50历史阶段保留120学习/449反馈及8待核项，建立259历史关系；该保留决定已由清旧重建02取代。048/100%保持，历史执行与缺项见[原证据](evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)。

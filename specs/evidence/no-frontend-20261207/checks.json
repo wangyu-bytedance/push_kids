@@ -1,0 +1,73 @@
+{
+  "tests": {
+    "node": {
+      "passed": 435,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_targeted": {
+      "passed": 44,
+      "warnings": 1
+    }
+  },
+  "lint": "PASS",
+  "architecture": {
+    "status": "PASS",
+    "modules": 203,
+    "policies": 5
+  },
+  "miniprogram": {
+    "status": "PASS",
+    "pages": 20,
+    "source_bytes": 1445937
+  },
+  "ruff_check": "PASS",
+  "ruff_format": "PASS",
+  "mypy": "PASS (router)",
+  "design_policy": "PASS",
+  "themes": {
+    "status": "PASS",
+    "count": 6,
+    "assetBytes": 141499,
+    "netGrowth": 0
+  },
+  "diff_check": "PASS",
+  "document_links": {
+    "documents": 21,
+    "links": 919,
+    "missing": 0
+  },
+  "logs": [
+    {
+      "path": "/tmp/push-kids-no-frontend-node.log",
+      "bytes": 96338,
+      "sha256": "0ca0d21c275940f03cdb0174b7682bbaaa4e5d16597e707b86678f4677dcfe2e",
+      "tail": [
+        "1..435",
+        "# tests 435",
+        "# suites 0",
+        "# pass 435",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 2111.730125"
+      ]
+    },
+    {
+      "path": "/tmp/push-kids-no-frontend-python.log",
+      "bytes": 604,
+      "sha256": "cde8dd560e0b1a0e5955156ea51dae87998f851fc0d88db27f6fa6dc6484d7c3",
+      "tail": [
+        "............................................                             [100%]",
+        "=============================== warnings summary ===============================",
+        ".venv/lib/python3.12/site-packages/fastapi/testclient.py:1",
+        "  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "    from starlette.testclient import TestClient as TestClient  # noqa",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "44 passed, 1 warning in 7.65s"
+      ]
+    }
+  ]
+}

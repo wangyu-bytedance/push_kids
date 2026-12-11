@@ -1,11 +1,25 @@
 # Issue Learning Records
 
+[今日追加等锁保护](ISS-20261208-TODAY-APPEND-LOCK-GUARDS.md)：CLOSED，TDAY001/002 MAJOR经真实日期/题单竞争Red→Green、最终全量及MySQL验证，独立第二轮APPROVE；随后限定生产提交及保护复读通过。
+
+[今日追加三条测试顺序](ISS-20261208-TODAY-APPEND-TEST-ORDER.md)：CLOSED，原三条全字段比对及原日期+1天保证故障注入有效，最终MySQL/全量及独立复评通过。
+
 Owner：项目维护者。人工检查、AI Review、验收/测试、用户反馈、安全检查及线上
 故障的可行动问题使用稳定ISS ID，从[问题模板](ISSUE-TEMPLATE.md)创建。
 已有工单、历史Spec和 `docs/quality/evidence/` 继续作为来源；这里只存脱敏摘要、
 根因、版本和防复发链接，不复制工单/事故/发布台账。
 
 ## Capture and retrieval
+
+- [旧接口保留范围文档](ISS-20261207-OLD-PATHS-DOCUMENT-STATE.md)：Spec02独立评审发现发布手册相邻段残留已取消API/UI实施状态；修正后第2轮APPROVE，RD02-001 fixed/resolved，0未解决问题。
+
+- [明细MySQL测试夹具](ISS-20261207-REVIEW-DETAILS-MYSQL-FIXTURE.md)：外部命令开启能力掩盖fixture前提缺失；批准R03范围内修正、外层false的真实26项及snapshot05独立复评通过，本地resolved；完整发布与诊断错误独立保留。
+
+- [复用明细当前文档状态](ISS-20261207-REUSE-DETAILS-DOCUMENT-STATE.md)：原BHV-047题库/worker状态矛盾已修正并独立复评关闭；随后Spec01未发布GET/UI按用户要求撤回，当前Spec02保留旧前端/旧接口。真机/缩零未验保持。
+
+- [目录复习明细内容](ISS-20261207-CATALOG-DETAIL-CONTENT.md)：R2回填前拦截继承题算术、观察条件和新口诀用字；04重新冻结、独立复评与生产逐字段复读通过，RESOLVED；原资料缺项及API/UI继续单列。
+
+- [限定目录改期测试](ISS-20261207-CATALOG-RESCHEDULE-TESTS.md)：独立Review在生产写入前拦截固定日期fixture和新入口保护测试缺口，按原Spec补齐，结果见对应EVD。
 
 - [限定目录清理并发与恢复](ISS-20261207-CATALOG-RESET-CONCURRENCY.md)：R3执行前复现并修复，含冻结超时恢复、新备题领取和全局发现游标；线上结果见对应EVD。
 

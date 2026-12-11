@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复用现有复习详情 · 设计稿02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--pk-canvas);color:var(--pk-ink);font:15px/1.65 var(--pk-sans)}
+button,select,summary{font:inherit;color:var(--pk-primary);min-height:44px;min-width:44px;cursor:pointer}
+button{border:1px solid var(--pk-line);background:var(--pk-surface);border-radius:24px;padding:8px 15px}
+header{padding:18px 18px 8px}h1{font-family:var(--pk-serif);font-size:23px;margin:0;overflow-wrap:anywhere}h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 4px}
+p{margin:6px 0;overflow-wrap:anywhere}.muted{color:var(--pk-text-muted);font-size:14px}.subject{color:var(--pk-primary);font-size:14px}
+main{padding:0 18px 32px}.card{padding:18px;border:1px solid var(--pk-line);border-radius:20px;background:var(--pk-surface);margin:12px 0}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.grow{min-width:0;flex:1}.bar button{flex-shrink:0}
+.link{margin-top:12px}.line{border-top:1px solid var(--pk-line);margin-top:16px;padding-top:12px}.example{padding:10px 12px;background:var(--pk-primary-wash);border-radius:12px}
+.answer{background:var(--pk-surface-sunken);border-radius:12px;padding:10px 12px;margin-top:14px}.answer summary{display:flex;align-items:center;font-size:14px}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}.notice{padding:12px;background:var(--pk-primary-wash);border-radius:12px}.back{border:none;background:none;padding:0 8px 0 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}select{max-width:100%}.export .toolbar{display:none}.skeleton{height:12px;width:80%;border-radius:8px;background:var(--pk-line);margin:14px 0}
+button:disabled{opacity:.65;cursor:default}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.quiet{color:var(--pk-ink-2)}
+</style>
+<div class="toolbar"><select id="theme" aria-label="选择主题"></select><select id="scene" aria-label="选择场景"></select></div>
+<header><button class="back" id="back" aria-label="返回">‹ 返回</button><p class="subject" id="subject"></p><h1 id="title"></h1><p class="muted" id="subtitle"></p></header><main id="content"></main>
+<script>
+const themes=__THEMES__;
+const scenes=[['inventory','报表 · 复用入口'],['details','原题目页 · 明细与题目'],['answer','原题目页 · 答案展开'],['record','原记录卡片 · 规则与例子'],['today','今日 · 同一查看入口'],['loading','正文读取中'],['error','正文失败 · 题目可读'],['missing','指定原资料不全'],['readonly-long','只读长文案'],['empty','无材料 · 题目独立']];
+const params=new URLSearchParams(location.search),scene=params.get('scene')||'inventory',theme=themes.find(t=>t.id===(params.get('theme')||'original'))||themes[0];
+document.body.classList.toggle('export',params.has('export'));
+for(const [key,value] of Object.entries(theme.tokens))document.documentElement.style.setProperty('--'+key,value);
+document.querySelector('#theme').innerHTML=themes.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+document.querySelector('#theme').value=theme.id;
+document.querySelector('#scene').innerHTML=scenes.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
+document.querySelector('#scene').value=scene;
+for(const id of ['theme','scene'])document.getElementById(id).onchange=()=>{params.set(id,document.getElementById(id).value);location.search=params};
+function go(next){params.set('scene',next);location.search=params}
+document.querySelector('#back').onclick=()=>{const origin=params.get('origin')||'inventory';params.delete('origin');go(origin)};
+const isHost=['inventory','today','record'].includes(scene);
+document.querySelector('#title').textContent=scene==='inventory'?'报表':scene==='today'?'今日复习':scene==='record'?'学习记录':scene==='missing'?'I am a pupil':scene==='readonly-long'?'根据句意选择词语并写完整句：人物、时间、地点和动作的表达':'英语名词单复数';
+document.querySelector('#subject').textContent=isHost?'':scene==='readonly-long'?'语文':'英语';
+document.querySelector('#subtitle').textContent=scene==='inventory'?'知识条目 · 按科目':scene==='record'?'已确认内容':scene==='today'?'今天的安排':scene==='readonly-long'?'只读':'AI 整理草稿';
+const body=`<h3>要点</h3><p>名词复数的常见变化：-s、-es 与 y 词尾。</p><h3>考点</h3><p><strong>两类 y 词尾的变化</strong></p><p>辅音字母加 y 结尾时，去掉 y 再加 ies；元音字母加 y 结尾时，保留 y 直接加 s。先看 y 前面的字母。</p><p class="example">例：baby → babies；boy → boys。</p>`;
+const sample=scene==='missing'?['介绍自己','1. 将“I am a pupil.”译成中文。','我是一名小学生。','I am… 用来介绍自己；本题是通用例句，不是恢复原短文。']:scene==='readonly-long'?['按句意选字','1. 昨（天／田），我和妈妈去公园。','天。','昨天表示今天的前一天。']:['两类 y 词尾的变化','1. 把括号内的词变成复数：two ____ (puppy)；three ____ (day)。','puppies；days。','puppy 的 y 前是辅音字母 p，去 y 加 ies；day 的 y 前是元音字母 a，直接加 s。'];
+const question=`<article class="card" id="question"><h2>建议题</h2><p class="subject">${sample[0]}</p><p>${sample[1]}</p><details class="answer" ${scene==='answer'?'open':''}><summary>查看答案与解析</summary><h3>参考答案</h3><p>${sample[2]}</p><h3>解析</h3><p>${sample[3]}</p></details></article>`;
+const title=`<h2>英语名词单复数</h2><p class="muted">已复习0次 · 尚未复习</p>`;
+const link='<button class="link" data-open>查看明细与题目</button>';
+let html='';
+if(scene==='inventory')html=`<article class="card"><div class="bar"><div class="grow">${title}<p class="muted">建议12月8日 · 尚未到建议日</p></div><button aria-label="调整英语名词单复数的计划">调整</button></div>${link}</article>`;
+else if(scene==='record')html=`<article class="card">${title}${body}${link}</article>`;
+else if(scene==='today')html=`<article class="card">${title}<h3>要点</h3><p>名词复数的常见变化</p><h3>考点</h3><p>两类 y 词尾的变化</p>${link}<div class="actions"><button>记录本次复习</button></div></article>`;
+else {
+ let material='';
+ if(scene==='loading')material='<p role="status">正在读取复习明细…</p><div class="skeleton"></div><div class="skeleton"></div>';
+ else if(scene==='error')material='<p role="alert">复习明细读取失败</p><button data-retry>重新读取</button>';
+ else if(scene==='empty')material='<p class="quiet">暂无复习明细</p>';
+ else if(scene==='missing')material='<div class="notice"><h3>指定原资料待补充</h3><p>原短文全文未核实，以下为已确认词句与通用例子。</p></div><h3>考点</h3><p><strong>介绍自己</strong></p><p>用 I am… 说明身份；一般例句不作为原课文全文。</p><p class="example">例：I am a pupil. 我是一名小学生。</p>';
+ else if(scene==='readonly-long')material='<h3>考点</h3><p><strong>根据上下文判断词义并选择合适的词语</strong></p><p>先完整读句，核对人物、动作和上下文；同音词也要联系词义判断，不能只凭读音选择。长规则和例子随页面自然换行，完整保留文字。</p><p class="example">例：昨天／作天——表示今天的前一天，正确写法是“昨天”。</p>';
+ else material=body;
+ const pager=['details','answer'].includes(scene)?'<div class="pager"><button disabled>上一页资料</button><button data-next>下一页资料</button><span class="muted">还有更多资料</span></div>':'';
+ html=`<article class="card" aria-label="复习明细"><h2>复习明细</h2>${material}${pager}</article>${scene==='loading'?'<article class="card"><p role="status">正在读取建议题…</p></article>':question}`;
+}
+document.querySelector('#content').innerHTML=html;
+document.querySelectorAll('[data-open]').forEach(n=>n.onclick=()=>{params.set('origin',scene);go('details')});
+document.querySelectorAll('[data-retry]').forEach(n=>n.onclick=()=>go('details'));
+function bindMaterialPaging(){document.querySelectorAll('[data-next]').forEach(n=>n.onclick=()=>{const material=document.querySelector('[aria-label="复习明细"]'),previous=material.innerHTML;material.innerHTML='<h2>复习明细</h2><h3>常见不规则变化</h3><p>有些名词的复数需要单独记忆。</p><p class="example">例：child → children；foot → feet。</p><div class="pager"><button id="prev">上一页资料</button><span class="muted">已到最后一页资料</span></div>';document.querySelector('#prev').onclick=()=>{material.innerHTML=previous;bindMaterialPaging()}})}
+bindMaterialPaging();
+</script>
+</html>

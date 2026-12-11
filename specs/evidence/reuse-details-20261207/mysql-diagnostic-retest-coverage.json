@@ -1,0 +1,69 @@
+{
+  "full_batch_exit_code": 1,
+  "full_batch_summary": "8 failed, 1617 passed, 6 skipped, 128 warnings in 754.37s",
+  "original_not_relabelled": true,
+  "production_code_unchanged": true,
+  "failed_case_retests": [
+    {
+      "nodeid": "tests/integration/test_cloud_runtime.py::test_cloud_notification_channel_requires_key_templates_and_a_tick_owner",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "cloud-notification-default-retest.log",
+      "conditions": "default scheduler; no diagnostic global override"
+    },
+    {
+      "nodeid": "tests/integration/test_mysql_runtime.py::test_mysql_cloud_identity_job_idempotency_and_confirmation",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "mysql-runtime-green.log",
+      "conditions": "fresh migrated MySQL; notification channel disabled; scheduler default"
+    },
+    {
+      "nodeid": "tests/integration/test_mysql_runtime.py::test_mysql_empty_pending_repair_is_scoped_locked_and_retryable",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "mysql-runtime-green.log",
+      "conditions": "fresh migrated MySQL; notification channel disabled; scheduler default"
+    },
+    {
+      "nodeid": "tests/integration/test_mysql_runtime.py::test_mysql_family_onboarding_invite_and_approval",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "mysql-runtime-green.log",
+      "conditions": "fresh migrated MySQL; notification channel disabled; scheduler default"
+    },
+    {
+      "nodeid": "tests/integration/test_mysql_runtime.py::test_waiting_family_write_uses_current_membership[demote]",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "mysql-runtime-green.log",
+      "conditions": "fresh migrated MySQL; notification channel disabled; scheduler default"
+    },
+    {
+      "nodeid": "tests/integration/test_mysql_runtime.py::test_waiting_family_write_uses_current_membership[remove]",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "mysql-runtime-green.log",
+      "conditions": "fresh migrated MySQL; notification channel disabled; scheduler default"
+    },
+    {
+      "nodeid": "tests/integration/test_mysql_runtime.py::test_mysql_history_reviews_supports_empty_feedback_and_stable_pagination",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "mysql-runtime-green.log",
+      "conditions": "fresh migrated MySQL; notification channel disabled; scheduler default"
+    },
+    {
+      "nodeid": "tests/integration/test_mysql_runtime.py::test_mysql_bounded_read_paths_have_indexed_query_plans",
+      "original": "FAIL: diagnostic disabled scheduler conflicts with notification runtime",
+      "retest": "PASS",
+      "retest_log": "mysql-runtime-green.log",
+      "conditions": "fresh migrated MySQL; notification channel disabled; scheduler default"
+    }
+  ],
+  "log_sha256": {
+    "python-full-mysql-verified.log": "4dc2edd00a09a2ad33c91c5d66d4c9f4b7e63ab3843c07778bee6af7caffbcd4",
+    "mysql-runtime-green.log": "ce56ac73f0a5a37078b61f1363a711c90c127055807bdaf3d366bd9eb7f24e93",
+    "cloud-notification-default-retest.log": "22b12024a9f2b02985be3539b9c4f694f5cc08b1e382f94d04de32fdefa23bd2"
+  }
+}

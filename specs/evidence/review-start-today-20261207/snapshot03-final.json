@@ -1,0 +1,31 @@
+{
+  "base": "566d3d257f569aa715f6a985faddc3c9bfe43cc7",
+  "files": {
+    "apps/api/src/push_kids/planning/catalog_reschedule.py": "58309f84ce5f87af88942dd4c79d14d3052b9f8df27ec3c3e42496b8c90f4e27",
+    "docs/architecture/ARCHITECTURE.md": "9f81b92c5bd861555a6dbb2b2f832632b4169c72c3d7fd6563ea3e9a3ea51157",
+    "docs/deploy/README.md": "23c21f235c1139071072f3f9c3884e3f1648e2794f254fcf34bb97f3f6cd531b",
+    "docs/deploy/releases/20261207-clean-rebuild-learning-catalog.md": "d13fdafe568be4f57b1ebc3d6c4cd1f4cdcc5a96f5fe8414ad5d810dbdca2e12",
+    "docs/deploy/releases/20261207-review-start-today.md": "9638402170447a43621e34b3ec838a85bdd1947d2c442564e0ab990d8e62a0f1",
+    "docs/design/frontend/ui/UI-001-parent-miniapp.md": "8de8321c404e14318f56c7dba061ca49f491b8404542950ed68ae51c14fede8b",
+    "docs/domain/BEHAVIOR-CATALOG.md": "651bc85b2f0bf650e657ff93d5e0591ee9dc8a214dbd2a099e6a82a0a1ef270e",
+    "docs/domain/features/FEAT-001-push-kids-mvp.md": "97ddc0f209f35c0f8e3114a9e66e182acb9f8bac3b09fccf11f9931f1fa7bc87",
+    "docs/domain/features/FEAT-014-daily-review-worksheet.md": "b25680de6ab0c86013f3f2955abab3314a57f33bb59c3504c566346a42302f91",
+    "docs/quality/TEST-STRATEGY.md": "ceee8ff70d1d7859b37029bc1eaa0c739bb4fdabc2def7d2599bce63d368f61b",
+    "docs/quality/issues/ISS-20261207-CATALOG-RESCHEDULE-TESTS.md": "cf3f104fe1927b260ccb2575d5f16d597e4d76c62dcff26fc764e466423b2159",
+    "docs/quality/issues/README.md": "64bcf57a111dac35a7437b4f54e6d58e9a49b25ab4f62ffae003dbed999ff1ce",
+    "specs/README.md": "d66168e20a2c978d5e37362b44e8775bdfd74f727d09ce28a1057e8c1c519b1c",
+    "specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md": "3007a26c90833a2c2eb83100897f2a9b3e40783b8fe12516aa2b4d56a3498d9f",
+    "specs/evidence/EVD-20261207-REVIEW-START-TODAY.md": "963a96e69bbe28eaac6c8041845859feaf79b03578dd8606bcfcd48af08e939e",
+    "specs/evidence/REVIEW-20261207-REVIEW-START-TODAY.md": "dc8c818a255663d27e68baabc60e008443c96b745249dac4c49b5392588fdc81",
+    "specs/evidence/review-start-today-20261207/production-verified.json": "ec91306774de3ce02fcebaaf9bb06e4fcd872ed1b6ecdf1ec99b5e656aa0b0fa",
+    "specs/evidence/review-start-today-20261207/snapshot01.json": "07d984e2201e8f21b0fcd04393400572aa417cb5e04fd0508eb2fe12e61a0f28",
+    "specs/evidence/review-start-today-20261207/snapshot02.json": "cb3ee0773eb9286e03ef9367411c9b8ba0b9e0b1f1cc14e4660115474f746ab1",
+    "tests/integration/test_catalog_reschedule.py": "c06dbd7a84b34d75c306ec7ff5cc9c632912a15b418dfb6fabad706c88803226",
+    "tests/integration/test_catalog_reschedule_cli.py": "1b6653189d079060ba106a95fc97f8de7e03e159b2df1d6c9cde4d7964ca2444",
+    "tests/integration/test_catalog_reschedule_mysql.py": "50c579e7eb65b416eec9cca475e52a0236e5efd600b29943c10d041eaa34ce78",
+    "tools/reschedule_catalog_reviews.py": "e04f6d73bfd8d0c8e81baa30fda570a4a8f7e06eeeaaa988470ab2f7c0a49b76"
+  },
+  "code_matches_reviewed_snapshot02": true,
+  "document_links": "PASS",
+  "spec_lifecycle": "DONE/completed"
+}

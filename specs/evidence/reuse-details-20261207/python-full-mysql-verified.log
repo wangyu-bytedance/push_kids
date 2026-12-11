@@ -1,0 +1,126 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+..............F......................................................... [ 61%]
+..................................................................s..... [ 66%]
+........................................................................ [ 70%]
+.........................................ss............................. [ 75%]
+........................................................................ [ 79%]
+.FFFFFFF........................................s....................... [ 83%]
+................................................................s....... [ 88%]
+........................................................................ [ 92%]
+.................................................s...................... [ 97%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+___ test_cloud_notification_channel_requires_key_templates_and_a_tick_owner ____
+tests/integration/test_cloud_runtime.py:144: in test_cloud_notification_channel_requires_key_templates_and_a_tick_owner
+    settings.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+__________ test_mysql_cloud_identity_job_idempotency_and_confirmation __________
+tests/integration/test_mysql_runtime.py:192: in test_mysql_cloud_identity_job_idempotency_and_confirmation
+    app = create_app(
+apps/api/src/push_kids/bootstrap/app.py:74: in create_app
+    config.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+________ test_mysql_empty_pending_repair_is_scoped_locked_and_retryable ________
+tests/integration/test_mysql_runtime.py:285: in test_mysql_empty_pending_repair_is_scoped_locked_and_retryable
+    app = create_app(
+apps/api/src/push_kids/bootstrap/app.py:74: in create_app
+    config.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+_______________ test_mysql_family_onboarding_invite_and_approval _______________
+tests/integration/test_mysql_runtime.py:375: in test_mysql_family_onboarding_invite_and_approval
+    app = create_app(
+apps/api/src/push_kids/bootstrap/app.py:74: in create_app
+    config.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+__________ test_waiting_family_write_uses_current_membership[demote] ___________
+tests/integration/test_mysql_runtime.py:488: in test_waiting_family_write_uses_current_membership
+    app = create_app(
+apps/api/src/push_kids/bootstrap/app.py:74: in create_app
+    config.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+__________ test_waiting_family_write_uses_current_membership[remove] ___________
+tests/integration/test_mysql_runtime.py:488: in test_waiting_family_write_uses_current_membership
+    app = create_app(
+apps/api/src/push_kids/bootstrap/app.py:74: in create_app
+    config.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+___ test_mysql_history_reviews_supports_empty_feedback_and_stable_pagination ___
+tests/integration/test_mysql_runtime.py:590: in test_mysql_history_reviews_supports_empty_feedback_and_stable_pagination
+    app = create_app(
+apps/api/src/push_kids/bootstrap/app.py:74: in create_app
+    config.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+____________ test_mysql_bounded_read_paths_have_indexed_query_plans ____________
+tests/integration/test_mysql_runtime.py:731: in test_mysql_bounded_read_paths_have_indexed_query_plans
+    app = create_app(
+apps/api/src/push_kids/bootstrap/app.py:74: in create_app
+    config.validate_cloud_runtime()
+apps/api/src/push_kids/platform/config.py:159: in validate_cloud_runtime
+    raise ValueError("关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN")
+E   ValueError: 关闭进程内调度时必须配置 PUSH_KIDS_NOTIFICATION_TRIGGER_TOKEN
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_child_profile_lifecycle_migration.py: 5 warnings
+tests/integration/test_china_workday_migration.py: 14 warnings
+tests/integration/test_footprints_migration.py: 7 warnings
+tests/integration/test_grade_confirmation_migration.py: 14 warnings
+tests/integration/test_migration_field_backfill.py: 26 warnings
+tests/integration/test_migration_multi_subject.py: 10 warnings
+tests/integration/test_notification_migration.py: 14 warnings
+tests/integration/test_notification_renewal_migration.py: 7 warnings
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:952: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+tests/integration/test_china_workday_migration.py: 4 warnings
+tests/integration/test_daily_task_migration.py: 2 warnings
+tests/integration/test_fair_review_migration.py: 3 warnings
+tests/integration/test_footprints_migration.py: 4 warnings
+tests/integration/test_grade_confirmation_migration.py: 6 warnings
+tests/integration/test_migration_field_backfill.py: 1 warning
+tests/integration/test_notification_renewal_migration.py: 4 warnings
+tests/integration/test_supersession_migration.py: 2 warnings
+tests/integration/test_system_one_index_migration.py: 2 warnings
+tests/integration/test_today_learning_migrations.py: 2 warnings
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:952: DeprecationWarning: The default date adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_cloud_runtime.py::test_cloud_notification_channel_requires_key_templates_and_a_tick_owner
+FAILED tests/integration/test_mysql_runtime.py::test_mysql_cloud_identity_job_idempotency_and_confirmation
+FAILED tests/integration/test_mysql_runtime.py::test_mysql_empty_pending_repair_is_scoped_locked_and_retryable
+FAILED tests/integration/test_mysql_runtime.py::test_mysql_family_onboarding_invite_and_approval
+FAILED tests/integration/test_mysql_runtime.py::test_waiting_family_write_uses_current_membership[demote]
+FAILED tests/integration/test_mysql_runtime.py::test_waiting_family_write_uses_current_membership[remove]
+FAILED tests/integration/test_mysql_runtime.py::test_mysql_history_reviews_supports_empty_feedback_and_stable_pagination
+FAILED tests/integration/test_mysql_runtime.py::test_mysql_bounded_read_paths_have_indexed_query_plans
+8 failed, 1617 passed, 6 skipped, 128 warnings in 754.37s (0:12:34)

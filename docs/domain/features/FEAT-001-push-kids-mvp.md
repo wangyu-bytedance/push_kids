@@ -1,6 +1,10 @@
 # FEAT-001 — 家庭学习持续跟进系统 MVP
 
-当前修订 `FEAT-STATE-20261207-CATALOG-02` 已按用户“执行02”在生产0031清除该孩子旧学习存量，仅保留重建的126项（语文52、数学19、英语55）。旧365知识/复习身份、120学习、270关联、449反馈、131提交及其学习媒体和旧历史链接已删除；原8个待核旧项也不保留。新建3份明确标注的目录登记、126关联及126份零进度复习。首检由固定政策分布于2026-12-08至2027-01-24，30分钟预算、7周分批首检，后续按真实反馈滚动。真实微信报表100天52/55/19、库存126/已替代0和历史3份均通过。048/100%保持，题库完整内容与缺图练习待验。[已交付Spec](../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md) · [执行证据](../../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)
+今日安排数据修订 `FEAT-DATA-20261208-ADD-THREE-02` 已生产交付：保留原3条complete，新增语数英各1条pending，合计6项/30分钟、待复习15分钟。独立READ ONLY原服务复读3张要点卡/14道完整题目及保护摘要一致，重复执行不新增；不改反馈/进度或覆盖家长操作，无前端/API/Schema/运行时发布。Spec02 DONE/completed，过期Spec01零提交CANCELLED/rejected；HTTP/原生/真机/家长内容review待验。[交付证据](../../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)
+
+当前修订 `FEAT-STATE-20261207-REUSE-DETAILS-02`：用户要求不修改前端，保留原材料卡片与题目页、旧接口及已有入口。卡片显示要点和考点名称，题目可展开答案/解析；不新增完整 rule/example 区域或报表逐条按钮。Spec01 未发布的前端及两 GET 已撤出，原编辑、确认、反馈和确定性排期保持。客户端全部209文件与0.1.23上传清单逐SHA匹配，本轮未上传/部署。生产只读核验原服务能读取124份非空摘要及全部648题，覆盖354考点；已入库身份、日期/进度不改，118ready/6needs_confirmation、A01/B50不恢复，内容验收PARTIAL。HTTP/真机 NOT_RUN。[Spec02](../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md) · [数据库DONE](../../../specs/completed/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md)
+
+16:21的历史修订 `FEAT-STATE-20261207-REVIEW-TODAY-01` 当时将126份首检整体提前一天，分布于2026-12-07至2027-01-23；30分钟预算和后续反馈政策保持。当时真实微信今日3项/15分钟、题单3题；该采样不代表本次回填后的重新UI验收。原清旧重建删除旧学习、反馈、提交和学习媒体的事实不变，原8待核项不恢复。126和52/19/55是当时库存，现存数量以上方独立复读为准。[今日启动历史](../../../specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) · [原清理历史](../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md)
 
 此前12:50的[保留历史刷新](../../../specs/completed/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)是历史执行事实，其数据保留决定已被本次用户批准的清理重建取代。
 

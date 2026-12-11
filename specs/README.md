@@ -1,6 +1,14 @@
 # Specs Directory
 
-[旺仔旧学习清理与126项重建](completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md) `SPEC-20261207-CLEAN-REBUILD-02`已DONE/completed。2026-12-07用户明确“执行02”；R3复评APPROVE，生产已清旧学习/复习/提交及旧学习媒体，仅保留语文52/数学19/英语55，进度归零。12月8日起按30分钟预算和7周分批首检，真实微信报表与126项分页核验通过。完整题库/缺图材料PARTIAL，真机/隔离恢复NOT_RUN。[执行证据](evidence/EVD-20261207-CLEAN-REBUILD.md)
+[今日补入三条Spec02](completed/OPS-20261208-ADD-THREE-REVIEWS-TODAY.md) / ARCH02已生产交付，DONE/completed：保留原3complete、追加3pending，总6项/30分钟；新连接、幂等及READ ONLY原服务3卡/14题核验通过。最终全量1492PASS、MySQL15PASS、独立复评APPROVE；无前端/后端部署或Schema/API增量，HTTP/真机待验。[EVD](evidence/EVD-20261208-ADD-THREE-TODAY.md)。[Spec01](rejected/OPS-20261207-ADD-THREE-REVIEWS-TODAY.md)过期零提交，由用户批准新范围取代，CANCELLED/rejected，历史保留。
+
+[保留旧前端、复用原接口](completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) REUSE-DETAILS-SPEC-02 / ARCH-02 已获用户“按照这个方案修改”批准，撤回[Spec01](rejected/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS-SPEC01.md)未发布的前端与两个新 GET，旧方案CANCELLED/rejected。Spec02已按最终无新增运行时增量范围DONE/completed。已入库内容保留，客户端209文件匹配0.1.23上传清单，原服务生产只读核验124摘要/354考点/648题；不新增报表入口、不修改只读卡片字段。没有本轮上传/部署或数据写入；HTTP/真机未验。[核验EVD](evidence/EVD-20261207-OLD-REVIEW-PATHS.md)
+
+[逐项复习明细](completed/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md) `CATALOG-DETAILS-SPEC-01 / ARCH-01`及`DREV-20261207-REVIEW-DETAILS-01`已获用户“好的 把内容补充到数据库”批准。数据库切片已生产提交并独立SQL逐字段复读：124项/354考点/648题，118ready/6needs_confirmation，六项指定原资料缺口保留待核；旧考点/题目身份和日期/进度等保护摘要一致，干跑回滚及幂等通过，固定snapshot03独立复评APPROVE。A01/B50不恢复。后续Spec01的未发布API/UI已按用户要求取消，当前Spec02保留旧前端/旧接口；本数据库Spec按GOV-002归档DONE/completed，内容验收PARTIAL保持，不将数据交付当作新两端完成。[实施证据](evidence/EVD-20261207-CATALOG-DETAILS-DATABASE.md) · [调查证据](evidence/EVD-20261207-CATALOG-DETAILS-DISCOVERY.md)
+
+[126项复习从今天开始](completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) `SPEC-20261207-REVIEW-START-TODAY-01`已DONE/completed。用户批准后，独立复评APPROVE，16:21生产整体提前一天，12月7日至2027年1月23日分批首检；真实微信今日3项/15分钟、题单3题、独立复验及幂等通过，保持30分钟预算。截图/真机NOT_RUN，完整题库内容PARTIAL。[证据](evidence/EVD-20261207-REVIEW-START-TODAY.md)
+
+[旺仔旧学习清理与126项重建](completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md) `SPEC-20261207-CLEAN-REBUILD-02`已DONE/completed。2026-12-07用户明确“执行02”；R3复评APPROVE，生产已清旧学习/复习/提交及旧学习媒体，仅保留语文52/数学19/英语55，进度归零。当时12月8日起分批首检，已由上述今日启动维护提前一天；30分钟预算保持。真实微信报表与126项分页核验通过。完整题库/缺图材料PARTIAL，真机/隔离恢复NOT_RUN。[历史执行证据](evidence/EVD-20261207-CLEAN-REBUILD.md)
 
 [三科知识目录刷新与历史复习关联](completed/OPS-20261206-THREE-SUBJECT-CATALOG-REFRESH.md)为DONE，原验收PARTIAL。12:50历史阶段写入126目标、259关系并保留8待核项与原历史；此数据保留决定已由后续清旧重建02取代，不代表当前库存。[历史执行证据](evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)
 

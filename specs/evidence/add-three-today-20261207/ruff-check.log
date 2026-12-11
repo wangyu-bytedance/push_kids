@@ -1,0 +1,46 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/integration/test_catalog_today_arrangement.py:3:1
+   |
+ 1 |   """Closed three-target operation, using synthetic data and real database writes."""
+ 2 |
+ 3 | / from datetime import date, timedelta
+ 4 | |
+ 5 | | import pytest
+ 6 | | from push_kids.knowledge.review_models import ReviewMaterial, ReviewQuestion
+ 7 | | from push_kids.persistence.models import (
+ 8 | |     Base,
+ 9 | |     Child,
+10 | |     DailyReviewPlan,
+11 | |     DailyReviewPlanItem,
+12 | |     Family,
+13 | |     KnowledgeItem,
+14 | |     ReviewFeedback,
+15 | |     ReviewItem,
+16 | |     ReviewScheduleChange,
+17 | |     ReviewScheduleOverride,
+18 | |     Subject,
+19 | | )
+20 | | from push_kids.planning import catalog_today_arrangement as operation
+21 | | from push_kids.planning.queue_projection import projection_drift, rebuild_projection
+22 | | from push_kids.platform.errors import ConflictError
+23 | | from push_kids.platform.time import utcnow
+24 | | from push_kids.review_worksheets.models import BankWorksheetPick
+25 | | from tests.integration.test_catalog_reschedule import catalog_clock as catalog_clock
+26 | | from sqlalchemy import func, select
+   | |___________________________________^
+27 |
+28 |   DAY = date(2026, 12, 7)
+   |
+help: Organize imports
+   |
+24 | from push_kids.review_worksheets.models import BankWorksheetPick
+   - from tests.integration.test_catalog_reschedule import catalog_clock as catalog_clock
+25 | from sqlalchemy import func, select
+26 |
+27 + from tests.integration.test_catalog_reschedule import catalog_clock as catalog_clock
+28 +
+29 | DAY = date(2026, 12, 7)
+   |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

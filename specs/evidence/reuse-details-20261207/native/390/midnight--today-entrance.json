@@ -1,0 +1,131 @@
+{
+  "route": "pages/today/index",
+  "theme": "midnight",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".theme-page",
+      "left": 0,
+      "right": 390,
+      "top": -297,
+      "bottom": 844.3828125,
+      "width": 390,
+      "height": 1141.3828125,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgb(16, 38, 46)"
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": -210,
+      "bottom": 844.3828125,
+      "width": 390,
+      "height": 1054.3828125,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 37,
+      "right": 190,
+      "top": 118.59375,
+      "bottom": 163.59375,
+      "width": 153,
+      "height": 45,
+      "fontSize": "15px",
+      "color": "rgb(33, 52, 58)",
+      "backgroundColor": "rgb(232, 197, 146)"
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 200,
+      "right": 353,
+      "top": 118.59375,
+      "bottom": 163.59375,
+      "width": 153,
+      "height": 45,
+      "fontSize": "15px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgb(27, 52, 60)"
+    },
+    {
+      "host": "todo",
+      "selector": ".btn",
+      "left": 256.1953125,
+      "right": 315,
+      "top": 341.4921875,
+      "bottom": 374.4921875,
+      "width": 58.8046875,
+      "height": 33,
+      "fontSize": "14px",
+      "color": "rgb(33, 52, 58)",
+      "backgroundColor": "rgb(232, 197, 146)"
+    },
+    {
+      "host": "todo",
+      "selector": ".pt-material-link",
+      "left": 36,
+      "right": 162,
+      "top": 453.3828125,
+      "bottom": 497.3828125,
+      "width": 126,
+      "height": 44,
+      "fontSize": "14px",
+      "color": "rgb(237, 212, 173)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "todo",
+      "selector": ".pt-material-lines",
+      "left": 82,
+      "right": 347,
+      "top": 394.9921875,
+      "bottom": 416.6875,
+      "width": 265,
+      "height": 21.6953125,
+      "fontSize": "14px",
+      "color": "rgb(179, 198, 202)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "todo",
+      "selector": ".pt-material-lines",
+      "left": 82,
+      "right": 347,
+      "top": 420.6875,
+      "bottom": 442.3828125,
+      "width": 265,
+      "height": 21.6953125,
+      "fontSize": "14px",
+      "color": "rgb(179, 198, 202)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "todo",
+      "selector": ".act-done-hit",
+      "left": 256.1953125,
+      "right": 315,
+      "top": 335.4921875,
+      "bottom": 380.4921875,
+      "width": 58.8046875,
+      "height": 45,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "source": "native wx.createSelectorQuery; synthetic offline copy; production templates/styles exact",
+  "validation_errors": [],
+  "horizontal_overflow": [],
+  "screenshot_sha256": "3bf7a433184f46276a1ddbf7ac66b7d3c068831cede118e372275c0e2ab0a839"
+}

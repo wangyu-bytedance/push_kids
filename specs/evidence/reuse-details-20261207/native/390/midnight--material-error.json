@@ -1,0 +1,131 @@
+{
+  "route": "pages/knowledge-questions/index",
+  "theme": "midnight",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".theme-page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 753,
+      "width": 390,
+      "height": 753,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgb(16, 38, 46)"
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 495.359375,
+      "width": 390,
+      "height": 495.359375,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 119.71875,
+      "bottom": 270.3125,
+      "width": 354,
+      "height": 150.59375,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgb(27, 52, 60)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 282.3125,
+      "bottom": 428.359375,
+      "width": 354,
+      "height": 146.046875,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgb(27, 52, 60)"
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 204.3125,
+      "bottom": 253.3125,
+      "width": 184,
+      "height": 49,
+      "fontSize": "16px",
+      "color": "rgb(237, 212, 173)",
+      "backgroundColor": "rgb(52, 74, 73)"
+    },
+    {
+      "host": "page",
+      "selector": ".worksheet-field-error",
+      "left": 35,
+      "right": 355,
+      "top": 167.3125,
+      "bottom": 188.3125,
+      "width": 320,
+      "height": 21,
+      "fontSize": "14px",
+      "color": "rgb(255, 177, 164)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".worksheet-question",
+      "left": 33,
+      "right": 357,
+      "top": 283.3125,
+      "bottom": 427.359375,
+      "width": 324,
+      "height": 144.046875,
+      "fontSize": "16px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".worksheet-prompt",
+      "left": 33,
+      "right": 357,
+      "top": 328.3125,
+      "bottom": 356.359375,
+      "width": 324,
+      "height": 28.046875,
+      "fontSize": "17px",
+      "color": "rgb(237, 244, 244)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".worksheet-reveal",
+      "left": 103,
+      "right": 287,
+      "top": 367.359375,
+      "bottom": 411.359375,
+      "width": 184,
+      "height": 44,
+      "fontSize": "14px",
+      "color": "rgb(232, 197, 146)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "source": "native wx.createSelectorQuery; synthetic offline copy; production templates/styles exact",
+  "validation_errors": [],
+  "horizontal_overflow": [],
+  "screenshot_sha256": "c3872a6d26a7aa6109ff26c89abcead51627f06ab3fc0a4a1be6026075292c5e"
+}

@@ -1,0 +1,43 @@
+{
+  "tracked_paths": [
+    "apps/api/src/push_kids/knowledge/review_router.py",
+    "apps/miniprogram/components/todo-card/index.wxml",
+    "apps/miniprogram/components/todo-card/index.wxss",
+    "apps/miniprogram/pages/knowledge-questions/index.js",
+    "apps/miniprogram/pages/knowledge-questions/index.json",
+    "apps/miniprogram/pages/knowledge-questions/index.wxml",
+    "apps/miniprogram/pages/knowledge-questions/index.wxss",
+    "apps/miniprogram/pages/review-inventory/content.wxml",
+    "apps/miniprogram/pages/review-inventory/content.wxss",
+    "apps/miniprogram/pages/review-inventory/controller.js",
+    "apps/miniprogram/pages/submission/review-material.js",
+    "apps/miniprogram/pages/submission/review-material.wxml",
+    "apps/miniprogram/pages/submission/review-material.wxss",
+    "tests/frontend/review-materials.test.js"
+  ],
+  "untracked_archived": [
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_details.py",
+      "sha256": "dda5cedf9da604a6615214ac7c207f12f7e5417186285f1775bee48a848d6903"
+    },
+    {
+      "path": "tests/integration/test_review_details.py",
+      "sha256": "79bb99d98c0adc9775ba4fbf7b9512b10f90ff2a5f683db2cc3c4a20205b1dfe"
+    },
+    {
+      "path": "tests/integration/test_review_details_mysql.py",
+      "sha256": "5b836d21d375b17c6286b50d3b00ae9c81af0361a37a7b5c4e3bb885ca0570fc"
+    },
+    {
+      "path": "tests/performance/test_review_details_scale.py",
+      "sha256": "4f0da517bbe8c109f08d1ff8565797998546177ff841ea2a488e2a81c5177fbc"
+    },
+    {
+      "path": "tests/frontend/reuse-review-details.test.js",
+      "sha256": "3454bad9387997f01215fd60a838c910d193a8d9cb081984ef01208630bad4cb"
+    }
+  ],
+  "patch_sha256": "cea5a89ac0d003f8a71bd62076793017be7cea2af3cc55623d187c36446e3cdd",
+  "archive": "本聊天仓库外 visualizations/no-frontend/；tracked patch及新增源码文件0600",
+  "restoration": "task-only changes restored; unrelated changes preserved"
+}

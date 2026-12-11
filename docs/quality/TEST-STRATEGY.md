@@ -1,5 +1,17 @@
 # Test strategy — FEAT-001
 
+Spec02今日追加已生产交付、DONE/completed：最终默认全量1492PASS/146条件SKIP/254.51s，最终真实MySQL5.7.44的15PASS/43.48s，Ruff/format1312、mypy204、DAG204/5通过；独立R2首轮两MAJOR经真实日期及题单竞争Red/Green修复，第二轮APPROVE/0未解决。生产apply、新连接verify、幂等及READ ONLY原服务6项/30分钟、3pending、3卡/14题通过；HTTP/原生/真机NOT_RUN。旧测试首败及旧404根因PARTIAL保留，不用新PASS覆盖历史。[交付EVD](../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md) · [评审](../../specs/evidence/REVIEW-20261208-ADD-THREE-TODAY.md)。下方Spec01为旧版本历史。
+
+今日追加三条维护Spec01本地验证：当前SQLite/CLI及相邻合同65PASS，5文件Ruff/format通过；默认全量1487PASS/144SKIP/2FAIL，孤立重测2PASS不改变整轮FAIL，根因仍待诊断。隔离MySQL13PASS未封存启动源码，不能代替最终哈希验证。生产prepare/完整dry-run回滚，零提交；跨日停止、独立评审待完成、HTTP/原生/真机NOT_RUN，非发布通过结论。[日志及范围](../../specs/evidence/EVD-20261207-ADD-THREE-TODAY.md)
+
+2026-12-07 Spec02撤回复用增量：客户端209文件逐SHA匹配0.1.23上传清单；旧查询服务对生产库显式READ ONLY事务核验124份非空摘要、354考点、648题及完整题干/答案/解析，零写入。恢复后npm435PASS，原材料/回填集成44PASS；其他适用静态和评审结果见[本轮EVD](../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md)。无新增UI，六主题/双视口新设计验收N/A；HTTP/真机NOT_RUN。
+
+历史Spec01（已取消，非当前源码）的结果：前端原27项Baseline及真实6FAIL/7PASS Red后，全量440PASS；默认全Python1474PASS/157条件SKIP，真实隔离MySQL5.7.44的材料API/规模专题26PASS另跑，SQLite新增/相邻56PASS。后续修正新MySQL测试夹具的外部开关依赖，外层false时26PASS/0skip/109.03s，生产默认值不变，snapshot05独立增量评审APPROVE。迁移完整的附加全量MySQL诊断8FAIL/1617PASS/6SKIP，8项均为诊断scheduler=false与通知配置前提冲突；默认通知合同1PASS和独立迁移库runtime模块9PASS覆盖8/8失败，原整轮保持FAIL，先前漏迁移诊断亦不改标。grade专用库4PASS另跑。覆盖家庭/角色/归档/替代与删除边界、SELECT-only、两锚游标失效、12规则/12考点/65,536字节、10,003历史索引与常数查询，以及前端独立分页、迟到响应、scope清理和两宿主入口。Ruff/format、mypy204、架构204/5政策、ESLint、设计policy、小程序与六主题预算通过。原生与发布状态以[本轮EVD](../../specs/evidence/EVD-20261207-REUSE-REVIEW-DETAILS-IMPLEMENTATION.md)为准；前项数据库文中的UI NOT_RUN是该历史切片的状态，不覆盖本轮。真机/读屏/系统大字及真实双账号尚未执行。
+
+2026-12-07逐条明细数据库切片：SQLite服务/CLI34项、真实隔离MySQL5.7.44服务18项及相邻58项通过；覆盖前像/范围/版本/租约漂移拒绝、已选题保护、事务回滚、幂等、后改内容拒绝回退、RR锁等待后current-read及提交后pending。内容稿03被首审拦截，04固定snapshot03复评APPROVE；45句口诀逐句独立核对。生产完整事务干跑回滚、apply、新session verify、幂等already_applied及独立原始SQL只读复读均通过：124材料/354考点/648题、旧身份全保留，学习/日期/进度/反馈/计划等保护摘要一致。全Python1449PASS/131条件SKIP，真实MySQL18另跑；npm435PASS、Ruff/format、mypy203、architecture203/5政策、设计证据和小程序检查通过。6项指定原资料缺口令内容验收PARTIAL；API/UI、六主题原生及真机NOT_RUN，不能用数据库结果替代。[EVD](../../specs/evidence/EVD-20261207-CATALOG-DETAILS-DATABASE.md) · [独立评审](../../specs/evidence/REVIEW-20261207-CATALOG-DETAILS.md) · [ISS](issues/ISS-20261207-CATALOG-DETAIL-CONTENT.md)
+
+2026-12-07限定首检改期：`tests/integration/test_catalog_reschedule.py`20项、`test_catalog_reschedule_cli.py`3项、真实隔离MySQL5.7.44的`test_catalog_reschedule_mysql.py`3项及现有政策/空日/目录/题单回归55项通过，无skip。测试统一固定时间源并覆盖2035宿主回放、重封非法输入、新入口跨scope逐字段保持、保护漂移回滚、提交后复验pending和RR锁等待后current-read。snapshot02独立复评APPROVE，生产dry-run/独立复验/幂等及真实微信数据3项/15分钟/3题通过；目标截图和真机NOT_RUN，完整内容PARTIAL。[Spec](../../specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) · [EVD](../../specs/evidence/EVD-20261207-REVIEW-START-TODAY.md) · [ISS](issues/ISS-20261207-CATALOG-RESCHEDULE-TESTS.md)
+
 2026-12-07清旧重建最终新增82项、相关回归85项及真实MySQL5.7七项均通过，无skip；覆盖跨租户引用拒绝、冻结/双基线、SQL与媒体失败、提交后恢复、材料hold、真实coverage discover及幂等不重置新进度。R3固定31文件快照复评APPROVE。生产0031严格结构/17触发器、savepoint完整演练、实际清理重建、独立连接保护摘要及日期逐项核对通过；真实微信报表100天52/55/19、库存三页126唯一项、superseded0、历史3及3份提交详情200。实际备份隔离恢复、完整题库/缺图内容和真机仍未完成。[本次证据](../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)。此前134条保留历史刷新验证仅为[历史阶段](../../specs/evidence/EVD-20261207-THREE-SUBJECT-CATALOG-APPLY.md)，不代表当前数据。
 
 2026-11-30 学习照片裁剪检查新增和补传的确认、取消、重试与临时文件生命周期，并用合成 PNG、JPEG 和长截图核对实际导出像素。0.1.22 的 390×844 和 430×932 各通过六主题十态，保留 120 组原生节点及截图，覆盖缩略图、滑杆同步、导出及异常布局。系统选图、真机与可访问性待验。[FEAT-016 验证证据](../../specs/evidence/EVD-20261130-LEARNING-PHOTO-CROP-01.md)

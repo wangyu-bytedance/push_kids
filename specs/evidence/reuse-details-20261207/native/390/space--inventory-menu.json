@@ -1,0 +1,105 @@
+{
+  "route": "pages/review-inventory/index",
+  "theme": "space",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".theme-page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 753,
+      "width": 390,
+      "height": 753,
+      "fontSize": "16px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgb(223, 232, 251)"
+    },
+    {
+      "host": "page",
+      "selector": ".detail-link",
+      "left": 34,
+      "right": 218,
+      "top": 428.6875,
+      "bottom": 472.6875,
+      "width": 184,
+      "height": 44,
+      "fontSize": "14px",
+      "color": "rgb(64, 93, 208)",
+      "backgroundColor": "rgb(247, 250, 255)"
+    },
+    {
+      "host": "page",
+      "selector": ".action-menu",
+      "left": 136,
+      "right": 356,
+      "top": 397.6484375,
+      "bottom": 553.6484375,
+      "width": 220,
+      "height": 156,
+      "fontSize": "14px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgb(247, 250, 255)"
+    },
+    {
+      "host": "page",
+      "selector": ".more",
+      "left": 312,
+      "right": 356,
+      "top": 350.6484375,
+      "bottom": 394.6484375,
+      "width": 44,
+      "height": 44,
+      "fontSize": "14px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgb(226, 232, 255)"
+    },
+    {
+      "host": "page",
+      "selector": ".menu-option",
+      "left": 154,
+      "right": 338,
+      "top": 403.6484375,
+      "bottom": 451.6484375,
+      "width": 184,
+      "height": 48,
+      "fontSize": "14px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".menu-option",
+      "left": 154,
+      "right": 338,
+      "top": 451.6484375,
+      "bottom": 499.6484375,
+      "width": 184,
+      "height": 48,
+      "fontSize": "14px",
+      "color": "rgba(0, 0, 0, 0.18)",
+      "backgroundColor": "rgb(250, 250, 250)"
+    },
+    {
+      "host": "page",
+      "selector": ".menu-option",
+      "left": 154,
+      "right": 338,
+      "top": 499.6484375,
+      "bottom": 547.6484375,
+      "width": 184,
+      "height": 48,
+      "fontSize": "14px",
+      "color": "rgb(135, 67, 47)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "source": "native wx.createSelectorQuery; synthetic offline copy; production templates/styles exact",
+  "validation_errors": [],
+  "horizontal_overflow": [],
+  "screenshot_sha256": "4edd12d3925db6621539992fa176f44596a2588f0e705fda76d9afa732e6dac6"
+}

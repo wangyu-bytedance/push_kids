@@ -1,0 +1,58 @@
+F............                                                            [100%]
+=================================== FAILURES ===================================
+_ test_mysql_exact_idempotent_and_restoration[test_exact_append_keeps_original_completed_item] _
+
+app = <fastapi.applications.FastAPI object at 0x10d850dd0>
+family_headers = {'X-Family-ID': 'coverage-mysql-c72e77079f434d8985251ef9c5f5aebb'}
+child = {'active': True, 'created_at': '2026-12-08T06:00:00Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+case = <function test_exact_append_keeps_original_completed_item at 0x10d05e160>
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            cases.test_exact_append_keeps_original_completed_item,
+            cases.test_prepare_and_verify_never_write_and_idempotent_apply_is_exact,
+            cases.test_restoration_keeps_original_rows_and_monotonic_target_versions,
+        ],
+    )
+    def test_mysql_exact_idempotent_and_restoration(app, family_headers, child, case):
+        with app.state.database.engine.connect() as db:
+            assert str(db.scalar(text("SELECT VERSION()"))).startswith("5.7.")
+>       case(app, family_headers, child)
+
+tests/integration/test_catalog_today_arrangement_mysql.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+app = <fastapi.applications.FastAPI object at 0x10d850dd0>
+family_headers = {'X-Family-ID': 'coverage-mysql-c72e77079f434d8985251ef9c5f5aebb'}
+child = {'active': True, 'created_at': '2026-12-08T06:00:00Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+
+    def test_exact_append_keeps_original_completed_item(app, family_headers, child):
+        source = seed_today(app, family_headers, child)
+        with app.state.database.session_factory() as db:
+            prepared = operation.prepare(db, source)
+            original = db.scalar(select(DailyReviewPlanItem))
+            original_id, original_updated = original.id, original.updated_at
+        with app.state.database.session_factory.begin() as db:
+            assert operation.apply(db, prepared)["state"] == "applied"
+        with app.state.database.session_factory() as db:
+            plan = db.scalar(select(DailyReviewPlan))
+            items = list(db.scalars(select(DailyReviewPlanItem).order_by(DailyReviewPlanItem.ordinal)))
+            assert plan.total_minutes == 30 and plan.budget_minutes == 30 and plan.due_count == 6
+            assert len(items) == 6
+>           assert items[0].id == original_id and items[0].state == "complete"
+E           AssertionError: assert ('1bf4c307-808...-45d4223cb9f4' == '0d1300f8-fb8...-53147dacaedb'
+E             
+E             - 0d1300f8-fb8c-463d-8d42-53147dacaedb
+E             + 1bf4c307-8081-4955-a9b3-45d4223cb9f4)
+
+tests/integration/test_catalog_today_arrangement.py:183: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_catalog_today_arrangement_mysql.py::test_mysql_exact_idempotent_and_restoration[test_exact_append_keeps_original_completed_item]
+1 failed, 12 passed, 1 warning in 68.20s (0:01:08)

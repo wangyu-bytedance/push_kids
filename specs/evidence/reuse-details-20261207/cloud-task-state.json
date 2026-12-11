@@ -1,0 +1,27 @@
+{
+  "is_exist": true,
+  "id": 2859796,
+  "status": "running",
+  "version": "flask-ik19-048",
+  "release_type": "GRAY",
+  "change_type": "CODE",
+  "created_at": "2026-12-07 10:37:54",
+  "steps": [
+    {
+      "name": "CreateVersion",
+      "status": "finished"
+    },
+    {
+      "name": "RunPipeline",
+      "status": "notInvolve"
+    },
+    {
+      "name": "GrayRelease",
+      "status": "running"
+    },
+    {
+      "name": "ReleaseVersion",
+      "status": "notInvolve"
+    }
+  ]
+}

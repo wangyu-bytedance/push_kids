@@ -1,0 +1,43 @@
+{
+  "base": "566d3d257f569aa715f6a985faddc3c9bfe43cc7",
+  "revision": "snapshot04-docs-closure",
+  "supersedes": "snapshot03.json",
+  "scope": "post-production documentation and safe receipt review only; code and approved content unchanged",
+  "files": {
+    "apps/api/src/push_kids/knowledge/catalog_detail_backfill.py": "9fa8894200be0e143a6a7c8a5efe1b5c4110492e4f3cf7f6e5d7eccff707f1fd",
+    "apps/api/src/push_kids/review_worksheets/catalog_details.py": "7a652fd27a2383f3e41f4c77e19c3cf545b3710b65293e75c0ebf3367dfac13d",
+    "tools/backfill_catalog_review_details.py": "4d6b3c6f0b99b52072bbe743a2d9a626a2f9b9c56d03f8d5e7666117c7658a94",
+    "tests/integration/test_catalog_detail_backfill.py": "81bbe67fa9b7d8865b471851d40560c3209eff06ad2c50a3ae05eb71d1234fe7",
+    "tests/integration/test_catalog_detail_backfill_mysql.py": "34907bc9c463673bc3a4b2dcc9918661fc3839e335be21cb3a372787ca1c2452",
+    "tests/integration/test_catalog_detail_backfill_cli.py": "56f436177cb0180dec7c554f49b7ed1ff05d0d930d6fea5ebbf99f4ec8dcc7fe",
+    "specs/active/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md": "6ed7de85585d6d2934e5572672a7c4bf6008d0fb667b7d51fed79c79678d0065",
+    "specs/evidence/EVD-20261207-CATALOG-DETAILS-DATABASE.md": "c02999f304a2c876fda4f750b27133e1dd3e3d3480ae43276ba79a81549863f5",
+    "specs/evidence/catalog-details-20261207/DATABASE-SERVICE-EVIDENCE.md": "3bd95de278f0f0857ae07508b3cec1ea4bde5bcb336ba93209c9033b8792fbbf",
+    "specs/README.md": "b623e4e3c5438a39f30b90265dcae6f8f7677c310b2160e0f0a4474bc964fe62",
+    "docs/design/frontend/prototypes/DREV-20261207-REVIEW-DETAILS-01/render.py": "3037bb0cbe872bfc922a5b0517c1544d38d8f651daba5320de7809304a8eaca4",
+    "docs/quality/issues/ISS-20261207-CATALOG-DETAIL-CONTENT.md": "9912c03599fd4694d3b3dba72e540857a7f96ccf7af36fa1bdb79d6d72ddd618",
+    "docs/quality/issues/README.md": "8cb3e669de73fbed98703aa13e315b3ffc0459415185f36e6045d91966226cd7",
+    "docs/architecture/ARCHITECTURE.md": "cd0ed4e9b4e8aa5de44b630f2648769c2863544f42994099df6f347ebc54fced",
+    "docs/domain/BEHAVIOR-CATALOG.md": "dafc357d11203fe8f151fb8975d5ec2689f9985cefb097de1eca9f564f2866fd",
+    "docs/domain/features/FEAT-001-push-kids-mvp.md": "d3d5443806031941e86678ce21cb2df9f731d89833b472b2c809a191956448ad",
+    "docs/domain/features/FEAT-014-daily-review-worksheet.md": "fc0220561778d3ae986ffbcb151bb9c1ffe2f8bf1b9707e8233f664c1ec4dcd2",
+    "docs/design/frontend/ui/UI-001-parent-miniapp.md": "1c8ebbfcf9767e9e6127da0bc03bd4a190ac9b44306ab7ec18961a2ee33d8731",
+    "docs/quality/TEST-STRATEGY.md": "43de65469e4fad597f525a0ee8ca718a1f9531766790514a163e36c0f6e5b43f",
+    "docs/deploy/README.md": "255fc757459342c2ebd42f2ae2f28ede549836b4fd9993c4c0f10e4e78a20229",
+    "docs/deploy/releases/20261207-clean-rebuild-learning-catalog.md": "fa17b2580665df453b2074d490b0dd047f21446c45ece6b7dc1ddb23855062f0",
+    "docs/deploy/releases/20261207-catalog-review-details.md": "e4cc8585804c5ef64a63bbf5cc029d928279d0935a920876c89394c728a9005f",
+    "specs/evidence/REVIEW-20261207-CATALOG-DETAILS.md": "9342a4dacdad626f1a9401484befffb9e7c8aa724e3d6ec3b43fd6e3f7c489ea"
+  },
+  "private_files": {
+    "build_content04.py": "47deca1dd210954101ce1b5ea13e6c49df7d5ebfca062744950c673c797e74ba",
+    "content04/source.private.json": "44bc51272d7bc4ef6ca45e6fbf152b0bd3f60cc75a621943e515196f028a76db",
+    "content04/prepared.private.json": "6c0a0f9dbed85f14e1ceb9ea2ebea67d43466e07199493a0850be3f3caec1245",
+    "content04/quality.private.json": "71296d7ea64af586eab33077b13c2db2fd8882f074dc0a9c54fa0a7193b7142c",
+    "verify_content_delivery.py": "42b5140020e24f1b82072870d2d0727f5330303277c9f532d3a879f85eef0b72",
+    "content04/dry-run-result.json": "a49479f00d47989c9618c52238dc3ffa1631c88b319fefadf47ca19421d38474",
+    "content04/apply-result.json": "8de0483038a58b23fc292b077619046a853cf63478d1702efa063d1469c2f96a",
+    "content04/verify-result.json": "e6c65a32cef9d3ea027b49150e8996f36461c2ac7ce550625bf3db005a550061",
+    "content04/idempotent-result.json": "45f2484d076fea22b2f0b61ac8ad36b2e6e38b728539f2741ba5e89b100c2c90",
+    "content04/independent-readback.json": "ae6505984e6c2b08b95daf239ecb74a4383ab17b90e793f178d6957fe1a29d02"
+  }
+}

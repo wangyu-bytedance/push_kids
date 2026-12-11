@@ -1,0 +1,26 @@
+{
+  "base": "566d3d257f569aa715f6a985faddc3c9bfe43cc7",
+  "scope": "approved database slice only; no runtime UI/API changes",
+  "worktree_status": " M docs/architecture/ARCHITECTURE.md\n M docs/deploy/README.md\n M docs/deploy/releases/20261207-clean-rebuild-learning-catalog.md\n M docs/design/frontend/ui/UI-001-parent-miniapp.md\n M docs/domain/BEHAVIOR-CATALOG.md\n M docs/domain/features/FEAT-001-push-kids-mvp.md\n M docs/domain/features/FEAT-014-daily-review-worksheet.md\n M docs/quality/TEST-STRATEGY.md\n M docs/quality/issues/README.md\n M specs/README.md\n?? apps/api/src/push_kids/knowledge/catalog_detail_backfill.py\n?? apps/api/src/push_kids/planning/catalog_reschedule.py\n?? apps/api/src/push_kids/review_worksheets/catalog_details.py\n?? docs/deploy/releases/20261207-review-start-today.md\n?? docs/design/frontend/prototypes/DREV-20261207-REVIEW-DETAILS-01/\n?? docs/design/frontend/snapshots/UI-001/DREV-20261207-REVIEW-DETAILS-01/\n?? docs/quality/issues/ISS-20261207-CATALOG-RESCHEDULE-TESTS.md\n?? specs/active/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md\n?? specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md\n?? specs/evidence/EVD-20261207-CATALOG-DETAILS-DATABASE.md\n?? specs/evidence/EVD-20261207-CATALOG-DETAILS-DISCOVERY.md\n?? specs/evidence/EVD-20261207-REVIEW-START-TODAY.md\n?? specs/evidence/REVIEW-20261207-REVIEW-START-TODAY.md\n?? specs/evidence/catalog-details-20261207/\n?? specs/evidence/review-start-today-20261207/\n?? tests/integration/test_catalog_detail_backfill.py\n?? tests/integration/test_catalog_detail_backfill_cli.py\n?? tests/integration/test_catalog_detail_backfill_mysql.py\n?? tests/integration/test_catalog_reschedule.py\n?? tests/integration/test_catalog_reschedule_cli.py\n?? tests/integration/test_catalog_reschedule_mysql.py\n?? tools/backfill_catalog_review_details.py\n?? tools/reschedule_catalog_reviews.py\n",
+  "files": {
+    "apps/api/src/push_kids/knowledge/catalog_detail_backfill.py": "9fa8894200be0e143a6a7c8a5efe1b5c4110492e4f3cf7f6e5d7eccff707f1fd",
+    "apps/api/src/push_kids/review_worksheets/catalog_details.py": "7a652fd27a2383f3e41f4c77e19c3cf545b3710b65293e75c0ebf3367dfac13d",
+    "tools/backfill_catalog_review_details.py": "4d6b3c6f0b99b52072bbe743a2d9a626a2f9b9c56d03f8d5e7666117c7658a94",
+    "tests/integration/test_catalog_detail_backfill.py": "81bbe67fa9b7d8865b471851d40560c3209eff06ad2c50a3ae05eb71d1234fe7",
+    "tests/integration/test_catalog_detail_backfill_mysql.py": "34907bc9c463673bc3a4b2dcc9918661fc3839e335be21cb3a372787ca1c2452",
+    "tests/integration/test_catalog_detail_backfill_cli.py": "56f436177cb0180dec7c554f49b7ed1ff05d0d930d6fea5ebbf99f4ec8dcc7fe",
+    "specs/active/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md": "4a26394c4a214feb6b1e967c07098a78716e8fd6be118ad2c029b54378f50851",
+    "specs/evidence/EVD-20261207-CATALOG-DETAILS-DATABASE.md": "b846854140f863b3a6a8c2ba677343554ed4d83d0f00db225d6e32f279afb5e3",
+    "specs/evidence/catalog-details-20261207/DATABASE-SERVICE-EVIDENCE.md": "3bd95de278f0f0857ae07508b3cec1ea4bde5bcb336ba93209c9033b8792fbbf",
+    "specs/README.md": "6e778d6e58d308cebb42d833e7cd78423b16a5602d9089d6e02ee49b73e4ffa0",
+    "docs/design/frontend/prototypes/DREV-20261207-REVIEW-DETAILS-01/render.py": "3037bb0cbe872bfc922a5b0517c1544d38d8f651daba5320de7809304a8eaca4"
+  },
+  "private_files": {
+    "build_content03.py": "532a03f57abe1ac01bc0fd834c6b09972d650201e06fa6f93624950b769d2446",
+    "content03/source.private.json": "59e42c5e6987dd3a8032b9bb86a89c4e5c19f245c2036f8328e2d12134262fb0",
+    "content03/prepared.private.json": "97fc6e4c0d1e7291c2ee90677d0da88c544ae0846a3d55b1ba51c121822a15be",
+    "content03/quality.private.json": "cd2941daa284506c65a5a75f19ea0d132d2fe3ee01bf6cbce8b36a6e607de32f"
+  },
+  "revision": "snapshot02",
+  "supersedes": "snapshot01.json"
+}

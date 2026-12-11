@@ -1,0 +1,30 @@
+{
+  "state": "PASS",
+  "client_files": 209,
+  "all_uploaded_hashes_match": true,
+  "extra_files": 0,
+  "missing_files": 0,
+  "base_version": "0.1.23",
+  "base_source_sha256": "23c244e6b6d8cab5620523f2d81c07016b68e4327df55c6136e8a8ca1a88c597",
+  "backend_048_code": [
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_router.py",
+      "sha256": "61acf86dfec1bfa1a6a4815e538a5991aba3a1015de11cca86c7b2bfe30d78fb",
+      "matches_048_commit": true
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_queries.py",
+      "sha256": "10ee8ac5e157de1ad54c0194b5f9fea06eb57ac5e10f76149f4c92aefb323a35",
+      "matches_048_commit": true
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_materials.py",
+      "sha256": "4ef2dbf5ae51055949b00b424c643330bc97cab813228300b6d6388c2d0f1531",
+      "matches_048_commit": true
+    }
+  ],
+  "task_runtime_diff_removed": true,
+  "new_material_api_module_absent": true,
+  "uploads": 0,
+  "deployments": 0
+}

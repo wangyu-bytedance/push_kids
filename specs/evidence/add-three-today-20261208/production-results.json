@@ -1,0 +1,60 @@
+{
+  "prepare-result.json": {
+    "digest": "1d7646947c647629fed62cbe4ea144e3633758de3445042359e2bd3911fcdbac",
+    "state": "prepared",
+    "writes": 0
+  },
+  "dry-run-final.json": {
+    "added_count": 3,
+    "projection_drift": 0,
+    "state": "dry_run_rolled_back",
+    "total_minutes": 30,
+    "writes_committed": 0
+  },
+  "apply-result.json": {
+    "added_count": 3,
+    "database_committed": true,
+    "projection_drift": 0,
+    "state": "applied",
+    "total_minutes": 30,
+    "verification": {
+      "added_count": 3,
+      "projection_drift": 0,
+      "state": "verified",
+      "total_minutes": 30
+    }
+  },
+  "idempotency-result.json": {
+    "added_count": 3,
+    "database_committed": true,
+    "projection_drift": 0,
+    "state": "already_applied",
+    "total_minutes": 30,
+    "verification": {
+      "added_count": 3,
+      "projection_drift": 0,
+      "state": "verified",
+      "total_minutes": 30
+    }
+  },
+  "independent-result.json": {
+    "completed_count": 3,
+    "http_native_device": "NOT_RUN",
+    "pending_count": 3,
+    "pending_minutes": 15,
+    "planned_count": 6,
+    "planned_minutes": 30,
+    "read_only": true,
+    "readable_questions": 14,
+    "state": "PASS",
+    "summary_cards": 3,
+    "transport": "original_service_queries_on_production_mysql",
+    "verification": {
+      "added_count": 3,
+      "projection_drift": 0,
+      "state": "verified",
+      "total_minutes": 30
+    },
+    "writes": 0
+  }
+}

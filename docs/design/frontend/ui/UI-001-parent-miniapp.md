@@ -1,5 +1,11 @@
 # UI-001 — 家长端微信小程序
 
+今日数据状态 `UI-DATA-20261208-ADD-THREE-02` 已交付：旧规划服务只读复验原3complete+新增3pending，共30分钟；原卡片/题目服务3张卡/14题可读。不改客户端/接口，保留旧入口及全部六主题；HTTP/原生/真机/家长review本次NOT_RUN，SQL读取不替代屏幕验收。无新DREV/FEC或视口导出，Spec02 DONE/completed，旧Spec01过期零提交取消。[交付证据](../../../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)
+
+当前界面修订 `UI-STATE-20261207-REUSE-DETAILS-02`：按用户“不修改前端”的决定恢复原页面/模板，全部209客户端文件与0.1.23上传清单逐SHA一致。旧卡片显示要点和考点名称；考点编辑表单保留判断规则/例子；已有题目页可读题干并展开答案/解析。只读卡片不新增独立rule/example区，报表不新增逐条入口。Spec01/DREV02增量仅曾本地实现及离线验收，现已保存补丁后撤出，未上传，不作为当前呈现；冻结设计与历史312状态组/120动作证据保留。本轮无新增六主题/视口差异或前端发布，真实云端HTTP与真机验收NOT_RUN。[Spec02](../../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md) · [历史设计](../snapshots/UI-001/DREV-20261207-REVIEW-DETAILS-02/APPROVAL.md)
+
+数据验收修订 `UI-DATA-20261207-REVIEW-TODAY-01`：限定改期已生产交付。真实390×844微信运行态dashboard和题单200，今日计划3项/15分钟、题单3题succeeded，调用页面真实load后controller显示3项/15分钟且无页面错误。保存实际节点几何；目标截图因App.screenshot未实现且CUA窗口不可用为NOT_RUN，旧probe缓存页面不算本次证据，真机及完整题目内容待验。本次无前端diff，六主题/双视口新设计验收N/A。[Spec](../../../../specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) · [证据](../../../../specs/evidence/EVD-20261207-REVIEW-START-TODAY.md)
+
 数据验收修订 `UI-DATA-20261207-CATALOG-RESET-02`：生产清旧重建后，既有原生报表最近100天实际显示英语55/语文52/数学19，零次反馈；库存分页126唯一项、已替代0，历史3份目录登记与详情200。原生截图见本聊天私有证据。本次无页面、样式、交互、主题或客户端改动，现有Design/FEC保持，六主题/双视口新设计验收N/A；本次模拟器读取不替代真机或其他UI增量验收。[Spec02](../../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md) · [执行证据](../../../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)
 
 修订 `UI-STATE-20261115-KNOWLEDGE-EXAM-QUESTIONS-01`。新题库开启后，今日卡在知识点标题与操作之间展示「要点」「考点」，缺项显示「待补充」。草稿和已确认详情同样展示两层资料；草稿逐条编辑或移除，底部以一次操作确认学习。三个入口共用「查看题目」，题目按页展示，答案及解析按题展开，生成失败时在对应知识点下重试。题单入口仍位于「复习安排」的第一张卡之前，展示预先备好的建议题抽样。0.1.21 已通过两视口本地 API 联调，产品负责人确认已设为微信体验版。11月16日生产042题库能力关闭，当前048题库开启。用0.1.18～0.1.20的页面逻辑验证过开关开启后的原复习卡、来源和历史记录，真机待验。[批准设计](../snapshots/UI-001/DREV-20261115-KNOWLEDGE-EXAM-QUESTIONS-01/APPROVAL.md) · [版本并存验证](../../../../specs/evidence/client-0.1.21-upload/overlap-compatibility.json)

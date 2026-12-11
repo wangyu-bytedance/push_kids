@@ -1,5 +1,9 @@
 # 2026-12-07 清旧学习存量与126项重建02
 
+后续内容维护：现存集合后为124项，12月7日已[补齐数据库复习明细](20261207-catalog-review-details.md)，354考点/648题、118ready/6needs_confirmation；已删除2项不恢复。下文126项和原题库状态均为14:30执行历史，当前库存以新记录为准。
+
+后续安排：16:21用户批准[从今天开始](20261207-review-start-today.md)，126份首检已整体提前一天至12月7日—2027年1月23日。下文保留14:30重建当时的日期、回执和执行事实，不作为当前首检起点。
+
 用户明确“执行02，删除旧存量，只保留126项，按新复习计划重建”。[Spec02](../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md)与[ADR02](../../architecture/decisions/ADR-20261207-CLEAN-REBUILD.md)获批；R3固定快照复评APPROVE后执行。维护源码基线HEAD为`7c5c5744f755074e5093ed9fd6b063d5d0d26692`，未将其他工作区功能打包部署。
 
 生产14:27:03上海时间固定确认，savepoint完整SQL演练回滚通过，单独冻结后精确删除旧媒体并单事务重建；14:30提交后独立HEAD/精确前缀、数据库不变量及保护摘要通过，标verified并解冻。批次digest `2d2e99653af21a872a1dd1e806dae73d4a5cd6e03adbddb97284baa55e1ba75f`。

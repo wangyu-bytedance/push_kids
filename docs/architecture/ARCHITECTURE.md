@@ -1,10 +1,16 @@
 # Push Kids current architecture
 
+ADD-THREE-TODAY-ARCH-02限定维护已完成云端数据交付：planning拥有闭合日期/三条追加/审计，CLI编排私有前像、事务及跨owner保护；全部mutation/dryrun先取Family/Child锁再做必需protect，apply/dry-run在任何写前重核DAY，写后及新连接复验，避免RR旧快照覆盖新picks。rollback遵循原后续家长操作/前后像保护，不增加DAY门禁。原3complete保留，新增3pending至30分钟，幂等及READ ONLY原服务3卡/14题通过。材料仍经knowledge owner，无Schema/API/运行时依赖/前端或部署增量；ARCH01过期旧封套不可执行。[交付与边界](../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)
+
+当前读取修订 `REUSE-DETAILS-ARCH-02`：按用户最新要求，Spec01 未发布的两个材料 GET 与前端增量已经撤出；knowledge 继续通过原 review_materials / review_queries 拥有材料、摘要与题目读取，原 scope、题目分页、编辑和重试合同保持。旧卡片显示 rules.text 与考点名称，旧题目页显示题干/答案/解析；不新增独立正文读取、报表入口或摘要字段语义。已入库内容及前项维护 owner 不变，无本轮 Schema、数据写入或部署。124 材料摘要和648题已通过生产 MySQL 显式只读事务、原查询服务逐项核验；HTTP/真机 NOT_RUN。[Spec02](../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [本轮证据](../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md)
+
+后续获批`ARCH-20261207-REVIEW-START-TODAY-01`的限定改期由planning拥有日期/队列/审计合同，CLI只编排私有前像、事务和独立复验，复用既有纯首检政策、库存失效、投影和有界保护审计。Family→Child→Review持锁后current-read重核，126份独立幂等审计保留原清理回执；今日空计划由既有运行时代码重评。生产已整体提前一天，今日3项/15分钟和题单3题通过；没有新增Schema/API、普通规划算法、模块依赖方向或runtime部署。[改期Spec](../../specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) · [证据](../../specs/evidence/EVD-20261207-REVIEW-START-TODAY.md)
+
 当前限定清旧重建由data_management编排，learning、planning、knowledge、agent_processing、media、footprints及notifications各自拥有有界清理/导入/保护合同，依赖DAG保持。新增纯catalog_release政策只初始化此次126项的分批首检。生产0031已执行：旧学习、反馈、历史链接、提交及学习媒体删除，重建126项。持锁冻结→精确媒体删除→单事务重建/pending_verify→独立存储与数据库复验→材料激活/verified/解冻；回执只存无旧正文的摘要与新IDs。覆盖任务登记parent_catalog_fixed终态，避免额外AI合并固定目录。048/100%保持，无新runtime部署、Schema/API/客户端变更。[ADR02](decisions/ADR-20261207-CLEAN-REBUILD.md) · [交付记录](../deploy/releases/20261207-clean-rebuild-learning-catalog.md)。此前保留历史刷新见[历史ADR](decisions/ADR-20261206-THREE-SUBJECT-REFRESH.md)。
 
 修订 `KG-GEN-ARCH-02` 已随 045 零流量灰度交付，在 `agent_processing` 内按首审标记的知识点和原始证据将独立问题归组。同一请求返回各组的修改，服务端校验成员与证据归属，再核对整页及所有来源。涉及整张来源或摘要的问题继续联合纠正。若初稿的依据与提取候选冲突，或同一张图上的归属无法确定，同样联合纠正，以便恢复正确关联。缓存版本 staged-20，调用与时限预算沿用既有流程。[复杂照片修订](../../specs/completed/BUG-20261130-COMPLEX-PHOTO-GENERATION.md) · [045 发布记录](../deploy/releases/20261130-knowledge-generation-backend.md)
 
-修订 `KG-MATH-ARCH-01` 由 `agent_processing` 校验逐项纠正并依据服务端保留的提案重建复核输入。`knowledge` 拥有 10 以内数的分合规则。`learning` 在家长确认事务里按家庭、孩子和数学科目重验身份并绑定每次范围。`planning` 与 `review_worksheets` 按同一知识 ID 安排复习和选题。045 交付该修订，044 为当前承载版本及回退点。[获批设计及回退](../../specs/completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md)
+修订 `KG-MATH-ARCH-01` 由 `agent_processing` 校验逐项纠正并依据服务端保留的提案重建复核输入。`knowledge` 拥有 10 以内数的分合规则。`learning` 在家长确认事务里按家庭、孩子和数学科目重验身份并绑定每次范围。`planning` 与 `review_worksheets` 按同一知识 ID 安排复习和选题。045 交付该修订；该次交付时044为承载版本及回退点，当前048状态见Feature与部署记录。[获批设计及回退](../../specs/completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md)
 
 `ARCH-20261116-SAME-SERVICE-REVIEW-01` 已获批准并随 043 零流量灰度交付。`bootstrap` 在云端开关开启时将现有 `ReviewMaterialWorker.process_one` 接入 `AnalysisWorker` 空闲轮询。每实例最多一步，并使用既有 Ark 和 MySQL 租约。Ark 限流在同实例备题队列退避，停机立即取消在途备题并等待已开始的数据库事务结束。11 月 16 日生产由 042 承载且题库关闭。11 月 30 日查得 044 全量且题库开启。[同服务备题 ADR](decisions/ADR-20261116-SAME-SERVICE-REVIEW-PREPARATION.md)
 

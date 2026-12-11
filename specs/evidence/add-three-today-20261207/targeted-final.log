@@ -1,0 +1,53 @@
+.........................................F....................           [100%]
+=================================== FAILURES ===================================
+___________ test_cli_refuses_rollback_after_real_question_selection ____________
+
+app = <fastapi.applications.FastAPI object at 0x11255afc0>
+family_headers = {'X-Family-ID': 'family-test-a'}
+child = {'active': True, 'created_at': '2026-12-07T06:00:00Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+tmp_path = PosixPath('/private/var/folders/hq/l74_1q417nbdffshwhtw79640000gn/T/pytest-of-bytedance/pytest-123/test_cli_refuses_rollback_afte0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1124ce270>
+
+    def test_cli_refuses_rollback_after_real_question_selection(
+        app, family_headers, child, tmp_path, monkeypatch
+    ):
+        prepared = _prepared(app, family_headers, child)
+        status, result, envelope = _invoke(monkeypatch, tmp_path, app, prepared, real=True)
+        assert status == 0 and result["database_committed"] is True
+        with app.state.database.session_factory() as db:
+            db.info["review_worksheets_enabled"] = True
+>           body = worksheets.today(
+                db,
+                prepared["family"],
+                prepared["child"],
+                DAY,
+                prepared["plan_id"],
+                include_questions=True,
+            )
+
+tests/integration/test_catalog_today_arrangement_cli.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apps/api/src/push_kids/review_worksheets/service.py:206: in today
+    _today(db, day)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+db = <sqlalchemy.orm.session.Session object at 0x112bf79b0>
+day = datetime.date(2026, 12, 7)
+
+    def _today(db: Session, day: date) -> None:
+        if day != database_now(db).astimezone(_SHANGHAI).date():
+>           raise ConflictError("题单只可用于上海当日复习")
+E           push_kids.platform.errors.ConflictError: 题单只可用于上海当日复习
+
+apps/api/src/push_kids/review_worksheets/service.py:49: ConflictError
+----------------------------- Captured stdout call -----------------------------
+{"state": "applied", "added_count": 3, "total_minutes": 20, "projection_drift": 0, "verification": {"state": "verified", "added_count": 3, "total_minutes": 20, "projection_drift": 0}, "database_committed": true}
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_catalog_today_arrangement_cli.py::test_cli_refuses_rollback_after_real_question_selection
+1 failed, 61 passed, 1 warning in 64.04s (0:01:04)

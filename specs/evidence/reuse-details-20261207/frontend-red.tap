@@ -1,0 +1,157 @@
+TAP version 13
+# Subtest: materials load independently and paging preserves expanded questions on success, failure and stale cursor
+not ok 1 - materials load independently and paging preserves expanded questions on success, failure and stale cursor
+  ---
+  duration_ms: 5.974334
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:12:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'id')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:23:35)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: material history is bounded and returning home leaves question answers open
+not ok 2 - material history is bounded and returning home leaves question answers open
+  ---
+  duration_ms: 2.611209
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:42:1'
+  failureType: 'testCodeFailure'
+  error: 'page.nextMaterial is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:47:43)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hidden or changed family pages discard both late responses and clear child content
+not ok 3 - hidden or changed family pages discard both late responses and clear child content
+  ---
+  duration_ms: 2.802208
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:57:1'
+  failureType: 'testCodeFailure'
+  error: 'finishMaterial is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:63:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: material read-only cannot be undone by the independent question response
+not ok 4 - material read-only cannot be undone by the independent question response
+  ---
+  duration_ms: 2.568
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:78:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: inventory detail links are limited to this page and current family scope in both hosts
+not ok 5 - inventory detail links are limited to this page and current family scope in both hosts
+  ---
+  duration_ms: 2.775708
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:82:1'
+  failureType: 'testCodeFailure'
+  error: 'target.openQuestions is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/reuse-review-details.test.js:90:38)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: draft material follows its original point after removal and edits use a revisioned separate PATCH
+not ok 6 - draft material follows its original point after removal and edits use a revisioned separate PATCH
+  ---
+  duration_ms: 9.8165
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/review-materials.test.js:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '先找 y 前的字母'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '先找 y 前的字母'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/review-materials.test.js:27:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a newer material edit on another device reloads material versions without losing local draft edits
+ok 7 - a newer material edit on another device reloads material versions without losing local draft edits
+  ---
+  duration_ms: 4.592292
+  type: 'test'
+  ...
+# Subtest: confirmation waits for draft edit versions while question generation can remain queued
+ok 8 - confirmation waits for draft edit versions while question generation can remain queued
+  ---
+  duration_ms: 3.495875
+  type: 'test'
+  ...
+# Subtest: suggested questions paginate without writing feedback; permission loss discards cached questions
+ok 9 - suggested questions paginate without writing feedback; permission loss discards cached questions
+  ---
+  duration_ms: 2.612292
+  type: 'test'
+  ...
+# Subtest: Today exposes independent confirmed content and opens suggestions without changing review feedback
+ok 10 - Today exposes independent confirmed content and opens suggestions without changing review feedback
+  ---
+  duration_ms: 2.136459
+  type: 'test'
+  ...
+# Subtest: confirmed older record displays backfilled content and opens the canonical knowledge ID
+ok 11 - confirmed older record displays backfilled content and opens the canonical knowledge ID
+  ---
+  duration_ms: 4.243791
+  type: 'test'
+  ...
+# Subtest: bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+ok 12 - bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+  ---
+  duration_ms: 6.946666
+  type: 'test'
+  ...
+# Subtest: suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+ok 13 - suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+  ---
+  duration_ms: 1.918166
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 7
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.406542

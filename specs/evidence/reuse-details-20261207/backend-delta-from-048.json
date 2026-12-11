@@ -1,0 +1,116 @@
+{
+  "baseline_version": "flask-ik19-048",
+  "baseline_commit": "ff716d51",
+  "candidate_source_sha256": "585861fe3cc65b281bc9d11840fcdc7f65d31dc688e9d6d1854afebbb195ced6",
+  "files": 220,
+  "changed": [
+    {
+      "path": "apps/api/src/push_kids/agent_processing/catalog_coverage.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "ee6bbb682d8564ca32583190ee3bf4faccd0bc4d5d8d16e538fa0c27d355568b"
+    },
+    {
+      "path": "apps/api/src/push_kids/data_management/catalog_audit.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "f28c795417c2919cf2b97f3a83e19753bbdd830f1f5c8b7474f405fa217bcc98"
+    },
+    {
+      "path": "apps/api/src/push_kids/data_management/catalog_reset.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "dbfa9c06a8ed309d3de89e8927736a41c080f6786c6fbbedff9d78f58b4e6c04"
+    },
+    {
+      "path": "apps/api/src/push_kids/footprints/catalog_references.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "e9ef92908652230bb159698cb5d76c8270e1eee1e26972affff8ee9be4a9fda7"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/catalog_cleanup.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "ce88cf34c34f9979aaa34410b576af56c56f80421f25d9a71446afc8f41ebc3a"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/catalog_detail_backfill.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "9fa8894200be0e143a6a7c8a5efe1b5c4110492e4f3cf7f6e5d7eccff707f1fd"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/catalog_materials.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "e032e17584c794bc81dec109f2ac2271e91aa5db67aeef5a6d8b42e2d0fef9c8"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/catalog_receipt.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "f12bab732b953617f724ce68e072d40e5862cec5069845ecce1ea95a3b546f32"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_details.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "dda5cedf9da604a6615214ac7c207f12f7e5417186285f1775bee48a848d6903"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/review_router.py",
+      "change": "modify",
+      "base_sha256": "61acf86dfec1bfa1a6a4815e538a5991aba3a1015de11cca86c7b2bfe30d78fb",
+      "candidate_sha256": "77443e1805347f6db9b01f56894e28c313b8fbafd6db31ea8be16848beb8b7f5"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/catalog_import.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "589f423b752e2815af40e8e26b0023ed46649b43ffa21ab574e745f0932c8ec9"
+    },
+    {
+      "path": "apps/api/src/push_kids/media/catalog_cleanup.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "d9717383a6651f548862e03987d600abbf40045ba4930ef5c7310028c9ef217c"
+    },
+    {
+      "path": "apps/api/src/push_kids/notifications/catalog_cleanup.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "ac65f60ec486d63ca56a98065eee1279f42fa5e17fb3a9b95770250cb4466ca3"
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/catalog_release.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "82390e299d16f1c5483ef2f5821f80cf4e5506d266462d17eeda553c6d87aa24"
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/catalog_reschedule.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "58309f84ce5f87af88942dd4c79d14d3052b9f8df27ec3c3e42496b8c90f4e27"
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/catalog_reset.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "d8767a1da362a7b7d03edd90dbeefa1c285159d41f6ae829a985974d9148aab3"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/database.py",
+      "change": "modify",
+      "base_sha256": "a4f292ea7f3681edad07454673dd0c1de2918a07e4a198af97c0be2ad74ef2ae",
+      "candidate_sha256": "d560d2bb9e6cb30cee1ba0f66592cf1445862f703e4d637858079813cff43515"
+    },
+    {
+      "path": "apps/api/src/push_kids/review_worksheets/catalog_details.py",
+      "change": "add",
+      "base_sha256": null,
+      "candidate_sha256": "7a652fd27a2383f3e41f4c77e19c3cf545b3710b65293e75c0ebf3367dfac13d"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "state": "PASS",
+  "reviewed_snapshot_sha256": "a9a6ec17488967c54014558611d5c384e2349e1282043e9ae9939182bd49cd08",
+  "post_review_changes": "reviewer-authorized result transcription, issue closure and index status only",
+  "changed_files": [
+    {
+      "path": "docs/quality/issues/ISS-20261207-OLD-PATHS-DOCUMENT-STATE.md",
+      "reviewed_sha256": "dbcf2bc374ec3616cebf57e9888c609cae5abbccfa832abb7798b7d94461f7a2",
+      "final_sha256": "273a09403f72f7962095f5ee66aa284c4f9df8ccae543362f162d6947c7eaada"
+    },
+    {
+      "path": "docs/quality/issues/README.md",
+      "reviewed_sha256": "896168f86e9b983ea0735dc3ddc560cd560823d6618a78c0918ee132fea7de86",
+      "final_sha256": "56cec3e150fc133778e3c1c2a88edb58509159903079a3d65427974199cb1a9b"
+    },
+    {
+      "path": "specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md",
+      "reviewed_sha256": "5b30382a638c350d6fa3aa753df5cad30db87e8fc4682c79f16ed2a0918af861",
+      "final_sha256": "8f36d9786a760989a688e3ec8eec89489111b20e3bbfea54ea16973979422f9d"
+    },
+    {
+      "path": "specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md",
+      "reviewed_sha256": "3603fd92ee37231020c3c16ed728fd4b326edd9bf92c9d589677f9ef8d00b24a",
+      "final_sha256": "b19709187d0fdf45daef44b124554cfb2d81ea626ab36d3b71e9fdb89e0c7b42"
+    },
+    {
+      "path": "specs/evidence/REVIEW-20261207-OLD-REVIEW-PATHS.md",
+      "reviewed_sha256": "4a1398d54877d8499ae12b197044678b48ecf5a7a3b06418472a2338a315d718",
+      "final_sha256": "35d3a410674493d0d381831a89529f2c8cc7e6064ab02fb93ed5428df713aac1"
+    }
+  ],
+  "current_links_missing": 0,
+  "local_links_checked": 941,
+  "frozen_historical_reference": [
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261207-REVIEW-DETAILS-02/FRONTEND-SPEC.md",
+      "target": "../../../../../specs/active/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md"
+    }
+  ],
+  "runtime_changes_after_review": 0,
+  "spec02": "DONE/completed",
+  "spec01": "CANCELLED/rejected"
+}

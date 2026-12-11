@@ -1,8 +1,16 @@
 # Push Kids 发布手册
 
+[今日追加Spec02](../../specs/completed/OPS-20261208-ADD-THREE-REVIEWS-TODAY.md) / ARCH02已生产交付：保留3complete、追加3pending，总6项/30分钟。Schema/触发器、干跑回滚、正式apply/新连接verified、already_applied及READ ONLY原服务3卡/14题通过；全量1492PASS、MySQL15PASS、独立第二轮APPROVE。无Schema/API/运行配置/后端部署/小程序上传，原平台阶段保持；HTTP/原生/真机未验。[交付记录](releases/20261208-add-three-today.md) · [EVD](../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)。
+
+历史[Spec01](../../specs/rejected/OPS-20261207-ADD-THREE-REVIEWS-TODAY.md)限定12月7日，只有本地实现及干跑回滚、零提交，日期过期由新批准Spec02替代，现CANCELLED/rejected。其当时3complete/15分钟采样及质量缺项保留，不代表当前计划；禁止复用旧封套。[历史证据](../../specs/evidence/EVD-20261207-ADD-THREE-TODAY.md)
+
 自动化发布按 [AGENTS.md](../../AGENTS.md#release-workflow) 优先使用官方 API 或 SDK 提交、查状态并获取回执。接口不可用或权限不覆盖时使用官方 CLI，规定的人工操作进入控制台。发布校验、授权和取证按下文执行。
 
-2026-12-07 14:30（上海时间），[清旧存量与126项重建02](releases/20261207-clean-rebuild-learning-catalog.md)已在生产0031提交、独立复验并解冻。当前仅语文52/数学19/英语55，旧学习/复习/提交及旧学习媒体已清理，3份新目录登记、126份零进度Review，12月8日起按7周分批首检。真实微信100天报表52/55/19、库存126/已替代0、历史3份通过。[后端048](releases/20261207-core-and-catalog-backend.md)保持normal/100%/1、公网关闭，无新runtime或客户端发布。旧12:50保留历史刷新已被本次用户批准的清理取代；完整备题/缺图材料、真机和实际备份隔离恢复仍待验。
+2026-12-07用户改为保留旧前端/旧接口：[Spec02](../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md)撤回未发布的两材料GET及UI增量，原[候选](releases/20261207-reuse-review-details.md)已取消，不继续该候选的部署/0.1.24上传。客户端209文件匹配0.1.23上传清单；生产原查询服务只读核验124摘要/354考点/648题，无数据写入。本轮没有新的运行时交付增量，旧048发布单及历史超时记录保持，不作为此次核验的发布门禁或成功交付。[核验记录](releases/20261207-existing-review-paths.md)。实际体验/审核/正式版状态不由本次推进。
+
+2026-12-07 19:08（上海时间）完成[逐条明细数据库独立复验](releases/20261207-catalog-review-details.md)：现存124材料（语文52/数学18/英语54）已为354考点/648题，118ready/6needs_confirmation。正式apply后新session、幂等already_applied及独立只读SQL完整后像一致，旧身份和日期/进度/反馈/计划等保护摘要一致。A01/B50不恢复。数据库内容切片已交付且归档DONE；后续未发布API/UI已按用户要求撤回，Spec02保留旧前端/旧接口并完成兼容核验。本轮无新runtime或客户端发布，Schema0031及微信开发/体验/审核/正式阶段未由本次改变。内容原资料缺口PARTIAL，HTTP/真机仍未验收。
+
+16:21的[从今天开始](releases/20261207-review-start-today.md)和14:30的[清旧重建02](releases/20261207-clean-rebuild-learning-catalog.md)保留历史执行事实。当时126项/52语文19数学55英语、今日3项/15分钟/题单3题是当时采样，当前数量以上方复读为准；既有首检起点12月7日、30分钟预算和旧媒体删除事实保持。本次不重新采样微信页面，历史截图/真机和实际备份隔离恢复缺项不改标。[后端048](releases/20261207-core-and-catalog-backend.md)
 
 2026-11-30 11:13（上海时间），[后端 045 灰度](releases/20261130-knowledge-generation-backend.md)达到 `normal`，覆盖知识生成及数学复习修订 KG-MATH-01/02。045 流量 0%，044 承载 100% 流量，复习题库开启。MySQL Schema 为 `20261115_0030`。045 定向业务检查和线上成功率待验。
 

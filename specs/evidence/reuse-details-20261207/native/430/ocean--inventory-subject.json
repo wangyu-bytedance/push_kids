@@ -1,0 +1,53 @@
+{
+  "route": "pages/review-inventory/index",
+  "theme": "ocean",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".theme-page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 834,
+      "width": 430,
+      "height": 834,
+      "fontSize": "16px",
+      "color": "rgb(32, 68, 84)",
+      "backgroundColor": "rgb(226, 245, 248)"
+    },
+    {
+      "host": "page",
+      "selector": ".detail-link",
+      "left": 34,
+      "right": 218,
+      "top": 340.6875,
+      "bottom": 384.6875,
+      "width": 184,
+      "height": 44,
+      "fontSize": "14px",
+      "color": "rgb(8, 126, 156)",
+      "backgroundColor": "rgb(250, 253, 255)"
+    },
+    {
+      "host": "page",
+      "selector": ".more",
+      "left": 352,
+      "right": 396,
+      "top": 262.6484375,
+      "bottom": 306.6484375,
+      "width": 44,
+      "height": 44,
+      "fontSize": "14px",
+      "color": "rgb(32, 68, 84)",
+      "backgroundColor": "rgb(250, 253, 255)"
+    }
+  ],
+  "source": "native wx.createSelectorQuery; synthetic offline copy; production templates/styles exact",
+  "validation_errors": [],
+  "horizontal_overflow": [],
+  "screenshot_sha256": "5ea37d8954556b35fb6f12504f90fa03586e1f59c17230f67e4a92dee96ca5b3"
+}

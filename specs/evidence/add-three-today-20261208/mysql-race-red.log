@@ -1,0 +1,172 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_mysql_cli_protection_sees_picks_committed_while_waiting[apply] ______
+
+app = <fastapi.applications.FastAPI object at 0x10f386810>
+family_headers = {'X-Family-ID': 'coverage-mysql-bbf8b3f3c8a6430886271bf75655e260'}
+child = {'active': True, 'created_at': '2026-12-08T06:00:00Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+tmp_path = PosixPath('/private/var/folders/hq/l74_1q417nbdffshwhtw79640000gn/T/pytest-of-bytedance/pytest-134/test_mysql_cli_protection_sees0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f17d880>
+mode = 'apply'
+
+    @pytest.mark.parametrize("mode", ["apply", "rollback"])
+    def test_mysql_cli_protection_sees_picks_committed_while_waiting(
+        app, family_headers, child, tmp_path, monkeypatch, mode
+    ):
+        prepared = cases.prepared_arrangement(app, family_headers, child)
+        factory = app.state.database.session_factory
+        if mode == "rollback":
+            with factory.begin() as db:
+                operation.apply(db, prepared)
+        with factory() as db:
+            envelope = {"planning": prepared, "protected": cli.protected(db, prepared)}
+        envelope["digest"] = cli.digest(envelope)
+        private, output = tmp_path / "prepared.json", tmp_path / "result.json"
+        cli.private_write(private, envelope)
+        store = SimpleNamespace(
+            session_factory=factory,
+            verify_cloud_schema=lambda **_kwargs: None,
+            engine=SimpleNamespace(dispose=lambda: None),
+        )
+        monkeypatch.setattr(cli, "database", lambda: store)
+        monkeypatch.setattr(
+            "sys.argv", ["arrange", mode, "--prepared", str(private), "--output", str(output)]
+        )
+        before = cli_cases._state(app)
+        waiting, completed = Event(), Event()
+        owner_thread = get_ident()
+    
+        def capture(_connection, _cursor, statement, _parameters, _context, _many):
+            if get_ident() != owner_thread and "FROM families" in statement and "FOR UPDATE" in statement:
+                waiting.set()
+    
+        def run_cli():
+            try:
+                return cli.main()
+            finally:
+                completed.set()
+    
+        event.listen(app.state.database.engine, "before_cursor_execute", capture)
+        try:
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                with factory.begin() as owner:
+                    owner.info["review_worksheets_enabled"] = True
+                    owner.scalar(
+                        select(Family).where(Family.id == prepared["family"]).with_for_update()
+                    )
+                    owner.scalar(
+                        select(Child).where(Child.id == prepared["child"]).with_for_update()
+                    )
+                    future = pool.submit(run_cli)
+                    assert waiting.wait(10)
+                    assert not completed.is_set()
+                    body = worksheets.today(
+                        owner, prepared["family"], prepared["child"], cases.DAY,
+                        prepared["plan_id"], include_questions=True,
+                    )
+                    assert body["question_count"] > 0
+                assert future.result(timeout=20) == 1
+        finally:
+            event.remove(app.state.database.engine, "before_cursor_execute", capture)
+>       assert cli_cases._state(app) == before
+E       AssertionError: assert {'children': ...e.utc))], ...} == {'children': ...e.utc))], ...}
+E         
+E         Differing items:
+E         {'daily_review_plans': [('ac81bd54-57be-4f91-b5ad-b44375498898', 'coverage-mysql-bbf8b3f3c8a6430886271bf75655e260', '1...2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc))]} != {'daily_review_plans': [('ac81bd54-57be-4f91-b5ad-b44375498898', 'coverage-mysql-bbf8b3f3c8a6430886271bf75655e260', '1...2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc))]}
+E         {'children': [('1a37ea1a-4a32-4b22-a54b-6743d3aed8a9', 'coverage-mysql-bbf8b...
+E         
+E         ...Full output truncated (5 lines hidden), use '-vv' to show
+
+tests/integration/test_catalog_today_arrangement_mysql.py:178: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"state": "verification_pending", "database_committed": true, "error": "catalog_today_protected_drift", "operation": "apply"}
+____ test_mysql_cli_protection_sees_picks_committed_while_waiting[rollback] ____
+
+app = <fastapi.applications.FastAPI object at 0x10fc14680>
+family_headers = {'X-Family-ID': 'coverage-mysql-cd3c0254cc1b44968dcade1d8fa9dd10'}
+child = {'active': True, 'created_at': '2026-12-08T06:00:00Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+tmp_path = PosixPath('/private/var/folders/hq/l74_1q417nbdffshwhtw79640000gn/T/pytest-of-bytedance/pytest-134/test_mysql_cli_protection_sees1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f3768a0>
+mode = 'rollback'
+
+    @pytest.mark.parametrize("mode", ["apply", "rollback"])
+    def test_mysql_cli_protection_sees_picks_committed_while_waiting(
+        app, family_headers, child, tmp_path, monkeypatch, mode
+    ):
+        prepared = cases.prepared_arrangement(app, family_headers, child)
+        factory = app.state.database.session_factory
+        if mode == "rollback":
+            with factory.begin() as db:
+                operation.apply(db, prepared)
+        with factory() as db:
+            envelope = {"planning": prepared, "protected": cli.protected(db, prepared)}
+        envelope["digest"] = cli.digest(envelope)
+        private, output = tmp_path / "prepared.json", tmp_path / "result.json"
+        cli.private_write(private, envelope)
+        store = SimpleNamespace(
+            session_factory=factory,
+            verify_cloud_schema=lambda **_kwargs: None,
+            engine=SimpleNamespace(dispose=lambda: None),
+        )
+        monkeypatch.setattr(cli, "database", lambda: store)
+        monkeypatch.setattr(
+            "sys.argv", ["arrange", mode, "--prepared", str(private), "--output", str(output)]
+        )
+        before = cli_cases._state(app)
+        waiting, completed = Event(), Event()
+        owner_thread = get_ident()
+    
+        def capture(_connection, _cursor, statement, _parameters, _context, _many):
+            if get_ident() != owner_thread and "FROM families" in statement and "FOR UPDATE" in statement:
+                waiting.set()
+    
+        def run_cli():
+            try:
+                return cli.main()
+            finally:
+                completed.set()
+    
+        event.listen(app.state.database.engine, "before_cursor_execute", capture)
+        try:
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                with factory.begin() as owner:
+                    owner.info["review_worksheets_enabled"] = True
+                    owner.scalar(
+                        select(Family).where(Family.id == prepared["family"]).with_for_update()
+                    )
+                    owner.scalar(
+                        select(Child).where(Child.id == prepared["child"]).with_for_update()
+                    )
+                    future = pool.submit(run_cli)
+                    assert waiting.wait(10)
+                    assert not completed.is_set()
+                    body = worksheets.today(
+                        owner, prepared["family"], prepared["child"], cases.DAY,
+                        prepared["plan_id"], include_questions=True,
+                    )
+                    assert body["question_count"] > 0
+                assert future.result(timeout=20) == 1
+        finally:
+            event.remove(app.state.database.engine, "before_cursor_execute", capture)
+>       assert cli_cases._state(app) == before
+E       AssertionError: assert {'children': ...e.utc))], ...} == {'children': ...e.utc))], ...}
+E         
+E         Differing items:
+E         {'daily_review_plans': [('d3c9081b-db82-421d-800d-c5bbc37f4d5b', 'coverage-mysql-cd3c0254cc1b44968dcade1d8fa9dd10', 'c...2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc))]} != {'daily_review_plans': [('d3c9081b-db82-421d-800d-c5bbc37f4d5b', 'coverage-mysql-cd3c0254cc1b44968dcade1d8fa9dd10', 'c...2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 8, 6, 0, tzinfo=datetime.timezone.utc))]}
+E         {'children': [('c509f81d-91a8-4be2-88c3-1fe358798932', 'coverage-mysql-cd3c0...
+E         
+E         ...Full output truncated (5 lines hidden), use '-vv' to show
+
+tests/integration/test_catalog_today_arrangement_mysql.py:178: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"state": "verification_pending", "database_committed": true, "error": "catalog_today_protected_drift", "operation": "rollback"}
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_catalog_today_arrangement_mysql.py::test_mysql_cli_protection_sees_picks_committed_while_waiting[apply]
+FAILED tests/integration/test_catalog_today_arrangement_mysql.py::test_mysql_cli_protection_sees_picks_committed_while_waiting[rollback]
+2 failed, 1 warning in 11.70s

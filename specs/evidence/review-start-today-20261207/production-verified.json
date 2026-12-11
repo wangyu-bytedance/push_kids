@@ -1,0 +1,84 @@
+{
+  "prepare02-result.json": {
+    "digest": "9b123895a2883911d53bb8df96ea459dcfa93db9ab961d209b5d9f41b65acbf3",
+    "state": "prepared",
+    "writes": 0
+  },
+  "dry-run-result.json": {
+    "dates_exact": true,
+    "first_due": "2026-12-07",
+    "last_due": "2027-01-23",
+    "projection_drift": 0,
+    "reviews": 126,
+    "state": "dry_run_rolled_back",
+    "writes_committed": 0
+  },
+  "apply-result.json": {
+    "database_committed": true,
+    "dates_exact": true,
+    "first_due": "2026-12-07",
+    "last_due": "2027-01-23",
+    "projection_drift": 0,
+    "reviews": 126,
+    "state": "applied",
+    "verification": {
+      "dates_exact": true,
+      "first_due": "2026-12-07",
+      "last_due": "2027-01-23",
+      "projection_drift": 0,
+      "reviews": 126,
+      "state": "verified"
+    }
+  },
+  "verify-result.json": {
+    "dates_exact": true,
+    "first_due": "2026-12-07",
+    "last_due": "2027-01-23",
+    "projection_drift": 0,
+    "reviews": 126,
+    "state": "verified"
+  },
+  "native-today-summary.json": {
+    "day": "2026-12-07",
+    "dashboard_status": 200,
+    "selected": 3,
+    "minutes": 15,
+    "planned": 3,
+    "all_items": 3,
+    "worksheet_status": 200,
+    "worksheet_state": "succeeded",
+    "question_count": 3,
+    "tomorrow_status": 200,
+    "tomorrow_total": 6,
+    "displayed_count": 3,
+    "displayed_minutes": 15,
+    "page_error": "",
+    "screenshot": "NOT_RUN: official App.screenshot unimplemented; CUA target window unavailable; unrelated stale probe not accepted"
+  },
+  "private_receipt_sha256": {
+    "prepare02-result.json": "be05e112456c756268fc499207c72db71da9a09e044449717b4e6517ca4405db",
+    "dry-run-result.json": "97a802dfc19cabb645ce0570d3dd4e31ecee8b499a3a76e430400a3996627aad",
+    "apply-result.json": "b7e212ab2951588b0be8548aac5d21e7a7de2f1062777a20fb0d07e48ee11660",
+    "verify-result.json": "7d3a3062e32ab29a69799f796871623c8c2988b40b3b126ca0f8a803115cbba0",
+    "native-today-summary.json": "fdb35c958e31ce2e492fb211e988c364b8e0d2deec3132c5b598d764c5a05aa9",
+    "idempotent-result.json": "3f34106f71b001ab0ad13dc8ef5a4a2066dcb05964b93e54f4ac47b8d4e9f6aa"
+  },
+  "applied_at_shanghai": "2026-12-07T16:21:15.905738+08:00",
+  "idempotent-result.json": {
+    "database_committed": true,
+    "dates_exact": true,
+    "first_due": "2026-12-07",
+    "last_due": "2027-01-23",
+    "projection_drift": 0,
+    "reviews": 126,
+    "state": "already_applied",
+    "verification": {
+      "dates_exact": true,
+      "first_due": "2026-12-07",
+      "last_due": "2027-01-23",
+      "projection_drift": 0,
+      "reviews": 126,
+      "state": "verified"
+    }
+  }
+}

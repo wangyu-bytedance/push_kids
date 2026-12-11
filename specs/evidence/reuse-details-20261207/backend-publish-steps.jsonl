@@ -1,0 +1,16 @@
+{"step": "alembic_heads", "status": "START", "at": "2026-12-07T12:05:57.508457+00:00"}
+{"step": "alembic_heads", "status": "PASS", "at": "2026-12-07T12:05:58.326218+00:00"}
+{"step": "git_head", "status": "START", "at": "2026-12-07T12:05:58.338729+00:00"}
+{"step": "git_head", "status": "PASS", "at": "2026-12-07T12:05:58.357594+00:00"}
+{"step": "cloud_state", "status": "START", "at": "2026-12-07T12:05:58.362309+00:00"}
+{"step": "cloud_state", "status": "PASS", "at": "2026-12-07T12:05:59.049072+00:00"}
+{"step": "dependencies", "status": "START", "at": "2026-12-07T12:06:00.545370+00:00"}
+{"step": "dependencies", "status": "PASS", "at": "2026-12-07T12:06:00.619329+00:00"}
+{"step": "mysql_fresh_upgrade", "status": "START", "at": "2026-12-07T12:06:00.670412+00:00"}
+{"step": "mysql_fresh_upgrade", "status": "PASS", "at": "2026-12-07T12:06:05.084471+00:00"}
+{"step": "mysql_current", "status": "START", "at": "2026-12-07T12:06:05.089380+00:00"}
+{"step": "mysql_current", "status": "PASS", "at": "2026-12-07T12:06:06.444658+00:00"}
+{"step": "mysql_schema_check", "status": "START", "at": "2026-12-07T12:06:06.451995+00:00"}
+{"step": "mysql_schema_check", "status": "PASS", "at": "2026-12-07T12:06:08.208087+00:00"}
+{"step": "backend_tests", "status": "START", "at": "2026-12-07T12:06:08.216752+00:00"}
+{"step": "backend_tests", "status": "FAIL", "at": "2026-12-07T12:16:08.219022+00:00", "category": "TimeoutExpired"}

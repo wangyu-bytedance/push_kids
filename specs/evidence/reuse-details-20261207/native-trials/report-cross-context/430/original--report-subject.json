@@ -1,0 +1,131 @@
+{
+  "route": "pages/reports/index",
+  "theme": "original",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".theme-page",
+      "left": 0,
+      "right": 430,
+      "top": -855.5,
+      "bottom": 1027.8125,
+      "width": 430,
+      "height": 1883.3125,
+      "fontSize": "16px",
+      "color": "rgb(34, 38, 31)",
+      "backgroundColor": "rgb(250, 247, 240)"
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": -761.5,
+      "bottom": 1027.8125,
+      "width": 430,
+      "height": 1789.3125,
+      "fontSize": "16px",
+      "color": "rgb(34, 38, 31)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": -180.3515625,
+      "bottom": -120.65625,
+      "width": 390,
+      "height": 59.6953125,
+      "fontSize": "16px",
+      "color": "rgb(34, 38, 31)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": -102.65625,
+      "bottom": -18.0078125,
+      "width": 390,
+      "height": 84.6484375,
+      "fontSize": "16px",
+      "color": "rgb(34, 38, 31)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": -0.0078125,
+      "bottom": 708.1171875,
+      "width": 390,
+      "height": 708.125,
+      "fontSize": "16px",
+      "color": "rgb(34, 38, 31)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": 771.1171875,
+      "bottom": 851.8125,
+      "width": 390,
+      "height": 80.6953125,
+      "fontSize": "16px",
+      "color": "rgb(34, 38, 31)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 47,
+      "right": 383,
+      "top": -339.3515625,
+      "bottom": -284.3515625,
+      "width": 336,
+      "height": 55,
+      "fontSize": "16px",
+      "color": "rgb(20, 64, 47)",
+      "backgroundColor": "rgb(228, 237, 230)"
+    },
+    {
+      "host": "inventory",
+      "selector": ".detail-link",
+      "left": 39,
+      "right": 223,
+      "top": 397.1171875,
+      "bottom": 441.1171875,
+      "width": 184,
+      "height": 44,
+      "fontSize": "14px",
+      "color": "rgb(31, 91, 69)",
+      "backgroundColor": "rgb(255, 253, 248)"
+    },
+    {
+      "host": "inventory",
+      "selector": ".more",
+      "left": 347,
+      "right": 391,
+      "top": 300.640625,
+      "bottom": 344.640625,
+      "width": 44,
+      "height": 44,
+      "fontSize": "12px",
+      "color": "rgb(31, 91, 69)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "source": "native wx.createSelectorQuery; synthetic offline copy; production templates/styles exact",
+  "validation_errors": [],
+  "horizontal_overflow": [],
+  "screenshot_sha256": "6b2e00a301160e8aec4500f338b6ae64c29fe551276a6731aafa82d3417933e7"
+}

@@ -1,0 +1,511 @@
+{
+  "width": 390,
+  "height": 844,
+  "source_manifest_sha256": "14654a9d65aa759010fdc29993ff5566df81cc34f360a1ec728a97d65409efb2",
+  "results": [
+    {
+      "name": "original--answer-and-material-paging",
+      "open": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": []
+      },
+      "next": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m2",
+        "expanded": true,
+        "page": 2,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          }
+        ]
+      },
+      "previous": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          },
+          {
+            "url": "/knowledge/k1/review-materials",
+            "method": "GET"
+          }
+        ]
+      },
+      "screenshot_sha256": "4121e22bf6f16adf11bd705a1cc45e325ea38e79c207bd0f09e05764c614a843"
+    },
+    {
+      "name": "original--inventory-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "original--report-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "original--inventory-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "original--report-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "original--inventory-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "original--report-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "original--record-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/record-detail/index"
+    },
+    {
+      "name": "original--confirm-readonly-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/submission/confirm"
+    },
+    {
+      "name": "original--today-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/today/index"
+    },
+    {
+      "name": "garden--answer-and-material-paging",
+      "open": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": []
+      },
+      "next": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m2",
+        "expanded": true,
+        "page": 2,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          }
+        ]
+      },
+      "previous": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          },
+          {
+            "url": "/knowledge/k1/review-materials",
+            "method": "GET"
+          }
+        ]
+      },
+      "screenshot_sha256": "c4e6c498fda69250c9145bf62de42396a192b904515bb5778d707757800b798e"
+    },
+    {
+      "name": "garden--inventory-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "garden--report-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "garden--inventory-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "garden--report-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "garden--inventory-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "garden--report-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "garden--record-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/record-detail/index"
+    },
+    {
+      "name": "garden--confirm-readonly-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/submission/confirm"
+    },
+    {
+      "name": "garden--today-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/today/index"
+    },
+    {
+      "name": "space--answer-and-material-paging",
+      "open": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": []
+      },
+      "next": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m2",
+        "expanded": true,
+        "page": 2,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          }
+        ]
+      },
+      "previous": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          },
+          {
+            "url": "/knowledge/k1/review-materials",
+            "method": "GET"
+          }
+        ]
+      },
+      "screenshot_sha256": "177c35f717b0386b47e24c934920b568c34f49b8211ff799cb9279eaf3f57374"
+    },
+    {
+      "name": "space--inventory-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "space--report-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "space--inventory-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "space--report-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "space--inventory-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "space--report-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "space--record-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/record-detail/index"
+    },
+    {
+      "name": "space--confirm-readonly-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/submission/confirm"
+    },
+    {
+      "name": "space--today-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/today/index"
+    },
+    {
+      "name": "midnight--answer-and-material-paging",
+      "open": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": []
+      },
+      "next": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m2",
+        "expanded": true,
+        "page": 2,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          }
+        ]
+      },
+      "previous": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          },
+          {
+            "url": "/knowledge/k1/review-materials",
+            "method": "GET"
+          }
+        ]
+      },
+      "screenshot_sha256": "f63b58e44f080708ad09f92b6f05dbd889d09a603e0665ef2b43947dfa0c0c6c"
+    },
+    {
+      "name": "midnight--inventory-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "midnight--report-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "midnight--inventory-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "midnight--report-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "midnight--inventory-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "midnight--report-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "midnight--record-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/record-detail/index"
+    },
+    {
+      "name": "midnight--confirm-readonly-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/submission/confirm"
+    },
+    {
+      "name": "midnight--today-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/today/index"
+    },
+    {
+      "name": "ocean--answer-and-material-paging",
+      "open": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": []
+      },
+      "next": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m2",
+        "expanded": true,
+        "page": 2,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          }
+        ]
+      },
+      "previous": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          },
+          {
+            "url": "/knowledge/k1/review-materials",
+            "method": "GET"
+          }
+        ]
+      },
+      "screenshot_sha256": "10daca6afe69beb19aa07e0d48d7365c219b979c0e4db59ac0d75c7fc056696b"
+    },
+    {
+      "name": "ocean--inventory-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "ocean--report-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "ocean--inventory-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "ocean--report-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "ocean--inventory-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "ocean--report-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "ocean--record-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/record-detail/index"
+    },
+    {
+      "name": "ocean--confirm-readonly-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/submission/confirm"
+    },
+    {
+      "name": "ocean--today-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/today/index"
+    },
+    {
+      "name": "tech--answer-and-material-paging",
+      "open": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": []
+      },
+      "next": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m2",
+        "expanded": true,
+        "page": 2,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          }
+        ]
+      },
+      "previous": {
+        "route": "pages/knowledge-questions/index",
+        "material": "m1",
+        "expanded": true,
+        "page": 1,
+        "requests": [
+          {
+            "url": "/knowledge/k1/review-materials?cursor=next",
+            "method": "GET"
+          },
+          {
+            "url": "/knowledge/k1/review-materials",
+            "method": "GET"
+          }
+        ]
+      },
+      "screenshot_sha256": "fc427e0f535f6e1827018c15dee473dc3224d63625a5f07945ad7a44ac292ad7"
+    },
+    {
+      "name": "tech--inventory-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "tech--report-time-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "tech--inventory-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "tech--report-subject-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "tech--inventory-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/review-inventory/index"
+    },
+    {
+      "name": "tech--report-count-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/reports/index"
+    },
+    {
+      "name": "tech--record-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/record-detail/index"
+    },
+    {
+      "name": "tech--confirm-readonly-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/submission/confirm"
+    },
+    {
+      "name": "tech--today-navigation",
+      "entered": "pages/knowledge-questions/index",
+      "returned": "pages/today/index"
+    }
+  ]
+}

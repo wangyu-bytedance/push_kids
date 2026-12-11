@@ -1,0 +1,14 @@
+{"step": "docker_build", "status": "START", "at": "2026-12-07T12:21:16.238446+00:00"}
+{"step": "docker_build", "status": "PASS", "at": "2026-12-07T12:21:19.456383+00:00"}
+{"step": "docker_user", "status": "START", "at": "2026-12-07T12:21:19.464302+00:00"}
+{"step": "docker_user", "status": "PASS", "at": "2026-12-07T12:21:19.490950+00:00"}
+{"step": "docker_start", "status": "START", "at": "2026-12-07T12:21:19.496161+00:00"}
+{"step": "docker_start", "status": "PASS", "at": "2026-12-07T12:21:19.675874+00:00"}
+{"step": "docker_port", "status": "START", "at": "2026-12-07T12:21:19.687134+00:00"}
+{"step": "docker_port", "status": "PASS", "at": "2026-12-07T12:21:19.712671+00:00"}
+{"step": "docker_live", "status": "PASS", "at": "2026-12-07T12:21:22.766454+00:00"}
+{"step": "docker_ready", "status": "PASS", "at": "2026-12-07T12:21:22.777097+00:00"}
+{"step": "docker_sigterm", "status": "START", "at": "2026-12-07T12:21:22.785602+00:00"}
+{"step": "docker_sigterm", "status": "PASS", "at": "2026-12-07T12:21:23.380906+00:00"}
+{"step": "wxcloud_dry_run", "status": "START", "at": "2026-12-07T12:21:34.619745+00:00"}
+{"step": "wxcloud_dry_run", "status": "PASS", "at": "2026-12-07T12:21:36.805511+00:00"}

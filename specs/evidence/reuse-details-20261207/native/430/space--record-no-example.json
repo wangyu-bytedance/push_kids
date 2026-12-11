@@ -1,0 +1,118 @@
+{
+  "route": "pages/record-detail/index",
+  "theme": "space",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".theme-page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 1047.4765625,
+      "width": 430,
+      "height": 1047.4765625,
+      "fontSize": "16px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgb(223, 232, 251)"
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 1047.4765625,
+      "width": 430,
+      "height": 1047.4765625,
+      "fontSize": "16px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": 254.46875,
+      "bottom": 698.4765625,
+      "width": 390,
+      "height": 444.0078125,
+      "fontSize": "16px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgb(247, 250, 255)"
+    },
+    {
+      "host": "page",
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": 787.4765625,
+      "bottom": 871.4765625,
+      "width": 390,
+      "height": 84,
+      "fontSize": "16px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgb(247, 250, 255)"
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 37,
+      "right": 393,
+      "top": 626.4765625,
+      "bottom": 681.4765625,
+      "width": 356,
+      "height": 55,
+      "fontSize": "14px",
+      "color": "rgb(48, 71, 161)",
+      "backgroundColor": "rgb(226, 232, 255)"
+    },
+    {
+      "host": "page",
+      "selector": ".review-material-point-label",
+      "left": 50,
+      "right": 393,
+      "top": 542.390625,
+      "bottom": 564.0859375,
+      "width": 343,
+      "height": 21.6953125,
+      "fontSize": "14px",
+      "color": "rgb(32, 53, 93)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".review-material-point-rule",
+      "left": 50,
+      "right": 393,
+      "top": 570.0859375,
+      "bottom": 613.4765625,
+      "width": 343,
+      "height": 43.390625,
+      "fontSize": "14px",
+      "color": "rgb(82, 101, 140)",
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "host": "page",
+      "selector": ".review-material-open",
+      "left": 37,
+      "right": 393,
+      "top": 626.4765625,
+      "bottom": 681.4765625,
+      "width": 356,
+      "height": 55,
+      "fontSize": "14px",
+      "color": "rgb(48, 71, 161)",
+      "backgroundColor": "rgb(226, 232, 255)"
+    }
+  ],
+  "source": "native wx.createSelectorQuery; synthetic offline copy; production templates/styles exact",
+  "validation_errors": [],
+  "horizontal_overflow": [],
+  "screenshot_sha256": "028bc8ac45a63afeab6ce79e261afe952915ce767814b3281d522793a53f7381"
+}

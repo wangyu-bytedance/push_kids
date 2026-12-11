@@ -1,0 +1,23 @@
+{
+  "source_sha256": "f27304ae611993e0fda2aa6b8058fd0b77d127a3849606272012007bb3baba8f",
+  "changed_paths": [
+    "components/todo-card/index.wxml",
+    "components/todo-card/index.wxss",
+    "pages/knowledge-questions/index.js",
+    "pages/knowledge-questions/index.json",
+    "pages/knowledge-questions/index.wxml",
+    "pages/knowledge-questions/index.wxss",
+    "pages/review-inventory/content.wxml",
+    "pages/review-inventory/content.wxss",
+    "pages/review-inventory/controller.js",
+    "pages/submission/review-material.js",
+    "pages/submission/review-material.wxml",
+    "pages/submission/review-material.wxss"
+  ],
+  "security_gate": "REQUIRED_NOT_RUN",
+  "security_reason": "Two additive material GETs expose an existing resource through new authorized read paths. Real two-account family isolation and photo-owner smoke are required by FRONTEND-RELEASE section 2 and have not run. Local actor/SQL tests do not replace them.",
+  "design_manifest": "docs/design/frontend/snapshots/UI-001/DREV-20261207-REVIEW-DETAILS-02/APPROVAL.md",
+  "backend_version": null,
+  "backend_manifest": null,
+  "delivery_status": "BLOCKED_BEFORE_DEPLOY"
+}
