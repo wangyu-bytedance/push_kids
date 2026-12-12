@@ -1,0 +1,98 @@
+import json
+import os
+import subprocess
+import sys
+import io
+import tarfile
+import tempfile
+from pathlib import Path
+
+root = Path('/Users/bytedance/Documents/push_kids')
+child_code = r'''
+import json
+import sys
+sys.path.insert(0, 'apps/api/src')
+import pytest
+from sqlalchemy import select, func
+from sqlalchemy import event
+from collections import deque
+from threading import current_thread
+from push_kids.persistence.models import Child, LearningSubmission
+
+class Observe:
+    @pytest.hookimpl(hookwrapper=True)
+    def pytest_fixture_setup(self, fixturedef, request):
+        outcome = yield
+        if fixturedef.argname != 'app':
+            return
+        app = outcome.get_result()
+        app.state.probe_events = deque(maxlen=150)
+        def connection_id(conn):
+            return id(conn.connection.driver_connection)
+        def record(conn, kind):
+            app.state.probe_events.append({'event': kind, 'connection': id(conn), 'dbapi_connection': connection_id(conn), 'thread': current_thread().name})
+        def statement(conn, cursor, text, params, context, executemany):
+            if text.lower().startswith('insert into children '):
+                record(conn, 'before_insert_child')
+        def after_statement(conn, cursor, text, params, context, executemany):
+            if text.lower().startswith('insert into children '):
+                record(conn, 'after_insert_child')
+        event.listen(app.state.database.engine, 'before_cursor_execute', statement)
+        event.listen(app.state.database.engine, 'after_cursor_execute', after_statement)
+        event.listen(app.state.database.engine, 'commit', lambda conn: record(conn, 'commit'))
+        event.listen(app.state.database.engine, 'rollback', lambda conn: record(conn, 'rollback'))
+
+    def pytest_runtest_makereport(self, item, call):
+        if call.when != 'call' or call.excinfo is None:
+            return
+        app = item.funcargs.get('app')
+        child = item.funcargs.get('child')
+        frames = [entry.frame.f_locals for entry in call.excinfo.traceback]
+        for frame in frames:
+            response = frame.get('response')
+            if response is None or getattr(response, 'status_code', None) != 404:
+                continue
+            details = {'nodeid': item.nodeid, 'status': 404, 'response': response.json()}
+            if app is not None and child is not None:
+                with app.state.database.session_factory() as db:
+                    found = db.scalar(select(Child).where(Child.id == child['id']))
+                    details['child_exists'] = found is not None
+                    details['child_active'] = None if found is None else found.active
+                    details['child_family_matches'] = None if found is None else found.family_id == 'family-test-a'
+                    details['submissions_for_child'] = db.scalar(select(func.count()).select_from(LearningSubmission).where(LearningSubmission.child_id == child['id']))
+                config = app.state.settings
+                details['settings'] = {'run_worker': config.run_worker, 'scheduler': config.run_notification_scheduler, 'channel': config.notification_channel}
+                details['pool'] = type(app.state.database.engine.pool).__name__
+                details['channel_available'] = app.state.notification_channel.available
+                details['transactions'] = list(app.state.probe_events)
+            print('DIAGNOSTIC_404=' + json.dumps(details, ensure_ascii=False), flush=True)
+            break
+
+raise SystemExit(pytest.main(['tests/integration/test_review_materials.py', '-q', '-s', '-p', 'no:cacheprovider'], plugins=[Observe()]))
+'''
+
+baseline = '--baseline' in sys.argv
+off = '--off' in sys.argv
+label = 'controlled-baseline-probe' if baseline else 'controlled-current-off' if off else 'controlled-current-probe'
+output = root / f'specs/evidence/cleanup-20261211/{label}.log'
+temporary = tempfile.TemporaryDirectory(prefix='push-kids-cleanup-probe-') if baseline else None
+cwd = Path(temporary.name) if temporary else root
+if baseline:
+    archive = subprocess.check_output(['git', 'archive', '4d26b5056eeebcbbbadb3241a578b1e89872f555', 'apps/api/src', 'tests/conftest.py', 'tests/integration/test_review_materials.py', 'pyproject.toml'], cwd=root)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
+        bundle.extractall(cwd, filter='data')
+observed = False
+with output.open('w') as log:
+    for attempt in range(1, 2 if off else 21):
+        log.write(f'\n=== Fresh-process module diagnostic {attempt}; unchanged tests ===\n')
+        log.flush()
+        templates = {'review_digest': {'template_id': 'tpl-diagnostic', 'fields': {'thing2': 'detail', 'thing4': 'headline'}}}
+        environment = dict(os.environ, PUSH_KIDS_NOTIFICATION_CHANNEL='recording', PUSH_KIDS_RUN_NOTIFICATION_SCHEDULER='false' if off else 'true', PUSH_KIDS_NOTIFICATION_TEMPLATES=json.dumps(templates), PUSH_KIDS_NOTIFICATION_SECRET_KEY='cleanup-diagnostic-not-a-real-key-0000')
+        result = subprocess.run([str(root / '.venv/bin/python'), '-B', '-c', child_code], cwd=cwd, env=environment, stdout=log, stderr=subprocess.STDOUT)
+        print(f'PROBE attempt={attempt} exit={result.returncode}', flush=True)
+        if result.returncode != 0:
+            observed = 'DIAGNOSTIC_404=' in output.read_text()
+            break
+print(f'PROBE observed_failure={observed}; no code/fixture/assertion changes', flush=True)
+if temporary:
+    temporary.cleanup()

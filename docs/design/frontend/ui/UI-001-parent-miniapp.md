@@ -1,8 +1,10 @@
 # UI-001 — 家长端微信小程序
 
+工程维护修订 `UI-ENG-20261211-UNUSED-CODE-01` 已本地删除无绑定的四个页面/控制器方法及孤立 `utils/family.js`，Todo卡仅纠正策略来源注释。AST核对确认其余JS语义保持，WXML/WXSS、页面/组件注册、主题与资源不变；原可见设计、交互和六主题双视口合同保持，不新增DREV。前端435项测试及六主题静态检查通过，完整记录见[本地证据](../../../../specs/evidence/EVD-20261211-UNUSED-CODE-CLEANUP.md)。新原生截图/节点、真机、读屏验收NOT_RUN；未上传，本地源码不再逐文件等同旧0.1.23包。[Spec01](../../../../specs/active/REFACTOR-20261211-UNUSED-CODE-CLEANUP.md)留active等待后续匹配交付。
+
 今日数据状态 `UI-DATA-20261208-ADD-THREE-02` 已交付：旧规划服务只读复验原3complete+新增3pending，共30分钟；原卡片/题目服务3张卡/14题可读。不改客户端/接口，保留旧入口及全部六主题；HTTP/原生/真机/家长review本次NOT_RUN，SQL读取不替代屏幕验收。无新DREV/FEC或视口导出，Spec02 DONE/completed，旧Spec01过期零提交取消。[交付证据](../../../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)
 
-当前界面修订 `UI-STATE-20261207-REUSE-DETAILS-02`：按用户“不修改前端”的决定恢复原页面/模板，全部209客户端文件与0.1.23上传清单逐SHA一致。旧卡片显示要点和考点名称；考点编辑表单保留判断规则/例子；已有题目页可读题干并展开答案/解析。只读卡片不新增独立rule/example区，报表不新增逐条入口。Spec01/DREV02增量仅曾本地实现及离线验收，现已保存补丁后撤出，未上传，不作为当前呈现；冻结设计与历史312状态组/120动作证据保留。本轮无新增六主题/视口差异或前端发布，真实云端HTTP与真机验收NOT_RUN。[Spec02](../../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md) · [历史设计](../snapshots/UI-001/DREV-20261207-REVIEW-DETAILS-02/APPROVAL.md)
+当前界面修订 `UI-STATE-20261207-REUSE-DETAILS-02`：按用户当时“不修改前端”的决定恢复原页面/模板，2026-12-07核验时全部209客户端文件与0.1.23上传清单逐SHA一致；该匹配为历史核验，不涵盖上方12月11日本地清理增量。旧卡片显示要点和考点名称；考点编辑表单保留判断规则/例子；已有题目页可读题干并展开答案/解析。只读卡片不新增独立rule/example区，报表不新增逐条入口。Spec01/DREV02增量仅曾本地实现及离线验收，现已保存补丁后撤出，未上传，不作为当前呈现；冻结设计与历史312状态组/120动作证据保留。该次核验无新增六主题/视口差异或前端发布，真实云端HTTP与真机验收NOT_RUN。[Spec02](../../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md) · [历史设计](../snapshots/UI-001/DREV-20261207-REVIEW-DETAILS-02/APPROVAL.md)
 
 数据验收修订 `UI-DATA-20261207-REVIEW-TODAY-01`：限定改期已生产交付。真实390×844微信运行态dashboard和题单200，今日计划3项/15分钟、题单3题succeeded，调用页面真实load后controller显示3项/15分钟且无页面错误。保存实际节点几何；目标截图因App.screenshot未实现且CUA窗口不可用为NOT_RUN，旧probe缓存页面不算本次证据，真机及完整题目内容待验。本次无前端diff，六主题/双视口新设计验收N/A。[Spec](../../../../specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) · [证据](../../../../specs/evidence/EVD-20261207-REVIEW-START-TODAY.md)
 

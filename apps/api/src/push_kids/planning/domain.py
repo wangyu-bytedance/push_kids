@@ -2,9 +2,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import Literal
-
-from push_kids.planning.policies import initial_review_state
 
 
 def parent_schedule_date(today: date, action: str, due: date) -> date:
@@ -14,40 +11,6 @@ def parent_schedule_date(today: date, action: str, due: date) -> date:
     if action == "day_after" and due in {today + timedelta(days=1), today + timedelta(days=2)}:
         return today + timedelta(days=2)
     raise ValueError("仅明天的安排可延后")
-
-
-REVIEW_INTERVALS = (1, 3, 7, 14, 30, 60)
-FeedbackAction = Literal["complete", "reinforce", "partial", "defer"]
-
-
-@dataclass(frozen=True)
-class ReviewTransition:
-    step: int
-    due_date: date
-    active: bool = True
-
-
-def initial_review_date(learned_on: date, today: date) -> date:
-    return initial_review_state(learned_on, today).due_date
-
-
-def apply_feedback(step: int, action: FeedbackAction, today: date) -> ReviewTransition:
-    """Compatibility wrapper; persisted ReviewItem transitions use policies.apply_review_event."""
-    if action == "complete":
-        next_step = min(step + 1, len(REVIEW_INTERVALS))
-        if next_step >= len(REVIEW_INTERVALS):
-            return ReviewTransition(step=next_step, due_date=today, active=False)
-        return ReviewTransition(next_step, today + timedelta(days=REVIEW_INTERVALS[next_step]))
-    if action == "partial":
-        next_step = min(step + 1, len(REVIEW_INTERVALS) - 1)
-        return ReviewTransition(
-            next_step, today + timedelta(days=max(1, REVIEW_INTERVALS[next_step] // 2))
-        )
-    if action == "reinforce":
-        return ReviewTransition(max(0, step - 1), today + timedelta(days=1))
-    if action == "defer":
-        return ReviewTransition(step, today + timedelta(days=1))
-    raise ValueError(f"unknown feedback: {action}")
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,217 @@
+{
+  "baseline": "4d26b5056eeebcbbbadb3241a578b1e89872f555",
+  "phase": "Baseline / pre-deletion reference inventory",
+  "scanned_paths": 753,
+  "hits": {
+    "_legacy_daily_review_selection": [
+      {
+        "path": "apps/api/src/push_kids/planning/service.py",
+        "line": 346,
+        "text": "def _legacy_daily_review_selection("
+      }
+    ],
+    "list_views": [
+      {
+        "path": "apps/api/src/push_kids/learning/service.py",
+        "line": 746,
+        "text": "def list_views("
+      }
+    ],
+    "get_analysis_provider": [
+      {
+        "path": "apps/api/src/push_kids/platform/dependencies.py",
+        "line": 15,
+        "text": "def get_analysis_provider(request: Request):"
+      }
+    ],
+    "ReviewStateChangedError": [
+      {
+        "path": "apps/api/src/push_kids/platform/errors.py",
+        "line": 34,
+        "text": "class ReviewStateChangedError(ConflictError):"
+      }
+    ],
+    "configuredFamilyId": [
+      {
+        "path": "apps/miniprogram/utils/family.js",
+        "line": 1,
+        "text": "function configuredFamilyId() {"
+      },
+      {
+        "path": "apps/miniprogram/utils/family.js",
+        "line": 5,
+        "text": "module.exports = { configuredFamilyId };"
+      }
+    ],
+    "openReviewSource": [
+      {
+        "path": "apps/miniprogram/pages/today/index.js",
+        "line": 460,
+        "text": "openReviewSource(event) {"
+      }
+    ],
+    "openCalendar": [
+      {
+        "path": "apps/miniprogram/pages/today/index.js",
+        "line": 550,
+        "text": "openCalendar() { wx.switchTab({ url: \"/pages/calendar/index\" }); },"
+      }
+    ],
+    "openReviewInventory": [
+      {
+        "path": "apps/miniprogram/pages/reports/index.js",
+        "line": 324,
+        "text": "openReviewInventory() {"
+      }
+    ],
+    "closePicker": [
+      {
+        "path": "apps/miniprogram/pages/review-inventory/controller.js",
+        "line": 189,
+        "text": "closePicker() { this.setData({ pickerOpen: false, showCountInput: false, countError: \"\" }); },"
+      }
+    ],
+    "REVIEW_INTERVALS": [
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 19,
+        "text": "REVIEW_INTERVALS = (1, 3, 7, 14, 30, 60)"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 37,
+        "text": "next_step = min(step + 1, len(REVIEW_INTERVALS))"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 38,
+        "text": "if next_step >= len(REVIEW_INTERVALS):"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 40,
+        "text": "return ReviewTransition(next_step, today + timedelta(days=REVIEW_INTERVALS[next_step]))"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 42,
+        "text": "next_step = min(step + 1, len(REVIEW_INTERVALS) - 1)"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 44,
+        "text": "next_step, today + timedelta(days=max(1, REVIEW_INTERVALS[next_step] // 2))"
+      }
+    ],
+    "FeedbackAction": [
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 20,
+        "text": "FeedbackAction = Literal[\"complete\", \"reinforce\", \"partial\", \"defer\"]"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 34,
+        "text": "def apply_feedback(step: int, action: FeedbackAction, today: date) -> ReviewTransition:"
+      }
+    ],
+    "ReviewTransition": [
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 24,
+        "text": "class ReviewTransition:"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 34,
+        "text": "def apply_feedback(step: int, action: FeedbackAction, today: date) -> ReviewTransition:"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 39,
+        "text": "return ReviewTransition(step=next_step, due_date=today, active=False)"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 40,
+        "text": "return ReviewTransition(next_step, today + timedelta(days=REVIEW_INTERVALS[next_step]))"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 43,
+        "text": "return ReviewTransition("
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 47,
+        "text": "return ReviewTransition(max(0, step - 1), today + timedelta(days=1))"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 49,
+        "text": "return ReviewTransition(step, today + timedelta(days=1))"
+      }
+    ],
+    "initial_review_date": [
+      {
+        "path": "tests/unit/test_planning_domain.py",
+        "line": 8,
+        "text": "initial_review_date,"
+      },
+      {
+        "path": "tests/unit/test_planning_domain.py",
+        "line": 15,
+        "text": "assert initial_review_date(today, today) == date(2026, 8, 31)"
+      },
+      {
+        "path": "tests/unit/test_planning_domain.py",
+        "line": 19,
+        "text": "assert initial_review_date(date(2026, 1, 1), date(2026, 8, 30)) == date(2026, 8, 30)"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 30,
+        "text": "def initial_review_date(learned_on: date, today: date) -> date:"
+      }
+    ],
+    "apply_feedback": [
+      {
+        "path": "tests/unit/test_planning_domain.py",
+        "line": 6,
+        "text": "apply_feedback,"
+      },
+      {
+        "path": "tests/unit/test_planning_domain.py",
+        "line": 35,
+        "text": "result = apply_feedback(0, action, today)  # type: ignore[arg-type]"
+      },
+      {
+        "path": "tests/unit/test_planning_domain.py",
+        "line": 42,
+        "text": "result = apply_feedback(5, \"complete\", date(2026, 8, 30))"
+      },
+      {
+        "path": "apps/api/src/push_kids/planning/domain.py",
+        "line": 34,
+        "text": "def apply_feedback(step: int, action: FeedbackAction, today: date) -> ReviewTransition:"
+      },
+      {
+        "path": "apps/miniprogram/components/todo-card/index.js",
+        "line": 5,
+        "text": "effect 描述 planning/domain.apply_feedback 的确定性结果，改策略时必须同步改这里。 */"
+      }
+    ]
+  },
+  "state_analysis_provider": [
+    {
+      "path": "apps/api/src/push_kids/platform/dependencies.py",
+      "line": 16,
+      "text": "return request.app.state.analysis_provider"
+    },
+    {
+      "path": "apps/api/src/push_kids/bootstrap/app.py",
+      "line": 254,
+      "text": "app.state.analysis_provider = provider"
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 # FEAT-001 — 家庭学习持续跟进系统 MVP
 
+工程维护修订 `FEAT-ENG-20261211-UNUSED-CODE-01` 已本地清理无消费者的旧计划投影、列表包装、provider依赖入口、异常和旧复习策略包装，并移除其专属旧测试及前端无绑定方法/孤立工具。现役计划、复习策略、页面路由、家长确认/反馈、六主题和业务数据保持；不包含已知页面反馈竞态等行为修复。本轮尚未部署或上传，当前源码已包含区别于旧交付包的本地清理增量，验证及未运行项见[Spec01](../../../specs/active/REFACTOR-20261211-UNUSED-CODE-CLEANUP.md)与[本地证据](../../../specs/evidence/EVD-20261211-UNUSED-CODE-CLEANUP.md)。下方业务与生产状态仍属原已交付范围。
+
 今日安排数据修订 `FEAT-DATA-20261208-ADD-THREE-02` 已生产交付：保留原3条complete，新增语数英各1条pending，合计6项/30分钟、待复习15分钟。独立READ ONLY原服务复读3张要点卡/14道完整题目及保护摘要一致，重复执行不新增；不改反馈/进度或覆盖家长操作，无前端/API/Schema/运行时发布。Spec02 DONE/completed，过期Spec01零提交CANCELLED/rejected；HTTP/原生/真机/家长内容review待验。[交付证据](../../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)
 
-当前修订 `FEAT-STATE-20261207-REUSE-DETAILS-02`：用户要求不修改前端，保留原材料卡片与题目页、旧接口及已有入口。卡片显示要点和考点名称，题目可展开答案/解析；不新增完整 rule/example 区域或报表逐条按钮。Spec01 未发布的前端及两 GET 已撤出，原编辑、确认、反馈和确定性排期保持。客户端全部209文件与0.1.23上传清单逐SHA匹配，本轮未上传/部署。生产只读核验原服务能读取124份非空摘要及全部648题，覆盖354考点；已入库身份、日期/进度不改，118ready/6needs_confirmation、A01/B50不恢复，内容验收PARTIAL。HTTP/真机 NOT_RUN。[Spec02](../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md) · [数据库DONE](../../../specs/completed/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md)
+当前业务修订 `FEAT-STATE-20261207-REUSE-DETAILS-02`：用户当时要求不修改前端，保留原材料卡片与题目页、旧接口及已有入口。卡片显示要点和考点名称，题目可展开答案/解析；不新增完整 rule/example 区域或报表逐条按钮。Spec01 未发布的前端及两 GET 已撤出，原编辑、确认、反馈和确定性排期保持。2026-12-07核验时客户端全部209文件与0.1.23上传清单逐SHA匹配，该次未上传/部署；这不是对上方12月11日本地清理后源码的包一致性声明。该次生产只读核验原服务能读取124份非空摘要及全部648题，覆盖354考点；已入库身份、日期/进度不改，118ready/6needs_confirmation、A01/B50不恢复，内容验收PARTIAL。HTTP/真机 NOT_RUN。[Spec02](../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md) · [数据库DONE](../../../specs/completed/FEAT-001-FEAT-014-CATALOG-REVIEW-DETAILS.md)
 
 16:21的历史修订 `FEAT-STATE-20261207-REVIEW-TODAY-01` 当时将126份首检整体提前一天，分布于2026-12-07至2027-01-23；30分钟预算和后续反馈政策保持。当时真实微信今日3项/15分钟、题单3题；该采样不代表本次回填后的重新UI验收。原清旧重建删除旧学习、反馈、提交和学习媒体的事实不变，原8待核项不恢复。126和52/19/55是当时库存，现存数量以上方独立复读为准。[今日启动历史](../../../specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) · [原清理历史](../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md)
 

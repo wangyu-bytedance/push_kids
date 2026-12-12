@@ -743,25 +743,6 @@ class LearningService:
         )
 
     @classmethod
-    def list_views(
-        cls,
-        db: Session,
-        family_id: str,
-        child_id: str,
-        state: str | None = None,
-        pending_only: bool = False,
-        offset: int = 0,
-    ) -> list[SubmissionView]:
-        return cls.list_page(
-            db,
-            family_id,
-            child_id,
-            state=state,
-            pending_only=pending_only,
-            offset=offset,
-        )["items"]
-
-    @classmethod
     def list_page(
         cls,
         db: Session,

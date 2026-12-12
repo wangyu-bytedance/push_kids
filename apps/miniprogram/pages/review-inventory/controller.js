@@ -186,7 +186,6 @@ module.exports = {
   },
   selectDay(event) { this.setData({ offset: Number(event.currentTarget.dataset.offset), loaded: false, items: [], groups: [], pickerOpen: false }); return this.reload(); },
   togglePicker() { if (!this.data.saving) this.setData({ pickerOpen: !this.data.pickerOpen, showCountInput: false, countError: "", actionMenuId: "", actionMenuGroup: "", actionMenuAbove: false }); },
-  closePicker() { this.setData({ pickerOpen: false, showCountInput: false, countError: "" }); },
   selectSubject(event) {
     const id = event.currentTarget.dataset.id;
     const selected = this.data.subjects.find(subject => subject.id === id);

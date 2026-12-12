@@ -10,7 +10,3 @@ def get_db(request: Request) -> Generator[Session, None, None]:
             "X-Client-Capabilities", ""
         ).split(",")
         yield db
-
-
-def get_analysis_provider(request: Request):
-    return request.app.state.analysis_provider

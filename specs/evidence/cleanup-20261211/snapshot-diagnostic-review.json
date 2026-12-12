@@ -1,0 +1,253 @@
+{
+  "baseline": "4d26b5056eeebcbbbadb3241a578b1e89872f555",
+  "scope": "all modified/deleted/task-created untracked files; this manifest excludes itself to avoid recursive hash",
+  "content_index_sha256": "88006ab49c910cc6ea8335ec8279b7d376e3bf44101b9155d3c20b197131064c",
+  "files": [
+    {
+      "path": "apps/api/src/push_kids/bootstrap/app.py",
+      "state": "modified",
+      "bytes": 17254,
+      "sha256": "d43dbbbdefc6d3f42747853ea21576e6e2020c908c06f8361552ca54aa1c255d"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/service.py",
+      "state": "modified",
+      "bytes": 69782,
+      "sha256": "d15776278362a84faf0b79935ef196de18646ad05c7fea6c6f74e4965293425b"
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/domain.py",
+      "state": "modified",
+      "bytes": 3378,
+      "sha256": "433c7840c58b1145bc7d183e767c9289b48f3179e7fb2ef23ae2bc824667fc6a"
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/service.py",
+      "state": "modified",
+      "bytes": 62957,
+      "sha256": "2388adf240ea3b725ea7ef4533796269b26fc7df486d0a9ad83f1c4b3dd21236"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/dependencies.py",
+      "state": "modified",
+      "bytes": 386,
+      "sha256": "efbc64d6353b85f9d2072deed48854e1824abb8612934e82be68af15d3191aab"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/errors.py",
+      "state": "modified",
+      "bytes": 1031,
+      "sha256": "5b44ace82493f8a854ebbaa1c115cc665512aceacc51a954ef8ca7c46fafe26e"
+    },
+    {
+      "path": "apps/miniprogram/components/todo-card/index.js",
+      "state": "modified",
+      "bytes": 5331,
+      "sha256": "21b680a33b88205e197a795270cec9ba91ca8ef9fb57b250e424f4cffedaae06"
+    },
+    {
+      "path": "apps/miniprogram/pages/reports/index.js",
+      "state": "modified",
+      "bytes": 15844,
+      "sha256": "5de8f8bb4364013489cb7f5dd59d0869a63fe0fb9526610d8dfb57e2d071e975"
+    },
+    {
+      "path": "apps/miniprogram/pages/review-inventory/controller.js",
+      "state": "modified",
+      "bytes": 18852,
+      "sha256": "8f10f8c8ac93e42dcee553d05349e1a8a588375d64e9809021336ad88db50d05"
+    },
+    {
+      "path": "apps/miniprogram/pages/today/index.js",
+      "state": "modified",
+      "bytes": 33173,
+      "sha256": "61bff8c336d153cb350727b0789dff39607d3428b6946a8ca019e5b024285171"
+    },
+    {
+      "path": "apps/miniprogram/utils/family.js",
+      "state": "deleted",
+      "baseline_bytes": 116,
+      "baseline_sha256": "8921d516be628316f7d821a06fa8720b76de65b57b982c7d677dfd2743ea3bfe"
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-001-parent-miniapp.md",
+      "state": "modified",
+      "bytes": 86431,
+      "sha256": "14b8a99003ff6f75d16c53e0ef6afdb6565a647ac96c3aea335418248b8d532e"
+    },
+    {
+      "path": "docs/domain/features/FEAT-001-push-kids-mvp.md",
+      "state": "modified",
+      "bytes": 105705,
+      "sha256": "4ac547fe6112e89d781656ece5bda6609382db0f4896493166ead4c18bedcf5a"
+    },
+    {
+      "path": "docs/quality/issues/ISS-20261211-MEMORY-SQLITE-NOTIFICATION-TEST-RACE.md",
+      "state": "untracked",
+      "bytes": 5426,
+      "sha256": "b460b2fda1857180458bc77a7ac3fb18793c338d50761c49dff922b99f8e40f6"
+    },
+    {
+      "path": "docs/quality/issues/README.md",
+      "state": "modified",
+      "bytes": 7791,
+      "sha256": "57f3f5be4dc8c74c27318676114ac35661ca9fd169c2f8f0d660abc02848c871"
+    },
+    {
+      "path": "specs/STATUS.md",
+      "state": "modified",
+      "bytes": 51479,
+      "sha256": "e8c151dcb69349fad84cda8d5e70495879c78493011a6513086101b14a8f8d58"
+    },
+    {
+      "path": "specs/active/REFACTOR-20261211-UNUSED-CODE-CLEANUP.md",
+      "state": "untracked",
+      "bytes": 17556,
+      "sha256": "0a487ba4b0d779ec3dbbff7cc705a90e39117eb68a0fd1550d5f1d5ee9b87317"
+    },
+    {
+      "path": "specs/evidence/EVD-20261211-UNUSED-CODE-CLEANUP.md",
+      "state": "untracked",
+      "bytes": 14366,
+      "sha256": "467eba98402e495e505da38d95d11a191f2f8f4dd69d0d92965661e472c189cb"
+    },
+    {
+      "path": "specs/evidence/REVIEW-20261211-UNUSED-CODE-CLEANUP.md",
+      "state": "untracked",
+      "bytes": 7395,
+      "sha256": "3e7582e0e90c6cec5121acc38bb9869b4b26d78b32e796c5f6dc5dbd7b31211f"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/backend-tests-isolated-channel.log",
+      "state": "untracked",
+      "bytes": 4132,
+      "sha256": "38a53f0545ed235b5299958d63c1d9e84e112916d7d28797ea7373d4073c186f"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/backend-tests-replay.log",
+      "state": "untracked",
+      "bytes": 6235,
+      "sha256": "7c700593d65dc4abfae2b572c8fea4f9d175937753e83881c685b257c0d25874"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/backend-tests.log",
+      "state": "untracked",
+      "bytes": 7355,
+      "sha256": "c008af51e9415631ca3514e9ee722b3f05d8ea4e4809b20b3beb6f78c77375ba"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/baseline-materials-diagnostic.log",
+      "state": "untracked",
+      "bytes": 798,
+      "sha256": "0373d4090779dd153b307b83681c82ffea8a22ee6d71965bd2747c3f3f94771f"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/change-counts.json",
+      "state": "untracked",
+      "bytes": 1463,
+      "sha256": "af4be9bdbb2101916419d9465f15227d387ddb1cc3256ad7aead7b4a3e0290fe"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/controlled-baseline-probe.log",
+      "state": "untracked",
+      "bytes": 8782,
+      "sha256": "757a0bccf2946c4b05c257d89687cf3db61204366e54e19939098446ff12a367"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/controlled-current-off.log",
+      "state": "untracked",
+      "bytes": 595,
+      "sha256": "286d7ed166f7a6c43d3024edfb19194ac6c6f0bb10885f9056e9394994057c7e"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/controlled-current-probe.log",
+      "state": "untracked",
+      "bytes": 8482,
+      "sha256": "f5f5a4669e58ee3f114eac4680c6afc137b8c80383965f55dfafb8afb5dc0e1f"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/current-404-probe-setup.log",
+      "state": "untracked",
+      "bytes": 183,
+      "sha256": "b6bd683596576396eb5a77a7bca3d976e5d2d58cafe2a7c93149388ae4a552be"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/current-404-probe.log",
+      "state": "untracked",
+      "bytes": 2902,
+      "sha256": "8abcca259a2de5b157119cfaa345aa67cc5132685ea1d5a64ef021853155babe"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/diagnostic-runner.py.txt",
+      "state": "untracked",
+      "bytes": 5477,
+      "sha256": "17c092f56eb7355086e1b96fd30c9a65dbed2bbe82067da7b2c28653875c8060"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/diagnostic-summary.json",
+      "state": "untracked",
+      "bytes": 29145,
+      "sha256": "bb6a0351a68c5615c298fd07b9e77a428bae8ac55b96a1490363007c565ed15b"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/frontend-preservation.json",
+      "state": "untracked",
+      "bytes": 1156,
+      "sha256": "66259d5455fb4d553c36a66eb2d82ffda386882bf063b76c2a072386c5d0047b"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/frontend-tests.log",
+      "state": "untracked",
+      "bytes": 96281,
+      "sha256": "36156aee5b28f2793043165da11d626cce71115fedb672de767b97d359ae63d3"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/python-preservation.json",
+      "state": "untracked",
+      "bytes": 1530,
+      "sha256": "223375cb0b888852d3385e38fbea86da29143c53dc551c0e1f07a7a2625aa0ad"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/recording-404-probe.log",
+      "state": "untracked",
+      "bytes": 9534,
+      "sha256": "aff4fb5163792926dc848dae74c364ecc42832d9468ffd883923f2b867660313"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/references-after.json",
+      "state": "untracked",
+      "bytes": 565,
+      "sha256": "8278194acdaae7bc0d01a1a28971c3c73a695f46aa013a31bc799b9214e3b2d7"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/references-before.json",
+      "state": "untracked",
+      "bytes": 6792,
+      "sha256": "16a31b96ef9176d7f336da05818b92053d126707aa91ce279dfe28f9ffccd3ed"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/review-materials-diagnostic.log",
+      "state": "untracked",
+      "bytes": 604,
+      "sha256": "33a059a02ecc8aa99ce0032f126e97090a9a305c53c2187dff9df1728f3b1568"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/snapshot-before-review.json",
+      "state": "untracked",
+      "bytes": 6166,
+      "sha256": "6dbbe03cbdcfe3de9c3e81bae73028b0722478ce050fe654b20dbd975356bd11"
+    },
+    {
+      "path": "specs/evidence/cleanup-20261211/themes.json",
+      "state": "untracked",
+      "bytes": 5116,
+      "sha256": "5a85e1f219d5818938682fe8ef053b4a555180d03602dd26eeca1c791b97d974"
+    },
+    {
+      "path": "tests/unit/test_planning_domain.py",
+      "state": "modified",
+      "bytes": 2578,
+      "sha256": "d9da79efcb9eb8c45229d0f59b7ff660c820dbc956b578721e58ccd16d83fac3"
+    }
+  ]
+}

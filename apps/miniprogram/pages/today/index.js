@@ -457,10 +457,6 @@ Page(withThemePage({
       }
     }
   },
-  openReviewSource(event) {
-    const submissionId = event.currentTarget.dataset.submissionId;
-    if (submissionId) wx.navigateTo({ url: `/pages/record-detail/index?id=${submissionId}` });
-  },
   openReviewQuestions(event) {
     const { knowledgeId, reviewId } = event.detail || {};
     if (!knowledgeId || this.data.dashboard?.review_materials_enabled !== true
@@ -547,7 +543,6 @@ Page(withThemePage({
   },
   recordLearning() { getApp().globalData.recordIntent = { childId: this.data.childId, view: "new" }; wx.switchTab({ url: "/pages/records/index" }); },
   addSchedule() { getApp().globalData.openCalendarCreate = true; wx.switchTab({ url: "/pages/calendar/index" }); },
-  openCalendar() { wx.switchTab({ url: "/pages/calendar/index" }); },
   openPending() { getApp().globalData.historyIntent = { childId: this.data.childId, view: "history", status: "pending" }; wx.switchTab({ url: "/pages/reports/index" }); },
   openLearningHistory(event) {
     const filters = { from: this.data.dashboard.day, to: this.data.dashboard.day };

@@ -251,7 +251,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.review_material_worker = review_material_worker
     app.state.worksheet_worker_task = None
     app.state.database = database
-    app.state.analysis_provider = provider
     app.state.media_store = media_store
     app.state.media_preview_limiter = MediaPreviewLimiter()
     app.state.coverage_worker = coverage_worker

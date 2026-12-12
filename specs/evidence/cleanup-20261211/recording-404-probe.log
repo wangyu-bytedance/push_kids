@@ -1,0 +1,81 @@
+
+=== Fresh-process module diagnostic 1; unchanged tests ===
+..........
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 2.40s
+
+=== Fresh-process module diagnostic 2; unchanged tests ===
+..........
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 2.97s
+
+=== Fresh-process module diagnostic 3; unchanged tests ===
+..........
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 2.82s
+
+=== Fresh-process module diagnostic 4; unchanged tests ===
+.........DIAGNOSTIC_404={"nodeid": "tests/integration/test_review_materials.py::test_confirmed_original_probe_checks_readability_without_returning_paths", "status": 404, "response": {"error": {"code": "not_found", "message": "没有找到这个孩子"}}, "child_exists": false, "child_active": null, "child_family_matches": null, "submissions_for_child": 0, "settings": {"run_worker": false, "scheduler": true, "channel": "recording"}, "pool": "StaticPool", "transactions": [{"event": "rollback", "connection": 4521080832, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "rollback", "connection": 4521073632, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "rollback", "connection": 4521074736, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4521074784, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "rollback", "connection": 4521074736, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "rollback", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341344, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527341296, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "rollback", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4527335968, "dbapi_connection": 4517860576, "thread": "asyncio-portal-10d6d67e0"}, {"event": "commit", "connection": 4521550832, "dbapi_connection": 4517860576, "thread": "asyncio_0"}, {"event": "commit", "connection": 4521550640, "dbapi_connection": 4517860576, "thread": "asyncio_0"}, {"event": "commit", "connection": 4521550928, "dbapi_connection": 4517860576, "thread": "asyncio_0"}, {"event": "insert_child", "connection": 4524091648, "dbapi_connection": 4517860576, "thread": "AnyIO worker thread"}, {"event": "commit", "connection": 4523911040, "dbapi_connection": 4517860576, "thread": "asyncio_0"}, {"event": "commit", "connection": 4524091648, "dbapi_connection": 4517860576, "thread": "AnyIO worker thread"}, {"event": "commit", "connection": 4521073872, "dbapi_connection": 4517860576, "thread": "asyncio_0"}, {"event": "rollback", "connection": 4524091360, "dbapi_connection": 4517860576, "thread": "asyncio_0"}, {"event": "rollback", "connection": 4525572416, "dbapi_connection": 4517860576, "thread": "AnyIO worker thread"}, {"event": "rollback", "connection": 4525574288, "dbapi_connection": 4517860576, "thread": "MainThread"}]}
+F
+=================================== FAILURES ===================================
+___ test_confirmed_original_probe_checks_readability_without_returning_paths ___
+
+client = <starlette.testclient.TestClient object at 0x10d7a1fa0>
+app = <fastapi.applications.FastAPI object at 0x10d4c3c20>
+family_headers = {'X-Family-ID': 'family-test-a'}
+child = {'active': True, 'created_at': '2026-12-11T15:17:05.422783Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+tmp_path = PosixPath('/private/var/folders/hq/l74_1q417nbdffshwhtw79640000gn/T/pytest-of-bytedance/pytest-153/test_confirmed_original_probe_0')
+
+    def test_confirmed_original_probe_checks_readability_without_returning_paths(
+        client, app, family_headers, child, tmp_path
+    ):
+>       submission_id = _submission(client, family_headers, child, "把两组苹果合起来数")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_review_materials.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x10d7a1fa0>
+family_headers = {'X-Family-ID': 'family-test-a'}
+child = {'active': True, 'created_at': '2026-12-11T15:17:05.422783Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+text = '把两组苹果合起来数'
+
+    def _submission(client, family_headers, child, text):
+        response = client.post(
+            "/api/v1/submissions",
+            headers=family_headers,
+            json={
+                "child_id": child["id"],
+                "input_text": text,
+                "occurred_at": datetime.now(UTC).isoformat(),
+            },
+        )
+>       assert response.status_code == 202
+E       assert 404 == 202
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/integration/test_review_materials.py:54: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_review_materials.py::test_confirmed_original_probe_checks_readability_without_returning_paths
+1 failed, 9 passed, 1 warning in 2.36s

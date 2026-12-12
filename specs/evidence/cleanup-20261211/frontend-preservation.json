@@ -1,0 +1,34 @@
+{
+  "baseline": "4d26b5056eeebcbbbadb3241a578b1e89872f555",
+  "check": "Espree AST equivalence after removing approved unbound methods; comment-only todo-card change; no template/config/style/resource changes",
+  "files": [
+    {
+      "path": "apps/miniprogram/pages/today/index.js",
+      "result": "PASS",
+      "preserved_ast_sha256": "096d3a51a9da93076790b4dc12d706bd90692d3770464bc2b83a783849943c62"
+    },
+    {
+      "path": "apps/miniprogram/pages/reports/index.js",
+      "result": "PASS",
+      "preserved_ast_sha256": "2c5bd2bcde2fbc1945631c89385b572cadf3d241f15e33cbefebe1ecf582dce1"
+    },
+    {
+      "path": "apps/miniprogram/pages/review-inventory/controller.js",
+      "result": "PASS",
+      "preserved_ast_sha256": "c4396bf62b6e705936a51aee932ab5678c2805483cbe1a4b3001ab92e7cd9483"
+    },
+    {
+      "path": "apps/miniprogram/components/todo-card/index.js",
+      "result": "PASS",
+      "preserved_ast_sha256": "6bafe34d44b3c3893c7da53250f3b02b6465188019058168c323eaaa8e9cabd2"
+    }
+  ],
+  "unchanged_surfaces": [
+    "WXML",
+    "WXSS",
+    "JSON registrations",
+    "theme registry",
+    "assets",
+    "client request layer"
+  ]
+}

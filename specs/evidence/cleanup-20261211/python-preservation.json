@@ -1,0 +1,41 @@
+{
+  "baseline": "4d26b5056eeebcbbbadb3241a578b1e89872f555",
+  "check": "AST equivalence after removing only approved declarations, imports and state assignment",
+  "files": [
+    {
+      "path": "apps/api/src/push_kids/planning/service.py",
+      "result": "PASS",
+      "preserved_ast_sha256": "cb7a3e741c346c04e749365adfb77938c7fd4a22415a497ac21eeae8cb16e23b"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/service.py",
+      "result": "PASS",
+      "preserved_ast_sha256": "26fbe9912e9304f55009ad040254c5ed6a40371b9947837d2f6796935991eea7"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/dependencies.py",
+      "result": "PASS",
+      "preserved_ast_sha256": "30eea79371d01213cda640ccb2fd2fe4e447247d229d570a6dd912d92a21e848"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/errors.py",
+      "result": "PASS",
+      "preserved_ast_sha256": "4d4e34d125e256c6140e85a960f7e0d14f59da940683ff7ce6868ca009f6360b"
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/domain.py",
+      "result": "PASS",
+      "preserved_ast_sha256": "4e97212aabbdb7595c3530710663dc907508394be463dbea5a6864b177bc9f08"
+    },
+    {
+      "path": "tests/unit/test_planning_domain.py",
+      "result": "PASS",
+      "preserved_ast_sha256": "8d12c74eaaf283d751f3a456939e5d20edc0884cd9fe87082d2191c5299157de"
+    },
+    {
+      "path": "apps/api/src/push_kids/bootstrap/app.py",
+      "result": "PASS",
+      "preserved_ast_sha256": "2a5cd98b622867320c56d05326ea3533bbd62c849b3224a58b8a237313c4c222"
+    }
+  ]
+}

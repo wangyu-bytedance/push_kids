@@ -1,0 +1,897 @@
+{
+  "unchanged_reviewed_code_files": 12,
+  "runner_sha256": "17c092f56eb7355086e1b96fd30c9a65dbed2bbe82067da7b2c28653875c8060",
+  "reports": [
+    {
+      "log": "current-404-probe.log",
+      "observations": [
+        {
+          "nodeid": "tests/integration/test_review_materials.py::test_analysis_exposes_bound_review_material",
+          "status": 404,
+          "response": {
+            "error": {
+              "code": "not_found",
+              "message": "没有找到这个孩子"
+            }
+          },
+          "child_exists": false,
+          "child_active": null,
+          "child_family_matches": null,
+          "submissions_for_child": 0,
+          "settings": {
+            "run_worker": false,
+            "scheduler": true,
+            "channel": "wechat"
+          },
+          "pool": "StaticPool"
+        }
+      ],
+      "tail": "1 failed, 9 passed, 1 warning in 2.15s"
+    },
+    {
+      "log": "recording-404-probe.log",
+      "observations": [
+        {
+          "nodeid": "tests/integration/test_review_materials.py::test_confirmed_original_probe_checks_readability_without_returning_paths",
+          "status": 404,
+          "response": {
+            "error": {
+              "code": "not_found",
+              "message": "没有找到这个孩子"
+            }
+          },
+          "child_exists": false,
+          "child_active": null,
+          "child_family_matches": null,
+          "submissions_for_child": 0,
+          "settings": {
+            "run_worker": false,
+            "scheduler": true,
+            "channel": "recording"
+          },
+          "pool": "StaticPool",
+          "transactions": [
+            {
+              "event": "rollback",
+              "connection": 4521080832,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4521073632,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4521074736,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4521074784,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4521074736,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341344,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527341296,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4527335968,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio-portal-10d6d67e0"
+            },
+            {
+              "event": "commit",
+              "connection": 4521550832,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4521550640,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4521550928,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "insert_child",
+              "connection": 4524091648,
+              "dbapi_connection": 4517860576,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "commit",
+              "connection": 4523911040,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4524091648,
+              "dbapi_connection": 4517860576,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "commit",
+              "connection": 4521073872,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4524091360,
+              "dbapi_connection": 4517860576,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4525572416,
+              "dbapi_connection": 4517860576,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "rollback",
+              "connection": 4525574288,
+              "dbapi_connection": 4517860576,
+              "thread": "MainThread"
+            }
+          ]
+        }
+      ],
+      "tail": "1 failed, 9 passed, 1 warning in 2.36s"
+    },
+    {
+      "log": "controlled-baseline-probe.log",
+      "observations": [
+        {
+          "nodeid": "tests/integration/test_review_materials.py::test_parent_added_math_titles_without_evidence_retain_each_confirmed_number",
+          "status": 404,
+          "response": {
+            "error": {
+              "code": "not_found",
+              "message": "没有找到这个孩子"
+            }
+          },
+          "child_exists": false,
+          "child_active": null,
+          "child_family_matches": null,
+          "submissions_for_child": 0,
+          "settings": {
+            "run_worker": false,
+            "scheduler": true,
+            "channel": "recording"
+          },
+          "pool": "StaticPool",
+          "channel_available": true,
+          "transactions": [
+            {
+              "event": "commit",
+              "connection": 4536966160,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "rollback",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4530456816,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "rollback",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "rollback",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "rollback",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "rollback",
+              "connection": 4535825472,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "rollback",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536966160,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4535825472,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4525838352,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "rollback",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536820864,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4536439952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio-portal-10e5b2660"
+            },
+            {
+              "event": "commit",
+              "connection": 4538306144,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4538306144,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4538306144,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4538305952,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4541373456,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "before_insert_child",
+              "connection": 4541369664,
+              "dbapi_connection": 4539270864,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "rollback",
+              "connection": 4541373456,
+              "dbapi_connection": 4539270864,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "after_insert_child",
+              "connection": 4541369664,
+              "dbapi_connection": 4539270864,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "commit",
+              "connection": 4541369664,
+              "dbapi_connection": 4539270864,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "rollback",
+              "connection": 4543119728,
+              "dbapi_connection": 4539270864,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "rollback",
+              "connection": 4543122128,
+              "dbapi_connection": 4539270864,
+              "thread": "MainThread"
+            }
+          ]
+        }
+      ],
+      "tail": "1 failed, 9 passed, 1 warning in 2.82s"
+    },
+    {
+      "log": "controlled-current-probe.log",
+      "observations": [
+        {
+          "nodeid": "tests/integration/test_review_materials.py::test_parent_confirmed_summary_supplies_scope_for_a_canonical_math_title",
+          "status": 404,
+          "response": {
+            "error": {
+              "code": "not_found",
+              "message": "没有找到这个孩子"
+            }
+          },
+          "child_exists": false,
+          "child_active": null,
+          "child_family_matches": null,
+          "submissions_for_child": 0,
+          "settings": {
+            "run_worker": false,
+            "scheduler": true,
+            "channel": "recording"
+          },
+          "pool": "StaticPool",
+          "channel_available": true,
+          "transactions": [
+            {
+              "event": "commit",
+              "connection": 4485268160,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485268160,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4478132464,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485277184,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485268208,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485272528,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485276992,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485275120,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485277568,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485269408,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485275120,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485279200,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485118480,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485277040,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485271808,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio-portal-10ad89d00"
+            },
+            {
+              "event": "commit",
+              "connection": 4485354064,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4485353872,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "commit",
+              "connection": 4485354160,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "before_insert_child",
+              "connection": 4486114352,
+              "dbapi_connection": 4482260304,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "commit",
+              "connection": 4485354064,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "after_insert_child",
+              "connection": 4486114352,
+              "dbapi_connection": 4482260304,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "commit",
+              "connection": 4486114352,
+              "dbapi_connection": 4482260304,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "commit",
+              "connection": 4485965024,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4485965024,
+              "dbapi_connection": 4482260304,
+              "thread": "asyncio_0"
+            },
+            {
+              "event": "rollback",
+              "connection": 4487727680,
+              "dbapi_connection": 4482260304,
+              "thread": "AnyIO worker thread"
+            },
+            {
+              "event": "rollback",
+              "connection": 4487730848,
+              "dbapi_connection": 4482260304,
+              "thread": "MainThread"
+            }
+          ]
+        }
+      ],
+      "tail": "1 failed, 9 passed, 1 warning in 3.15s"
+    },
+    {
+      "log": "controlled-current-off.log",
+      "observations": [],
+      "tail": "10 passed, 1 warning in 3.15s"
+    }
+  ],
+  "runner_sha256_applies_to": [
+    "controlled-baseline-probe.log",
+    "controlled-current-probe.log",
+    "controlled-current-off.log"
+  ],
+  "early_probe_versions": "Earlier observer revisions exist in chat tool calls; final runner hash does not retroactively bind early probe logs."
+}

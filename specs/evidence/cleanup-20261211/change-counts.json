@@ -1,0 +1,67 @@
+{
+  "baseline": "4d26b5056eeebcbbbadb3241a578b1e89872f555",
+  "production_net_lines_removed": 265,
+  "test_net_lines_removed": 37,
+  "files": [
+    {
+      "path": "apps/api/src/push_kids/bootstrap/app.py",
+      "added": 0,
+      "deleted": 1
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/service.py",
+      "added": 0,
+      "deleted": 19
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/domain.py",
+      "added": 0,
+      "deleted": 37
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/service.py",
+      "added": 2,
+      "deleted": 188
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/dependencies.py",
+      "added": 0,
+      "deleted": 4
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/errors.py",
+      "added": 0,
+      "deleted": 4
+    },
+    {
+      "path": "apps/miniprogram/components/todo-card/index.js",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "apps/miniprogram/pages/reports/index.js",
+      "added": 0,
+      "deleted": 3
+    },
+    {
+      "path": "apps/miniprogram/pages/review-inventory/controller.js",
+      "added": 0,
+      "deleted": 1
+    },
+    {
+      "path": "apps/miniprogram/pages/today/index.js",
+      "added": 0,
+      "deleted": 5
+    },
+    {
+      "path": "apps/miniprogram/utils/family.js",
+      "added": 0,
+      "deleted": 5
+    },
+    {
+      "path": "tests/unit/test_planning_domain.py",
+      "added": 1,
+      "deleted": 38
+    }
+  ]
+}

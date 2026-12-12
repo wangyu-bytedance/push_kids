@@ -1,0 +1,124 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+.......................................................................s [ 48%]
+sssssssssssssssss....................................................... [ 52%]
+.sss.......................sss.......sssssss............................ [ 57%]
+.............................sssssssssssssss............................ [ 61%]
+.................ssss................................................... [ 66%]
+.............................s............ssss.......sssssss............ [ 70%]
+........................................................................ [ 75%]
+....................ss.................ssssssss......................... [ 79%]
+..................................................sssssssss............. [ 83%]
+...........................ss...sss...s..............s.s.s.s.s.sss...... [ 88%]
+................F..sssssssssssssssssss.................................. [ 92%]
+......ssssssssssssss.sssssssssssss..........ssss.s...................... [ 97%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+______ test_preparation_masks_known_child_name_and_discards_returned_name ______
+
+client = <starlette.testclient.TestClient object at 0x313730950>
+app = <fastapi.applications.FastAPI object at 0x174bebce0>
+family_headers = {'X-Family-ID': 'family-test-a'}
+child = {'active': True, 'created_at': '2026-12-11T14:59:58.680585Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+
+    def test_preparation_masks_known_child_name_and_discards_returned_name(
+        client, app, family_headers, child
+    ):
+        worker = app.state.review_material_worker
+        baseline = worker.provider
+        calls = []
+    
+        class Spy:
+            async def exam_points(self, subject, topic, rules):
+                calls.append(str((subject, topic, rules)))
+                return await baseline.exam_points(subject, topic, rules)
+    
+            async def questions(self, subject, topic, rules, exam_point):
+                calls.append(str((subject, topic, rules, exam_point)))
+                return (
+                    GeneratedQuestion(
+                        prompt=f"{child['name']}有多少朵花？",
+                        answer="五朵",
+                        explanation="根据题干计算",
+                    ),
+                    GeneratedQuestion(prompt="计算 3 + 2", answer="5", explanation="取两数的和"),
+                )
+    
+        worker.provider = Spy()
+>       kid, _ = _manually_confirm(
+            client,
+            family_headers,
+            child,
+            "数学",
+            f"{child['name']}的加法",
+            f"{child['name']}练习将两组数量相加，联系：13800138000",
+        )
+
+tests/integration/test_review_materials.py:383: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_review_materials.py:207: in _manually_confirm
+    submission_id = _submission(client, family_headers, child, text)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x313730950>
+family_headers = {'X-Family-ID': 'family-test-a'}
+child = {'active': True, 'created_at': '2026-12-11T14:59:58.680585Z', 'daily_budget_minutes': 15, 'grade': '小学二年级', ...}
+text = '小雨练习将两组数量相加，联系：13800138000'
+
+    def _submission(client, family_headers, child, text):
+        response = client.post(
+            "/api/v1/submissions",
+            headers=family_headers,
+            json={
+                "child_id": child["id"],
+                "input_text": text,
+                "occurred_at": datetime.now(UTC).isoformat(),
+            },
+        )
+>       assert response.status_code == 202
+E       assert 404 == 202
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/integration/test_review_materials.py:54: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_child_profile_lifecycle_migration.py: 5 warnings
+tests/integration/test_china_workday_migration.py: 14 warnings
+tests/integration/test_footprints_migration.py: 7 warnings
+tests/integration/test_grade_confirmation_migration.py: 14 warnings
+tests/integration/test_migration_field_backfill.py: 26 warnings
+tests/integration/test_migration_multi_subject.py: 10 warnings
+tests/integration/test_notification_migration.py: 14 warnings
+tests/integration/test_notification_renewal_migration.py: 7 warnings
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:952: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+tests/integration/test_china_workday_migration.py: 4 warnings
+tests/integration/test_daily_task_migration.py: 2 warnings
+tests/integration/test_fair_review_migration.py: 3 warnings
+tests/integration/test_footprints_migration.py: 4 warnings
+tests/integration/test_grade_confirmation_migration.py: 6 warnings
+tests/integration/test_migration_field_backfill.py: 1 warning
+tests/integration/test_notification_renewal_migration.py: 4 warnings
+tests/integration/test_supersession_migration.py: 2 warnings
+tests/integration/test_system_one_index_migration.py: 2 warnings
+tests/integration/test_today_learning_migrations.py: 2 warnings
+  /Users/bytedance/Documents/push_kids/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:952: DeprecationWarning: The default date adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_review_materials.py::test_preparation_masks_known_child_name_and_discards_returned_name
+1 failed, 1484 passed, 146 skipped, 128 warnings in 314.97s (0:05:14)

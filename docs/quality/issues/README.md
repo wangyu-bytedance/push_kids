@@ -1,5 +1,7 @@
 # Issue Learning Records
 
+[内存SQLite与通知调度测试竞争](ISS-20261211-MEMORY-SQLITE-NOTIFICATION-TEST-RACE.md)：OPEN；无调用代码清理验证中捕获孩子行消失/提交404，删除前基线与当前源码均在可用recording通道及scheduler开启时复现。夹具未修复，隔离本机配置不等于永久修复；原两轮全量FAIL保留。
+
 [今日追加等锁保护](ISS-20261208-TODAY-APPEND-LOCK-GUARDS.md)：CLOSED，TDAY001/002 MAJOR经真实日期/题单竞争Red→Green、最终全量及MySQL验证，独立第二轮APPROVE；随后限定生产提交及保护复读通过。
 
 [今日追加三条测试顺序](ISS-20261208-TODAY-APPEND-TEST-ORDER.md)：CLOSED，原三条全字段比对及原日期+1天保证故障注入有效，最终MySQL/全量及独立复评通过。

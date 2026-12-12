@@ -321,9 +321,6 @@ Page(withThemePage({
     wx.switchTab({ url: "/pages/records/index" });
   },
   openSettings() { wx.switchTab({ url: "/pages/settings/index" }); },
-  openReviewInventory() {
-    if (this.data.childId) wx.navigateTo({ url: `/pages/review-inventory/index?childId=${this.data.childId}` });
-  },
   toggleInventory() { this.setData({ inventoryExpanded: !this.data.inventoryExpanded }); },
   onUrgencyPageChange(event) {
     const urgencyPage = event.detail.current;

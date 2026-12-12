@@ -1,5 +1,7 @@
 # Spec 开发状态与独立验收清单 — 2026-12-07
 
+[前后端确定无调用代码清理](active/REFACTOR-20261211-UNUSED-CODE-CLEANUP.md) `CLEANUP-20261211-01` / `CLEANUP-ARCH-01` 已于2026-12-11获用户“确认”批准，状态 VERIFYING。生产净减265行、旧测试净减37行，产品能力保持；前端435PASS及静态通过。原配置两轮1FAIL/1484PASS/146SKIP保留，受控基线/当前复现通知调度与内存SQLite竞争；隔离默认通知配置后全量1485PASS/146SKIP/exit0，夹具ISS保持OPEN。独立首轮0增量缺陷、验证INCOMPLETE；2026-12-12诊断增量复评APPROVE / scoped PASS，证据缺口解除，非夹具修复或原环境全绿。[证据](evidence/EVD-20261211-UNUSED-CODE-CLEANUP.md)。本地清理已验证，无本轮部署/上传，不属于开发 DONE。
+
 [今日补入三条Spec02](completed/OPS-20261208-ADD-THREE-REVIEWS-TODAY.md) DONE/completed：已生产提交，原3complete+新3pending，总30分钟；新连接verified、幂等already_applied及原服务READ ONLY 3卡/14题通过。最终全量1492PASS/146SKIP、真实MySQL15PASS、独立第二轮APPROVE。HTTP/原生/真机/家长review、备份恢复NOT_RUN，历史404根因PARTIAL，验收缺项独立保留。[交付EVD](evidence/EVD-20261208-ADD-THREE-TODAY.md)。旧Spec01过期零提交CANCELLED/rejected，不追认开发DONE。
 
 [旧前端/旧接口复用](completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) Spec02 / Architecture02 按用户最新批准撤回未发布增量，DONE/completed；最终源码精确覆盖于既有交付，无需重新发布。[Spec01](rejected/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS-SPEC01.md)已CANCELLED/rejected，历史测试/发布失败保持，不当作当前发布候选。客户端209文件匹配旧上传清单，原服务生产只读核验124摘要/354考点/648题；无本轮写入、上传或部署。当前核验/归档状态见[本轮证据](evidence/EVD-20261207-OLD-REVIEW-PATHS.md)，真机/HTTP未验。
