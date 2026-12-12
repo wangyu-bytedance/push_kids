@@ -183,9 +183,9 @@ PYTHONPATH=apps/api/src uv run alembic check
 同服务备题使用现网 0.25 vCPU、0.5 GiB、最少 0 和最多 5 个实例，不采用上述 staging 资源示例。开启只变更已验证候选的题库开关；应核对原数据库、Ark、入口及资源配置确已继承。变更通过本节人工门禁完成。
 
 包含教材校准 [Spec01](../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) 的候选包沿用当前 Schema。
-兼容部署时 `PUSH_KIDS_CURRICULUM_ENABLED` 保持默认 `false`。获准验证此增量时，由运行环境管理员配置
-`PUSH_KIDS_CURRICULUM_SEARCH_API_KEY` 并启用开关，使用合成录入核对来源、降级、延迟与原有确认。此凭证用于
-[豆包搜索 Custom Web API](https://docs.volcengine.com/docs/networked-search/networked-search?lang=zh)，按本节原有运行配置门禁管理。
+兼容部署时 `PUSH_KIDS_CURRICULUM_ENABLED` 保持默认 `false`。获准验证时由运行环境管理员按本节门禁只选一种检索来源。
+原[豆包网页搜索](https://docs.volcengine.com/docs/networked-search/networked-search?lang=zh)使用 `PUSH_KIDS_CURRICULUM_SEARCH_API_KEY`，不设置 MCP 配置。
+包含 [MCP Spec01](../../specs/active/FEAT-001-MCP-CURRICULUM.md) 的新版本可按[运行手册](../operations/WECHAT-CLOUD-HOSTING.md#41-学习分析公开课标检索)改用 kebiao，无需网页凭据。启用前核对版本、用途、许可、署名、隐私和实际出站网络。使用合成录入核对来源、降级、延迟与原有确认。
 关闭开关可停止新查证，已确认记录的说明仍由支持该字段的读端展示。小程序开发上传按自身版本回执核对。
 
 ### 5.1 通知消息通道人工门禁

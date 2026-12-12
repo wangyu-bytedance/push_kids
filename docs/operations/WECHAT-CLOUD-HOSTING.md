@@ -146,6 +146,19 @@ uv run python tools/provision_cloud_family.py \
 
 公开生产仍需完成 FEAT-002 的家庭协作、解绑/撤销、导出/删除和隐私流程。
 
+### 4.1 学习分析公开课标检索
+
+仅适用于包含 [ARCH-20261212-MCP-01](../architecture/decisions/ADR-20261212-MCP-CURRICULUM.md) 的后端版本。默认 `PUSH_KIDS_CURRICULUM_ENABLED=false`。仅在获准的隔离测试环境或完成[发布核验](../deploy/BACKEND-RELEASE.md)的版本中同时设置以下两项。控制台的 JSON 值不含额外的外层引号。
+
+```dotenv
+PUSH_KIDS_CURRICULUM_ENABLED=true
+PUSH_KIDS_MCP_CONFIG={"mcpServers":{"kebiao":{"type":"streamableHttp","url":"https://www.kebiao.org/mcp"}}}
+```
+
+地址、服务、传输、工具固定，非法配置会拒绝启动。配置只影响教材查证。方舟模型仍需既有运行时配置。kebiao 只收到公开查询词、年级、学科及返回条数，不接收原图、家长文字、历史或凭据。[服务方](https://www.kebiao.org/open-data)对其整理数据标注 CC BY-NC 4.0。用户已确认非商用，真实流量启用前仍须核实署名、原文使用及隐私条件。
+
+用合成五年级分数比较材料验证。检查 `analysis_mcp_request`、`analysis_mcp_response`、`analysis_mcp_result` 和 `analysis_curriculum_result` 的计数、耗时与状态。以 `analysis_mcp_request` 的 `control` / `call` 区分实际控制与工具请求，网页路径单独看 `analysis_curriculum_web_request`。`analysis_curriculum_search` / `analysis_curriculum_end` 的 `result_count` 包括跳过或共用的结果，不代表请求数。不得记录请求词、原文或会话头。按 [Spec §13](../../specs/active/FEAT-001-MCP-CURRICULUM.md#13-发布与回滚)观察及回退。关闭总开关会停止全部新查证。仅移除 MCP 配置且保留总开关时，已有网页 Key 会恢复网页检索。按版本切换，复验已有确认说明仍可读。
+
 ## 5. MySQL 与 Alembic
 
 必须创建独立数据库与最小权限账号，不能用 `root` 运行应用。聊天、截图或历史文档中出现过的

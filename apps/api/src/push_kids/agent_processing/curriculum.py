@@ -11,7 +11,6 @@ from pathlib import Path
 from time import monotonic
 from typing import Any, Literal, Protocol, TypeVar
 
-import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 from push_kids.agent_processing.contracts import AnalysisCapabilityError, AnalysisInput
@@ -38,15 +37,14 @@ from push_kids.agent_processing.curriculum_contracts import (
     CurriculumContent,
     CurriculumSource,
 )
-from push_kids.agent_processing.curriculum_search import (
-    CurriculumSearch,
+from push_kids.agent_processing.curriculum_sources import (
+    CurriculumSources,
     SearchSource,
 )
 from push_kids.agent_processing.failures import StageFailure
 from push_kids.agent_processing.stage_contracts import ConsolidatedResult, MergedPoint, StageModel
 from push_kids.agent_processing.telemetry import AnalysisTrace
 
-MAX_QUERIES = 6
 MAX_SECONDS = 15
 MAX_PUBLIC_PAYLOAD_BYTES = 24 * 1024
 _SYNTHESIS_RESERVE = 5
@@ -170,6 +168,8 @@ class _SourcedTarget:
     sources: tuple[SearchSource, ...]
 
     def canonical_option(self) -> str | None:
+        if any(source.standard is not None for source in self.sources):
+            return None
         concept = CONCEPTS[self.query.concept]
         names = {normalized(value) for value in concept.rename_from}
         return (
@@ -197,6 +197,9 @@ async def _generate(
     trace: AnalysisTrace,
 ) -> T | None:
     started = monotonic()
+    if len(json.dumps(payload, ensure_ascii=False).encode()) > MAX_PUBLIC_PAYLOAD_BYTES:
+        trace.info("analysis_curriculum_model", stage=stage, reason="capacity")
+        return None
     try:
         async with asyncio.timeout(_deadline_left(deadline)):
             value = await provider.generate_stage(
@@ -294,8 +297,16 @@ def _source_support(
         or mentions(excerpt, _DIRECTORY)
         or _SOURCE_DIRECTIVE.search(source.title)
         or _SOURCE_DIRECTIVE.search(excerpt)
-        or not _LESSON_EVIDENCE.search(excerpt)
     ):
+        return None
+
+    if source.standard is not None:
+        if not source.standard(item.query.concept, excerpt, item.target.point.name):
+            return None
+        return "general_reference", CurriculumSource(
+            title=source.title, url=source.url, kind="reference", support=citation.support
+        )
+    if not _LESSON_EVIDENCE.search(excerpt):
         return None
 
     target = item.target
@@ -412,6 +423,10 @@ def _aligned(item: _SourcedTarget, answer: _Synthesis) -> CurriculumAlignment | 
         return None
     if status != "textbook" and _TEXTBOOK_ATTRIBUTION.search(answer.summary):
         return None
+    if any(source.standard for source in item.sources) and _TEXTBOOK_ATTRIBUTION.search(
+        answer.prompt
+    ):
+        return None
     if (
         extension
         and not any(
@@ -456,6 +471,10 @@ def _synthesis_payload(
         for source in candidates:
             if not source.quoted_body:
                 continue
+            if source.standard and not source.standard(
+                query.concept, source.text, target.point.name
+            ):
+                continue
             public_sources.append(
                 {"source": len(accepted) + 1, "title": source.title, "text": source.text}
             )
@@ -471,9 +490,8 @@ def _synthesis_payload(
 
 
 class CurriculumResearch:
-    def __init__(self, api_key: str, *, transport: httpx.AsyncBaseTransport | None = None):
-        self._search = CurriculumSearch(api_key)
-        self._transport = transport
+    def __init__(self, search: CurriculumSources):
+        self._search = search
 
     async def align(
         self,
@@ -490,7 +508,7 @@ class CurriculumResearch:
         if not targets:
             return outputs
         reason = "insufficient_time"
-        searches = 0
+        result_count = 0
         model_calls = 0
         try:
             selection_deadline = min(deadline - _SYNTHESIS_RESERVE, started + 4)
@@ -517,7 +535,7 @@ class CurriculumResearch:
             if selected is None:
                 return outputs
             ordered = _ordered_queries(targets, selected)
-            queries = list(dict.fromkeys(query for _, query in ordered))[:MAX_QUERIES]
+            queries = list(dict.fromkeys(query for _, query in ordered))
             reason = "no_public_concepts"
             if not queries:
                 return outputs
@@ -525,17 +543,15 @@ class CurriculumResearch:
             search_deadline = deadline - _SYNTHESIS_RESERVE
             if search_deadline <= monotonic():
                 return outputs
-            searches = len(queries)
-            async with httpx.AsyncClient(transport=self._transport, trust_env=False) as client:
-                results = await asyncio.gather(
-                    *(self._search.search(client, query, search_deadline) for query in queries)
-                )
+            results = await self._search.search_batch(queries, search_deadline, trace)
+            # Adapters count physical requests. A result can also be skipped or shared.
+            result_count = len(results)
             for status, count in Counter(result.status for result in results).items():
                 trace.info(
                     "analysis_curriculum_search",
                     stage="curriculum",
                     status=status,
-                    request_count=count,
+                    result_count=count,
                     payload_bytes=sum(
                         result.response_bytes for result in results if result.status == status
                     ),
@@ -581,7 +597,7 @@ class CurriculumResearch:
                 "analysis_curriculum_end",
                 stage="curriculum",
                 reason=reason,
-                request_count=searches,
+                result_count=result_count,
                 logical_calls=model_calls,
                 duration_ms=int((monotonic() - started) * 1000),
             )

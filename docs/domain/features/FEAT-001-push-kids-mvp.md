@@ -178,7 +178,9 @@ DREV-20261021-HERO-ARC-REMOVAL-01，所有共享卡片去掉右下角细弧线�
 家长记录小学阶段孩子真实学过的内容。照片、手动文字或语音转成的可编辑文字创建异步分析任务；AI 只生成可编辑草稿，
 家长确认实际已学后才写入学习记录、知识点出现历史和复习计划。复习仅安排已经学过的知识；FEAT-004独立提供一项可编辑增量提案，采纳只建立待学，不宣称下一课必须学什么，不自动批改或判断掌握。活动只进入日程、练习记录和温和提醒，不进入记忆曲线。
 
-本地修订 `FEAT-STATE-20261114-TEXTBOOK-KNOWLEDGE-01` 给小学语文、数学、英语的学习分析增加教材查证。系统先核对本次材料，再用现有档案年级、材料明确的版本和服务端公开主题词搜索。跨学年补录使用材料明确的年级。查证结果按「已匹配教材」「同年级参考」「通用参考」「教材待核对」显示。权威资料可支持同一学习范围的等价命名，历史匹配同时查原名和教材名。草稿保留本次材料证据与事实摘要；每条知识或复习的补充说明显示总结、拓展、可选练习及出处。
+本地修订 `FEAT-STATE-20261114-TEXTBOOK-KNOWLEDGE-01` 给小学语文、数学、英语的学习分析增加教材查证。系统先核对本次材料，再用现有档案年级、材料明确的版本和服务端公开主题词搜索。跨学年补录使用材料明确的年级。网页查证可显示「已匹配教材」「同年级参考」「通用参考」「教材待核对」。网页的权威教材资料可支持同一学习范围的等价命名，历史匹配同时查原名和教材名。草稿保留本次材料证据与事实摘要。每条知识或复习的补充说明显示总结、拓展、可选练习及出处。
+
+本地修订 `FEAT-STATE-20261212-MCP-01` 增加互斥的 kebiao 课标来源。只查询分数、拼音声调、英文字母表及一般现在时的核准公开词。仅使用学科、学段、主题、要点与引用均匹配的资料，最高显示「通用参考」。证据不足、无可用年级或依赖失败时保留原材料草稿，不切换网页，不凭课标推断所用教材、改变知识名称或生成正式记录。总开关默认关闭，未发布。[Spec](../../../specs/active/FEAT-001-MCP-CURRICULUM.md) · [实施证据](../../../specs/evidence/EVD-20261212-MCP-IMPLEMENTATION-01.md)
 
 家长可在确认前编辑或移除说明。确认保存与实际新增知识或生效复习关联的快照，说明中的例子和练习只供回看。知识删除后详情隐藏对应说明。旧客户端可照常确认，手填继续直接使用家长提供的内容。首批查证覆盖拼音、生字、英语名词复数及部分小学数学等公开目录主题，目录外和证据不足时保留材料草稿。该增量尚在本地，搜索默认关闭。[获批 Spec](../../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) · [本轮证据](../../../specs/evidence/EVD-20261114-TEXTBOOK-KNOWLEDGE-01.md)
 
@@ -439,7 +441,7 @@ DREV-20261021-HERO-ARC-REMOVAL-01，所有共享卡片去掉右下角细弧线�
 | API composition | `apps/api/src/push_kids/bootstrap/app.py`, `/api/v1`, `/health/live`, `/health/ready` |
 | learning profiles/subjects | `children` module; profile creation is backend-only in the product UI |
 | submission lifecycle | `learning` module with local multipart or cloud ticket/claim multi-media finalize |
-| provider/jobs | `agent_processing` 的 Ark 分阶段分析与测试适配器。教材查证启用时使用独立豆包搜索 API，资料摘要仍由 Ark 生成。 |
+| provider/jobs | `agent_processing` 的 Ark 分阶段分析与测试适配器。启用查证后，配置 MCP 时仅用 kebiao，否则有专用凭据时使用豆包网页搜索。Ark 选择概念、整理说明，服务端校验出站与引用。 |
 | 教材说明 | `learning` 的草稿详情、家长确认和历史详情，说明绑定本次学习或复习，持久化使用受限的服务器快照。 |
 | deterministic review | pure curve/heat event policy in `planning/policies.py`; pure minute-budget selection in `planning/selection.py`; materialized plans in planning service |
 | schedule/activity | `activities`; CalendarEvent CRUD + ActivitySchedule projection, plus read-only TravelArrangement calendar projection and cross-source conflict metadata |

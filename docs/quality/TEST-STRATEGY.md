@@ -183,6 +183,7 @@ EVD绑定Spec和被测对象版本，版本变化需重新验证，旧证据对�
   human semantic truth. Historical replay reads one authorized family in a read-only transaction, excludes
   knowledge created after the submission, omits unversioned present-day Todo state, cleans temporary images and
   reports only case aliases/metrics. Interrupted/failed runs remain in evidence and cannot be silently replaced.
+- [课标 MCP](../../specs/active/FEAT-001-MCP-CURRICULUM.md) 的离线用例覆盖配置、DNS 与实际连接、协议、调用预算、逐目标引用、异常降级、租约及确认快照。显式执行 `PUSH_KIDS_RUN_MCP_LIVE=1 uv run pytest -m live tests/live/test_mcp_curriculum.py -q` 可验证公开词召回及隔离 SQLite 的合成材料端到端路径。后者需要现有 Ark 凭据。模型与服务实时结果只证明对应样例，独立保留内容复核和发布质量门禁。[证据](../../specs/evidence/EVD-20261212-MCP-IMPLEMENTATION-01.md)
 - 教材校准 [Spec01](../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) 的定向测试覆盖材料复核后出站、
   公开词和来源校验、错版降级、时间/字节限制、原名和教材名匹配、编辑与删除、SQLite/MySQL5.7 确认事务、
   旧端及六主题双宿主。通过共享确认入口实测 20 条目标的请求体，并在两种数据库统计历史详情的字节和查询次数。

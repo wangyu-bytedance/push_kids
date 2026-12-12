@@ -11,7 +11,7 @@ import httpx
 import pytest
 from PIL import Image
 from push_kids.agent_processing.curriculum import CurriculumResearch
-from push_kids.agent_processing.curriculum_search import SEARCH_URL
+from push_kids.agent_processing.curriculum_search import SEARCH_URL, CurriculumSearch
 from push_kids.agent_processing.runner import AnalysisAgentRunner
 from push_kids.persistence.models import (
     AgentJob,
@@ -256,7 +256,7 @@ def test_job_runs_bounded_public_search_after_material_review(
 
     provider = ResearchWithHTTP()
     provider.curriculum_research = CurriculumResearch(
-        "synthetic-key", transport=httpx.MockTransport(serve)
+        CurriculumSearch("synthetic-key", transport=httpx.MockTransport(serve))
     )
     app.state.worker.provider = provider
     caplog.set_level(logging.INFO, logger="push_kids.worker")

@@ -1,4 +1,6 @@
-# Spec 开发状态与独立验收清单 — 2026-12-07
+# Spec 开发状态与独立验收清单 — 2026-12-12
+
+[FEAT-001 通过 MCP 查询课程标准](active/FEAT-001-MCP-CURRICULUM.md) `SPEC-20261212-MCP-01` / `ARCH-20261212-MCP-01` 为 VERIFYING。用户已确认非商用。[独立实网验证](evidence/EVD-20261212-MCP-KEBIAO-01.md)与[应用实测](evidence/EVD-20261212-MCP-IMPLEMENTATION-01.md)见证据，未交付云端。
 
 [前后端确定无调用代码清理](active/REFACTOR-20261211-UNUSED-CODE-CLEANUP.md) `CLEANUP-20261211-01` / `CLEANUP-ARCH-01` 已于2026-12-11获用户“确认”批准，状态 VERIFYING。生产净减265行、旧测试净减37行，产品能力保持；前端435PASS及静态通过。原配置两轮1FAIL/1484PASS/146SKIP保留，受控基线/当前复现通知调度与内存SQLite竞争；隔离默认通知配置后全量1485PASS/146SKIP/exit0，夹具ISS保持OPEN。独立首轮0增量缺陷、验证INCOMPLETE；2026-12-12诊断增量复评APPROVE / scoped PASS，证据缺口解除，非夹具修复或原环境全绿。[证据](evidence/EVD-20261211-UNUSED-CODE-CLEANUP.md)。本地清理已验证，无本轮部署/上传，不属于开发 DONE。
 
@@ -60,15 +62,15 @@
 
 | 分类 | 数量 | 当前含义 |
 |---|---:|---|
-| completed完成记录 | 137 | 包含045交付的KG-MATH-01/02、048交付的CORE修复、生产0031三科刷新及清旧重建02 |
+| completed完成记录 | 141 | 包含045交付的KG-MATH-01/02、048交付的CORE修复、生产0031三科刷新及清旧重建02 |
 | completed阶段设计 | 1 | DESIGN-001保留STAGE_COMPLETE |
-| active READY_FOR_REVIEW | 4 | DOC-003、按知识点归并、竞赛学习及KG-MATH-03待批准实施 |
+| active READY_FOR_REVIEW | 4 | DOC-003、按知识点归并、竞赛学习、KG-MATH-03待批准实施 |
 | active APPROVED | 0 | 清旧重建02已生产交付并归档DONE |
-| active VERIFYING | 3 | CLOUD-002完整执行入口与独立复评待验；[教材校准](active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md)与[今日复习题单](active/FEAT-014-DAILY-REVIEW-WORKSHEET.md)待匹配交付 |
+| active VERIFYING | 5 | MCP 课标检索待交付。CLOUD-002 完整执行入口与独立复评待验。[教材校准](active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md)、[今日复习题单](active/FEAT-014-DAILY-REVIEW-WORKSHEET.md)和[无调用代码清理](active/REFACTOR-20261211-UNUSED-CODE-CLEANUP.md)待匹配交付 |
 | active BLOCKED | 1 | 旧10/13候选缓存OPS，34/40 FAIL、未部署，未作取消处置 |
-| rejected | 20 | 原理由保持，新增被获批三科方案替代且未独立实施的拼音草案 |
+| rejected | 22 | 归档原因见各文件，包含被获批三科方案替代且未独立实施的拼音草案 |
 
-合计166份，completed138 / active8 / rejected20。旧[缓存OPS](active/OPS-20261101-BUG036-CACHE02-DEPLOYMENT.md)固定于154个文件的10/13候选，保持BLOCKED。DOC-003继续待具体批准。
+按三个目录直接包含的 Markdown 文件统计，合计 174 份，completed 142 / active 10 / rejected 22。旧[缓存OPS](active/OPS-20261101-BUG036-CACHE02-DEPLOYMENT.md)固定于154个文件的10/13候选，保持BLOCKED。DOC-003继续待具体批准。
 
 2026-11-14 [今日复习题单 FEAT-014 Spec01](active/FEAT-014-DAILY-REVIEW-WORKSHEET.md) 已获批准并本地实现。方舟搜索不可用或关闭时继续尝试 AI 出题，取得可核验引用时显示题目参考。[本地实施证据](evidence/EVD-20261114-FEAT014-IMPLEMENTATION-01.md)单列本地、设备和云端；目前云托管不能启用题单。
 
@@ -141,6 +143,7 @@
 
 | Spec | 开发状态 | 保留原因及下一步 |
 |---|---|---|
+| [FEAT-001 — MCP 课标检索](active/FEAT-001-MCP-CURRICULUM.md) | VERIFYING | 已本地实现并实测。默认关闭，真实流量启用前复核署名、原文使用及隐私。 |
 | [KG-MATH-03 — 按方法和直接证据确认分合身份](active/BUG-20261130-EVIDENCED-MATH-METHOD-IDENTITY.md) | READY_FOR_REVIEW | 同批描述式标题可能产生第二份进度，新修订待批准。 |
 | [OPS — BUG-036缓存10/13后端灰度交付](active/OPS-20261101-BUG036-CACHE02-DEPLOYMENT.md) | BLOCKED | 已批准并完成工具维护及其他门禁；冻结10/13固定40case34/40、各科低于90%FAIL，停止GRAY创建；实际039/100%，无匹配云交付 |
 | [OPS — 当前前后端检查与全栈更新](completed/OPS-20261105-FULLSTACK-UPDATE.md) | BLOCKED | 已批准两项测试维护，988/48/359及静态PASS；另获批材料v2完整40/40通过，原37/40保留。93组原生状态节点/PNG已补，320/390目视归档/完整动作/设备与生产门禁未齐，无新云交付 |

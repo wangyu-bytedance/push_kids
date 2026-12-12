@@ -6,6 +6,8 @@ Owner：项目维护者。用[REG模板](REGRESSION-TEMPLATE.md)关联[ISS](../i
 
 ## Verification targets
 
+[MCP HTTP 日志](REG-20261212-MCP-HTTP-LOGS.md)用模拟 HTTP 和 TCP 验证动态状态、会话头与连接错误详情不会写入日志。
+
 [限定目录清理失败与并发](REG-20261207-CATALOG-RESET.md)关联独立Review实际复现及隔离行为测试；坏版本可执行归档尚不完整，REG记draft，不冒称审查器评测通过。
 
 [照片生成与数学分合复习](REG-20261130-KG-MATH.md) 覆盖局部纠正、实际历史检索、确认范围和复习身份。

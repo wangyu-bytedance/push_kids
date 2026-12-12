@@ -173,8 +173,9 @@ The 2026-11-16 delivery record places production and local schema at `20261115_0
   including feedback-terminal rows as anchors; only pending items enter a session, and empty sessions disappear.
   This feedback guarantee does not extend to deletion/rescheduling that changes the plan's retained row set.
   Unselected backlog rows keep their original due dates and receive no writes.
-- `KnowledgeSearchTerm` is a deterministic, at-most-32-term index per knowledge item. The analysis Agent can call
-  only the family/child-scoped history tool, at most 20 times/100 unique candidates/8 turns.
+- `KnowledgeSearchTerm` is a deterministic, at-most-32-term index per knowledge item. Only the family/child-scoped
+  history tool can read private history, at most 20 times/100 unique candidates/8 turns. Public curriculum lookup
+  has a separate budget and receives no private history.
 - Analysis input keeps two subject facts: configured subjects are active persisted learning subjects, while analysis
   subjects add the bounded system preset catalogue (`语文/数学/英语`). Schema and history-tool enums use the latter;
   learning confirmation remains the sole owner of consent and Subject creation.
@@ -288,8 +289,18 @@ pipeline leaves 100 seconds for history and final matching within the existing d
 its 30-second writeback reserve separately. The search receives public terms alone. Two bounded Ark calls can select
 catalogue IDs and summarize validated excerpts. Source identity, grade, content and citation checks govern output;
 evidence stays attached to the material-backed target. The original name and an approved equivalent share one history
-request and the original query ledger. The configuration defaults to disabled and also requires the dedicated
-search credential. [Approved ADR](decisions/ADR-20261114-TEXTBOOK-SOURCE-ALIGNMENT.md)
+request and the original query ledger. Lookup defaults to disabled. The Web path requires the dedicated search
+credential. [Web ADR](decisions/ADR-20261114-TEXTBOOK-SOURCE-ALIGNMENT.md)
+
+Local revision [ARCH-20261212-MCP-01](decisions/ADR-20261212-MCP-CURRICULUM.md) adds a second, mutually
+exclusive source behind `curriculum_sources.py`. With the curriculum switch on and a valid MCP configuration,
+`stage_provider.py` selects `curriculum_kebiao.py` even without a Web key. One bounded batch negotiates MCP
+2025-11-25 and discovers the approved tool. `mcp_client.py` pins public addresses with TLS hostname validation,
+shares process request slots and uses the existing bounded stage I/O for DNS. At most six distinct
+`search_standards` calls return at most two candidates each. Only server-selected subject, grade, public term
+and limit leave this boundary. Tool descriptions and free text never control requests. Each target and final
+quotation must match the validated point. The resulting reference can only support `general_reference`,
+with no textbook identity or alias. Failure preserves the original material path without calling another source.
 
 The Worker writes `_curriculum_notes` with the existing proposal after rechecking lease, attempt and scope.
 `learning` bounds the snapshot to 20 notes and 16 KiB, exposes details with additive `curriculum_notes`, accepts
@@ -454,7 +465,7 @@ shared abstraction, dependency direction, schema migration or historical deletio
 | Review date policy | closed in MVP | `curve_heat_v1` pure function | version vectors, event/projection and migration tests |
 | Daily selection ordering | open, bounded | `daily-plan-v1` pure selection function | deterministic/budget/oldest-first and 10k SQL evidence |
 | History search provider | closed | indexed `search_history_items` contract | tenant, subject, term/result/tool-budget contract tests |
-| Curriculum search provider and public vocabulary | closed | `agent_processing` curriculum catalogue, fixed search adapter and source validation | outbound privacy, source support, deadlines and fallback contracts |
+| Curriculum search provider and public vocabulary | closed | `agent_processing` chooses Web or the fixed kebiao MCP adapter | outbound privacy, source support, deadlines and fallback contracts |
 | Worksheet generation and optional public lookup | closed | `agent_processing` worksheet adapter, typed output and public topic vocabulary | privacy, exact citation and timeout/fallback tests; new provider or cloud executor requires an approved revision |
 | Auth provider | closed for staging | Cloud Hosting gateway + HMAC binding | real two-account and forged/public-entry tests |
 | Notification channel | deferred | none | explicit product requirement |

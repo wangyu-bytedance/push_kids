@@ -1,5 +1,7 @@
 # Specs Directory
 
+[FEAT-001 学习分析通过 MCP 查询课程标准](active/FEAT-001-MCP-CURRICULUM.md) · `SPEC-20261212-MCP-01` / [架构决策](../docs/architecture/decisions/ADR-20261212-MCP-CURRICULUM.md) 已批准，VERIFYING。[kebiao 实网探针](evidence/EVD-20261212-MCP-KEBIAO-01.md)与[本地接入和实网验证](evidence/EVD-20261212-MCP-IMPLEMENTATION-01.md)已完成，默认关闭，未交付云端。
+
 [今日补入三条Spec02](completed/OPS-20261208-ADD-THREE-REVIEWS-TODAY.md) / ARCH02已生产交付，DONE/completed：保留原3complete、追加3pending，总6项/30分钟；新连接、幂等及READ ONLY原服务3卡/14题核验通过。最终全量1492PASS、MySQL15PASS、独立复评APPROVE；无前端/后端部署或Schema/API增量，HTTP/真机待验。[EVD](evidence/EVD-20261208-ADD-THREE-TODAY.md)。[Spec01](rejected/OPS-20261207-ADD-THREE-REVIEWS-TODAY.md)过期零提交，由用户批准新范围取代，CANCELLED/rejected，历史保留。
 
 [保留旧前端、复用原接口](completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) REUSE-DETAILS-SPEC-02 / ARCH-02 已获用户“按照这个方案修改”批准，撤回[Spec01](rejected/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS-SPEC01.md)未发布的前端与两个新 GET，旧方案CANCELLED/rejected。Spec02已按最终无新增运行时增量范围DONE/completed。已入库内容保留，客户端209文件匹配0.1.23上传清单，原服务生产只读核验124摘要/354考点/648题；不新增报表入口、不修改只读卡片字段。没有本轮上传/部署或数据写入；HTTP/真机未验。[核验EVD](evidence/EVD-20261207-OLD-REVIEW-PATHS.md)

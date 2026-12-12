@@ -1,16 +1,26 @@
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 from urllib.parse import quote_plus
 
-from pydantic import AliasChoices, Field, SecretStr
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+KEBIAO_MCP_URL = "https://www.kebiao.org/mcp"
+
+
+def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate configuration key")
+    return obj
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
     env: str = Field("development", alias="PUSH_KIDS_ENV")
     database_url: str | None = Field(None, alias="PUSH_KIDS_DATABASE_URL")
@@ -43,6 +53,22 @@ class Settings(BaseSettings):
         False, alias="PUSH_KIDS_LEARNING_SUGGESTIONS_ENABLED"
     )
     curriculum_enabled: bool = Field(False, alias="PUSH_KIDS_CURRICULUM_ENABLED")
+    mcp_config: str | None = Field(
+        None, alias="PUSH_KIDS_MCP_CONFIG", validate_default=False, repr=False
+    )
+
+    @field_validator("mcp_config", mode="before")
+    @classmethod
+    def validate_mcp_config(cls, value: object) -> str:
+        expected = {"mcpServers": {"kebiao": {"type": "streamableHttp", "url": KEBIAO_MCP_URL}}}
+        if isinstance(value, str) and len(value) <= 2048:
+            try:
+                if json.loads(value, object_pairs_hook=_unique_object) == expected:
+                    return value
+            except (ValueError, RecursionError):
+                pass
+        raise ValueError("expected the approved kebiao MCP configuration")
+
     curriculum_search_api_key: SecretStr | None = Field(
         None, alias="PUSH_KIDS_CURRICULUM_SEARCH_API_KEY"
     )

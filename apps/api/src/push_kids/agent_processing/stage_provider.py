@@ -20,6 +20,8 @@ from pydantic import BaseModel, ValidationError
 
 from push_kids.agent_processing.contracts import AnalysisCapabilityError
 from push_kids.agent_processing.curriculum import CurriculumResearch
+from push_kids.agent_processing.curriculum_kebiao import KebiaoSearch
+from push_kids.agent_processing.curriculum_search import CurriculumSearch
 from push_kids.agent_processing.failures import StageFailure, schema_diagnostics
 from push_kids.agent_processing.request_limits import REQUEST_SLOTS as _REQUEST_SLOTS
 from push_kids.agent_processing.review_material_provider import skill_instructions, skill_version
@@ -43,14 +45,14 @@ class StagedArkProvider:
         self.acceptance_provider = (
             SystemOneDecisionProvider(settings) if settings.system_one_enabled else None
         )
-        search_key = (
-            settings.curriculum_search_api_key.get_secret_value().strip()
-            if settings.curriculum_search_api_key is not None
-            else ""
-        )
-        self.curriculum_research = (
-            CurriculumResearch(search_key) if settings.curriculum_enabled and search_key else None
-        )
+        self.curriculum_research: CurriculumResearch | None = None
+        if settings.curriculum_enabled:
+            if settings.mcp_config is not None:
+                self.curriculum_research = CurriculumResearch(KebiaoSearch())
+            elif settings.curriculum_search_api_key is not None:
+                search_key = settings.curriculum_search_api_key.get_secret_value().strip()
+                if search_key:
+                    self.curriculum_research = CurriculumResearch(CurriculumSearch(search_key))
         self.concurrency = settings.analysis_concurrency
         self.parameter_revision = (
             f"{self.model}:disabled:4096:8192:"

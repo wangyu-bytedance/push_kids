@@ -5,42 +5,29 @@ from __future__ import annotations
 import asyncio
 import json
 import re
-from dataclasses import dataclass
 from time import monotonic
-from typing import Literal
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 import httpx
 
 from push_kids.agent_processing.curriculum_catalog import PublicQuery
+from push_kids.agent_processing.curriculum_sources import (
+    MAX_QUERIES,
+    MAX_SOURCE_CHARACTERS,
+    SearchResult,
+    SearchSource,
+)
 from push_kids.agent_processing.request_limits import REQUEST_SLOTS
+from push_kids.agent_processing.telemetry import AnalysisTrace
 
 SEARCH_URL = "https://open.feedcoopapi.com/search_api/web_search"
 MAX_SOURCES = 6
 MAX_RESPONSE_BYTES = 256 * 1024
-MAX_SOURCE_CHARACTERS = 800
 _PAGE_PATH = re.compile(r"(?:/[-\w.~%]+)*/?", re.ASCII)
 _SMARTEDU_IDS = frozenset({"contentId", "courseId"})
 _TRACKING_PARAMETERS = frozenset(
     {"from", "source", "spm", "share", "ref", "referrer", "fbclid", "gclid"}
 )
-SearchStatus = Literal["ok", "deadline", "upstream", "capacity", "invalid_response"]
-
-
-@dataclass(frozen=True)
-class SearchSource:
-    host: str
-    title: str
-    url: str
-    text: str
-    quoted_body: bool
-
-
-@dataclass(frozen=True)
-class SearchResult:
-    status: SearchStatus
-    sources: tuple[SearchSource, ...] = ()
-    response_bytes: int = 0
 
 
 def _page_url(value: object, hosts: tuple[str, ...]) -> tuple[str, str] | None:
@@ -126,11 +113,25 @@ def _sources(payload: object, hosts: tuple[str, ...], size: int) -> SearchResult
 
 
 class CurriculumSearch:
-    def __init__(self, api_key: str):
+    def __init__(self, api_key: str, *, transport: httpx.AsyncBaseTransport | None = None):
         self._api_key = api_key
+        self._transport = transport
+
+    async def search_batch(
+        self, queries: list[PublicQuery], deadline: float, trace: AnalysisTrace
+    ) -> list[SearchResult]:
+        async with httpx.AsyncClient(transport=self._transport, trust_env=False) as client:
+            results = await asyncio.gather(
+                *(self.search(client, query, deadline, trace) for query in queries[:MAX_QUERIES])
+            )
+        return [*results, *(SearchResult("capacity") for _ in queries[MAX_QUERIES:])]
 
     async def search(
-        self, client: httpx.AsyncClient, query: PublicQuery, deadline: float
+        self,
+        client: httpx.AsyncClient,
+        query: PublicQuery,
+        deadline: float,
+        trace: AnalysisTrace | None = None,
     ) -> SearchResult:
         started = monotonic()
         if deadline <= started:
@@ -143,6 +144,8 @@ class CurriculumSearch:
                 while not REQUEST_SLOTS.acquire(blocking=False):
                     await asyncio.sleep(0.01)
                 acquired = True
+                if trace is not None:
+                    trace.info("analysis_curriculum_web_request", request_count=1)
                 async with client.stream(
                     "POST",
                     SEARCH_URL,

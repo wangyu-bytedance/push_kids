@@ -11,7 +11,9 @@ from push_kids.agent_processing.curriculum_contracts import (
     CurriculumNote,
     curriculum_snapshot_json,
 )
+from push_kids.agent_processing.curriculum_kebiao import supports_standard
 from push_kids.agent_processing.curriculum_search import CurriculumSearch
+from push_kids.agent_processing.curriculum_sources import SearchResult, SearchSource
 from push_kids.agent_processing.request_limits import REQUEST_SLOTS
 from push_kids.agent_processing.stage_contracts import (
     AuditedEvidence,
@@ -162,6 +164,51 @@ def _web_results(*sources):
     )
 
 
+@pytest.mark.asyncio
+async def test_shared_standard_is_rechecked_for_each_target_and_quote():
+    quote = "可以直观表示分数并比较两个分数的大小。"
+    percentage = "能用百分数表示统计结果。"
+    source = SearchSource(
+        "www.kebiao.org",
+        "kebiao 课标",
+        "https://www.kebiao.org/standards/MA-S3-NA-01",
+        quote + percentage,
+        True,
+        supports_standard,
+    )
+
+    class SameConcept:
+        async def search_batch(self, queries, deadline, trace):
+            assert len(queries) == 1
+            return [SearchResult("ok", (source,))]
+
+    names = ["比较分数大小", "约分", "百分数的意义", "分数的表示", "分数", "分数的大小"]
+    model = _Model(
+        [(i, "math-fraction") for i in range(len(names))],
+        [
+            _answer(0, quote, summary="直观比较分数大小。", canonical="改变身份"),
+            _answer(1, quote, summary="练习约分。"),
+            _answer(2, quote, summary="了解百分数。"),
+            _answer(3, percentage, summary="直观表示分数。"),
+            _answer(4, quote, summary="这是人教版教材的分数内容。"),
+            _answer(5, quote, summary="使用图形比较分数。") | {"prompt": "翻开人教版教材。"},
+        ],
+    )
+    outputs = await CurriculumResearch(SameConcept()).align(
+        AnalysisInput(curriculum_grade="小学五年级"),
+        _merged(*[("数学", name, name) for name in names]),
+        model,
+        AnalysisTrace.disabled(),
+        monotonic() + 12,
+    )
+    assert outputs[0].content.status == "general_reference"
+    assert outputs[0].canonical_name is None
+    assert [entry["target"] for entry in model.calls[-1][1]["targets"]] == [0, 3, 4, 5]
+    for index in range(1, len(names)):
+        assert outputs[index].content.status == "unverified"
+        assert not outputs[index].content.sources
+
+
 class _Model:
     def __init__(self, selections, answers=()):
         self.selections = selections
@@ -263,7 +310,9 @@ async def test_pinyin_classification_requires_real_content_grade_and_edition(
             {"Title": title, "Url": "https://www.pep.com.cn/book.htm", "Content": content}
         )
 
-    output = await CurriculumResearch("stub", transport=httpx.MockTransport(respond)).align(
+    output = await CurriculumResearch(
+        CurriculumSearch("stub", transport=httpx.MockTransport(respond))
+    ).align(
         AnalysisInput(curriculum_grade=profile, text="原文学生甲，实验小学；禁止外发。"),
         _merged(("语文", "ai、ei、ui", evidence + "，三班学生甲")),
         stub,
@@ -303,7 +352,7 @@ async def test_grade_reference_cannot_claim_the_childs_textbook_in_prose():
             }
         )
     )
-    result = await CurriculumResearch("stub", transport=transport).align(
+    result = await CurriculumResearch(CurriculumSearch("stub", transport=transport)).align(
         AnalysisInput(curriculum_grade="小学一年级"),
         _merged(("语文", "ai、ei、ui", "辨读 ai ei ui")),
         model,
@@ -349,7 +398,9 @@ async def test_audited_material_rejects_fake_concept_and_per_target_mismatched_c
         )
 
     with caplog.at_level("INFO", logger="push_kids.analysis"):
-        result = await CurriculumResearch("stub", transport=httpx.MockTransport(respond)).align(
+        result = await CurriculumResearch(
+            CurriculumSearch("stub", transport=httpx.MockTransport(respond))
+        ).align(
             AnalysisInput(curriculum_grade="小学一年级"),
             _merged(
                 ("语文", "ai ei ui", "家长材料辨读 ai、ei、ui。"),
@@ -394,7 +445,9 @@ async def test_cross_subject_search_order_dedup_and_partial_failure_are_bounded(
             raise httpx.ReadTimeout("timeout", request=request)
         return _web_results()
 
-    result = await CurriculumResearch("stub", transport=httpx.MockTransport(respond)).align(
+    result = await CurriculumResearch(
+        CurriculumSearch("stub", transport=httpx.MockTransport(respond))
+    ).align(
         AnalysisInput(curriculum_grade="小学四年级"),
         _merged(
             ("数学", "分数", "分数"),
@@ -473,7 +526,9 @@ async def test_chinese_character_and_math_require_bound_teaching_locations():
             }
         )
 
-    results = await CurriculumResearch("stub", transport=httpx.MockTransport(respond)).align(
+    results = await CurriculumResearch(
+        CurriculumSearch("stub", transport=httpx.MockTransport(respond))
+    ).align(
         AnalysisInput(),
         _merged(
             ("语文", "船", "统编小学语文一年级上册在《小小的船》认读船。"),
@@ -532,7 +587,9 @@ async def test_english_edition_requires_start_and_retains_general_plural_example
             },
         )
 
-    results = await CurriculumResearch("stub", transport=httpx.MockTransport(respond)).align(
+    results = await CurriculumResearch(
+        CurriculumSearch("stub", transport=httpx.MockTransport(respond))
+    ).align(
         AnalysisInput(),
         _merged(
             ("英语", "名词复数", "外研版三年级起点三年级上册学习名词复数，cat/cats。"),
@@ -558,7 +615,9 @@ async def test_insufficient_stage_time_retains_original_unverified_targets():
     async def respond(request: httpx.Request) -> httpx.Response:
         pytest.fail("search used reserved history time")
 
-    result = await CurriculumResearch("stub", transport=httpx.MockTransport(respond)).align(
+    result = await CurriculumResearch(
+        CurriculumSearch("stub", transport=httpx.MockTransport(respond))
+    ).align(
         AnalysisInput(curriculum_grade="小学一年级"),
         _merged(("语文", "ai ei ui", "辨读 ai ei ui"), ("足球", "传球", "练习传球")),
         stub,

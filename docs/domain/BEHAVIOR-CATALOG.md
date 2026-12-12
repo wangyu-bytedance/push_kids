@@ -15,7 +15,7 @@
 
 > 修订 `BHV-20261115-KNOWLEDGE-EXAM-QUESTIONS-01` 更新 BHV-047。确认绑定当时保留的要点和考点，拟题可独立继续，答案供家长核对。今日题单抽取固定计划内已确认知识点的建议题。历史整理在核对具体批次后保留最早正式建档项的复习进度，原记录、来源和反馈仍可追溯。[获批 Spec](../../specs/completed/FEAT-001-FEAT-014-KNOWLEDGE-EXAM-QUESTIONS.md)
 
-> 本地修订 `BHV-20261114-TEXTBOOK-KNOWLEDGE-01` 衔接 BHV-003、BHV-005 和 BHV-032。原材料复核通过后，教材查证按该次材料标注及合适的档案年级检索公开主题。已查证的等价术语与原名共用历史查询，已有身份由同范围核验保留。总结、拓展、单条练习建议与已校验来源在待确认详情可见，家长可编辑说明或移除。BHV-004 确认只为本次实际新增知识或生效复习保留说明快照；删除或未生效的关联不出现在详情。手填可独立完成。搜索失败或查无依据时按原材料生成草稿。搜索默认关闭，当前增量未交付。[Spec](../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) · [证据](../../specs/evidence/EVD-20261114-TEXTBOOK-KNOWLEDGE-01.md)
+> 本地修订 `BHV-20261114-TEXTBOOK-KNOWLEDGE-01`、`BHV-20261212-MCP-01` 衔接 BHV-003、BHV-005 和 BHV-032。原材料复核通过后，教材查证按该次材料标注及合适的档案年级检索公开主题。网页路径已查证的等价术语与原名共用历史查询。配置 kebiao MCP 时只查公开课标，严格核验后仅作「通用参考」，不得改名或认定教材归属。每批只选择一个来源。查询失败或证据不足时按原材料生成草稿。家长可编辑或移除说明。BHV-004 确认只为实际新增知识或生效复习保存说明快照。删除或未生效的关联不出现在详情。手填可独立完成。搜索默认关闭，增量未交付。[教材 Spec](../../specs/active/FEAT-001-TEXTBOOK-GROUNDED-KNOWLEDGE.md) · [MCP Spec](../../specs/active/FEAT-001-MCP-CURRICULUM.md) · [运行证据](../../specs/evidence/EVD-20261212-MCP-IMPLEMENTATION-01.md)
 
 > 呈现修订 `BHV-20261108-CHILD-SWITCH-01` 在五个主 Tab 与独立足迹统一孩子入口的位置，随 0.1.20 开发版上传。记录类型、活动档案、权限与主题偏好继续走既有行为合同。[DESIGN-005 Spec01](../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md)
 
