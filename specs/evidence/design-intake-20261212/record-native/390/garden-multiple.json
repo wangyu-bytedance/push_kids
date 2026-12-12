@@ -1,0 +1,204 @@
+{
+  "name": "multiple",
+  "theme": "garden",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 1164.25,
+      "width": 390,
+      "height": 1164.25
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 0,
+      "bottom": 1052.25,
+      "width": 354,
+      "height": 1052.25
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 130.390625,
+      "bottom": 272.3828125,
+      "width": 354,
+      "height": 141.9921875
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 373.28125,
+      "bottom": 826.25,
+      "width": 354,
+      "height": 452.96875
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 390.28125,
+      "bottom": 415.875,
+      "width": 320,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 48,
+      "right": 342,
+      "top": 532.46875,
+      "bottom": 558.0625,
+      "width": 294,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 48,
+      "right": 342,
+      "top": 621.859375,
+      "bottom": 647.453125,
+      "width": 294,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-source",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 427.875,
+      "bottom": 475.671875,
+      "width": 320,
+      "height": 47.796875
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {
+        "slot": "synthetic-slot"
+      },
+      "left": 35,
+      "right": 355,
+      "top": 702.25,
+      "bottom": 748.75,
+      "width": 320,
+      "height": 46.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {
+        "slot": "synthetic-slot"
+      },
+      "left": 35,
+      "right": 355,
+      "top": 760.75,
+      "bottom": 809.25,
+      "width": 320,
+      "height": 48.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 838.25,
+      "bottom": 886.75,
+      "width": 354,
+      "height": 48.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 898.75,
+      "bottom": 947.25,
+      "width": 354,
+      "height": 48.5
+    },
+    {
+      "selector": ".intake-option",
+      "id": "",
+      "dataset": {
+        "candidate": "a",
+        "slot": "synthetic-slot"
+      },
+      "left": 35,
+      "right": 355,
+      "top": 519.46875,
+      "bottom": 600.859375,
+      "width": 320,
+      "height": 81.390625
+    },
+    {
+      "selector": ".intake-option",
+      "id": "",
+      "dataset": {
+        "candidate": "b",
+        "slot": "synthetic-slot"
+      },
+      "left": 35,
+      "right": 355,
+      "top": 608.859375,
+      "bottom": 690.25,
+      "width": 320,
+      "height": 81.390625
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 312.78125,
+      "bottom": 361.28125,
+      "width": 354,
+      "height": 48.5
+    }
+  ],
+  "errors": [],
+  "screenshot": "garden-multiple.png",
+  "sha256": "651549746d02b9880e87b8eee11815cba28fae6e69a49d474ca68b968389641a",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

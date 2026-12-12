@@ -5,6 +5,7 @@ const childContext = require("../../utils/child-context");
 const renewal = require("../../utils/notification-renewal");
 const { dayLabel } = require("../../utils/date");
 const reviewMaterials = require("../../utils/review-materials");
+const focusedReview = require("./focused-review");
 
 const KIND_LABELS = { class: "课外活动", activity: "自主活动", other: "其他安排" };
 const DEFAULT_SECTIONS = { review: false, daily: false, learning: false, activity: false };
@@ -127,6 +128,7 @@ Page(withThemePage({
     reviewFocusText: "", dayLabel: "",
     hero: { required: 0, optional: 0, total: 0, minutes: 0, note: "", ticks: [] },
     stablePlan: false, planCompleted: false,
+    pointStates: {}, pendingReviewId: "", feedbackError: "",
     todoCards: [], hiddenTodoCount: 0, todosExpanded: false, loadingMoreTodos: false,
     showChildSheet: false, multiChild: false, canAddChild: true,
     showSourceSheet: false, sourceSheet: null,
@@ -149,6 +151,7 @@ Page(withThemePage({
   },
   onHide() {
     this.closeSourceSheet();
+    focusedReview.reset(this);
     this.resetWorksheet(reviewMaterials.isCurrent(this.questionReturnScope, getApp().globalData));
     const learning = this.selectComponent && this.selectComponent("#today-learning");
     if (learning) learning.hide();
@@ -164,9 +167,17 @@ Page(withThemePage({
   },
   onUnload() { this.onHide(); },
   onFamilyScopeChanged() {
-    if (!this.reviewMaterialScope || reviewMaterials.isCurrent(this.reviewMaterialScope, getApp().globalData)) return;
-    this.reviewMaterialScope = null;
-    if (this.data.dashboard?.review_materials_enabled) this.setData({ "dashboard.review_materials_enabled": false });
+    if (this.syncingChild) return;
+    const state = getApp().globalData;
+    if (this.reviewMaterialScope && !reviewMaterials.isCurrent(this.reviewMaterialScope, state)) {
+      focusedReview.reset(this);
+      this.loadGeneration = (this.loadGeneration || 0) + 1;
+      this.resetWorksheet();
+      this.closeSourceSheet();
+      this.setData({ dashboard: null, todoCards: [] });
+      this.reviewMaterialScope = null;
+      if (this.data.dashboard?.review_materials_enabled) this.setData({ "dashboard.review_materials_enabled": false });
+    }
   },
   learningModal(event) {
     const open = !!event.detail.open;
@@ -183,6 +194,7 @@ Page(withThemePage({
   async load(preserveWorksheet = false) {
     const generation = (this.loadGeneration || 0) + 1;
     this.loadGeneration = generation;
+    focusedReview.reset(this);
     this.resetWorksheet(preserveWorksheet === true);
     this.setData({ loading: true, error: "", loadingMoreTodos: false });
     try {
@@ -196,7 +208,11 @@ Page(withThemePage({
       }
       const profiles = await api.request("/children");
       if (generation !== this.loadGeneration) return;
-      const selection = childContext.syncSelection(app, profiles);
+      // selectChild notifies the visible page synchronously. This load already owns that change.
+      let selection;
+      this.syncingChild = true;
+      try { selection = childContext.syncSelection(app, profiles.filter(item => item.active !== false)); }
+      finally { this.syncingChild = false; }
       const children = selection.children;
       const canAddChild = childContext.canAddChild(profiles);
       if (!children.length) {
@@ -466,6 +482,7 @@ Page(withThemePage({
     this.questionReturnScope = this.reviewMaterialScope;
     reviewMaterials.openQuestions("knowledgeId", knowledgeId, { fail: () => { this.questionReturnScope = null; } });
   },
+  observedPoints: focusedReview.observedPoints,
   openSourceSheet(event) {
     if (this.data.deleting) return;
     this.resetDelete();
@@ -559,30 +576,29 @@ Page(withThemePage({
   openActivity(event) { wx.navigateTo({ url: `/pages/activity/edit?subjectId=${event.currentTarget.dataset.subjectId}` }); },
   async feedback(event) {
     const { reviewId, action } = event.detail;
-    if (!this.data.canWrite || !this.data.dashboard) return;
+    if (!this.data.canWrite || this.data.loading || !this.data.dashboard || this.feedbackRequest
+        || !reviewId || !["complete", "reinforce", "partial", "defer"].includes(action)) return;
+    const context = getApp().globalData;
+    const role = context.currentMember?.role;
+    if ((role && !["manager", "editor"].includes(role)) || this.data.childId !== context.selectedChildId) return;
+    const bound = focusedReview.scope(this);
+    const token = {};
+    this.feedbackRequest = token;
+    const current = () => this.feedbackRequest === token && focusedReview.isCurrent(this, bound);
     // 同步点击链：在任何反馈网络请求/await之前尝试；失败不阻断复习。
     if (action === "complete" && this.renewalController) this.renewalController.complete();
     const renewalScope = `${getApp().globalData.familyId || ""}:${(getApp().globalData.currentMember || {}).id || ""}:${this.data.childId}`;
     this.feedbackRetryKeys = this.feedbackRetryKeys || {};
-    const intent = `${reviewId}:${action}`;
+    const intent = `${context.familyId || ""}:${this.data.childId}:${bound.day}:${reviewId}:${action}`;
     const idempotencyKey = this.feedbackRetryKeys[intent] || api.newIdempotencyKey("feedback");
-    const previous = this.data.dashboard;
-    const groups = previous.todo_groups
-      .map((group) => ({ ...group, items: group.items.filter((item) => item.review_id !== reviewId) }))
-      .filter((group) => group.items.length);
-    const must = groups.filter((item) => !item.optional);
-    const optional = groups.filter((item) => item.optional);
-    const view = todoView(must, optional, this.data.todosExpanded);
-    this.setData({
-      "dashboard.todo_groups": groups,
-      "dashboard.must_todo_groups": must,
-      "dashboard.optional_todo_groups": optional,
-      todoCards: view.cards,
-      hiddenTodoCount: view.hidden + (Number(previous.todo_remaining_count) || 0)
-    });
+    this.feedbackRetryKeys[intent] = idempotencyKey;
+    this.setData({ pendingReviewId: reviewId, feedbackError: "" });
     try {
       await api.request(`/reviews/${reviewId}/feedback`, { method: "POST", data: { action }, idempotencyKey });
+      if (!current()) return;
       delete this.feedbackRetryKeys[intent];
+      this.feedbackRequest = null;
+      this.setData({ pendingReviewId: "" });
       wx.showToast({ title: action === "complete" ? "已完成" : "计划已调整", icon: "success" });
       await this.load();
       if (action === "complete" && this.renewalController) {
@@ -592,11 +608,12 @@ Page(withThemePage({
         }).catch(() => {});
       }
     } catch (error) {
+      if (!current()) return;
+      this.feedbackRequest = null;
       this.feedbackRetryKeys[intent] = idempotencyKey;
-      const rollback = todoView(previous.must_todo_groups, previous.optional_todo_groups, this.data.todosExpanded);
-      this.setData({ dashboard: previous, todoCards: rollback.cards,
-        hiddenTodoCount: rollback.hidden + (Number(previous.todo_remaining_count) || 0) });
-      wx.showToast({ title: `${error.message}·刚才那条没保存成功`, icon: "none" });
+      const view = todoView(this.data.dashboard.must_todo_groups, this.data.dashboard.optional_todo_groups, this.data.todosExpanded);
+      this.setData({ pendingReviewId: "", todoCards: view.cards,
+        feedbackError: error.statusCode === 409 ? "这项复习已更新，请刷新后继续" : "反馈没有保存成功，请重试" });
     }
   },
   setRenewalGuide(visible) {

@@ -1,0 +1,119 @@
+{
+  "name": "record-error",
+  "theme": "garden",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/records/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 239,
+      "width": 390,
+      "height": 152
+    },
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 239,
+      "bottom": 1058.2890625,
+      "width": 390,
+      "height": 819.2890625
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 426.59375,
+      "bottom": 475.09375,
+      "width": 354,
+      "height": 48.5
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "text"
+      },
+      "left": 18,
+      "right": 372,
+      "top": 734.2890625,
+      "bottom": 829.2890625,
+      "width": 354,
+      "height": 95
+    },
+    {
+      "selector": ".add-photo-tile",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 521.4921875,
+      "bottom": 687.4921875,
+      "width": 354,
+      "height": 166
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 581.609375,
+      "bottom": 630.609375,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 630.609375,
+      "bottom": 679.609375,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "selector": ".voice-touch",
+      "id": "",
+      "dataset": {},
+      "left": 323,
+      "right": 368,
+      "top": 782.2890625,
+      "bottom": 827.2890625,
+      "width": 45,
+      "height": 45
+    }
+  ],
+  "errors": [],
+  "screenshot": "garden-record-error.png",
+  "sha256": "c2860ca4b1a0e85734125b6dee78e8a613c086ee85191be3c14e1a618e5a5b8c",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

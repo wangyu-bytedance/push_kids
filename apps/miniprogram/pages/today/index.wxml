@@ -105,20 +105,17 @@
       </view>
       <view class="sec-rule"></view>
       <view class="sec-body" wx:if="{{sections.review}}">
-        <view id="review-worksheet-entry" class="pk-card review-worksheet-entry" wx:if="{{worksheetEntryVisible}}"
-          aria-role="button" aria-label="今日复习题，{{worksheetEntryStatus}}" bindtap="openWorksheet">
-          <view class="review-worksheet-mark"><theme-icon name="list" tone="primary" size="sm"></theme-icon></view>
-          <text class="review-worksheet-name">今日复习题</text>
-          <text class="review-worksheet-status">{{worksheetEntryStatus}}</text>
-          <view class="chev right" aria-hidden="{{true}}"></view>
-        </view>
+        <view class="pk-notice err" wx:if="{{feedbackError}}" aria-live="polite"><text class="n-txt">{{feedbackError}}</text><button class="feedback-refresh" bindtap="load">刷新</button></view>
         <block wx:for="{{todoCards}}" wx:key="id">
           <view class="opt-head" wx:if="{{item.first_optional}}"><text class="opt-head-t">有余力再做</text><view class="opt-head-line"></view></view>
-          <todo-card class="todo-slot {{reviewGroupId === item.id ? 'history-focus' : ''}}" id="todo-group-{{item.id}}" group="{{item}}" can-write="{{canWrite}}" review-materials-enabled="{{dashboard.review_materials_enabled}}" bindfeedback="feedback" bindsource="openSourceSheet" bindquestions="openReviewQuestions" binddelete="openDelete"></todo-card>
+          <todo-card class="todo-slot {{reviewGroupId === item.id ? 'history-focus' : ''}}" id="todo-group-{{item.id}}" group="{{item}}" can-write="{{canWrite}}" pending-review-id="{{pendingReviewId}}" point-states="{{pointStates}}" review-materials-enabled="{{dashboard.review_materials_enabled}}" bindpoints="observedPoints" bindfeedback="feedback" bindsource="openSourceSheet" bindquestions="openReviewQuestions" binddelete="openDelete"></todo-card>
         </block>
         <view class="more-todo" wx:if="{{hiddenTodoCount}}" aria-role="button" aria-label="展开其余复习" bindtap="expandTodos">
           <text>还有 {{hiddenTodoCount}} 项 · 展开</text><view class="chev"></view>
         </view>
+        <button id="review-worksheet-entry" class="review-worksheet-entry" wx:if="{{worksheetEntryVisible}}" aria-label="今日练习题，{{worksheetEntryStatus}}" bindtap="openWorksheet">
+          <theme-icon name="list" tone="primary" size="sm"></theme-icon><text class="review-worksheet-name">今日练习题</text><text class="review-worksheet-status">{{worksheetEntryStatus}}</text><view class="chev right" aria-hidden="{{true}}"></view>
+        </button>
         <view class="review-today-clear" wx:if="{{!dashboard.todo_count}}">
           <view class="review-clear-mark">✓</view>
           <text wx:if="{{planCompleted}}">今天安排的内容已完成</text>

@@ -1,0 +1,93 @@
+TAP version 13
+# Subtest: review card shows at most three observed points and preserves unknown versus zero
+not ok 1 - review card shows at most three observed points and preserves unknown versus zero
+  ---
+  duration_ms: 7.50275
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'length')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:21:35)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: expanded observed points use bounded GET windows, deduplicate, and collapse to preview
+not ok 2 - expanded observed points use bounded GET windows, deduplicate, and collapse to preview
+  ---
+  duration_ms: 7.01275
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:31:1'
+  failureType: 'testCodeFailure'
+  error: 'page.observedPoints is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:38:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: point pagination retains rows on failure, restarts invalid cursor, and rejects stale scope
+not ok 3 - point pagination retains rows on failure, restarts invalid cursor, and rejects stale scope
+  ---
+  duration_ms: 8.255709
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:50:1'
+  failureType: 'testCodeFailure'
+  error: 'page.observedPoints is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:59:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: feedback stays visible until acknowledged, blocks duplicates, retains retry key and error
+not ok 4 - feedback stays visible until acknowledged, blocks duplicates, retains retry key and error
+  ---
+  duration_ms: 7.4145
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/focused-review.test.js:92:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: late feedback failure after a child switch never restores the former child
+ok 5 - late feedback failure after a child switch never restores the former child
+  ---
+  duration_ms: 5.807667
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.664

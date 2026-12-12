@@ -2,6 +2,7 @@
 <import src="../submission/detail.wxml" />
 <import src="../submission/draft.wxml" />
 <import src="../submission/review-material.wxml" />
+<import src="../submission/intake.wxml" />
 <view class="page rd-page {{editing ? 'sticky-cta' : ''}}" aria-hidden="{{!!materialEditor}}">
   <block wx:if="{{loading && !submission}}">
     <view class="sk h20 mt2"></view>
@@ -15,7 +16,8 @@
     <view class="theme-icon-action" aria-role="button" aria-label="重新读取这条记录" bindtap="load"><theme-icon name="refresh" tone="danger" size="sm"></theme-icon></view>
   </view>
 
-  <block wx:if="{{submission}}">
+  <template wx:if="{{newIntake}}" is="intake-content" data="{{submission, canWrite, intakeView, intakeBusy, intakeError, intakeSubjects, intakeSubjectIndex, intakeSubjectName, intakeManual, intakeDate, intakeText, intakeTextKind, intakeSupplement, intakeKindNames, intakeCorrectionOpen, intakeCorrectionNote, intakeCommitIndex}}" />
+  <block wx:elif="{{submission}}">
     <view class="theme-header">
       <view class="rec-head">
         <view class="grow">

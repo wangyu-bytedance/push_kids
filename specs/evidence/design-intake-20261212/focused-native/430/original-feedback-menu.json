@@ -1,0 +1,308 @@
+{
+  "name": "feedback-menu",
+  "theme": "original",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 2105.78125,
+      "width": 430,
+      "height": 2011.78125
+    },
+    {
+      "host": "page",
+      "selector": ".review-worksheet-entry",
+      "id": "review-worksheet-entry",
+      "dataset": {},
+      "left": 123,
+      "right": 307,
+      "top": 1319.7890625,
+      "bottom": 1363.7890625,
+      "width": 184,
+      "height": 44
+    },
+    {
+      "host": "todo-card",
+      "selector": ".todo",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 521,
+      "bottom": 1310.7890625,
+      "width": 390,
+      "height": 789.7890625
+    },
+    {
+      "host": "todo-card",
+      "selector": ".pt-n",
+      "id": "",
+      "dataset": {},
+      "left": 69,
+      "right": 392,
+      "top": 609.1484375,
+      "bottom": 637.6484375,
+      "width": 323,
+      "height": 28.5
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-heading",
+      "id": "",
+      "dataset": {},
+      "left": 40,
+      "right": 392,
+      "top": 664.3984375,
+      "bottom": 686.796875,
+      "width": 352,
+      "height": 22.3984375
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-name",
+      "id": "",
+      "dataset": {},
+      "left": 52,
+      "right": 392,
+      "top": 695.796875,
+      "bottom": 719.796875,
+      "width": 340,
+      "height": 24
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-name",
+      "id": "",
+      "dataset": {},
+      "left": 52,
+      "right": 392,
+      "top": 753.1953125,
+      "bottom": 777.1953125,
+      "width": 340,
+      "height": 24
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-name",
+      "id": "",
+      "dataset": {},
+      "left": 52,
+      "right": 392,
+      "top": 786.1953125,
+      "bottom": 810.1953125,
+      "width": 340,
+      "height": 24
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-rule",
+      "id": "",
+      "dataset": {},
+      "left": 52,
+      "right": 392,
+      "top": 721.796875,
+      "bottom": 744.1953125,
+      "width": 340,
+      "height": 22.3984375
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-toggle",
+      "id": "",
+      "dataset": {
+        "action": "expand",
+        "reviewId": "review"
+      },
+      "left": 124,
+      "right": 308,
+      "top": 816.1953125,
+      "bottom": 860.1953125,
+      "width": 184,
+      "height": 44
+    },
+    {
+      "host": "todo-card",
+      "selector": ".act-done",
+      "id": "",
+      "dataset": {
+        "action": "complete",
+        "reviewId": "review"
+      },
+      "left": 40,
+      "right": 201.5,
+      "top": 880.1953125,
+      "bottom": 935.1953125,
+      "width": 161.5,
+      "height": 55
+    },
+    {
+      "host": "todo-card",
+      "selector": ".act-more",
+      "id": "",
+      "dataset": {
+        "reviewId": "review"
+      },
+      "left": 210.5,
+      "right": 392,
+      "top": 880.1953125,
+      "bottom": 935.1953125,
+      "width": 181.5,
+      "height": 55
+    },
+    {
+      "host": "todo-card",
+      "selector": ".pt-material-link",
+      "id": "",
+      "dataset": {
+        "reviewId": "review"
+      },
+      "left": 40,
+      "right": 162,
+      "top": 935.1953125,
+      "bottom": 979.1953125,
+      "width": 122,
+      "height": 44
+    },
+    {
+      "host": "todo-card",
+      "selector": ".pt-material-link",
+      "id": "",
+      "dataset": {
+        "reviewId": "review"
+      },
+      "left": 171,
+      "right": 265,
+      "top": 935.1953125,
+      "bottom": 979.1953125,
+      "width": 94,
+      "height": 44
+    },
+    {
+      "host": "todo-card",
+      "selector": ".fb",
+      "id": "",
+      "dataset": {
+        "action": "reinforce",
+        "reviewId": "review"
+      },
+      "left": 82,
+      "right": 379,
+      "top": 1020.4178466796875,
+      "bottom": 1075.4178466796875,
+      "width": 297,
+      "height": 55
+    },
+    {
+      "host": "todo-card",
+      "selector": ".fb",
+      "id": "",
+      "dataset": {
+        "action": "partial",
+        "reviewId": "review"
+      },
+      "left": 82,
+      "right": 379,
+      "top": 1075.4178466796875,
+      "bottom": 1131.4178466796875,
+      "width": 297,
+      "height": 56
+    },
+    {
+      "host": "todo-card",
+      "selector": ".fb",
+      "id": "",
+      "dataset": {
+        "action": "defer",
+        "reviewId": "review"
+      },
+      "left": 82,
+      "right": 379,
+      "top": 1131.4178466796875,
+      "bottom": 1187.4178466796875,
+      "width": 297,
+      "height": 56
+    },
+    {
+      "host": "todo-card",
+      "selector": ".fb",
+      "id": "",
+      "dataset": {
+        "reviewId": "review"
+      },
+      "left": 82,
+      "right": 379,
+      "top": 1191.4178466796875,
+      "bottom": 1236.4178466796875,
+      "width": 297,
+      "height": 45
+    },
+    {
+      "host": "todo-card",
+      "selector": ".fb-cancel",
+      "id": "",
+      "dataset": {},
+      "left": 82,
+      "right": 379,
+      "top": 1236.4178466796875,
+      "bottom": 1281.4178466796875,
+      "width": 297,
+      "height": 45
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-feedback",
+      "id": "",
+      "dataset": {},
+      "left": 40,
+      "right": 392,
+      "top": 880.1953125,
+      "bottom": 935.1953125,
+      "width": 352,
+      "height": 55
+    },
+    {
+      "host": "todo-card",
+      "selector": ".point-count",
+      "id": "",
+      "dataset": {},
+      "left": 347.921875,
+      "right": 392,
+      "top": 664.3984375,
+      "bottom": 686.796875,
+      "width": 44.078125,
+      "height": 22.3984375
+    }
+  ],
+  "errors": [
+    "feedback unequal widths"
+  ],
+  "screenshot": {
+    "file": "original-feedback-menu.png",
+    "sha256": "96a6342c3880de9d11f3b14e1151b842d4cfeb77557728e384b572b0a9b41112"
+  },
+  "screenshotError": null,
+  "provenance": "isolated synthetic native copy; exact production WXML/WXSS; page loading suppressed; no business/network data"
+}

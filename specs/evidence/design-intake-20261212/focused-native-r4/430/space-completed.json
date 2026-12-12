@@ -1,0 +1,55 @@
+{
+  "name": "completed",
+  "theme": "space",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 1397.0234375,
+      "width": 430,
+      "height": 1303.0234375
+    },
+    {
+      "host": "page",
+      "selector": ".review-worksheet-entry",
+      "id": "review-worksheet-entry",
+      "dataset": {},
+      "left": 123,
+      "right": 307,
+      "top": 583.03125,
+      "bottom": 627.03125,
+      "width": 184,
+      "height": 44
+    }
+  ],
+  "errors": [],
+  "screenshot": {
+    "file": "space-completed.png",
+    "sha256": "745d6fd686e29772cb0a5e84379623c88a9f8a95575731253fa52f89fd77f7b4"
+  },
+  "screenshotError": null,
+  "provenance": "isolated synthetic native copy; exact production WXML/WXSS; page loading suppressed; no business/network data"
+}

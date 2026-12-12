@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-12",
+  "scope": "WeChat DevTools native offline fixture, six themes. No live services, real children or device acceptance.",
+  "implementation": "implementation-03.json",
+  "effective": {
+    "records390": {
+      "result": "PASS",
+      "viewport": [
+        390,
+        844
+      ],
+      "themes": [
+        "garden",
+        "midnight",
+        "ocean",
+        "original",
+        "space",
+        "tech"
+      ],
+      "states": [
+        "long",
+        "manual",
+        "multiple",
+        "no-match",
+        "partial",
+        "readonly",
+        "record-entry",
+        "record-error",
+        "record-photos",
+        "record-readonly",
+        "save-failed",
+        "supplement"
+      ],
+      "verified_png_and_node_groups": 72,
+      "index": "design-intake-20261212/record-native/390/summary.json",
+      "sources": "design-intake-20261212/record-native/390/source-sha256.json",
+      "diffs": []
+    },
+    "curriculum390": {
+      "result": "PASS",
+      "viewport": [
+        390,
+        844
+      ],
+      "themes": [
+        "garden",
+        "midnight",
+        "ocean",
+        "original",
+        "space",
+        "tech"
+      ],
+      "states": [
+        "configured",
+        "conflict",
+        "empty",
+        "entry",
+        "error",
+        "loading",
+        "long",
+        "readonly",
+        "saving"
+      ],
+      "verified_png_and_node_groups": 54,
+      "index": "intake-schema-20261212/native-r3/390/matrix.json",
+      "sources": "intake-schema-20261212/native-r3/390/source-sha256.json",
+      "diffs": []
+    },
+    "review390": {
+      "result": "PASS",
+      "viewport": [
+        390,
+        844
+      ],
+      "themes": [
+        "garden",
+        "midnight",
+        "ocean",
+        "original",
+        "space",
+        "tech"
+      ],
+      "states": [
+        "completed",
+        "empty",
+        "expanded",
+        "feedback-conflict",
+        "feedback-failed",
+        "feedback-menu",
+        "loading",
+        "long",
+        "material-failed",
+        "missing",
+        "points-failed",
+        "readonly",
+        "ready"
+      ],
+      "verified_png_and_node_groups": 78,
+      "index": "design-intake-20261212/focused-native-r5/390/summary.json",
+      "sources": "design-intake-20261212/focused-native-r5/390/source-sha256.json",
+      "diffs": []
+    },
+    "records430": {
+      "result": "PASS",
+      "viewport": [
+        430,
+        932
+      ],
+      "themes": [
+        "garden",
+        "midnight",
+        "ocean",
+        "original",
+        "space",
+        "tech"
+      ],
+      "states": [
+        "long",
+        "manual",
+        "multiple",
+        "no-match",
+        "partial",
+        "readonly",
+        "record-entry",
+        "record-error",
+        "record-photos",
+        "record-readonly",
+        "save-failed",
+        "supplement"
+      ],
+      "verified_png_and_node_groups": 72,
+      "index": "design-intake-20261212/record-native/430/summary.json",
+      "sources": "design-intake-20261212/record-native/430/source-sha256.json",
+      "diffs": []
+    },
+    "curriculum430": {
+      "result": "PASS",
+      "viewport": [
+        430,
+        932
+      ],
+      "themes": [
+        "garden",
+        "midnight",
+        "ocean",
+        "original",
+        "space",
+        "tech"
+      ],
+      "states": [
+        "configured",
+        "conflict",
+        "empty",
+        "entry",
+        "error",
+        "loading",
+        "long",
+        "readonly",
+        "saving"
+      ],
+      "verified_png_and_node_groups": 54,
+      "index": "intake-schema-20261212/native-r2/430/matrix.json",
+      "sources": "intake-schema-20261212/native-r2/430/source-sha256.json",
+      "diffs": []
+    },
+    "review430": {
+      "result": "PASS",
+      "viewport": [
+        430,
+        932
+      ],
+      "themes": [
+        "garden",
+        "midnight",
+        "ocean",
+        "original",
+        "space",
+        "tech"
+      ],
+      "states": [
+        "completed",
+        "empty",
+        "expanded",
+        "feedback-conflict",
+        "feedback-failed",
+        "feedback-menu",
+        "loading",
+        "long",
+        "material-failed",
+        "missing",
+        "points-failed",
+        "readonly",
+        "ready"
+      ],
+      "verified_png_and_node_groups": 78,
+      "index": "design-intake-20261212/focused-native-r4/430/summary.json",
+      "sources": "design-intake-20261212/focused-native-r4/430/source-sha256.json",
+      "diffs": [],
+      "replacements": "design-intake-20261212/focused-native-r4-corrected/430/summary.json"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "save-failed",
+  "theme": "ocean",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 715.8828125,
+      "width": 390,
+      "height": 715.8828125
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 0,
+      "bottom": 603.8828125,
+      "width": 354,
+      "height": 603.8828125
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 177.390625,
+      "bottom": 319.3828125,
+      "width": 354,
+      "height": 141.9921875
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {
+        "action": "save-retry"
+      },
+      "left": 18,
+      "right": 372,
+      "top": 331.3828125,
+      "bottom": 377.8828125,
+      "width": 354,
+      "height": 46.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 389.8828125,
+      "bottom": 438.3828125,
+      "width": 354,
+      "height": 48.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 450.3828125,
+      "bottom": 498.8828125,
+      "width": 354,
+      "height": 48.5
+    }
+  ],
+  "errors": [],
+  "screenshot": "ocean-save-failed.png",
+  "sha256": "d8e5d8525246d0e12d2a2f82ddb07146b8705a704cd302368c5881881babbe78",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

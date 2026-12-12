@@ -1,0 +1,55 @@
+{
+  "name": "completed",
+  "theme": "midnight",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 1397.578125,
+      "width": 430,
+      "height": 1303.578125
+    },
+    {
+      "host": "page",
+      "selector": ".review-worksheet-entry",
+      "id": "review-worksheet-entry",
+      "dataset": {},
+      "left": 123,
+      "right": 307,
+      "top": 583.5859375,
+      "bottom": 627.5859375,
+      "width": 184,
+      "height": 44
+    }
+  ],
+  "errors": [],
+  "screenshot": {
+    "file": "midnight-completed.png",
+    "sha256": "fc606890510dfc345687820b3fb349bf25f3ef7c7ce6134677af5991bb5fb66e"
+  },
+  "screenshotError": null,
+  "provenance": "isolated synthetic native copy; exact production WXML/WXSS; page loading suppressed; no business/network data"
+}

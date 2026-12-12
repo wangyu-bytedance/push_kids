@@ -1,0 +1,83 @@
+from datetime import timedelta
+
+from push_kids.persistence.models import (
+    KnowledgeItem,
+    KnowledgeOccurrence,
+    LearningRecord,
+    ReviewFeedback,
+    ReviewItem,
+)
+from push_kids.platform.time import utcnow
+from sqlalchemy import func, select
+
+URL = "/api/v1/submissions"
+
+
+def payload(child, text="数学，学习了6的分与合", **changes):
+    return {
+        "child_id": child["id"],
+        "occurred_at": (utcnow() - timedelta(days=2)).isoformat(),
+        "input_text": text,
+        "save_mode": "auto",
+        "save_intent": True,
+        "input_revision": 1,
+        **changes,
+    }
+
+
+def submit(client, family_headers, body, key="canonical-01"):
+    return client.post(URL, headers={**family_headers, "Idempotency-Key": key}, json=body)
+
+
+def test_explicit_intent_only(client, app, family_headers, child):
+    # Old servers silently discard unknown fields. The parent must not be told this was saved.
+    body = payload(child)
+    assert submit(client, family_headers, body).status_code == 409
+    app.state.settings.automatic_intake_enabled = True
+    for change in (
+        {"save_intent": False},
+        {"intake_mode": "mistake"},
+        {"family_id": "other"},
+        {"trusted_result": True},
+    ):
+        assert submit(client, family_headers, {**body, **change}).status_code == 422
+    with app.state.database.session_factory() as db:
+        assert db.scalar(select(func.count(LearningRecord.id))) == 0
+
+
+def test_receipt_replay_and_occurrence(client, app, family_headers, child):
+    client.post(
+        "/api/v1/subjects", headers=family_headers, json={"child_id": child["id"], "name": "数学"}
+    ).raise_for_status()
+    app.state.settings.automatic_intake_enabled = True
+    body = payload(child)
+    first = submit(client, family_headers, body)
+    assert first.status_code == 202, first.text
+    sid = first.json()["id"]
+    assert first.json()["save_state"] == "processing"
+    assert submit(client, family_headers, {**body, "input_text": "changed"}).status_code == 409
+    assert app.state.worker.process_one()
+    view = client.get(f"{URL}/{sid}", headers=family_headers).json()
+    assert view["save_state"] == "saved", view
+    assert view["saved_count"] == 1
+    assert view["commit_receipts"][0]["new_count"] == 1
+    assert submit(client, family_headers, body, "canonical-02").json()["id"] == sid
+    assert submit(client, family_headers, body).json()["commit_receipts"] == view["commit_receipts"]
+    later = submit(
+        client, family_headers, {**body, "occurred_at": utcnow().isoformat()}, "canonical-03"
+    )
+    assert later.json()["id"] != sid
+    assert app.state.worker.process_one()
+    view = client.get(f"{URL}/{later.json()['id']}", headers=family_headers).json()
+    assert view["commit_receipts"][0]["reused_count"] == 1, view
+    with app.state.database.session_factory() as db:
+        assert [
+            db.scalar(select(func.count(m.id)))
+            for m in (
+                KnowledgeItem,
+                ReviewItem,
+                LearningRecord,
+                KnowledgeOccurrence,
+                ReviewFeedback,
+            )
+        ] == [1, 1, 2, 2, 0]

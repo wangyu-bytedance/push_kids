@@ -1,0 +1,43 @@
+{
+  "name": "loading",
+  "theme": "tech",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 1181.4921875,
+      "width": 390,
+      "height": 1094.4921875
+    }
+  ],
+  "errors": [],
+  "screenshot": {
+    "file": "tech-loading.png",
+    "sha256": "5c16ce033c789a057b81f90c517b135931b90e57d7dd634356d101ed3d3e3fe4"
+  },
+  "screenshotError": null,
+  "provenance": "isolated synthetic native copy; exact production WXML/WXSS; page loading suppressed; no business/network data"
+}

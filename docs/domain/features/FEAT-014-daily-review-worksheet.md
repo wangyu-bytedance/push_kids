@@ -1,8 +1,10 @@
 # FEAT-014 — 今日复习题单
 
+2026-12-12 · `FEAT-014-STATE-20261212-FOCUSED-REVIEW-01` · [本地修订](../../../specs/active/FEAT-001-FEAT-014-FOCUSED-REVIEW.md)调整今日复习卡。知识点下优先显示最多 3 个已涉及考点，展开读取稳定分页，缺失时不推断已学内容。材料准备失败不阻断反馈。题单入口、已选题、答案、原始材料权限及排期政策保持。没有新增报表逐题操作。关联错题仍依赖第 3 项。未上传。[复习验证](../../../specs/evidence/design-intake-20261212/focused-review-implementation/README.md)
+
 今日安排数据修订 `FEAT014-DATA-20261208-ADD-THREE-02` 已生产交付：原3complete保持，追加三科各1pending，总6项/30分钟、待复习15分钟；原卡片/题目服务独立只读核验3张卡/14道完整题目，旧picks/反馈及其他家庭保护一致。无新增题单/前端/API/Schema或运行时发布；Spec02 DONE/completed，原题目页沿用，HTTP/原生/真机/家长review未验。[交付证据](../../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)
 
-当前目录修订 `FEAT-014-CURRENT-20261207-REUSE-DETAILS-02`：保留旧前端的要点/考点名称及查看题目入口，答案/解析、题目分页和原scope保护保持。Spec01 的完整正文区、报表新入口和两个新 GET 未发布，现已撤出；本轮不修改题单抽样、反馈、学习确认或排期。原数据切片已DONE：124材料/354考点/648题，118ready/6needs_confirmation，六项资料缺口令内容验收PARTIAL。原查询服务在生产只读事务中核验全部摘要、题干/答案/解析和考点关联，无数据写入；客户端209文件匹配0.1.23上传清单，未新增上传/部署。HTTP/真机未执行。[Spec02](../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md)
+此前交付目录修订 `FEAT-014-CURRENT-20261207-REUSE-DETAILS-02`：保留旧前端的要点/考点名称及查看题目入口，答案/解析、题目分页和原scope保护保持。Spec01 的完整正文区、报表新入口和两个新 GET 未发布，现已撤出；本轮不修改题单抽样、反馈、学习确认或排期。原数据切片已DONE：124材料/354考点/648题，118ready/6needs_confirmation，六项资料缺口令内容验收PARTIAL。原查询服务在生产只读事务中核验全部摘要、题干/答案/解析和考点关联，无数据写入；客户端209文件匹配0.1.23上传清单，未新增上传/部署。HTTP/真机未执行。[Spec02](../../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [证据](../../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md)
 
 16:21改期的历史采样为126份首检、今日3项/15分钟和题单3题成功，材料118ready/5needs_confirmation/3failed；这些是当时状态，不能代替上方当前库存或本次界面验收。30分钟和确定性排期政策未改，旧清理事实保持。[今日启动历史](../../../specs/completed/OPS-20261207-REVIEW-PLAN-START-TODAY.md) · [原清理历史](../../../specs/completed/OPS-20261207-CLEAN-REBUILD-LEARNING-CATALOG.md)
 

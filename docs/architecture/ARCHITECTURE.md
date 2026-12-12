@@ -1,5 +1,9 @@
 # Push Kids current architecture
 
+2026-12-12 · `ARCH-20261212-LEARNING-INTAKE-01` · [决策](decisions/ADR-20261212-LEARNING-IDENTITY-AND-INTAKE.md) 的学习部分已本地接入。0032 在停止旧写入后按每批 500 行回填独立 legacy 身份，校验非空后改用家庭、孩子、科目和身份键的唯一约束，原名称和类别保留为普通检索索引。规范身份及实际考点范围由 knowledge 维护。children 管理教材偏好版本。learning 保存输入意图、决策槽、提交收据和追加说明；人工与自动路径共用正式记录写入函数。新模式中的旧客户端确认只消费同批次、同科目且尚未提交的片段，查询原有收据返回已存结果。bootstrap 注入分析完成适配器，worker 不反向导入 learning。提交时先重验家庭、孩子、任务租约、材料归属与发起人，片段写入、实际考点、首次确定性排期、备题任务、收据及任务成功状态同事务完成。无模型自行授权路径。
+
+今日与报表复用 knowledge 的受限考点预览和分页查询。data_management 编排私有定义清理。默认关闭新自动意图，旧提交确认和原公开课标工具边界保留。无错题写入、无外部目录自动启用或线上变更。[实现证据](../../specs/evidence/EVD-20261212-INTAKE-01.md)
+
 ADD-THREE-TODAY-ARCH-02限定维护已完成云端数据交付：planning拥有闭合日期/三条追加/审计，CLI编排私有前像、事务及跨owner保护；全部mutation/dryrun先取Family/Child锁再做必需protect，apply/dry-run在任何写前重核DAY，写后及新连接复验，避免RR旧快照覆盖新picks。rollback遵循原后续家长操作/前后像保护，不增加DAY门禁。原3complete保留，新增3pending至30分钟，幂等及READ ONLY原服务3卡/14题通过。材料仍经knowledge owner，无Schema/API/运行时依赖/前端或部署增量；ARCH01过期旧封套不可执行。[交付与边界](../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)
 
 当前读取修订 `REUSE-DETAILS-ARCH-02`：按用户最新要求，Spec01 未发布的两个材料 GET 与前端增量已经撤出；knowledge 继续通过原 review_materials / review_queries 拥有材料、摘要与题目读取，原 scope、题目分页、编辑和重试合同保持。旧卡片显示 rules.text 与考点名称，旧题目页显示题干/答案/解析；不新增独立正文读取、报表入口或摘要字段语义。已入库内容及前项维护 owner 不变，无本轮 Schema、数据写入或部署。124 材料摘要和648题已通过生产 MySQL 显式只读事务、原查询服务逐项核验；HTTP/真机 NOT_RUN。[Spec02](../../specs/completed/FEAT-001-FEAT-014-REUSE-REVIEW-DETAILS.md) · [本轮证据](../../specs/evidence/EVD-20261207-OLD-REVIEW-PATHS.md)

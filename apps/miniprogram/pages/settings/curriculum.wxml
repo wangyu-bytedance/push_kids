@@ -1,0 +1,28 @@
+<view class="pk-mask" wx:if="{{curriculumOpen}}" bindtap="closeCurriculum"></view>
+<view class="pk-sheet curriculum-sheet" wx:if="{{curriculumOpen}}" aria-role="dialog" aria-label="{{curriculumSubject.name}}教材配置">
+  <view class="handle"></view>
+  <view class="sheet-head">
+    <text class="sheet-title grow">{{curriculumSubject.name}} · 在学教材</text>
+    <button class="icon-btn curriculum-close" aria-label="返回设置" disabled="{{curriculumSaving}}" bindtap="closeCurriculum"><theme-icon name="close" tone="ink" size="sm"></theme-icon></button>
+  </view>
+  <scroll-view class="sheet-body curriculum-body" scroll-y>
+    <text class="curriculum-note" wx:if="{{!canWrite}}">当前为只读，可以查看教材配置。</text>
+    <text class="curriculum-note" wx:if="{{curriculumLoading}}" aria-live="polite">正在读取教材配置…</text>
+    <view class="curriculum-form" wx:if="{{!curriculumLoading}}">
+      <view class="curriculum-field" wx:for="{{curriculumFields}}" wx:key="key">
+        <label class="curriculum-label" for="curriculum-{{item.key}}">{{item.label}}</label>
+        <input id="curriculum-{{item.key}}" class="pk-input curriculum-input" aria-label="{{item.label}}" value="{{item.value}}" placeholder="{{item.placeholder}}" placeholder-class="pk-ph" maxlength="{{item.maxlength}}" disabled="{{!canWrite || !curriculumLoaded || curriculumSaving}}" data-key="{{item.key}}" bindinput="setCurriculumField" adjust-position="{{true}}" cursor-spacing="24"/>
+      </view>
+    </view>
+    <text class="curriculum-note">暂无可核验的教材版本目录，可填写其他教材信息；这些信息不代表教材已匹配。未配置也可以手动录入。</text>
+    <text class="curriculum-note">换版只用于之后的新记录，之前的学习仍保留原教材。</text>
+    <view class="curriculum-latest" wx:if="{{curriculumLatest}}"><text class="curriculum-label">家人当前保存的配置</text><text>{{curriculumLatest}}</text></view>
+    <text class="curriculum-note" wx:if="{{curriculumNotice}}" aria-live="polite">{{curriculumNotice}}</text>
+    <text class="err-text curriculum-error" wx:if="{{curriculumError}}" aria-role="alert">{{curriculumError}}</text>
+    <button class="btn secondary curriculum-action" wx:if="{{curriculumConflict || !curriculumLoaded}}" disabled="{{curriculumLoading || curriculumSaving}}" bindtap="reloadCurriculum">查看最新配置</button>
+  </scroll-view>
+  <view class="sheet-foot curriculum-foot">
+    <button class="btn curriculum-action" wx:if="{{canWrite}}" loading="{{curriculumSaving}}" disabled="{{!curriculumLoaded || curriculumLoading || curriculumSaving || curriculumConflict}}" bindtap="saveCurriculum">{{curriculumSaving ? '保存中…' : '保存教材'}}</button>
+    <button class="btn ghost curriculum-action curriculum-back" disabled="{{curriculumSaving}}" bindtap="closeCurriculum">返回设置</button>
+  </view>
+</view>

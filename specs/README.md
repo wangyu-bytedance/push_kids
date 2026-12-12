@@ -1,5 +1,7 @@
 # Specs Directory
 
+2026-12-12 [知识识别与去重](active/FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)、[自动保存](active/FEAT-001-AUTOMATIC-INTAKE-SAVE.md)、[复习知识点与考点](active/FEAT-001-FEAT-014-FOCUSED-REVIEW.md) 已在本地实现，状态为 VERIFYING。见[规范身份与提交 ADR](../docs/architecture/decisions/ADR-20261212-LEARNING-IDENTITY-AND-INTAKE.md) 和[联调记录](evidence/EVD-20261212-INTAKE-01.md)。
+
 [FEAT-001 学习分析通过 MCP 查询课程标准](active/FEAT-001-MCP-CURRICULUM.md) · `SPEC-20261212-MCP-01` / [架构决策](../docs/architecture/decisions/ADR-20261212-MCP-CURRICULUM.md) 已批准，VERIFYING。[kebiao 实网探针](evidence/EVD-20261212-MCP-KEBIAO-01.md)与[本地接入和实网验证](evidence/EVD-20261212-MCP-IMPLEMENTATION-01.md)已完成，默认关闭，未交付云端。
 
 [今日补入三条Spec02](completed/OPS-20261208-ADD-THREE-REVIEWS-TODAY.md) / ARCH02已生产交付，DONE/completed：保留原3complete、追加3pending，总6项/30分钟；新连接、幂等及READ ONLY原服务3卡/14题核验通过。最终全量1492PASS、MySQL15PASS、独立复评APPROVE；无前端/后端部署或Schema/API增量，HTTP/真机待验。[EVD](evidence/EVD-20261208-ADD-THREE-TODAY.md)。[Spec01](rejected/OPS-20261207-ADD-THREE-REVIEWS-TODAY.md)过期零提交，由用户批准新范围取代，CANCELLED/rejected，历史保留。

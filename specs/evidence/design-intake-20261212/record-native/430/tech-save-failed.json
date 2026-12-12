@@ -1,0 +1,97 @@
+{
+  "name": "save-failed",
+  "theme": "tech",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 760.8828125,
+      "width": 430,
+      "height": 760.8828125
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 0,
+      "bottom": 640.8828125,
+      "width": 390,
+      "height": 640.8828125
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 190.390625,
+      "bottom": 339.3828125,
+      "width": 390,
+      "height": 148.9921875
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {
+        "action": "save-retry"
+      },
+      "left": 20,
+      "right": 410,
+      "top": 352.3828125,
+      "bottom": 400.8828125,
+      "width": 390,
+      "height": 48.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 413.8828125,
+      "bottom": 464.3828125,
+      "width": 390,
+      "height": 50.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 477.3828125,
+      "bottom": 527.8828125,
+      "width": 390,
+      "height": 50.5
+    }
+  ],
+  "errors": [],
+  "screenshot": "tech-save-failed.png",
+  "sha256": "2095cebb5e200d78cd7a66e2394f930fe83fb322b8424d304bdc980c3fa6db3c",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

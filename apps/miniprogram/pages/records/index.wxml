@@ -54,7 +54,8 @@
       </view>
       <view class="pk-notice quiet mt3" wx:if="{{submittedId}}" aria-role="button" aria-label="查看刚提交的这条记录" bindtap="openSubmitted">
         <theme-icon class="ico  sm" name="clock" tone="ink" size="sm"></theme-icon>
-        <text class="n-txt">已提交，正在整理 · 查看这条记录</text>
+        <text class="n-txt" aria-live="polite">{{resultTitle}} · 查看结果</text>
+        <view class="btn sm neutral" aria-role="button" catchtap="newLearning">再记一条</view>
         <view class="chev right"></view>
       </view>
 
@@ -82,6 +83,10 @@
         <text class="n-txt">历史补录只安排今天起的复习检查，不会补出过去的待办。</text>
       </view>
 
+      <view wx:if="{{autoEnabled}}" class="mt3">
+        <view class="pk-picker" aria-role="button" bindtap="toggleBook">本批教材 · {{batchBook || '沿用孩子设置'}}<view class="chev"></view></view>
+        <input wx:if="{{bookOpen}}" class="pk-input mt2" placeholder="版本或册次，仅本批生效，未核验" data-field="batchBook" value="{{batchBook}}" maxlength="80" bindinput="setField" disabled="{{saving}}" aria-label="补充本批教材版本或册次" />
+      </view>
       <view class="flex between field-head">
         <text class="t-sub-m">学习照片</text>
         <text class="t-cap c-ink-3 tnum">{{photos.length}} / 9</text>
@@ -121,7 +126,7 @@
         <text class="lbl">学习内容</text>
         <view class="voice-input-shell state-{{voiceState}}">
           <textarea class="pk-textarea text-input" value="{{text}}" data-field="text" bindinput="setField" maxlength="4000"
-            disabled="{{voiceBusy}}" adjust-position="{{true}}" placeholder="写下今天学了什么…" placeholder-class="pk-ph"></textarea>
+            disabled="{{voiceBusy || saving}}" adjust-position="{{true}}" placeholder="写下今天学了什么…" placeholder-class="pk-ph"></textarea>
           <text class="counter tnum text-counter">{{text.length}} / 4000</text>
           <view class="voice-status" wx:if="{{voiceState !== 'idle'}}">
             <text wx:if="{{voiceState === 'requesting_permission'}}">正在准备麦克风…</text>
@@ -148,6 +153,10 @@
         </view>
       </view>
 
+      <label class="flex between mt3" wx:if="{{autoEnabled && submittedId}}">
+        同一天的相同材料，另记一次学习
+        <switch checked="{{anotherEvent}}" disabled="{{saving}}" bindchange="changeEvent" />
+      </label>
     </block>
 
     <view class="pk-notice quiet mt3" wx:if="{{!canWrite}}" aria-role="button" aria-label="到报表查看历史记录" bindtap="openHistoryInReports">
@@ -160,12 +169,13 @@
 
 <view class="pk-cta-bar record-cta" aria-hidden="{{recordTypeOpen}}" wx:if="{{recordType === 'learning' && children.length && canWrite}}">
   <view class="action-row submit-row">
-    <view class="btn {{saving ? 'is-disabled' : ''}}" aria-role="button" aria-label="{{saving ? (photos.length ? '正在上传照片' : '正在提交文字记录') : (photos.length ? '上传并整理' : (hasText ? '提交整理' : '添加照片或文字后继续'))}}" bindtap="save">
+    <view wx:if="{{manualEnabled}}" class="btn neutral" aria-role="button" aria-disabled="{{saving}}" bindtap="manualEntry">手动录入</view>
+    <view class="btn {{saving || (!hasText && !photos.length) ? 'is-disabled' : ''}}" aria-role="button" aria-disabled="{{saving || (!hasText && !photos.length)}}" bindtap="save">
       <theme-icon class="ico  sm" wx:if="{{!saving}}" name="sparkle" tone="inverse" size="sm"></theme-icon>
-      <text>{{saving ? (photos.length ? '上传中 ' + uploadProgress + '%' : '正在提交…') : (photos.length ? '上传并整理' : (hasText ? '提交整理' : '添加照片或文字后继续'))}}</text>
+      <text>{{saving ? (photos.length ? '上传中 ' + uploadProgress + '%' : '正在提交…') : (autoEnabled ? '识别并保存' : (photos.length ? '上传并整理' : (hasText ? '提交整理' : '添加照片或文字后继续')))}}</text>
     </view>
   </view>
-  <text class="help center">提交后会先生成待确认的草稿，确认后才进入学习档案。</text>
+  <text class="help center">{{autoEnabled ? '识别后自动保存明确的知识点并加入复习，待补充的内容由你处理。' : '提交后会先生成待确认的草稿，确认后才进入学习档案。'}}</text>
 </view>
 
 </view>

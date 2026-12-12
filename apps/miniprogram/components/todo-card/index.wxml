@@ -18,47 +18,38 @@
         <view class="pt-main">
           <text class="pt-n {{item.done ? 'is-done' : ''}}">{{item.name}}</text>
           <text class="pt-summary" wx:if="{{item.arrangementLabel}}">{{item.arrangementLabel}}</text>
-          <text class="pt-summary" wx:if="{{item.sourceSummary}}">原题提示：{{item.sourceSummary}}</text>
-          <view class="source-link" wx:if="{{item.canOpenSource && !reviewMaterialsEnabled}}" aria-role="button" aria-label="查看 {{item.name}} 的原始内容" data-review-id="{{item.reviewId}}" catchtap="openSource">
-            <theme-icon class="ico  xs" name="image" tone="primary" size="xs"></theme-icon><text>查看原始内容</text><view class="chev right pri"></view>
-          </view>
         </view>
         <view class="pt-done" wx:if="{{item.done}}">
           <text>已完成</text>
         </view>
-        <block wx:elif="{{canWrite && item.actionAllowed}}">
-          <view class="act-done-hit"><button class="btn sm act-done" disabled="{{busyId === item.reviewId}}" data-review-id="{{item.reviewId}}" data-action="complete" bindtap="feedback">{{busyId === item.reviewId ? '记录中' : '完成'}}</button></view>
-          <view class="act-more {{panelId === item.reviewId ? 'on' : ''}}" aria-role="button" aria-label="其他反馈" data-review-id="{{item.reviewId}}" bindtap="openMore">
-            <theme-icon class="ico  sm" name="more" tone="ink" size="sm"></theme-icon>
-          </view>
-        </block>
       </view>
-      <block wx:if="{{reviewMaterialsEnabled}}">
-        <view class="pt-material">
-          <view class="pt-material-row">
-            <text class="pt-material-title">要点</text>
-            <view class="pt-material-lines {{item.reviewMaterial.rules.length > 1 ? 'is-list' : ''}}">
-              <text wx:for="{{item.reviewMaterial.rules}}" wx:for-item="rule" wx:key="*this">{{rule}}</text>
-              <text class="pt-material-missing" wx:if="{{!item.reviewMaterial.rules.length}}">待补充</text>
-            </view>
-          </view>
-          <view class="pt-material-row">
-            <text class="pt-material-title">考点</text>
-            <view class="pt-material-lines {{item.reviewMaterial.examPoints.length > 1 ? 'is-list' : ''}}">
-              <text wx:for="{{item.reviewMaterial.examPoints}}" wx:for-item="point" wx:key="*this">{{point}}</text>
-              <text class="pt-material-missing" wx:if="{{!item.reviewMaterial.examPoints.length}}">待补充</text>
-            </view>
-          </view>
+      <view class="pt-material">
+        <view class="point-heading"><text class="pt-material-title">本次考点</text><text class="point-count" wx:if="{{item.pointCount !== null}}">共 {{item.pointCount}} 个</text></view>
+        <text class="point-count" wx:if="{{item.pointsExpanded && item.pointOffset}}">当前从第 {{item.pointOffset + 1}} 个开始显示</text>
+        <view class="observed-point" wx:for="{{item.observedPoints}}" wx:for-item="point" wx:key="id">
+          <text class="point-name">{{point.name}}</text><text class="point-rule" wx:if="{{point.rule}}">{{point.rule}}</text>
         </view>
-        <view class="pt-material-actions" wx:if="{{item.canOpenSource || item.knowledgeId}}">
-          <button class="pt-material-link pt-material-source" wx:if="{{item.canOpenSource}}" aria-label="查看{{item.name}}的原始内容" data-review-id="{{item.reviewId}}" catchtap="openSource">
-            <theme-icon name="image" tone="primary" size="sm"></theme-icon><text>查看原始内容</text>
-          </button>
-          <button class="pt-material-link" wx:if="{{item.knowledgeId}}" aria-label="查看{{item.name}}题目" data-review-id="{{item.reviewId}}" catchtap="openQuestions">
-            <theme-icon name="list" tone="primary" size="sm"></theme-icon><text>查看题目</text>
-          </button>
-        </view>
-      </block>
+        <text class="pt-material-missing" wx:if="{{!item.observedPoints.length && !item.pointsLoading && !item.pointsError}}">考点待补充，仍可按知识点复习。</text>
+        <text class="point-status" wx:if="{{item.pointsLoading}}" aria-live="polite">正在读取考点…</text>
+        <text class="point-error" wx:if="{{item.pointsError}}" aria-live="polite">{{item.pointsError}}</text>
+        <button class="point-toggle" wx:if="{{item.pointsError && !item.pointsForbidden}}" disabled="{{item.pointsLoading}}" data-review-id="{{item.reviewId}}" data-action="{{item.pointsRestart ? 'retry' : item.pointCursor ? 'more' : 'retry'}}" bindtap="points">{{item.pointsRestart ? '重新加载考点' : '重试'}}</button>
+        <button class="point-toggle" wx:elif="{{item.pointsExpanded && item.pointCursor}}" disabled="{{item.pointsLoading}}" data-review-id="{{item.reviewId}}" data-action="more" bindtap="points">加载更多考点</button>
+        <button class="point-toggle" wx:if="{{item.canExpandPoints || item.pointsExpanded}}" disabled="{{item.pointsLoading}}" aria-expanded="{{item.pointsExpanded}}" data-review-id="{{item.reviewId}}" data-action="{{item.pointsExpanded ? 'collapse' : 'expand'}}" bindtap="points">{{item.pointsExpanded ? '收起考点' : '查看全部考点'}}</button>
+      </view>
+      <view class="point-feedback" wx:if="{{canWrite && !item.done && item.actionAllowed}}">
+        <view class="act-done-hit"><button class="btn act-done" disabled="{{pendingReviewId || busyId === item.reviewId}}" loading="{{pendingReviewId === item.reviewId}}" data-review-id="{{item.reviewId}}" data-action="complete" bindtap="feedback">{{pendingReviewId === item.reviewId ? '记录中' : '完成复习'}}</button></view>
+        <button class="act-more {{panelId === item.reviewId ? 'on' : ''}}" disabled="{{pendingReviewId || busyId === item.reviewId}}" aria-label="{{item.name}}的其他反馈" aria-expanded="{{panelId === item.reviewId}}" data-review-id="{{item.reviewId}}" bindtap="openMore">其他反馈</button>
+      </view>
+      <text class="point-readonly" wx:if="{{!canWrite}}">只读查看</text>
+      <view class="pt-material-actions" wx:if="{{item.canOpenSource || (reviewMaterialsEnabled && item.knowledgeId)}}">
+        <button class="pt-material-link pt-material-source" wx:if="{{item.canOpenSource}}" aria-label="查看原始内容：{{item.name}}" data-review-id="{{item.reviewId}}" catchtap="openSource">
+          <theme-icon name="image" tone="primary" size="sm"></theme-icon><text>查看原材料</text>
+        </button>
+        <button class="pt-material-link" wx:if="{{reviewMaterialsEnabled && item.knowledgeId}}" aria-label="查看{{item.name}}的练习题" data-review-id="{{item.reviewId}}" catchtap="openQuestions">
+          <theme-icon name="list" tone="primary" size="sm"></theme-icon><text>练习题</text>
+        </button>
+      </view>
+      <text class="point-status" wx:if="{{reviewMaterialsEnabled && item.materialStatusText}}">{{item.materialStatusText}}</text>
       <view class="fb-panel" wx:if="{{panelId === item.reviewId}}">
         <text class="fb-hd">刚才的实际情况是：</text>
         <view class="fb" wx:for="{{item.actions}}" wx:for-item="fb" wx:for-index="fbIndex" wx:key="action" data-review-id="{{item.reviewId}}" data-action="{{fb.action}}" bindtap="feedback">

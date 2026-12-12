@@ -1,0 +1,418 @@
+TAP version 13
+# Subtest: review card shows at most three observed points and preserves unknown versus zero
+ok 1 - review card shows at most three observed points and preserves unknown versus zero
+  ---
+  duration_ms: 17.240667
+  type: 'test'
+  ...
+# Subtest: expanded observed points use bounded GET windows, deduplicate, and collapse to preview
+ok 2 - expanded observed points use bounded GET windows, deduplicate, and collapse to preview
+  ---
+  duration_ms: 24.140083
+  type: 'test'
+  ...
+# Subtest: point pagination retains rows on failure, restarts invalid cursor, and rejects stale scope
+ok 3 - point pagination retains rows on failure, restarts invalid cursor, and rejects stale scope
+  ---
+  duration_ms: 12.265583
+  type: 'test'
+  ...
+# Subtest: feedback stays visible until acknowledged, blocks duplicates, retains retry key and error
+ok 4 - feedback stays visible until acknowledged, blocks duplicates, retains retry key and error
+  ---
+  duration_ms: 13.76975
+  type: 'test'
+  ...
+# Subtest: late feedback failure after a child switch never restores the former child
+ok 5 - late feedback failure after a child switch never restores the former child
+  ---
+  duration_ms: 12.577333
+  type: 'test'
+  ...
+# Subtest: feedback cannot write after role loss or allow a stale success to refresh another family
+ok 6 - feedback cannot write after role loss or allow a stale success to refresh another family
+  ---
+  duration_ms: 20.556417
+  type: 'test'
+  ...
+# Subtest: duplicate expand does not fetch twice and collapse rejects late rows
+ok 7 - duplicate expand does not fetch twice and collapse rejects late rows
+  ---
+  duration_ms: 15.160292
+  type: 'test'
+  ...
+# Subtest: same-page duplicate points are removed and forbidden reads offer no write retry
+ok 8 - same-page duplicate points are removed and forbidden reads offer no write retry
+  ---
+  duration_ms: 24.073541
+  type: 'test'
+  ...
+# Subtest: opening another knowledge discards the former expanded window and its late request
+ok 9 - opening another knowledge discards the former expanded window and its late request
+  ---
+  duration_ms: 18.518042
+  type: 'test'
+  ...
+# Subtest: a Shanghai midnight rejects pending feedback and clears yesterday's view before refresh
+ok 10 - a Shanghai midnight rejects pending feedback and clears yesterday's view before refresh
+  ---
+  duration_ms: 14.376125
+  type: 'test'
+  ...
+# Subtest: native grant starts synchronously before any request from the click
+ok 11 - native grant starts synchronously before any request from the click
+  ---
+  duration_ms: 15.967417
+  type: 'test'
+  ...
+# Subtest: registration recovery uses the original event without a second WeChat request
+ok 12 - registration recovery uses the original event without a second WeChat request
+  ---
+  duration_ms: 12.213708
+  type: 'test'
+  ...
+# Subtest: late callback after identity change cannot register under the new family
+ok 13 - late callback after identity change cannot register under the new family
+  ---
+  duration_ms: 2.8755
+  type: 'test'
+  ...
+# Subtest: global native lock prevents a second click until the callback
+ok 14 - global native lock prevents a second click until the callback
+  ---
+  duration_ms: 5.957584
+  type: 'test'
+  ...
+# Subtest: late native callback stays isolated after controller hide and a new identity show
+ok 15 - late native callback stays isolated after controller hide and a new identity show
+  ---
+  duration_ms: 9.989042
+  type: 'test'
+  ...
+# Subtest: expired candidates skip the gesture and never request WeChat asynchronously
+ok 16 - expired candidates skip the gesture and never request WeChat asynchronously
+  ---
+  duration_ms: 7.986834
+  type: 'test'
+  ...
+# Subtest: guide remains explicit and only its button can opt in
+ok 17 - guide remains explicit and only its button can opt in
+  ---
+  duration_ms: 6.43375
+  type: 'test'
+  ...
+# Subtest: unknown and technical failures are never converted to permission
+ok 18 - unknown and technical failures are never converted to permission
+  ---
+  duration_ms: 1.464625
+  type: 'test'
+  ...
+# Subtest: actual todo-card event reaches the synchronous renewal hook only for complete
+ok 19 - actual todo-card event reaches the synchronous renewal hook only for complete
+  ---
+  duration_ms: 34.089333
+  type: 'test'
+  ...
+# Subtest: draft material follows its original point after removal and edits use a revisioned separate PATCH
+ok 20 - draft material follows its original point after removal and edits use a revisioned separate PATCH
+  ---
+  duration_ms: 42.384209
+  type: 'test'
+  ...
+# Subtest: a newer material edit on another device reloads material versions without losing local draft edits
+ok 21 - a newer material edit on another device reloads material versions without losing local draft edits
+  ---
+  duration_ms: 21.321583
+  type: 'test'
+  ...
+# Subtest: confirmation waits for draft edit versions while question generation can remain queued
+ok 22 - confirmation waits for draft edit versions while question generation can remain queued
+  ---
+  duration_ms: 10.538125
+  type: 'test'
+  ...
+# Subtest: suggested questions paginate without writing feedback; permission loss discards cached questions
+ok 23 - suggested questions paginate without writing feedback; permission loss discards cached questions
+  ---
+  duration_ms: 8.158917
+  type: 'test'
+  ...
+# Subtest: Today exposes independent confirmed content and opens suggestions without changing review feedback
+ok 24 - Today exposes independent confirmed content and opens suggestions without changing review feedback
+  ---
+  duration_ms: 16.955625
+  type: 'test'
+  ...
+# Subtest: confirmed older record displays backfilled content and opens the canonical knowledge ID
+ok 25 - confirmed older record displays backfilled content and opens the canonical knowledge ID
+  ---
+  duration_ms: 21.650125
+  type: 'test'
+  ...
+# Subtest: bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+ok 26 - bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+  ---
+  duration_ms: 35.349958
+  type: 'test'
+  ...
+# Subtest: suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+ok 27 - suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+  ---
+  duration_ms: 9.570375
+  type: 'test'
+  ...
+# Subtest: today paints the review plan before automatic worksheet reservation finishes
+ok 28 - today paints the review plan before automatic worksheet reservation finishes
+  ---
+  duration_ms: 29.723333
+  type: 'test'
+  ...
+# Subtest: viewer only reads existing worksheet; disabled backend hides entry and does not write
+ok 29 - viewer only reads existing worksheet; disabled backend hides entry and does not write
+  ---
+  duration_ms: 26.440208
+  type: 'test'
+  ...
+# Subtest: no selected or previously planned review never triggers generation
+ok 30 - no selected or previously planned review never triggers generation
+  ---
+  duration_ms: 25.133292
+  type: 'test'
+  ...
+# Subtest: completed plan keeps an existing worksheet inside the manually expanded review section
+ok 31 - completed plan keeps an existing worksheet inside the manually expanded review section
+  ---
+  duration_ms: 18.840333
+  type: 'test'
+  ...
+# Subtest: today discards late worksheet results after family changes
+ok 32 - today discards late worksheet results after family changes
+  ---
+  duration_ms: 15.21575
+  type: 'test'
+  ...
+# Subtest: terminal failure uses an honest status instead of promising retry
+ok 33 - terminal failure uses an honest status instead of promising retry
+  ---
+  duration_ms: 24.470458
+  type: 'test'
+  ...
+# Subtest: detail reads bounded questions and answers remain folded until tapped
+ok 34 - detail reads bounded questions and answers remain folded until tapped
+  ---
+  duration_ms: 9.210417
+  type: 'test'
+  ...
+# Subtest: temporary edits validate all fields, hide stale source and never write
+ok 35 - temporary edits validate all fields, hide stale source and never write
+  ---
+  duration_ms: 8.114292
+  type: 'test'
+  ...
+# Subtest: idle reservation and succeeded retry fetch detail after summary responses
+ok 36 - idle reservation and succeeded retry fetch detail after summary responses
+  ---
+  duration_ms: 21.773167
+  type: 'test'
+  ...
+# Subtest: overtaken detail read cannot replace newer questions
+ok 37 - overtaken detail read cannot replace newer questions
+  ---
+  duration_ms: 7.795292
+  type: 'test'
+  ...
+# Subtest: refresh during initial reservation eventually reads the accepted worksheet
+ok 38 - refresh during initial reservation eventually reads the accepted worksheet
+  ---
+  duration_ms: 7.320292
+  type: 'test'
+  ...
+# Subtest: viewer cannot edit or retry, but can copy only a safe source
+ok 39 - viewer cannot edit or retry, but can copy only a safe source
+  ---
+  duration_ms: 3.065042
+  type: 'test'
+  ...
+# Subtest: unsafe citation is omitted and cannot reach clipboard
+ok 40 - unsafe citation is omitted and cannot reach clipboard
+  ---
+  duration_ms: 4.779416
+  type: 'test'
+  ...
+# Subtest: clipboard completion after hide cannot mutate page state
+ok 41 - clipboard completion after hide cannot mutate page state
+  ---
+  duration_ms: 6.963
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (403)
+ok 42 - previously shown questions, answers and local edits disappear when scope is invalid (403)
+  ---
+  duration_ms: 4.588666
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (404)
+ok 43 - previously shown questions, answers and local edits disappear when scope is invalid (404)
+  ---
+  duration_ms: 5.887125
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (409)
+ok 44 - previously shown questions, answers and local edits disappear when scope is invalid (409)
+  ---
+  duration_ms: 3.63625
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (200)
+ok 45 - previously shown questions, answers and local edits disappear when scope is invalid (200)
+  ---
+  duration_ms: 6.652
+  type: 'test'
+  ...
+# Subtest: a family change immediately prevents interacting with the previously read worksheet
+ok 46 - a family change immediately prevents interacting with the previously read worksheet
+  ---
+  duration_ms: 5.645416
+  type: 'test'
+  ...
+# Subtest: changed role blocks new reads and edits before a server round trip
+ok 47 - changed role blocks new reads and edits before a server round trip
+  ---
+  duration_ms: 10.15775
+  type: 'test'
+  ...
+# Subtest: idle POST with a mismatched scope never requests or reveals that sheet
+ok 48 - idle POST with a mismatched scope never requests or reveals that sheet
+  ---
+  duration_ms: 3.385417
+  type: 'test'
+  ...
+# Subtest: overtaken idle POST still rejects a mismatched scope
+ok 49 - overtaken idle POST still rejects a mismatched scope
+  ---
+  duration_ms: 29.221709
+  type: 'test'
+  ...
+# Subtest: lost initial reservation retries only after explicit refresh still reads idle
+ok 50 - lost initial reservation retries only after explicit refresh still reads idle
+  ---
+  duration_ms: 4.263542
+  type: 'test'
+  ...
+# Subtest: accepted reservation with lost response remains one POST when refresh reads queued
+ok 51 - accepted reservation with lost response remains one POST when refresh reads queued
+  ---
+  duration_ms: 5.18425
+  type: 'test'
+  ...
+# Subtest: retry authorization loss clears the failed attempt and conflict reads the latest status
+ok 52 - retry authorization loss clears the failed attempt and conflict reads the latest status
+  ---
+  duration_ms: 34.8295
+  type: 'test'
+  ...
+# Subtest: retry response for another plan cannot reveal questions or start another read
+ok 53 - retry response for another plan cannot reveal questions or start another read
+  ---
+  duration_ms: 11.319542
+  type: 'test'
+  ...
+# Subtest: late read after a role change clears previously shown answers
+ok 54 - late read after a role change clears previously shown answers
+  ---
+  duration_ms: 14.209791
+  type: 'test'
+  ...
+# Subtest: same-context transient read error keeps the existing question and unsaved edit
+ok 55 - same-context transient read error keeps the existing question and unsaved edit
+  ---
+  duration_ms: 8.730167
+  type: 'test'
+  ...
+# Subtest: HTTP 401 withdraws previously rendered answers and source actions
+ok 56 - HTTP 401 withdraws previously rendered answers and source actions
+  ---
+  duration_ms: 27.543666
+  type: 'test'
+  ...
+# Subtest: HTTP 410 withdraws previously rendered answers and source actions
+ok 57 - HTTP 410 withdraws previously rendered answers and source actions
+  ---
+  duration_ms: 4.529416
+  type: 'test'
+  ...
+# Subtest: real bootstrap role change clears a visible ready sheet without a page action
+ok 58 - real bootstrap role change clears a visible ready sheet without a page action
+  ---
+  duration_ms: 15.146791
+  type: 'test'
+  ...
+# Subtest: polling caps at ten reads and refresh starts one new batch
+ok 59 - polling caps at ten reads and refresh starts one new batch
+  ---
+  duration_ms: 8.14075
+  type: 'test'
+  ...
+# Subtest: failed worksheet retry carries failed attempt and is single flight
+ok 60 - failed worksheet retry carries failed attempt and is single flight
+  ---
+  duration_ms: 27.291458
+  type: 'test'
+  ...
+# Subtest: retry errors remain visible and conflict reloads current state
+ok 61 - retry errors remain visible and conflict reloads current state
+  ---
+  duration_ms: 11.894291
+  type: 'test'
+  ...
+# Subtest: detail ignores late reads after hide and does not leave polling timers
+ok 62 - detail ignores late reads after hide and does not leave polling timers
+  ---
+  duration_ms: 2.440625
+  type: 'test'
+  ...
+# Subtest: a visible worksheet automatically clears its answers and local edit at Shanghai midnight
+ok 63 - a visible worksheet automatically clears its answers and local edit at Shanghai midnight
+  ---
+  duration_ms: 5.785917
+  type: 'test'
+  ...
+# Subtest: midnight blocks copying immediately even when the platform defers its expiry callback
+ok 64 - midnight blocks copying immediately even when the platform defers its expiry callback
+  ---
+  duration_ms: 8.641833
+  type: 'test'
+  ...
+# Subtest: a late successful response cannot restore a worksheet after Shanghai midnight
+ok 65 - a late successful response cannot restore a worksheet after Shanghai midnight
+  ---
+  duration_ms: 3.923125
+  type: 'test'
+  ...
+# Subtest: worksheet route and native content selectors are wired
+ok 66 - worksheet route and native content selectors are wired
+  ---
+  duration_ms: 0.825042
+  type: 'test'
+  ...
+# Subtest: todo card projects evidence and emits the exact knowledge source
+ok 67 - todo card projects evidence and emits the exact knowledge source
+  ---
+  duration_ms: 8.251583
+  type: 'test'
+  ...
+# Subtest: today source material UI replaces appearance reason and practice prompt
+ok 68 - today source material UI replaces appearance reason and practice prompt
+  ---
+  duration_ms: 4.855375
+  type: 'test'
+  ...
+1..68
+# tests 68
+# suites 0
+# pass 68
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 638.09475

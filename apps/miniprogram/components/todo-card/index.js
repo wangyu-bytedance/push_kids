@@ -14,6 +14,8 @@ Component(withThemeComponent({
   properties: {
     canWrite: { type: Boolean, value: true },
     reviewMaterialsEnabled: { type: Boolean, value: false },
+    pendingReviewId: { type: String, value: "", observer(value) { if (!value) this.setData({ busyId: "" }); } },
+    pointStates: { type: Object, value: {}, observer() { this.buildView(this.data.group); } },
     group: {
       type: Object,
       value: {},
@@ -43,11 +45,25 @@ Component(withThemeComponent({
             label: ui.feedbackLabel(entry.action),
             effect: entry.effect
           })),
-          items: items.map((item) => ({
+          items: items.map((item) => {
+            const state = (this.data.pointStates || {})[item.knowledge_id];
+            const pointCount = Number.isInteger(item.observed_point_count) && item.observed_point_count >= 0 ? item.observed_point_count : null;
+            const preview = (item.observed_points_preview || []).slice(0, 3);
+            return {
             reviewId: item.review_id,
             knowledgeId: item.knowledge_id || "",
             name: item.knowledge_name,
-            reviewMaterial: { rules: item.review_material?.rules || [], examPoints: item.review_material?.exam_points || [] },
+            observedPoints: state?.expanded ? state.rows : preview,
+            pointCount: state?.expanded ? state.total : pointCount,
+            pointsExpanded: !!state?.expanded,
+            pointsLoading: !!state?.loading,
+            pointCursor: state?.cursor || "",
+            pointOffset: state?.offset || 0,
+            pointsError: state?.error || "",
+            pointsForbidden: !!state?.forbidden,
+            pointsRestart: !!state?.restart,
+            canExpandPoints: !!item.knowledge_id && pointCount !== null && pointCount > preview.length,
+            materialStatusText: ({ failed: "练习题暂未备好", queued: "练习题正在准备", running: "练习题正在准备" })[item.material_status] || "",
             arrangementLabel: item.selection_kind === "early" ? `提前安排 · 原计划 ${item.original_due_date || item.due_date}` : (item.selection_kind && item.selection_kind !== "due" ? "今日安排" : ""),
             early: item.selection_kind === "early",
             actionAllowed: !item.selection_kind || ["due", "early"].includes(item.selection_kind),
@@ -60,7 +76,8 @@ Component(withThemeComponent({
             sourceDateLabel: ui.monthDay(item.source_occurred_on),
             canOpenSource: !!item.source_submission_id,
             done: !!(item.done || item.completed_at)
-          }))
+            };
+          })
         }
       });
     },
@@ -75,9 +92,15 @@ Component(withThemeComponent({
       const item = this.data.view.items.find((entry) => entry.reviewId === event.currentTarget.dataset.reviewId);
       if (item?.knowledgeId) this.triggerEvent("questions", item);
     },
+    points(event) {
+      const item = this.data.view.items.find((entry) => entry.reviewId === event.currentTarget.dataset.reviewId);
+      if (!item?.knowledgeId) return;
+      this.triggerEvent("points", { reviewId: item.reviewId, knowledgeId: item.knowledgeId, action: event.currentTarget.dataset.action });
+    },
     /* 卡面只留「完成」，其余三种主观反馈就地展开，选项旁写明它会怎么改复习安排。 */
     openMore(event) {
       const reviewId = event.currentTarget.dataset.reviewId;
+      if (!this.data.canWrite || this.data.pendingReviewId || this.data.busyId) return;
       this.setData({ panelId: this.data.panelId === reviewId ? "" : reviewId });
     },
     closePanel() {
@@ -95,7 +118,7 @@ Component(withThemeComponent({
     /* busyId 只做 pending 态；父页刷新或回滚都会重建视图并清空它。 */
     sendFeedback(reviewId, action) {
       const item = (this.data.view.items || []).find((entry) => entry.reviewId === reviewId);
-      if (!this.data.canWrite || (item && item.actionAllowed === false) || !reviewId || !action || this.data.busyId === reviewId) return;
+      if (!this.data.canWrite || this.data.pendingReviewId || (item && item.actionAllowed === false) || !reviewId || !action || this.data.busyId === reviewId) return;
       this.setData({ busyId: reviewId, panelId: "" });
       this.triggerEvent("feedback", { reviewId, action });
     }

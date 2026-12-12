@@ -68,16 +68,16 @@ test("today source material UI replaces appearance reason and practice prompt", 
   const today = read("pages/today/index.wxml");
   const todayScript = read("pages/today/index.js");
 
-  assert.match(card, /原题提示：\{\{item\.sourceSummary\}\}/);
+  assert.match(today, /原题提示：\{\{sourceSheet\.summary\}\}/);
   assert.match(card, /查看原始内容/);
   assert.doesNotMatch(card, /出现原因|带练提示|bindtap="practice"/);
   assert.doesNotMatch(cardScript, /practice-materials|triggerEvent\("practice"/);
-  assert.match(cardStyle, /\.btn\.sm\.act-done\s*\{[^}]*height:\s*64rpx;[^}]*min-height:\s*64rpx/s);
-  assert.match(cardStyle, /\.act-done-hit\s*\{[^}]*min-height:\s*88rpx/s);
+  assert.match(cardStyle, /\.btn\.act-done\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(cardStyle, /\.act-done-hit\s*\{[^}]*min-height:\s*44px/s);
   assert.match(today, /bindsource="openSourceSheet"/);
   assert.match(today, /<text class="sheet-title">原始学习内容<\/text>/);
   assert.match(today, /submission-materials[^>]*embedded="\{\{true\}\}"/);
   assert.doesNotMatch(todayScript, /\/practice-materials|title:\s*"带练提示"/);
-  assert.match(todayScript, /onHide\(\)\s*\{\s*this\.closeSourceSheet\(\)/s);
+  assert.match(todayScript.slice(todayScript.indexOf("  onHide()"), todayScript.indexOf("  onUnload()")), /this\.closeSourceSheet\(\)/);
   assert.match(todayScript, /showSourceSheet:\s*false,\s*sourceSheet:\s*null/);
 });

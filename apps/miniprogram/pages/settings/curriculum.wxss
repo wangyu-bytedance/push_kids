@@ -1,0 +1,17 @@
+.subject-list button.curriculum-entry { flex: none; width: 56px; max-width: 56px; min-height: 44px; margin: 0 8rpx; padding: 8px; height: auto; line-height: 1.5; font-size: 14px; color: var(--pk-primary); background: var(--pk-primary-tint); border-radius: var(--pk-r-sm); }
+.curriculum-entry::after { border: 0; }
+.curriculum-sheet { height: 85vh; }
+.curriculum-sheet .sheet-head { flex: none; }
+.curriculum-sheet .sheet-title { min-width: 0; overflow-wrap: anywhere; font-family: var(--pk-serif); }
+.curriculum-sheet button.curriculum-close { flex: none; width: 44px; max-width: 44px; height: 44px; margin: 0; }
+.curriculum-body { min-height: 0; }
+.curriculum-form { padding: 8rpx 0; }
+.curriculum-field { margin-bottom: 24rpx; }
+.curriculum-label { display: block; margin-bottom: 12rpx; color: var(--pk-ink); font-size: 14px; line-height: 1.5; }
+.curriculum-input { min-height: 44px; font-size: 16px; }
+.curriculum-note, .curriculum-latest { display: block; margin: 16rpx 0 24rpx; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; color: var(--pk-text-muted); }
+.curriculum-latest { padding: 20rpx; border: var(--pk-border-line); border-radius: var(--pk-r-sm); background: var(--pk-surface-warm); }
+.curriculum-error { display: block; margin: 16rpx 0; font-size: 14px; line-height: 1.6; }
+.curriculum-foot { display: flex; flex-direction: column; gap: 8rpx; }
+.curriculum-sheet button.curriculum-action { width: 100%; max-width: none; min-height: 44px; height: auto; margin: 0; padding: 12px; font-size: 16px; line-height: 1.5; }
+.curriculum-sheet .curriculum-back { border: 0; box-shadow: none; }

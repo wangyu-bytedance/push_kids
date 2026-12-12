@@ -8,7 +8,6 @@ from alembic.config import Config
 from push_kids.persistence.models import (
     DailyReviewPlan,
     Family,
-    KnowledgeItem,
     ReviewItem,
     Subject,
 )
@@ -38,14 +37,11 @@ def test_queue_upgrade_and_guarded_downgrade(tmp_path, monkeypatch):
             Subject.__table__.insert().values(id="s", family_id="f", child_id="c", name="math")
         )
         db.execute(
-            KnowledgeItem.__table__.insert().values(
-                id="k",
-                family_id="f",
-                child_id="c",
-                subject_id="s",
-                name="synthetic",
-                normalized_name="synthetic",
-            )
+            text("""INSERT INTO knowledge_items
+            (id,family_id,child_id,subject_id,name,normalized_name,category,review_method,
+             estimated_minutes,created_at)
+            VALUES ('k','f','c','s','synthetic','synthetic','知识点','口头回顾',
+                    3,CURRENT_TIMESTAMP)""")
         )
         db.execute(
             ReviewItem.__table__.insert().values(

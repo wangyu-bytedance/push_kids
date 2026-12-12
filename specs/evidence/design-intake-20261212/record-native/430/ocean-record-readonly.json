@@ -1,0 +1,51 @@
+{
+  "name": "record-readonly",
+  "theme": "ocean",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "route": "pages/records/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.03125,
+      "width": 430,
+      "height": 167.03125
+    },
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 261.03125,
+      "bottom": 369.03125,
+      "width": 430,
+      "height": 108
+    }
+  ],
+  "errors": [],
+  "screenshot": "ocean-record-readonly.png",
+  "sha256": "7f50942e925bbbb6b09c6f52e3c41e5656f58dfbc370842da0844fa8707db6d0",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

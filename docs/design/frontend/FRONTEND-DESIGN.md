@@ -1,5 +1,7 @@
 # Push Kids 前端设计基线
 
+2026-12-12 · `DESIGN-20261212-INTAKE-01` · [知识身份及教材](snapshots/UI-001/DREV-20261212-CANONICAL-KNOWLEDGE-01/APPROVAL.md)、[上传和保存](snapshots/UI-001/DREV-20261212-AUTO-INTAKE-01/APPROVAL.md)、[知识与考点复习](snapshots/UI-001/DREV-20261212-FOCUSED-REVIEW-01/APPROVAL.md)三份 01 版获批。记录页按当前孩子的服务能力呈现保存动作。复习卡优先显示已确认的考点，题目和原图继续按需打开。[六主题设计与导出](../../../specs/evidence/EVD-20261212-INTAKE-DESIGNS-01.md)和[双档原生验证](../../../specs/evidence/design-intake-20261212/native-audit-03.json)分别记录。仅本地验证。
+
 获批的 `DREV-20261108-CHILD-SWITCH-01` 已随 0.1.20 开发版交付，覆盖五个 Tab 与独立孩子足迹的标题行。标题在左，已有孩子切换在右。原始风格的日程和报表插画移到页头右下背景，脱离布局和触控。记录页两种模式各保留一个孩子入口。252 张批准导出已冻结。[DESIGN-005 Spec01](../../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) · [批准设计](snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)
 
 随 0.1.19 开发上传的 `DREV-20261107-HEADER-BLEND-01` 定义 13 个页面的共用无框装饰层。五个有横幅的主题按原图比例渲染，四边渐入主题底色。主 Tab 标题叠图，子页标题可在图上方换行，原始风格和缺图态用主题底色。216 张批准设计导出保持冻结。390×844 与 430×932 的六主题原生矩阵及记录菜单已验证。真机与用户 Review 待验。[DESIGN-004 Spec01](../../../specs/completed/DESIGN-004-HEADER-BLEND.md) · [页头对照稿](prototypes/DREV-20261107-HEADER-BLEND-01/index.html) · [版本证据](../../../specs/evidence/client-release-20261108/README.md)

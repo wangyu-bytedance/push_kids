@@ -150,8 +150,8 @@ test("Today exposes independent confirmed content and opens suggestions without 
   const actions = [];
   component.triggerEvent = (...args) => actions.push(args);
   component.methods.buildView.call(component, { items: [item] });
-  assert.equal(component.data.view.items[0].reviewMaterial.rules[0], material.rules[0].text);
-  assert.equal(component.data.view.items[0].reviewMaterial.examPoints.length, 0);
+  assert.equal(component.data.view.items[0].observedPoints.length, 0);
+  assert.equal(component.data.view.items[0].pointCount, null, "legacy material is not confirmed observed evidence");
   component.methods.openQuestions.call(component, event({ reviewId: "review" }));
   component.methods.sendFeedback.call(component, "review", "complete");
   assert.deepEqual(JSON.parse(JSON.stringify(actions)), [["questions", JSON.parse(JSON.stringify(component.data.view.items[0]))],

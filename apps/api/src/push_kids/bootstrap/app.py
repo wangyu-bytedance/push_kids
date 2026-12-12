@@ -85,11 +85,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     review_material_worker = (
         ReviewMaterialWorker(database, config) if config.review_materials_enabled else None
     )
+    from push_kids.bootstrap.analysis_completion import complete_analysis
+
     worker = AnalysisWorker(
         database,
         provider,
         media_store,
         config.worker_poll_seconds,
+        completion_sink=lambda db, job, submission, proposal, attempt, lease: complete_analysis(
+            db,
+            job,
+            submission,
+            proposal,
+            attempt,
+            lease,
+            automatic_enabled=config.automatic_intake_enabled,
+        ),
         review_step=(
             review_material_worker.process_one
             if config.is_cloud and review_material_worker is not None

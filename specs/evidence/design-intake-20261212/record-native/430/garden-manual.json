@@ -1,0 +1,108 @@
+{
+  "name": "manual",
+  "theme": "garden",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 703.2890625,
+      "width": 430,
+      "height": 703.2890625
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 0,
+      "bottom": 583.2890625,
+      "width": 390,
+      "height": 583.2890625
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 56.59375,
+      "bottom": 465.7890625,
+      "width": 390,
+      "height": 409.1953125
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 478.7890625,
+      "bottom": 527.2890625,
+      "width": 390,
+      "height": 48.5
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 103.9921875,
+      "bottom": 155.9921875,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 200.390625,
+      "bottom": 252.390625,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "intakeText"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 296.7890625,
+      "bottom": 446.7890625,
+      "width": 352,
+      "height": 150
+    }
+  ],
+  "errors": [],
+  "screenshot": "garden-manual.png",
+  "sha256": "76770f53e62943ba08929820f125c817d374d6c8f0d864a2e7f636470140d375",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

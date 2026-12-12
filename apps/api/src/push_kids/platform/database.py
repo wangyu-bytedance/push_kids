@@ -7,14 +7,20 @@ from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from push_kids.children import curriculum_models  # noqa: F401 - ORM registration
 from push_kids.footprints import (
     models as footprint_models,  # noqa: F401 - explicit ORM registration
 )
-from push_kids.knowledge import historical_models  # noqa: F401
+from push_kids.knowledge import (
+    historical_models,  # noqa: F401
+    identity_models,  # noqa: F401
+)
 from push_kids.knowledge import learning_context as knowledge_context_models  # noqa: F401
 from push_kids.knowledge import review_models as review_material_models  # noqa: F401
+from push_kids.learning import intake_models  # noqa: F401
 from push_kids.learning_suggestions import models as suggestion_models  # noqa: F401
 from push_kids.persistence import early_review_slots_v1
+from push_kids.persistence.canonical_schema_v1 import replace_legacy_name_constraint
 from push_kids.persistence.models import Base
 from push_kids.persistence.review_queue_v1 import uninstall as uninstall_review_queue_v1
 from push_kids.persistence.review_queue_v2 import install as install_review_queue
@@ -29,7 +35,7 @@ def begin_sqlite_write(db: Session) -> None:
 
 
 class Database:
-    expected_cloud_revision = "20261206_0031"
+    expected_cloud_revision = "20261212_0032"
 
     _local_read_indexes = {
         "ix_learning_submissions_family_child_state_created_id",
@@ -93,6 +99,8 @@ class Database:
         if self.engine.dialect.name == "sqlite":
             additions = {
                 "knowledge_items": {
+                    "identity_key": "VARCHAR(120) NOT NULL DEFAULT ''",
+                    "observed_scope_revision": "INTEGER NOT NULL DEFAULT 0",
                     "review_status": "VARCHAR(20) NOT NULL DEFAULT 'normal'",
                     "superseded_by_knowledge_id": (
                         "VARCHAR(36) REFERENCES knowledge_items(id) ON DELETE SET NULL"
@@ -104,6 +112,7 @@ class Database:
                     "review_queue_resumed_on": "DATE",
                     "grade_confirmed_school_year": "INTEGER",
                     "grade_revision": "INTEGER NOT NULL DEFAULT 0",
+                    "curriculum_revision": "INTEGER NOT NULL DEFAULT 0",
                 },
                 "subjects": {"review_queue_resumed_on": "DATE"},
                 "review_items": {"queue_eligible_on": "DATE", "last_offered_on": "DATE"},
@@ -135,6 +144,22 @@ class Database:
                                     )
                                 )
             columns = {item["name"] for item in inspect(self.engine).get_columns("children")}
+            with self.engine.begin() as connection:
+                connection.execute(
+                    text(
+                        "UPDATE knowledge_items SET identity_key = 'legacy:' || id "
+                        "WHERE identity_key IS NULL OR identity_key = ''"
+                    )
+                )
+                constraints = inspect(connection).get_unique_constraints("knowledge_items")
+                if not any(c["name"] == "uq_knowledge_canonical_identity" for c in constraints):
+                    connection.execute(
+                        text(
+                            "CREATE UNIQUE INDEX IF NOT EXISTS uq_knowledge_canonical_identity "
+                            "ON knowledge_items(family_id,child_id,subject_id,identity_key)"
+                        )
+                    )
+            replace_legacy_name_constraint(self.engine)
             if "review_inventory_revision" not in columns:
                 with self.engine.begin() as connection:
                     connection.execute(
@@ -189,6 +214,20 @@ class Database:
                 raise RuntimeError("数据库 Schema 未迁移到当前版本")
             schema = inspect(connection)
             required = {
+                "children": {"curriculum_revision"},
+                "knowledge_items": {"identity_key", "observed_scope_revision"},
+                "curriculum_preferences": {"family_id", "child_id", "subject_id"},
+                "curriculum_preference_requests": {"payload_digest", "response_json"},
+                "knowledge_concept_definitions": {"scope_key", "definition_signature"},
+                "knowledge_concept_aliases": {"concept_id", "alias_signature"},
+                "knowledge_exam_point_definitions": {"concept_id", "point_code"},
+                "knowledge_observed_points": {"family_id", "child_id", "knowledge_id", "point_id"},
+                "knowledge_observed_evidence": {"occurrence_id", "point_id", "fragment_key"},
+                "knowledge_legacy_exam_point_links": {"legacy_material_id", "point_id"},
+                "learning_intents": {"save_mode", "input_revision", "material_key"},
+                "learning_intake_requests": {"request_key", "fingerprint"},
+                "learning_resolution_slots": {"input_revision", "slot_key", "state"},
+                "learning_commit_receipts": {"payload_digest", "result_json"},
                 "activity_schedules": {"workday_only"},
                 "calendar_events": {"workday_only"},
                 "review_early_slots": {"slot_on", "priority_key"},
@@ -259,6 +298,25 @@ class Database:
                 ):
                     raise RuntimeError("数据库提前复习投影触发器不完整")
             for table, names in {
+                "knowledge_items": {
+                    "uq_knowledge_canonical_identity",
+                    "ix_knowledge_legacy_lookup",
+                },
+                "curriculum_preferences": {"uq_curriculum_scope_subject"},
+                "curriculum_preference_requests": {"uq_curriculum_request"},
+                "knowledge_concept_definitions": {
+                    "uq_kconcept_signature",
+                    "uq_kconcept_code",
+                    "ix_kconcept_scope_name",
+                },
+                "knowledge_concept_aliases": {"ix_kalias_scope_subject"},
+                "knowledge_exam_point_definitions": {"ix_kpoint_concept"},
+                "knowledge_observed_points": {"ix_kobserved_scope"},
+                "knowledge_observed_evidence": {"ix_kevidence_scope"},
+                "learning_intents": {"uq_intake_material", "ix_intake_child_created"},
+                "learning_intake_requests": {"uq_intake_request"},
+                "learning_resolution_slots": {"uq_intake_slot", "ix_intake_slot_page"},
+                "learning_commit_receipts": {"uq_learning_segment", "ix_learning_receipt_page"},
                 "review_early_slots": {
                     "ix_early_slots_subject",
                     "ix_early_slots_pool",
@@ -287,6 +345,11 @@ class Database:
             }.items():
                 if not names <= {i["name"] for i in schema.get_indexes(table)}:
                     raise RuntimeError("数据库索引不完整")
+            if any(
+                item["name"] == "uq_knowledge_identity"
+                for item in schema.get_unique_constraints("knowledge_items")
+            ):
+                raise RuntimeError("数据库仍保留冲突的旧知识名称唯一约束")
 
     def check_ready(self) -> None:
         with self.engine.connect() as connection:

@@ -1,0 +1,43 @@
+{
+  "name": "loading",
+  "theme": "garden",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 1295.578125,
+      "width": 430,
+      "height": 1201.578125
+    }
+  ],
+  "errors": [],
+  "screenshot": {
+    "file": "garden-loading.png",
+    "sha256": "c1675580191c3bf4d2ee0d3842061093ca899ea0e89e3d68c61a0ad7d37b2077"
+  },
+  "screenshotError": null,
+  "provenance": "isolated synthetic native copy; exact production WXML/WXSS; page loading suppressed; no business/network data"
+}

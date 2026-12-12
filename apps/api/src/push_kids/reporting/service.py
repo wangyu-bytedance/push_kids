@@ -104,6 +104,7 @@ class ReportingService:
             cursor=todo_cursor,
             limit=todo_limit,
             known_child=child,
+            include_observed=False,
         )
         review_selection = PlanningService.daily_review_selection(
             db,
@@ -111,6 +112,27 @@ class ReportingService:
             child_id,
             target,
             known_child=child,
+            include_observed=False,
+        )
+        from push_kids.knowledge.observed_queries import decorate_cards
+
+        review_cards = (
+            review_selection["all_items"]
+            + [item for session in review_selection["sessions"] for item in session["items"]]
+            + [item for group in todo_page["groups"] for item in group["items"]]
+        )
+        decorate_cards(
+            db,
+            family_id,
+            child_id,
+            review_cards,
+            {
+                str(item["knowledge_id"]): (
+                    str(item.get("canonical_identity") or ""),
+                    int(item.get("observed_scope_revision") or 0),
+                )
+                for item in review_cards
+            },
         )
         review_materials_enabled = bool(db.info.get("review_materials_enabled"))
         if review_materials_enabled:

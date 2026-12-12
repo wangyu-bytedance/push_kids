@@ -1,0 +1,19 @@
+.intake-content { min-width: 0; }
+.intake-content .theme-header { padding-top: 32rpx; }
+.intake-card { padding: 32rpx; margin: 24rpx 0; }
+.intake-heading { display: block; font-size: 16px; font-weight: 600; line-height: 1.6; color: var(--pk-ink); overflow-wrap: anywhere; }
+.intake-hint { display: block; margin-top: 12rpx; font-size: 14px; line-height: 1.7; color: var(--pk-ink-2); overflow-wrap: anywhere; }
+.intake-source { display: block; margin: 24rpx 0; padding: 24rpx; background: var(--pk-surface-sunken); border-radius: var(--pk-r-md); font-size: 14px; line-height: 1.7; color: var(--pk-ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.intake-content button.intake-button { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; min-height: 44px; height: auto; margin: 24rpx 0 0; padding: 24rpx; font-size: 15px; line-height: 1.5; white-space: normal; }
+.intake-content button.intake-option { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; min-height: 44px; margin: 16rpx 0 0; padding: 24rpx; text-align: left; line-height: 1.5; white-space: normal; border: 1rpx solid var(--pk-line-strong); border-radius: var(--pk-r-md); background: var(--pk-surface); color: var(--pk-ink); }
+.intake-content button.intake-option.is-selected { border-color: var(--pk-primary); background: var(--pk-primary-tint); }
+.intake-option[disabled] { opacity: .6; }
+.intake-option::after { border: 0; }
+.intake-steps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16rpx; font-size: 14px; color: var(--pk-ink-2); }
+.intake-counts { display: flex; flex-wrap: wrap; gap: 48rpx; margin: 32rpx 0 16rpx; font-size: 14px; color: var(--pk-ink-2); }
+.intake-number { display: block; font-family: var(--pk-serif); font-size: 28px; line-height: 1.4; color: var(--pk-primary-strong); }
+.intake-saved { padding-top: 24rpx; margin-top: 24rpx; border-top: 1rpx solid var(--pk-line); }
+.intake-point { display: block; font-size: 14px; line-height: 1.7; color: var(--pk-ink-2); overflow-wrap: anywhere; }
+.intake-consent label { display: flex; align-items: center; min-height: 44px; margin-top: 24rpx; font-size: 14px; color: var(--pk-ink); }
+.intake-content .pk-field .lbl { font-size: 14px; }
+.intake-danger { color: var(--pk-danger); }

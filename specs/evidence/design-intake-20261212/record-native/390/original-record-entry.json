@@ -1,0 +1,119 @@
+{
+  "name": "record-entry",
+  "theme": "original",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/records/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 166,
+      "width": 390,
+      "height": 79
+    },
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 166,
+      "bottom": 921.78125,
+      "width": 390,
+      "height": 755.78125
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 285.59375,
+      "bottom": 334.09375,
+      "width": 354,
+      "height": 48.5
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "text"
+      },
+      "left": 18,
+      "right": 372,
+      "top": 597.78125,
+      "bottom": 692.78125,
+      "width": 354,
+      "height": 95
+    },
+    {
+      "selector": ".add-photo-tile",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 380.4921875,
+      "bottom": 550.984375,
+      "width": 354,
+      "height": 170.4921875
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 581.609375,
+      "bottom": 630.609375,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 630.609375,
+      "bottom": 679.609375,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "selector": ".voice-touch",
+      "id": "",
+      "dataset": {},
+      "left": 323,
+      "right": 368,
+      "top": 645.78125,
+      "bottom": 690.78125,
+      "width": 45,
+      "height": 45
+    }
+  ],
+  "errors": [],
+  "screenshot": "original-record-entry.png",
+  "sha256": "a65eb5e40f347a5dea0a26df14cfdb25579a57b119ed5dccb9481245370bba5e",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

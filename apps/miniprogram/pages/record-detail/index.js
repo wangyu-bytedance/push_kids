@@ -2,6 +2,7 @@ const { withThemePage } = require("../../presentation/theme/adapters");
 const api = require("../../utils/api");
 const detail = require("../submission/detail");
 const draft = require("../submission/draft");
+const intake = require("../submission/intake");
 const { friendlyTime } = require("../../utils/date");
 
 /* 状态文案不暗示 AI 已经给出结论：只说明这条提交现在处于哪一步。 */
@@ -33,18 +34,22 @@ Page(withThemePage({
   data: {
     ...detail.data,
     ...draft.data,
+    ...intake.data,
     id: "", loading: true, error: "", submission: null, canWrite: true,
     statusTone: "neutral", titleText: ""
   },
   ...detail.methods,
   ...draft.methods,
+  ...intake.methods,
   onLoad(options) {
     this.setData({ id: (options && options.id) || "" });
+    if (options && options.manual === "1" && !options.id) return this.initManualIntake(options);
     this.load();
   },
   onShow() {
     const stale = this.hidden;
     this.hidden = false;
+    if (this.resumeIntake()) return;
     if (stale && !this.data.editing) return this.load();
     if (stale) return this.resumeReviewMaterials();
   },
@@ -69,6 +74,14 @@ Page(withThemePage({
       if (generation !== this.loadRequest) return;
       const member = typeof getApp === "function" && getApp().globalData.currentMember;
       const canWrite = !member || member.role !== "viewer";
+      if (Number.isInteger(submission.input_revision)) {
+        this.setData({ canWrite, intakeBusy: false });
+        this.applyIntake(submission);
+        if (submission.resolutions && submission.resolutions.length) await this.loadIntakeSubjects(submission.child_id);
+        if (generation !== this.loadRequest || this.hidden) return;
+        if (this.data.intakeView.busy) this.scheduleIntakePoll();
+        return;
+      }
       this.setData({
         canWrite, readOnly: true,
         submission: { ...submission,
@@ -105,6 +118,7 @@ Page(withThemePage({
     } catch (error) {
       if (generation !== this.loadRequest) return;
       const gone = [401, 403, 404].includes(error.statusCode);
+      if (gone && this.data.newIntake) this.clearIntakePrivate();
       if (gone) this.clearReviewMaterials();
       this.setData({ loading: false, error: error.message,
         submission: gone ? null : this.data.submission,

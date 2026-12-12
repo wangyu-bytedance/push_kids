@@ -1,0 +1,665 @@
+{
+  "date": "2026-12-12",
+  "production_changes": false,
+  "review430": {
+    "result": "PASS",
+    "cases": 78,
+    "effective_cases": [
+      {
+        "theme": "garden",
+        "state": "completed",
+        "nodes": "focused-native-r4-corrected/430/garden-completed.json",
+        "png": "focused-native-r4-corrected/430/garden-completed.png",
+        "sha256": "7c4745356c107b4e001f318d9df2c5b474a934f5af061b30a71fb5341a6a05ac"
+      },
+      {
+        "theme": "garden",
+        "state": "empty",
+        "nodes": "focused-native-r4-corrected/430/garden-empty.json",
+        "png": "focused-native-r4-corrected/430/garden-empty.png",
+        "sha256": "d50d91ff9824501b4b05127f94424377555d54c0ad9cbc3fe5a15db460071c0d"
+      },
+      {
+        "theme": "garden",
+        "state": "expanded",
+        "nodes": "focused-native-r4/430/garden-expanded.json",
+        "png": "focused-native-r4/430/garden-expanded.png",
+        "sha256": "fae646b75eee6e6cf7416fc0a5c4dbde9e17ca1bd39eee36f3e0a927ad2b0537"
+      },
+      {
+        "theme": "garden",
+        "state": "feedback-conflict",
+        "nodes": "focused-native-r4/430/garden-feedback-conflict.json",
+        "png": "focused-native-r4/430/garden-feedback-conflict.png",
+        "sha256": "833a44296a8499fa19c4bee78ad84a8daf30a1eef6e521cdc425b9dfa2df0ad5"
+      },
+      {
+        "theme": "garden",
+        "state": "feedback-failed",
+        "nodes": "focused-native-r4/430/garden-feedback-failed.json",
+        "png": "focused-native-r4/430/garden-feedback-failed.png",
+        "sha256": "4398c00aa98778fa8cbf8bba7c532145daddad86a5f0614c6c8d6d930f165515"
+      },
+      {
+        "theme": "garden",
+        "state": "feedback-menu",
+        "nodes": "focused-native-r4/430/garden-feedback-menu.json",
+        "png": "focused-native-r4/430/garden-feedback-menu.png",
+        "sha256": "e6249494e0e5b01d8730afeaa51229e9b907c23be07bfe245f9641ae15819549"
+      },
+      {
+        "theme": "garden",
+        "state": "loading",
+        "nodes": "focused-native-r4/430/garden-loading.json",
+        "png": "focused-native-r4/430/garden-loading.png",
+        "sha256": "ea27f5bdb285b6042a65de33a2707f6b40377e437ed953cbd167697f44af0315"
+      },
+      {
+        "theme": "garden",
+        "state": "long",
+        "nodes": "focused-native-r4/430/garden-long.json",
+        "png": "focused-native-r4/430/garden-long.png",
+        "sha256": "6345afbbec930ac17689b7cf534ce0aa811c25b4bbcaaaf925a4ad8f9c076927"
+      },
+      {
+        "theme": "garden",
+        "state": "material-failed",
+        "nodes": "focused-native-r4/430/garden-material-failed.json",
+        "png": "focused-native-r4/430/garden-material-failed.png",
+        "sha256": "8b54bca61bcb1d64129b70ca6a71800f76a67bf1bf0f9b041ec0e6de0d558ed0"
+      },
+      {
+        "theme": "garden",
+        "state": "missing",
+        "nodes": "focused-native-r4/430/garden-missing.json",
+        "png": "focused-native-r4/430/garden-missing.png",
+        "sha256": "56759a966dfc051b45f8806b481f618d923a79b624f698d0d6fc8aee45167960"
+      },
+      {
+        "theme": "garden",
+        "state": "points-failed",
+        "nodes": "focused-native-r4/430/garden-points-failed.json",
+        "png": "focused-native-r4/430/garden-points-failed.png",
+        "sha256": "8697a7870e45b02fc9d5297a9742016c5fdf931e70cc9929f25f7f502bbd3b55"
+      },
+      {
+        "theme": "garden",
+        "state": "readonly",
+        "nodes": "focused-native-r4/430/garden-readonly.json",
+        "png": "focused-native-r4/430/garden-readonly.png",
+        "sha256": "235fb390214ea69f3015b474f59b1605816ffba9f7a0144b94710ead21f506e3"
+      },
+      {
+        "theme": "garden",
+        "state": "ready",
+        "nodes": "focused-native-r4/430/garden-ready.json",
+        "png": "focused-native-r4/430/garden-ready.png",
+        "sha256": "168086acf88442354db00cf0e1600bac8c912b47f79b06959b18be6939a79f9d"
+      },
+      {
+        "theme": "midnight",
+        "state": "completed",
+        "nodes": "focused-native-r4-corrected/430/midnight-completed.json",
+        "png": "focused-native-r4-corrected/430/midnight-completed.png",
+        "sha256": "2cbb6b06ebeca60ad8f44e4f1b195369299a1398b169f0f0e512c183c464d9ba"
+      },
+      {
+        "theme": "midnight",
+        "state": "empty",
+        "nodes": "focused-native-r4-corrected/430/midnight-empty.json",
+        "png": "focused-native-r4-corrected/430/midnight-empty.png",
+        "sha256": "19a9c337e88dee890640f0499aeefdc5464aafba1770aa9fd55909a6d1c5454a"
+      },
+      {
+        "theme": "midnight",
+        "state": "expanded",
+        "nodes": "focused-native-r4/430/midnight-expanded.json",
+        "png": "focused-native-r4/430/midnight-expanded.png",
+        "sha256": "bc993ffe193ced6b08ddac37dd45803da35bc8ca41dcf2be69a08829ade9de33"
+      },
+      {
+        "theme": "midnight",
+        "state": "feedback-conflict",
+        "nodes": "focused-native-r4/430/midnight-feedback-conflict.json",
+        "png": "focused-native-r4/430/midnight-feedback-conflict.png",
+        "sha256": "d8d38de17e3e83e2f5800adc0fee32abfed451e32143b20422580efe2c10a0b0"
+      },
+      {
+        "theme": "midnight",
+        "state": "feedback-failed",
+        "nodes": "focused-native-r4/430/midnight-feedback-failed.json",
+        "png": "focused-native-r4/430/midnight-feedback-failed.png",
+        "sha256": "a17f5866dc8a07f3c6fcbc20e9fd3ee2093e7e7cdb4da7dc0bd7850d7f0ddedc"
+      },
+      {
+        "theme": "midnight",
+        "state": "feedback-menu",
+        "nodes": "focused-native-r4/430/midnight-feedback-menu.json",
+        "png": "focused-native-r4/430/midnight-feedback-menu.png",
+        "sha256": "5081de6e92a56fd79738a7d7a01767724cc389d20b5aff7f0932ef58cde64c5b"
+      },
+      {
+        "theme": "midnight",
+        "state": "loading",
+        "nodes": "focused-native-r4/430/midnight-loading.json",
+        "png": "focused-native-r4/430/midnight-loading.png",
+        "sha256": "a4ae2ef812bb6f50fdaaeff8e92ff82f40798ae47a0d52f34f85e146b024b6d9"
+      },
+      {
+        "theme": "midnight",
+        "state": "long",
+        "nodes": "focused-native-r4/430/midnight-long.json",
+        "png": "focused-native-r4/430/midnight-long.png",
+        "sha256": "b5191d9d77720bd8085bb1bbe95f4bacf04e1fac2fa50e9d3885e4f77f93970b"
+      },
+      {
+        "theme": "midnight",
+        "state": "material-failed",
+        "nodes": "focused-native-r4/430/midnight-material-failed.json",
+        "png": "focused-native-r4/430/midnight-material-failed.png",
+        "sha256": "60919cc3b30aa5c778babd0046795d11c32c3adaecd1cc227f3d47a8197b8eee"
+      },
+      {
+        "theme": "midnight",
+        "state": "missing",
+        "nodes": "focused-native-r4/430/midnight-missing.json",
+        "png": "focused-native-r4/430/midnight-missing.png",
+        "sha256": "4f64dccbe30ee49c298d9847258a3d4cefb9738d2964f490648eebebcd0d747a"
+      },
+      {
+        "theme": "midnight",
+        "state": "points-failed",
+        "nodes": "focused-native-r4/430/midnight-points-failed.json",
+        "png": "focused-native-r4/430/midnight-points-failed.png",
+        "sha256": "7f1d0ba2e1860ae22e345b5ad4caa560fd40017f743acbc2b53c8a37a8bdadc0"
+      },
+      {
+        "theme": "midnight",
+        "state": "readonly",
+        "nodes": "focused-native-r4/430/midnight-readonly.json",
+        "png": "focused-native-r4/430/midnight-readonly.png",
+        "sha256": "80b59040e3c4b37da009ac8d7c5c412c07ab5d71d5e1b3e432bbe711b614c5d5"
+      },
+      {
+        "theme": "midnight",
+        "state": "ready",
+        "nodes": "focused-native-r4/430/midnight-ready.json",
+        "png": "focused-native-r4/430/midnight-ready.png",
+        "sha256": "0324e7f26faf08dd6531087964e570c12573361adc0524c00ef11bb71eaddb7f"
+      },
+      {
+        "theme": "ocean",
+        "state": "completed",
+        "nodes": "focused-native-r4-corrected/430/ocean-completed.json",
+        "png": "focused-native-r4-corrected/430/ocean-completed.png",
+        "sha256": "1283ac3c1f3e931e39f933325e23c61ac2b0f35a29d347c3fc1eed60ce14f880"
+      },
+      {
+        "theme": "ocean",
+        "state": "empty",
+        "nodes": "focused-native-r4-corrected/430/ocean-empty.json",
+        "png": "focused-native-r4-corrected/430/ocean-empty.png",
+        "sha256": "7f052123ab90d0475dc1767d62f81d40e6bacee4f536d78a24be0c714ba00396"
+      },
+      {
+        "theme": "ocean",
+        "state": "expanded",
+        "nodes": "focused-native-r4/430/ocean-expanded.json",
+        "png": "focused-native-r4/430/ocean-expanded.png",
+        "sha256": "0cb1b31bedc121da6cadb86064d13f2dbb5ed50282cb7c449e822a37d49f3a48"
+      },
+      {
+        "theme": "ocean",
+        "state": "feedback-conflict",
+        "nodes": "focused-native-r4/430/ocean-feedback-conflict.json",
+        "png": "focused-native-r4/430/ocean-feedback-conflict.png",
+        "sha256": "9f485f83f9e595771e412cfbc9f565509244de0803a4beb7f3e1a9d581e3eb11"
+      },
+      {
+        "theme": "ocean",
+        "state": "feedback-failed",
+        "nodes": "focused-native-r4/430/ocean-feedback-failed.json",
+        "png": "focused-native-r4/430/ocean-feedback-failed.png",
+        "sha256": "73d3333f16f676b9d0322bc38b21ddfa6886c1ca0761c2b0225bc10533180022"
+      },
+      {
+        "theme": "ocean",
+        "state": "feedback-menu",
+        "nodes": "focused-native-r4/430/ocean-feedback-menu.json",
+        "png": "focused-native-r4/430/ocean-feedback-menu.png",
+        "sha256": "95511e80b557578a097baa05e44b303bca571f2fca3136c7595cb7715b236799"
+      },
+      {
+        "theme": "ocean",
+        "state": "loading",
+        "nodes": "focused-native-r4/430/ocean-loading.json",
+        "png": "focused-native-r4/430/ocean-loading.png",
+        "sha256": "816bd7eec1f19e433155a384c71b283961b4156c01890c6a9fca0222aef3e2e3"
+      },
+      {
+        "theme": "ocean",
+        "state": "long",
+        "nodes": "focused-native-r4/430/ocean-long.json",
+        "png": "focused-native-r4/430/ocean-long.png",
+        "sha256": "556c107dcda79a24ca37cd9a80e9227a774dd206ed7255dd83cb68a773f03718"
+      },
+      {
+        "theme": "ocean",
+        "state": "material-failed",
+        "nodes": "focused-native-r4/430/ocean-material-failed.json",
+        "png": "focused-native-r4/430/ocean-material-failed.png",
+        "sha256": "f39e8f00df140e3e56d55d34424950eea680ad541a5ea147cb8c72f5c23baae2"
+      },
+      {
+        "theme": "ocean",
+        "state": "missing",
+        "nodes": "focused-native-r4/430/ocean-missing.json",
+        "png": "focused-native-r4/430/ocean-missing.png",
+        "sha256": "0a243c27bd64777525b7f94ea72a1b794840a13c82729f6f46e899258a60bb6a"
+      },
+      {
+        "theme": "ocean",
+        "state": "points-failed",
+        "nodes": "focused-native-r4/430/ocean-points-failed.json",
+        "png": "focused-native-r4/430/ocean-points-failed.png",
+        "sha256": "0296ce5cabda57768402a3d2fea7abd2204684f4820142f90e0330d961e7d864"
+      },
+      {
+        "theme": "ocean",
+        "state": "readonly",
+        "nodes": "focused-native-r4/430/ocean-readonly.json",
+        "png": "focused-native-r4/430/ocean-readonly.png",
+        "sha256": "b334a2789fa9a1cbbbf237d1351fbbcae5f6706f8b818a89d1f45a6347ce32db"
+      },
+      {
+        "theme": "ocean",
+        "state": "ready",
+        "nodes": "focused-native-r4/430/ocean-ready.json",
+        "png": "focused-native-r4/430/ocean-ready.png",
+        "sha256": "40b27770ed28c398746121bf7ed01b83e5230fff4f44fdf33c1909889c66353f"
+      },
+      {
+        "theme": "original",
+        "state": "completed",
+        "nodes": "focused-native-r4-corrected/430/original-completed.json",
+        "png": "focused-native-r4-corrected/430/original-completed.png",
+        "sha256": "24a912b087b536515e9ebd429a4dff78cb62c8acf3298466d9898fd6a8388e72"
+      },
+      {
+        "theme": "original",
+        "state": "empty",
+        "nodes": "focused-native-r4-corrected/430/original-empty.json",
+        "png": "focused-native-r4-corrected/430/original-empty.png",
+        "sha256": "85fdfbe1b3a2bd37d53198145c87047fb5bfe6b88230e9a769fb34ff47a1f579"
+      },
+      {
+        "theme": "original",
+        "state": "expanded",
+        "nodes": "focused-native-r4/430/original-expanded.json",
+        "png": "focused-native-r4/430/original-expanded.png",
+        "sha256": "ac8a3c08df2b7d83001cea6730596663c76eb9546a95ac3e178340e78099c3c0"
+      },
+      {
+        "theme": "original",
+        "state": "feedback-conflict",
+        "nodes": "focused-native-r4/430/original-feedback-conflict.json",
+        "png": "focused-native-r4/430/original-feedback-conflict.png",
+        "sha256": "3d75373af7760ad47958736d2fc1d29f283d7d16573d1836d1ed5383d82aa8ae"
+      },
+      {
+        "theme": "original",
+        "state": "feedback-failed",
+        "nodes": "focused-native-r4/430/original-feedback-failed.json",
+        "png": "focused-native-r4/430/original-feedback-failed.png",
+        "sha256": "4a1df43e2fc81f1c686d6a3deec8f74b8e15826627e470243628ba9344b104a3"
+      },
+      {
+        "theme": "original",
+        "state": "feedback-menu",
+        "nodes": "focused-native-r4/430/original-feedback-menu.json",
+        "png": "focused-native-r4/430/original-feedback-menu.png",
+        "sha256": "1d6676c39253d98a178ac7e8b6d7bcdcdc00fe6448d170103f828d18a4e6b1d4"
+      },
+      {
+        "theme": "original",
+        "state": "loading",
+        "nodes": "focused-native-r4/430/original-loading.json",
+        "png": "focused-native-r4/430/original-loading.png",
+        "sha256": "0e958109c7ef0e30e15427974bb53245e0926562c243a12fd2a72e88c68f9e33"
+      },
+      {
+        "theme": "original",
+        "state": "long",
+        "nodes": "focused-native-r4/430/original-long.json",
+        "png": "focused-native-r4/430/original-long.png",
+        "sha256": "52d30e6fe9d2ad45e85d56b27a3a930c96f41d3988ae1bdf64db4f68748343a6"
+      },
+      {
+        "theme": "original",
+        "state": "material-failed",
+        "nodes": "focused-native-r4/430/original-material-failed.json",
+        "png": "focused-native-r4/430/original-material-failed.png",
+        "sha256": "4d1b3a6588fc08481df74cc301d131a21a2f9bc2de14a8d8e2b75b9ddcc731c1"
+      },
+      {
+        "theme": "original",
+        "state": "missing",
+        "nodes": "focused-native-r4/430/original-missing.json",
+        "png": "focused-native-r4/430/original-missing.png",
+        "sha256": "2dbd16fbb63f1bfd68e3c20788f2aeab69abb30ef9d49279fa3fcd45c6603ce3"
+      },
+      {
+        "theme": "original",
+        "state": "points-failed",
+        "nodes": "focused-native-r4/430/original-points-failed.json",
+        "png": "focused-native-r4/430/original-points-failed.png",
+        "sha256": "b883353ffae8bdf0ad9fbd71988a25abbec9d99ba19c082b92180d0a212e0d83"
+      },
+      {
+        "theme": "original",
+        "state": "readonly",
+        "nodes": "focused-native-r4/430/original-readonly.json",
+        "png": "focused-native-r4/430/original-readonly.png",
+        "sha256": "a2e7cfe78f2200cd81cdd8a8309a9bf5fc773b09c966880f7952d830ec92f309"
+      },
+      {
+        "theme": "original",
+        "state": "ready",
+        "nodes": "focused-native-r4/430/original-ready.json",
+        "png": "focused-native-r4/430/original-ready.png",
+        "sha256": "e14417d93f3ea09c1d8ad77019bcc6e59049760719f8b383e75e74c884b2b8b8"
+      },
+      {
+        "theme": "space",
+        "state": "completed",
+        "nodes": "focused-native-r4-corrected/430/space-completed.json",
+        "png": "focused-native-r4-corrected/430/space-completed.png",
+        "sha256": "3d45bad70526b9e1733198bc1e5591352fbc4d46dc099eeeccc37ceff514bd43"
+      },
+      {
+        "theme": "space",
+        "state": "empty",
+        "nodes": "focused-native-r4-corrected/430/space-empty.json",
+        "png": "focused-native-r4-corrected/430/space-empty.png",
+        "sha256": "fff1dc314f7e05e099f7ab17f7eada14d810c521c23c739078942985f787606b"
+      },
+      {
+        "theme": "space",
+        "state": "expanded",
+        "nodes": "focused-native-r4/430/space-expanded.json",
+        "png": "focused-native-r4/430/space-expanded.png",
+        "sha256": "584d16d2801042ee3e0faac414ae2cf34bc8d487f2d0e4767d59d5c3696d5e34"
+      },
+      {
+        "theme": "space",
+        "state": "feedback-conflict",
+        "nodes": "focused-native-r4/430/space-feedback-conflict.json",
+        "png": "focused-native-r4/430/space-feedback-conflict.png",
+        "sha256": "397c97e146c60ab255664b02d4ef1fda75ffe2e187ab9ddeff799fffb95b4d40"
+      },
+      {
+        "theme": "space",
+        "state": "feedback-failed",
+        "nodes": "focused-native-r4/430/space-feedback-failed.json",
+        "png": "focused-native-r4/430/space-feedback-failed.png",
+        "sha256": "9bee7c92083923dcd8b62d09db96640dbbf0132cb9c57b7c8a4b48674a47b71b"
+      },
+      {
+        "theme": "space",
+        "state": "feedback-menu",
+        "nodes": "focused-native-r4/430/space-feedback-menu.json",
+        "png": "focused-native-r4/430/space-feedback-menu.png",
+        "sha256": "44a79fc4a79dffe756c8208ae31df91cfe42aeba0d4fb3cb4ac02d8141f81c54"
+      },
+      {
+        "theme": "space",
+        "state": "loading",
+        "nodes": "focused-native-r4/430/space-loading.json",
+        "png": "focused-native-r4/430/space-loading.png",
+        "sha256": "e00e53545133592265f73f1510a6af5bf33614128b2b3ad5ef8046d2d9f80ac6"
+      },
+      {
+        "theme": "space",
+        "state": "long",
+        "nodes": "focused-native-r4/430/space-long.json",
+        "png": "focused-native-r4/430/space-long.png",
+        "sha256": "857f46e79a129713a6afd1bf774e6f49c414fc871254cb83c2628f1e057b3c37"
+      },
+      {
+        "theme": "space",
+        "state": "material-failed",
+        "nodes": "focused-native-r4/430/space-material-failed.json",
+        "png": "focused-native-r4/430/space-material-failed.png",
+        "sha256": "fc6bd6cf5e4b0fff60d7fd330c6ec166ea297312b2b34011af00a88a0d2295b8"
+      },
+      {
+        "theme": "space",
+        "state": "missing",
+        "nodes": "focused-native-r4/430/space-missing.json",
+        "png": "focused-native-r4/430/space-missing.png",
+        "sha256": "5e9421ecedb631cf9e79213553e608b89674c8837461225885144c46755c5548"
+      },
+      {
+        "theme": "space",
+        "state": "points-failed",
+        "nodes": "focused-native-r4/430/space-points-failed.json",
+        "png": "focused-native-r4/430/space-points-failed.png",
+        "sha256": "ba2165b105468a8067686166caa1af50ffdb382f429169d561f8d700cdd4389b"
+      },
+      {
+        "theme": "space",
+        "state": "readonly",
+        "nodes": "focused-native-r4/430/space-readonly.json",
+        "png": "focused-native-r4/430/space-readonly.png",
+        "sha256": "c62b078573b6ef54b05cc305520e1ebe36452b366a83188e86185245534c536a"
+      },
+      {
+        "theme": "space",
+        "state": "ready",
+        "nodes": "focused-native-r4/430/space-ready.json",
+        "png": "focused-native-r4/430/space-ready.png",
+        "sha256": "afc3bfbd8e14152543b64bb898b01bd730f56f3d1a2cd336fa87cbd6d4547dcd"
+      },
+      {
+        "theme": "tech",
+        "state": "completed",
+        "nodes": "focused-native-r4-corrected/430/tech-completed.json",
+        "png": "focused-native-r4-corrected/430/tech-completed.png",
+        "sha256": "5a2d416d389a54a533b5f66ec59edb2d5d219a212a2f893e24a0636fa9be45c0"
+      },
+      {
+        "theme": "tech",
+        "state": "empty",
+        "nodes": "focused-native-r4-corrected/430/tech-empty.json",
+        "png": "focused-native-r4-corrected/430/tech-empty.png",
+        "sha256": "71c1e927945c39089cada7ae2d1c60e1bea2729b81f5ddbe5c19a170534d155c"
+      },
+      {
+        "theme": "tech",
+        "state": "expanded",
+        "nodes": "focused-native-r4/430/tech-expanded.json",
+        "png": "focused-native-r4/430/tech-expanded.png",
+        "sha256": "d900d276f9f93954ce1463a987c7227c6e3e251df95468c1320b28587e732c45"
+      },
+      {
+        "theme": "tech",
+        "state": "feedback-conflict",
+        "nodes": "focused-native-r4/430/tech-feedback-conflict.json",
+        "png": "focused-native-r4/430/tech-feedback-conflict.png",
+        "sha256": "fc8224a3d76aa0ab071af583c9cb576fcc3533f2735ba2f0267457de5416a681"
+      },
+      {
+        "theme": "tech",
+        "state": "feedback-failed",
+        "nodes": "focused-native-r4/430/tech-feedback-failed.json",
+        "png": "focused-native-r4/430/tech-feedback-failed.png",
+        "sha256": "c5ac5db2f0364957d4a73f9f093c360ea8be13d669548cd448105089ba63f6f4"
+      },
+      {
+        "theme": "tech",
+        "state": "feedback-menu",
+        "nodes": "focused-native-r4/430/tech-feedback-menu.json",
+        "png": "focused-native-r4/430/tech-feedback-menu.png",
+        "sha256": "1b19c76de347c24f1241da2985ad9afdd4cda902884fb4914fc56956dd6ffbb4"
+      },
+      {
+        "theme": "tech",
+        "state": "loading",
+        "nodes": "focused-native-r4/430/tech-loading.json",
+        "png": "focused-native-r4/430/tech-loading.png",
+        "sha256": "680d0dca6011ecf50f03174d59380dd4ca903faa46da3749aa76ac8edd21a783"
+      },
+      {
+        "theme": "tech",
+        "state": "long",
+        "nodes": "focused-native-r4/430/tech-long.json",
+        "png": "focused-native-r4/430/tech-long.png",
+        "sha256": "262872ca2a5db52a35382a2c3f9f1fcd28a71a8db126f0e5c13799d30334481e"
+      },
+      {
+        "theme": "tech",
+        "state": "material-failed",
+        "nodes": "focused-native-r4/430/tech-material-failed.json",
+        "png": "focused-native-r4/430/tech-material-failed.png",
+        "sha256": "f48c0724c85681d44466237ae8d6678adaf0266fafe50ed14d9cd53b64caf9ec"
+      },
+      {
+        "theme": "tech",
+        "state": "missing",
+        "nodes": "focused-native-r4/430/tech-missing.json",
+        "png": "focused-native-r4/430/tech-missing.png",
+        "sha256": "dd238b1346ce83b4f30fe784e20906caadb2ca2119c5d03e07da62c30e3097b8"
+      },
+      {
+        "theme": "tech",
+        "state": "points-failed",
+        "nodes": "focused-native-r4/430/tech-points-failed.json",
+        "png": "focused-native-r4/430/tech-points-failed.png",
+        "sha256": "8516237ac1b333d1b702c9a02dcf8c892e27078a168ee06cafd1595b1cc556fc"
+      },
+      {
+        "theme": "tech",
+        "state": "readonly",
+        "nodes": "focused-native-r4/430/tech-readonly.json",
+        "png": "focused-native-r4/430/tech-readonly.png",
+        "sha256": "8a64bd5ed0b063d84c62288e354201c6e955d10ea629b3f77ba8fcbac45a8456"
+      },
+      {
+        "theme": "tech",
+        "state": "ready",
+        "nodes": "focused-native-r4/430/tech-ready.json",
+        "png": "focused-native-r4/430/tech-ready.png",
+        "sha256": "2b375b578997cb0827f317e61d1824bbcaa0c3fe28feda6b3c3c723138f30f42"
+      }
+    ],
+    "raw_cases": 90,
+    "fixture_correction": "empty/completed hero and section metadata corrected; 12 separate captures supersede corresponding r4 base cases"
+  },
+  "review390": {
+    "result": "NOT_RUN",
+    "attempt": "REJECTED_VIEWPORT",
+    "actual": "430x932",
+    "expected": "390x844",
+    "log": "focused-review-implementation/native390-blocked.log"
+  },
+  "curriculum430": {
+    "result": "PREVIOUS_PASS_REVERIFIED",
+    "cases": 54,
+    "sha256_checks": 54
+  },
+  "curriculum390": {
+    "result": "NOT_RUN",
+    "attempt": "REJECTED_VIEWPORT",
+    "actual": "430x932",
+    "expected": "390x844",
+    "log": "../../intake-schema-20261212/native390-blocked.log"
+  },
+  "source_scope": {
+    "review": {
+      "pages/today/index.js": {
+        "sha256": "b09f60e8801a6dd48c46a0743d69a44308681a281f70bb57caa1dcc7901e9782",
+        "matches": true
+      },
+      "pages/today/index.wxml": {
+        "sha256": "25206643bc0bf65e13a10d8f1a3258dc151c34a3b3e66fe385f50c770966ef70",
+        "matches": true
+      },
+      "pages/today/index.wxss": {
+        "sha256": "948cc204633136a1b8c5e44bfb56c3a6a9a7b21e42d3d58556bd18a0adfdae5f",
+        "matches": true
+      },
+      "pages/today/focused-review.js": {
+        "sha256": "51323f416b393eeebb45346c549a379f0b1e086c1daff4c634774c8504b23b87",
+        "matches": true
+      },
+      "components/todo-card/index.js": {
+        "sha256": "8d995b3cae0a2e43e4605672e95e3a386dcc1157308fdabcef9de587a58a3a5c",
+        "matches": true
+      },
+      "components/todo-card/index.wxml": {
+        "sha256": "c3d6d2873572f2c24c123778583ff4ca1d2cf1e41a70ccf7d71d8ca177feaa73",
+        "matches": true
+      },
+      "components/todo-card/index.wxss": {
+        "sha256": "2552c1f0cdf506fd85c8667ae6c35b6fe671e53a3e2c83b666712b37c607b950",
+        "matches": true
+      }
+    },
+    "curriculum": {
+      "pages/settings/index.js": {
+        "sha256": "e5f8f0331d54f4954ab9916bebc844d1fad7d2669271a90c42a6c896919c7c53",
+        "matches": true
+      },
+      "pages/settings/index.wxml": {
+        "sha256": "87d28c92fe579362f3edc6a528d16983cb7b75b7d512c417e056ff540dda7ee9",
+        "matches": true
+      },
+      "pages/settings/index.wxss": {
+        "sha256": "663c90997454d9c69181c0ed2e4f8119186d4c643b40934c9a00edb7b9246419",
+        "matches": true
+      },
+      "pages/settings/curriculum.js": {
+        "sha256": "b87e6896223f16fd17f8a10b94c81265e3a7d714a121166e664912f2b437baca",
+        "matches": true
+      },
+      "pages/settings/curriculum.wxml": {
+        "sha256": "3e64f88434c3dfcdf240690a2fa6c7a6e00cdfe4fad78cbace15a44f5f9f4a33",
+        "matches": true
+      },
+      "pages/settings/curriculum.wxss": {
+        "sha256": "f4ad36101f1e49b96419e01cafc08d001f8ad53699c75eca3be6c1e5f335e856",
+        "matches": true
+      },
+      "pages/settings/index.json": {
+        "sha256": "e8ba3b0f6280de95a2cc433aaad56cdcace39ea3904bff979b98ef7a69c49852",
+        "matches": true
+      }
+    }
+  },
+  "control_blocker": {
+    "surface": "CUA native app device selection",
+    "observations": [
+      "getAXState timeoutReached",
+      "getApp timeoutReached",
+      "getScreenshot timeoutReached",
+      "after js_reset absolute-app getApp timeoutReached"
+    ],
+    "native_bridge": "9637 and9638 remain responsive but report430x932",
+    "mock_or_private_config_used": false
+  },
+  "cleanup": {
+    "websocket_clients": "closed by scripts",
+    "projects": [
+      {
+        "path": "/private/tmp/push-kids-focused-review-native-20261212",
+        "port": 9637
+      },
+      {
+        "path": "/private/tmp/push-kids-curriculum-native-20261212",
+        "port": 9638
+      }
+    ],
+    "project_close_cli": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli close --project <exact synthetic path>",
+    "directory_cleanup": "Only these two synthetic directories may be removed after evidence/review retention; do not quit global IDE or touch other projects"
+  }
+}

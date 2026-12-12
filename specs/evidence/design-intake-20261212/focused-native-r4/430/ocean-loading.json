@@ -1,0 +1,43 @@
+{
+  "name": "loading",
+  "theme": "ocean",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 1295.0234375,
+      "width": 430,
+      "height": 1201.0234375
+    }
+  ],
+  "errors": [],
+  "screenshot": {
+    "file": "ocean-loading.png",
+    "sha256": "816bd7eec1f19e433155a384c71b283961b4156c01890c6a9fca0222aef3e2e3"
+  },
+  "screenshotError": null,
+  "provenance": "isolated synthetic native copy; exact production WXML/WXSS; page loading suppressed; no business/network data"
+}

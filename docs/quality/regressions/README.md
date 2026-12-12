@@ -1,5 +1,7 @@
 # Regression and Reviewer Evaluation Cases
 
+[规范身份和学习保存回放](REG-20261212-INTAKE-IDENTITY.md)覆盖新旧客户端、歧义、分段保存及事务中断。
+
 Owner：项目维护者。用[REG模板](REGRESSION-TEMPLATE.md)关联[ISS](../issues/README.md)，
 记录重放契约/版本/证据索引。实际测试和夹具仍在既有 `tests/`，新EVD在
 `specs/evidence/`；历史证据保留原路径，不新建第二套测试/事故/发布事实源。

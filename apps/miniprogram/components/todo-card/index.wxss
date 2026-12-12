@@ -9,7 +9,7 @@
 .todo-top .grow { flex: 1; min-width: 0; }
 .todo-top .pill { flex: none; margin-top: 4rpx; }
 .todo-title { display: block; font-size: 16px; line-height: 1.4; font-weight: 600; letter-spacing: .2px; }
-.todo-meta { display: block; margin-top: 6rpx; font-size: 12px; line-height: 1.5; color: var(--pk-text-muted); font-variant-numeric: tabular-nums; }
+.todo-meta { display: block; margin-top: 6rpx; font-size: 14px; line-height: 1.5; color: var(--pk-text-muted); font-variant-numeric: tabular-nums; }
 
 .todo-points { margin-top: 12rpx; }
 .pt-row { display: flex; align-items: center; gap: 16rpx; min-height: 112rpx; padding: 12rpx 0; box-sizing: border-box; }
@@ -17,29 +17,28 @@
 .pt-dot { flex: none; width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid var(--pk-line-strong); background: var(--pk-surface-raised); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
 .pt-dot.on { background: var(--pk-primary); border-color: var(--pk-primary); }
 .pt-main { flex: 1; min-width: 0; }
-.pt-n { display: block; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.pt-n { display: block; color: var(--pk-primary-strong); font-size: 19px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
 .pt-n.is-done { color: var(--pk-text-muted); }
-.pt-summary { display: -webkit-box; margin-top: 8rpx; overflow: hidden; color: var(--pk-text-muted); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.source-link { display: inline-flex; position: relative; align-items: center; gap: 8rpx; min-height: 64rpx; margin-top: 4rpx; color: var(--pk-primary); font-size: 12px; font-weight: 500; }
-.source-link::after { content: ""; position: absolute; left: -12rpx; right: -12rpx; top: -12rpx; bottom: -12rpx; }
-.pt-done { flex: none; display: inline-flex; align-items: center; gap: 10rpx; font-size: 12px; font-weight: 500; color: var(--pk-primary); }
-.act-done-hit { flex: none; min-height: 88rpx; display: flex; align-items: center; }
-.btn.sm.act-done { width: auto; height: 64rpx; min-height: 64rpx; padding-top: 0; padding-bottom: 0; line-height: 64rpx; }
-/* 视觉 32×32，热区用伪元素撑到 88rpx，兼顾规格与触控下限。 */
-.act-more { position: relative; flex: none; box-sizing: border-box; width: 64rpx; height: 64rpx; border: var(--pk-border-line); border-radius: var(--pk-r-sm); background: var(--pk-surface); display: flex; align-items: center; justify-content: center; transition: background var(--pk-dur-fast) var(--pk-ease); }
-.act-more::after { content: ""; position: absolute; left: -12rpx; right: -12rpx; top: -12rpx; bottom: -12rpx; }
+.pt-summary { display: -webkit-box; margin-top: 8rpx; overflow: hidden; color: var(--pk-text-muted); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.pt-done { flex: none; display: inline-flex; align-items: center; gap: 10rpx; font-size: 14px; font-weight: 500; color: var(--pk-primary-strong); }
+.point-feedback { display: flex; gap: 16rpx; margin-top: 20rpx; }
+.act-done-hit { flex: 0 0 calc((100% - 16rpx) / 2); width: calc((100% - 16rpx) / 2); min-width: 0; min-height: 44px; display: flex; align-items: stretch; }
+.btn.act-done { box-sizing: border-box; width: 100%; min-width: 44px; min-height: 44px; max-width: none; margin: 0; padding: 16rpx; border-radius: var(--pk-r-md); box-shadow: none; line-height: 1.5; font-size: 14px; }
+.point-feedback button.act-more { box-sizing: border-box; flex: 0 0 calc((100% - 16rpx) / 2); width: calc((100% - 16rpx) / 2); min-width: 44px; max-width: none; min-height: 44px; margin: 0; padding: 16rpx; border: var(--pk-border-line); border-radius: var(--pk-r-md); background: var(--pk-surface); color: var(--pk-ink); display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1.5; }
+.act-more::after { border: 0; }
 .act-more.on { background: var(--pk-primary-tint); border-color: var(--pk-primary-hairline); }
 
-.pt-material { margin-bottom: 6rpx; padding: 16rpx 18rpx; border-radius: var(--pk-r-md); background: var(--pk-primary-wash); }
-.pt-material-row { display: flex; align-items: flex-start; gap: 18rpx; font-size: 14px; line-height: 1.55; }
-.pt-material-row + .pt-material-row { margin-top: 8rpx; }
-.pt-material-title { flex: none; color: var(--pk-ink); font-weight: 600; }
-.pt-material-lines { flex: 1; min-width: 0; color: var(--pk-ink-2); }
-.pt-material-lines text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pt-material-lines text + text { margin-top: 6rpx; }
-.pt-material-lines.is-list text { position: relative; margin-left: 20rpx; }
-.pt-material-lines.is-list text::before { content: ''; position: absolute; left: -17rpx; top: 9px; width: 6rpx; height: 6rpx; border-radius: 50%; background: var(--pk-primary); }
-.pt-material-missing { color: var(--pk-text-muted); }
+.pt-material { margin-bottom: 6rpx; padding: 16rpx 0; }
+.point-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16rpx; margin-bottom: 12rpx; }
+.pt-material-title { color: var(--pk-ink); font-weight: 600; font-size: 14px; }
+.point-count, .point-status, .point-readonly, .pt-material-missing { display: block; color: var(--pk-text-muted); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.point-error { display: block; color: var(--pk-danger); font-size: 14px; line-height: 1.6; }
+.observed-point { position: relative; margin-top: 16rpx; padding-left: 22rpx; }
+.observed-point::before { content: ''; position: absolute; top: 10px; left: 0; width: 6rpx; height: 6rpx; border-radius: 50%; background: var(--pk-primary); }
+.point-name { display: block; font-size: 15px; color: var(--pk-ink); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.point-rule { display: block; margin-top: 4rpx; font-size: 14px; color: var(--pk-text-muted); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.todo button.point-toggle { box-sizing: border-box; width: 100%; min-width: 44px; min-height: 44px; max-width: 100%; margin: 12rpx 0 0; padding: 12rpx 0; border: 0; background: transparent; color: var(--pk-primary-strong); text-align: left; font-size: 14px; line-height: 1.5; }
+.point-toggle::after { border: 0; }
 .pt-material-actions { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16rpx; padding: 0 0 8rpx; }
 .pt-material-actions .pt-material-link { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8rpx; box-sizing: border-box; flex: none; width: 94px; max-width: 100%; min-width: 44px; min-height: var(--pk-touch-min); margin: 0; padding: 0 8rpx; border: 0; background: transparent; color: var(--pk-primary-strong); font-size: 14px; line-height: 1.45; font-weight: 500; }
 .pt-material-actions .pt-material-source { width: 122px; }
@@ -48,12 +47,12 @@
 /* 反馈面板：不使用系统 ActionSheet，选项与它影响的复习安排写在同一屏。 */
 .fb-panel { margin: 4rpx 0 20rpx 52rpx; padding: 20rpx 22rpx 8rpx; border-radius: var(--pk-r-md); background: var(--pk-feedback-background); border: var(--pk-feedback-border); animation: fb-in var(--pk-dur-base) var(--pk-ease) both; }
 @keyframes fb-in { from { opacity: 0; transform: translateY(-8rpx); } to { opacity: 1; transform: none; } }
-.fb-hd { display: block; padding-bottom: 8rpx; font-size: 11px; line-height: 1.4; color: var(--pk-ink-4); letter-spacing: .4px; }
+.fb-hd { display: block; padding-bottom: 8rpx; font-size: 14px; line-height: 1.4; color: var(--pk-ink-2); }
 .fb { display: flex; align-items: center; gap: 16rpx; min-height: 96rpx; }
 .fb + .fb { border-top: var(--pk-border-soft); }
 .fb .grow { flex: 1; min-width: 0; }
 .fb .fb-t { display: block; font-size: 14px; line-height: 1.4; font-weight: 500; }
-.fb .fb-s { display: block; margin-top: 4rpx; font-size: 11px; line-height: 1.5; color: var(--pk-text-muted); }
-.fb-cancel { min-height: 88rpx; display: flex; align-items: center; justify-content: center; border-top: var(--pk-border-soft); font-size: 13px; color: var(--pk-text-muted); }
+.fb .fb-s { display: block; margin-top: 4rpx; font-size: 14px; line-height: 1.5; color: var(--pk-text-muted); }
+.fb-cancel { min-height: 44px; display: flex; align-items: center; justify-content: center; border-top: var(--pk-border-soft); font-size: 14px; color: var(--pk-text-muted); }
 .fb-delete { border-top: var(--pk-border-line); margin-top: 8rpx; min-height: 44px; }
-.fb-delete .fb-s { font-size: 13px; }
+.fb-delete .fb-s { font-size: 14px; }

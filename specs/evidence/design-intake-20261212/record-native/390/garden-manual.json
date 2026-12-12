@@ -1,0 +1,108 @@
+{
+  "name": "manual",
+  "theme": "garden",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 672.2890625,
+      "width": 390,
+      "height": 672.2890625
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 0,
+      "bottom": 560.2890625,
+      "width": 354,
+      "height": 560.2890625
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 53.59375,
+      "bottom": 447.7890625,
+      "width": 354,
+      "height": 394.1953125
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 459.7890625,
+      "bottom": 506.2890625,
+      "width": 354,
+      "height": 46.5
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 98.9921875,
+      "bottom": 147.4921875,
+      "width": 320,
+      "height": 48.5
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 189.890625,
+      "bottom": 238.390625,
+      "width": 320,
+      "height": 48.5
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "intakeText"
+      },
+      "left": 35,
+      "right": 355,
+      "top": 280.7890625,
+      "bottom": 430.7890625,
+      "width": 320,
+      "height": 150
+    }
+  ],
+  "errors": [],
+  "screenshot": "garden-manual.png",
+  "sha256": "b10fce66cb8dbd319b7c56991737426b4452154fb53c639380d77154b3656873",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

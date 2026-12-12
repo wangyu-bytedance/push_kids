@@ -25,6 +25,7 @@ function harness(name, request) {
       if (module.includes("presentation/theme/")) return require("../../apps/miniprogram/presentation/theme/" + module.split("/").at(-1));
       if (module.includes("notification-renewal")) return { createController() { throw Error("legacy family-only fixture cannot renew"); } };
       if (module.includes("child-context")) return childContext;
+      if (module === "./focused-review") return require("../../apps/miniprogram/pages/today/focused-review");
       if (module.includes("/ui")) return { subjectClass: () => "", subjectMark: () => "",
         readPreference() { throw Error("old folding preference must not be read"); },
         writePreference() { throw Error("folding must not persist"); } };

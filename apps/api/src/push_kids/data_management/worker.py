@@ -14,6 +14,7 @@ from push_kids.daily_tasks.service import DailyTasksService
 from push_kids.families.service import FamilyService
 from push_kids.footprints.media_lifecycle import FootprintMediaCleanup
 from push_kids.footprints.service import FootprintsService
+from push_kids.knowledge.canonical_cleanup import purge_canonical_data
 from push_kids.learning.service import LearningService
 from push_kids.learning_suggestions.service import purge_data as purge_suggestions
 from push_kids.media.cleanup import MediaCleanup
@@ -183,6 +184,15 @@ class DataDeletionWorker:
         purge_worksheets(db, family_id, child_id)
         submission_ids = LearningService.deletion_submission_ids(db, family_id, child_id)
         NotificationsService.purge_data(db, family_id, child_id)
+        purge_canonical_data(
+            db,
+            family_id,
+            child_id,
+            preserve_private_definitions=(
+                child_id is not None
+                and LearningService.has_pending_intakes(db, family_id, excluding_child_id=child_id)
+            ),
+        )
         PlanningService.purge_data(db, family_id, child_id)
         ActivitiesService.purge_data(db, family_id, child_id)
         TravelService.purge_data(db, family_id, child_id)
@@ -211,6 +221,11 @@ class DataDeletionWorker:
             ):
                 db.rollback()
                 return
+            # Intake writers lock family before child. Follow the same order
+            # while checking whether a private definition is still shared.
+            family = db.scalar(select(Family).where(Family.id == family_id).with_for_update())
+            if family is None:
+                raise RuntimeError("deleting family is missing")
             if target_type == "child":
                 child = db.scalar(
                     select(Child)

@@ -88,11 +88,13 @@
         <view class="act-row" wx:for="{{baseLearning}}" wx:key="name" aria-role="{{canWrite ? 'button' : 'text'}}" aria-label="{{canWrite ? '管理' : ''}}{{item.name}}，{{item.selected ? '已加入' : '未加入'}}" data-kind="base" data-index="{{index}}" bindtap="openSubjectManager">
           <view class="act-mark"><theme-icon class="ico  sm" name="book" tone="primary" size="sm"></theme-icon></view>
           <view class="grow"><text class="a-t">{{item.name}}</text><text class="a-s">{{item.selected ? '已加入' : '未加入'}}</text></view>
+          <button class="curriculum-entry" wx:if="{{item.selected}}" data-id="{{item.subject.id}}" aria-label="查看{{item.name}}教材配置" catchtap="openCurriculum">教材</button>
           <view class="chev right" wx:if="{{canWrite}}"></view>
         </view>
         <view class="act-row" wx:for="{{addedLearning}}" wx:key="id" aria-role="{{item.canRemove && canWrite ? 'button' : 'text'}}" aria-label="{{item.canRemove && canWrite ? '管理' : ''}}{{item.name}}，已加入" data-id="{{item.id}}" bindtap="openSubjectManager">
           <view class="act-mark"><theme-icon class="ico  sm" name="{{item.custom ? 'default' : 'book'}}" tone="primary" size="sm"></theme-icon></view>
           <view class="grow"><text class="a-t">{{item.name}}</text><text class="a-s">{{item.custom ? '自定义 · 已加入' : '已加入'}}</text></view>
+          <button class="curriculum-entry" data-id="{{item.id}}" aria-label="查看{{item.name}}教材配置" catchtap="openCurriculum">教材</button>
           <view class="chev right" wx:if="{{item.canRemove && canWrite}}"></view>
         </view>
       </view>
@@ -102,6 +104,7 @@
     </view>
 
     <view class="pk-mask" wx:if="{{showSubjectManager}}" bindtap="closeSubjectManager"></view>
+    <include src="./curriculum.wxml" />
     <view class="pk-sheet subject-sheet" wx:if="{{showSubjectManager}}">
       <view class="handle"></view>
       <view class="sheet-head"><text class="sheet-title grow">管理科目</text><button class="icon-btn subject-close" aria-label="关闭科目管理" disabled="{{subjectBusy}}" bindtap="closeSubjectManager"><theme-icon class="ico  sm" name="close" tone="ink" size="sm"></theme-icon></button></view>

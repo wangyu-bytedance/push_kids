@@ -9,10 +9,11 @@ from pathlib import Path
 
 from fastapi import UploadFile
 from sqlalchemy import delete, func, select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session
 
 from push_kids.agent_processing.checkpoints import purge_decision_stages, purge_stages
+from push_kids.agent_processing.completion_contracts import complete_attempt
 from push_kids.agent_processing.contracts import (
     MATERIAL_FINGERPRINT_KEY,
     AnalysisOutputExhaustedError,
@@ -23,9 +24,7 @@ from push_kids.agent_processing.contracts import (
     review_candidate_key,
     unique_knowledge_points,
 )
-from push_kids.agent_processing.coverage_jobs import ensure_coverage_job
 from push_kids.agent_processing.curriculum_contracts import curriculum_snapshot_json
-from push_kids.agent_processing.history_search import add_search_terms
 from push_kids.agent_processing.presentation import project_display_groups
 from push_kids.agent_processing.review_material_input import (
     bind_review_materials,
@@ -37,29 +36,39 @@ from push_kids.agent_processing.subject_routing import (
     route_subjects,
 )
 from push_kids.children.service import ChildrenService, is_custom_subject
-from push_kids.knowledge.learning_context import decomposition_identity
 from push_kids.knowledge.math_concepts import (
     DECOMPOSITION_NAME,
     is_number_decomposition,
-    knowledge_identity,
 )
 from push_kids.knowledge.normalization import normalize_knowledge_name
 from push_kids.knowledge.review_materials import enabled as review_materials_enabled
+from push_kids.learning import intake
+from push_kids.learning.commit import create_learning_record
+from push_kids.learning.compatibility import confirm_remaining
 from push_kids.learning.coverage import apply_confirmed_coverage
 from push_kids.learning.curriculum import (
     apply_curriculum_changes,
     bind_confirmed_curriculum,
     stored_curriculum,
 )
+from push_kids.learning.intake_models import LearningCommitReceipt, LearningIntent, ResolutionSlot
+from push_kids.learning.resolutions import choose, make_plan, subject_for
+from push_kids.learning.save_results import save_segment
 from push_kids.learning.schemas import (
     ConfirmationResult,
     ConfirmedRecord,
     ConfirmGroup,
     ConfirmSubmission,
+    Correction,
+    IntakeOptions,
+    ManualLearning,
+    ManualReplacement,
     MediaClaimRequest,
     MediaUploadTicket,
     MediaUploadTicketRequest,
     PhotoDraftCreate,
+    ResolutionCommand,
+    ResolveSelection,
     SubjectGroupView,
     SubmissionCreate,
     SubmissionDetailView,
@@ -78,7 +87,6 @@ from push_kids.persistence.models import (
     Family,
     JobState,
     KnowledgeItem,
-    KnowledgeOccurrence,
     LearningRecord,
     LearningSubmission,
     MediaObject,
@@ -96,13 +104,169 @@ from push_kids.platform.database import begin_sqlite_write
 from push_kids.platform.errors import (
     ConflictError,
     ConsentRequiredError,
+    ForbiddenError,
     NotFoundError,
 )
 from push_kids.platform.pagination import decode_cursor, encode_cursor
 from push_kids.platform.time import local_date, utcnow
 
 
+class CorrectionPlanRequired(ConflictError):
+    code = "requires_correction_plan"
+
+
 class LearningService:
+    @staticmethod
+    def intake_capabilities(db: Session, family: str, child: str, enabled: bool) -> dict:
+        ChildrenService.get_child(db, family, child)
+        latest = db.scalar(
+            select(LearningIntent.submission_id)
+            .where(
+                LearningIntent.family_id == family,
+                LearningIntent.child_id == child,
+                LearningIntent.phase != "cancelled",
+            )
+            .order_by(LearningIntent.created_at.desc(), LearningIntent.submission_id.desc())
+            .limit(1)
+        )
+        return {
+            "automatic_intake_enabled": enabled,
+            "manual_learning": True,
+            "latest_submission_id": latest,
+        }
+
+    @classmethod
+    def manual_learning(
+        cls,
+        db: Session,
+        context: RequestContext,
+        key: str,
+        body: ManualLearning | ManualReplacement,
+        sid: str | None = None,
+    ) -> SubmissionDetailView:
+        family = context.family_id
+        actor = context.member_id or "local"
+        begin_sqlite_write(db)
+        payload = intake.digest([actor, sid, body.model_dump(mode="json")])
+        if isinstance(body, ManualLearning):
+            candidate = LearningSubmission(
+                family_id=family,
+                child_id=body.child_id,
+                occurred_at=body.occurred_at,
+                input_text=body.input_text,
+                source="manual",
+            )
+            sub = intake.start(
+                db,
+                context,
+                candidate,
+                IntakeOptions(input_revision=1, record_another_event=body.record_another_event),
+                key,
+                False,
+                subject_id=body.subject_id,
+                manual_kind=body.kind,
+            )
+            sid = str(sub.id)
+            if sub is not candidate:
+                return cls.get_view(db, family, sid)
+            intent = intake.get_intent(db, family, sid, lock=True)
+            if not intent:
+                raise ConflictError("请重新提交本次记录")
+        else:
+            if not sid:
+                raise ValueError("请选择要接管的学习记录")
+            initial = cls._submission(db, family, sid)
+            _, _, job, sub = cls._lock_confirmation(db, family, sid, initial)
+            intent = intake.get_intent(db, family, sid, lock=True)
+            if intake.replay(db, family, "manual", key, payload):
+                return cls.get_view(db, family, sid)
+            if (
+                intent is None
+                or intent.resolution_id != body.resolution_id
+                or intent.input_revision != body.expected_input_revision
+                or sub.state not in {"queued", "analyzing", "failed", "pending_confirmation"}
+                or intent.phase == "uploading"
+                or intake.read_state(db, sub)["saved_count"]
+            ):
+                raise ConflictError("本批状态已变化，请刷新后核对")
+            intake.remember(db, family, sid, "manual", key, payload)
+            intake.close_open(db, intent)
+            intent.input_revision = body.expected_input_revision + 1
+            intent.input_digest = intake.digest([intent.input_digest, payload])
+            intent.save_mode = "manual_confirm"
+            intent.actor_id = actor
+            intent.expires_at = utcnow() + timedelta(days=7)
+            if job:
+                job.state = "cancelled"
+                purge_stages(db, family, submission_id=sid)
+        subject = subject_for(db, sub, body.subject_id)
+        evidence = EvidenceReference(source="parent_text", detail=body.input_text)
+        point = KnowledgeProposal(
+            name=body.input_text,
+            subject_name=str(subject.name),
+            category="汉字" if subject.name == "语文" and body.kind == "hanzi" else "知识点",
+            direct_evidence=[evidence],
+        )
+        proposal = AnalysisProposal(
+            summary=body.input_text, subject_name=str(subject.name), knowledge_points=[point]
+        )
+        sub.state = "pending_confirmation"
+        sub.error_code = None
+        sub.error_message = None
+        sub.proposal_json = proposal.model_dump_json()
+        make_plan(db, sub, intent, proposal, parent_evidence=body.input_text)
+        save_segment(db, sub, intent, actor=actor, automatic=False)
+        db.commit()
+        return cls.get_view(db, family, sid)
+
+    @classmethod
+    def correct(
+        cls, db: Session, context: RequestContext, sid: str, body: Correction, key: str
+    ) -> SubmissionDetailView:
+        family = context.family_id
+        begin_sqlite_write(db)
+        initial = cls._submission(db, family, sid)
+        _, _, _, sub = cls._lock_confirmation(db, family, sid, initial)
+        intent = intake.get_intent(db, family, sid, lock=True)
+        if not intent or not db.scalar(
+            select(LearningCommitReceipt.id).where(
+                LearningCommitReceipt.family_id == family,
+                LearningCommitReceipt.child_id == sub.child_id,
+                LearningCommitReceipt.submission_id == sid,
+                LearningCommitReceipt.id == body.commit_id,
+            )
+        ):
+            raise NotFoundError("没有找到这条保存收据")
+        if body.model_fields_set - {"commit_id", "note"}:
+            raise CorrectionPlanRequired("更改日期、科目或知识归属需要单独的更正计划")
+        if not body.note:
+            raise ValueError("请填写更正说明")
+        actor = context.member_id or "local"
+        payload = intake.digest([actor, sid, body.model_dump(mode="json")])
+        if not intake.replay(db, family, "correction", key, payload):
+            intake.require_author(db, family, actor)
+            intake.remember(db, family, sid, "correction", key, payload)
+            note = {
+                "note": body.note,
+                "commit_id": body.commit_id,
+                "created_at": utcnow().isoformat(),
+            }
+            db.add(
+                ResolutionSlot(
+                    family_id=family,
+                    submission_id=sid,
+                    input_revision=intent.input_revision,
+                    slot_key=intake.digest(["note", key, actor]),
+                    ordinal=intake.read_state(db, sub)["correction_count"],
+                    source_index=0,
+                    state="note",
+                    commit_id=body.commit_id,
+                    decision_json=intake.canonical({**note, "actor_id": actor}),
+                )
+            )
+            db.commit()
+        return cls.get_view(db, family, sid)
+
     @staticmethod
     def deletion_submission_ids(db: Session, family_id: str, child_id: str | None) -> list[str]:
         query = select(LearningSubmission.id).where(LearningSubmission.family_id == family_id)
@@ -158,6 +322,8 @@ class LearningService:
     ) -> LearningSubmission | None:
         if not idempotency_key:
             return None
+        if intake.replay(db, family_id, "create", idempotency_key, fingerprint):
+            raise ConflictError("此提交标识已用于其他内容")
         request = db.scalar(
             select(SubmissionRequest).where(
                 SubmissionRequest.family_id == family_id,
@@ -225,7 +391,32 @@ class LearningService:
         family_id: str,
         data: SubmissionCreate,
         idempotency_key: str | None = None,
+        *,
+        context: RequestContext | None = None,
+        enabled: bool = False,
     ) -> LearningSubmission:
+        if data.input_revision is not None:
+            if data.source != "manual" or not data.input_text.strip():
+                raise ValueError("请填写本次学习的文字")
+            sub = LearningSubmission(
+                family_id=family_id,
+                child_id=data.child_id,
+                occurred_at=data.occurred_at,
+                input_text=data.input_text,
+                source=data.source,
+            )
+            item = intake.start(
+                db,
+                context or RequestContext(family_id, None, None, None),
+                sub,
+                data,
+                idempotency_key,
+                enabled,
+            )
+            if item is sub:
+                db.add(AgentJob(family_id=family_id, submission_id=item.id))
+                db.commit()
+            return item
         ChildrenService.require_active_child(db, family_id, data.child_id)
         fingerprint = cls._request_fingerprint(
             child_id=data.child_id,
@@ -236,7 +427,10 @@ class LearningService:
         existing = cls._idempotent_submission(db, family_id, idempotency_key, fingerprint)
         if existing is not None:
             return existing
-        submission = LearningSubmission(family_id=family_id, **data.model_dump())
+        submission = LearningSubmission(
+            family_id=family_id,
+            **data.model_dump(include={"child_id", "occurred_at", "input_text", "source"}),
+        )
         db.add(submission)
         db.flush()
         if submission.id is None:
@@ -260,7 +454,31 @@ class LearningService:
         family_id: str,
         data: PhotoDraftCreate,
         idempotency_key: str | None,
+        *,
+        context: RequestContext | None = None,
+        enabled: bool = False,
     ) -> LearningSubmission:
+        if data.input_revision is not None:
+            sub = LearningSubmission(
+                family_id=family_id,
+                child_id=data.child_id,
+                occurred_at=data.occurred_at,
+                input_text=data.input_text,
+                source="photo",
+            )
+            item = intake.start(
+                db,
+                context or RequestContext(family_id, None, None, None),
+                sub,
+                data,
+                idempotency_key,
+                enabled,
+                expected=data.expected_media_count or 0,
+                deferred=True,
+            )
+            if item is sub:
+                db.commit()
+            return item
         ChildrenService.require_active_child(db, family_id, data.child_id)
         fingerprint = cls._request_fingerprint(
             child_id=data.child_id,
@@ -306,6 +524,8 @@ class LearningService:
         if not context.subject_hmac or not context.openid:
             raise ConflictError("云存储上传只能在微信云环境使用")
         submission = cls._submission(db, context.family_id, data.submission_id, for_update=True)
+        intent = intake.get_intent(db, context.family_id, data.submission_id, lock=True)
+        intake.check_uploader(intent, context)
         if submission.source != "photo" or submission.state != SubmissionState.queued.value:
             raise ConflictError("当前记录不能继续添加照片")
         if db.scalar(select(AgentJob.id).where(AgentJob.submission_id == submission.id)):
@@ -359,7 +579,7 @@ class LearningService:
             )
             or 0
         )
-        if claimed_count + pending_count >= 9:
+        if claimed_count + pending_count >= ((intent.media_count or 0) if intent else 9):
             raise ValueError("一条学习记录最多 9 张图片")
         ticket_id = str(uuid.uuid4())
         family_hash = hashlib.sha256(context.family_id.encode()).hexdigest()[:16]
@@ -413,6 +633,8 @@ class LearningService:
         claimed = store.claim(data.file_id, ticket.storage_path, context.openid)
 
         submission = cls._submission(db, context.family_id, ticket.submission_id, for_update=True)
+        intent = intake.get_intent(db, context.family_id, str(submission.id), lock=True)
+        intake.check_uploader(intent, context)
         ticket = db.scalar(
             select(MediaObject)
             .where(
@@ -448,7 +670,7 @@ class LearningService:
             )
             or 0
         )
-        if count >= 9:
+        if count >= ((intent.media_count or 0) if intent else 9):
             raise ValueError("一条学习记录最多 9 张图片")
         ticket.storage_ref = claimed.storage_ref
         ticket.content_type = claimed.content_type
@@ -487,7 +709,14 @@ class LearningService:
         files: list[UploadFile],
         idempotency_key: str | None = None,
         enqueue: bool = True,
+        *,
+        options: IntakeOptions | None = None,
+        context: RequestContext | None = None,
+        enabled: bool = False,
+        expected: int | None = None,
     ) -> LearningSubmission:
+        if options and options.input_revision:
+            begin_sqlite_write(db)
         ChildrenService.require_active_child(db, family_id, child_id)
         if not files:
             raise ValueError("请至少上传一张图片")
@@ -507,9 +736,11 @@ class LearningService:
             source="photo",
             media_digests=media_digests,
         )
-        existing = cls._idempotent_submission(db, family_id, idempotency_key, fingerprint)
-        if existing is not None:
-            return existing
+        managed = bool(options and options.input_revision)
+        if not managed:
+            existing = cls._idempotent_submission(db, family_id, idempotency_key, fingerprint)
+            if existing is not None:
+                return existing
         submission = LearningSubmission(
             family_id=family_id,
             child_id=child_id,
@@ -517,8 +748,25 @@ class LearningService:
             input_text=input_text or None,
             source="photo",
         )
-        db.add(submission)
-        db.flush()
+        if managed and options:
+            if expected and (expected < len(files) or (enqueue and expected != len(files))):
+                raise ConflictError("请完成本批照片上传")
+            item = intake.start(
+                db,
+                context or RequestContext(family_id, None, None, None),
+                submission,
+                options,
+                idempotency_key,
+                enabled,
+                media=[v.rsplit(":", 1)[-1] for v in media_digests],
+                expected=expected or len(files),
+                deferred=not enqueue,
+            )
+            if item is not submission:
+                return item
+        else:
+            db.add(submission)
+            db.flush()
         if submission.id is None:
             raise RuntimeError("submission id was not generated")
         stored_paths: list[Path] = []
@@ -537,7 +785,10 @@ class LearningService:
                 )
             if enqueue:
                 db.add(AgentJob(family_id=family_id, submission_id=submission.id))
-            cls._add_idempotency_record(db, family_id, idempotency_key, fingerprint, submission.id)
+            if not managed:
+                cls._add_idempotency_record(
+                    db, family_id, idempotency_key, fingerprint, submission.id
+                )
             db.commit()
         except IntegrityError:
             db.rollback()
@@ -562,8 +813,12 @@ class LearningService:
         family_id: str,
         submission_id: str,
         upload: UploadFile,
+        *,
+        context: RequestContext | None = None,
     ) -> LearningSubmission:
         # Locking the submission row serializes concurrent appends so positions stay unique.
+        intent = intake.get_intent(db, family_id, submission_id)
+        intake.check_uploader(intent, context)
         submission = cls._submission(db, family_id, submission_id, for_update=True)
         if submission.state != SubmissionState.queued.value:
             raise ConflictError("当前记录已经开始分析，不能继续添加照片")
@@ -582,6 +837,8 @@ class LearningService:
             raise ValueError("一条学习记录最多 9 张图片")
         if submission.id is None:
             raise RuntimeError("submission id was not generated")
+        if intent and count >= (intent.media_count or 0):
+            raise ConflictError("本次选择的照片已全部收到")
         stored = await media_store.save(family_id, submission.id, upload)
         try:
             db.add(
@@ -601,11 +858,24 @@ class LearningService:
         return submission
 
     @classmethod
-    def finalize_upload(cls, db: Session, family_id: str, submission_id: str) -> LearningSubmission:
+    def finalize_upload(
+        cls,
+        db: Session,
+        family_id: str,
+        submission_id: str,
+        *,
+        context: RequestContext | None = None,
+    ) -> LearningSubmission:
         # Finishing an upload that already has media is in-flight work, not new intake, so an
         # archived profile still gets its analysis (`BHV-025`); otherwise the photos the parent
         # already sent would become dead rows.
-        submission = cls._submission(db, family_id, submission_id, for_update=True)
+        begin_sqlite_write(db)
+        scope = cls._submission(db, family_id, submission_id)
+        _, _, prior, submission = cls._lock_confirmation(db, family_id, submission_id, scope)
+        managed = intake.get_intent(db, family_id, submission_id, lock=True)
+        intake.check_uploader(managed, context)
+        if managed and prior and managed.phase != "cancelled":
+            return submission
         if submission.state != SubmissionState.queued.value:
             raise ConflictError("当前记录不能再次提交分析")
         media_count = (
@@ -620,6 +890,11 @@ class LearningService:
             raise ValueError("请至少上传一张图片")
         job = db.scalar(select(AgentJob).where(AgentJob.submission_id == submission.id))
         if job is None:
+            intent = intake.get_intent(db, family_id, submission_id, lock=True)
+            if intent:
+                item = intake.finalize_media(db, submission, intent, context)
+                if item is not submission:
+                    return item
             db.add(AgentJob(family_id=family_id, submission_id=submission.id))
             db.commit()
         return submission
@@ -709,7 +984,9 @@ class LearningService:
             if awaiting_upload
             else None
         )
+        state = intake.read_state(db, submission)
         return SubmissionDetailView(
+            **state,
             id=submission.id,
             child_id=submission.child_id,
             occurred_at=submission.occurred_at,
@@ -736,6 +1013,7 @@ class LearningService:
                 submission.source == "photo"
                 and submission.state == SubmissionState.queued.value
                 and media_count
+                and media_count == state.get("expected_media_count", media_count)
                 and not job_count
             ),
             created_at=submission.created_at,
@@ -773,7 +1051,8 @@ class LearningService:
             except (KeyError, TypeError, ValueError) as exc:
                 raise ValueError("分页已失效，请刷新列表") from exc
         query = select(LearningSubmission).where(
-            LearningSubmission.family_id == family_id, LearningSubmission.child_id == child_id
+            LearningSubmission.family_id == family_id,
+            LearningSubmission.child_id == child_id,
         )
         if state:
             query = query.where(LearningSubmission.state == state)
@@ -921,10 +1200,22 @@ class LearningService:
         family_id: str,
         submission_id: str,
     ) -> SubmissionView:
-        job = db.scalar(
-            select(AgentJob).where(AgentJob.submission_id == submission_id).with_for_update()
-        )
-        submission = cls._submission(db, family_id, submission_id, for_update=True)
+        begin_sqlite_write(db)
+        scope = cls._submission(db, family_id, submission_id)
+        _, _, job, submission = cls._lock_confirmation(db, family_id, submission_id, scope)
+        intent = intake.get_intent(db, family_id, submission_id, lock=True)
+        if intent:
+            if submission.state in {"confirmed", "cancelled"}:
+                return cls.get_view(db, family_id, submission_id)
+            intake.close_open(db, intent)
+            if intake.read_state(db, submission)["saved_count"]:
+                intent.phase = "saved"
+                submission.state = "confirmed"
+                submission.confirmed_at = utcnow()
+                db.commit()
+                return cls.get_view(db, family_id, submission_id)
+            intent.phase = "cancelled"
+            intent.material_key = intake.digest(["cancelled", submission_id])
         if submission.state == SubmissionState.confirmed.value:
             raise ConflictError("当前状态不能取消")
         submission.state = SubmissionState.cancelled.value
@@ -1085,21 +1376,102 @@ class LearningService:
         db.commit()
         return matched_ids
 
+    @staticmethod
+    def has_pending_intakes(db: Session, family_id: str, *, excluding_child_id: str) -> bool:
+        return intake.has_pending(db, family_id, excluding_child_id)
+
     @classmethod
-    def confirm(
+    def complete_analysis(
         cls,
         db: Session,
-        family_id: str,
-        submission_id: str,
-        data: ConfirmSubmission,
+        job: AgentJob,
+        submission: LearningSubmission,
+        proposal: AnalysisProposal,
+        attempt: int,
+        lease: datetime,
         *,
-        coverage_enabled: bool = True,
-    ) -> ConfirmationResult:
-        if review_materials_enabled(db):
-            begin_sqlite_write(db)
-        # Match checkpoint/deletion lock order, including conversion of a running job
-        # to manual input. Read scope first, then re-read the submission under its lock.
-        scope = cls._submission(db, family_id, submission_id)
+        automatic_enabled: bool,
+    ) -> bool:
+        """The worker already holds family, child, job and submission in that order."""
+        intent = intake.get_intent(db, str(submission.family_id), str(submission.id), lock=True)
+        if not intent:
+            return False
+        if intent.phase != "analyzing" or intent.child_id != submission.child_id:
+            raise ConflictError("输入已变更，请重新确认")
+        submission.state = "pending_confirmation"
+        submission.error_code = None
+        submission.error_message = None
+        try:
+            intake.require_author(db, str(submission.family_id), str(intent.actor_id))
+        except ForbiddenError:
+            job.state = "cancelled"
+            submission.state = "cancelled"
+            submission.proposal_json = None
+            intent.phase = "cancelled"
+            purge_stages(db, str(submission.family_id), submission_id=str(submission.id))
+            db.commit()
+            return True
+        make_plan(db, submission, intent, proposal)
+        intent.phase = "needs_input"
+        if intent.save_mode == "auto" and automatic_enabled:
+            # Persist validated decisions even when a retryable save fails. A failed
+            # transaction or ambiguous commit is still recovered by the worker lease.
+            try:
+                with db.begin_nested():
+                    save_segment(db, submission, intent, actor=str(intent.actor_id), automatic=True)
+            except (ConflictError, OperationalError):
+                intent.phase = "save_failed"
+                submission.error_code = "save_failed"
+                submission.error_message = "尚未保存，可重试保存"
+        complete_attempt(db, job, submission, attempt, lease)
+        db.commit()
+        return True
+
+    @classmethod
+    def resolve(
+        cls, db: Session, context: RequestContext, sid: str, body: ResolutionCommand, key: str
+    ) -> SubmissionDetailView:
+        family = context.family_id
+        begin_sqlite_write(db)
+        initial = cls._submission(db, family, sid)
+        _, child, job, sub = cls._lock_confirmation(db, family, sid, initial)
+        intent = intake.get_intent(db, family, sid, lock=True)
+        if intent is None:
+            raise ConflictError("请使用原草稿确认入口")
+        command = "resolve" if isinstance(body, ResolveSelection) else "save"
+        actor = context.member_id or "local"
+        payload = intake.digest([actor, sid, body.model_dump()])
+        if intake.replay(db, family, command, key, payload):
+            return cls.get_view(db, family, sid)
+        if (
+            intent.input_revision != body.expected_input_revision
+            or intent.resolution_id != body.resolution_id
+            or not intent.expires_at
+            or intent.expires_at <= utcnow()
+            or sub.state != "pending_confirmation"
+            or intent.child_id != child.id
+        ):
+            raise ConflictError("匹配计划已变化，请刷新后核对")
+        if (
+            job
+            and job.state != "succeeded"
+            and not (job.state == "cancelled" and intent.save_mode == "manual_confirm")
+        ):
+            raise ConflictError("分析尚未结束")
+        if intent.phase not in {"needs_input", "save_failed"}:
+            raise ConflictError("当前没有可处理的内容")
+        selected = choose(db, sub, intent, body) if isinstance(body, ResolveSelection) else None
+        if selected is None or selected.state == "ready":
+            save_segment(db, sub, intent, actor=actor, automatic=False, selected=selected)
+        intake.remember(db, family, sid, command, key, payload)
+        intent.resolution_id = str(uuid.uuid4())
+        db.commit()
+        return cls.get_view(db, family, sid)
+
+    @classmethod
+    def _lock_confirmation(
+        cls, db: Session, family_id: str, submission_id: str, scope: LearningSubmission
+    ):
         family = db.scalar(
             select(Family)
             .where(Family.id == family_id)
@@ -1124,6 +1496,45 @@ class LearningService:
             .execution_options(populate_existing=True)
         )
         submission = cls._submission(db, family_id, submission_id, for_update=True)
+        return family, child, job, submission
+
+    @classmethod
+    def confirm(
+        cls,
+        db: Session,
+        family_id: str,
+        submission_id: str,
+        data: ConfirmSubmission,
+        *,
+        coverage_enabled: bool = True,
+        actor: str = "local",
+        canonical_required: bool = False,
+    ) -> ConfirmationResult:
+        begin_sqlite_write(db)
+        # Match checkpoint/deletion lock order, including conversion of a running job
+        # to manual input. Read scope first, then re-read the submission under its lock.
+        scope = cls._submission(db, family_id, submission_id)
+        family, child, job, submission = cls._lock_confirmation(db, family_id, submission_id, scope)
+        intent = intake.get_intent(db, family_id, submission_id, lock=True)
+        intake.require_author(db, family_id, actor)
+        if intent:
+            result = confirm_remaining(db, submission, job, intent, data, actor)
+            db.commit()
+            return result
+        # A flag rollback may stop automatic writes, but cannot revert a migrated
+        # child's other clients to free-text identities.
+        canonical_required = (
+            canonical_required
+            or db.scalar(
+                select(LearningIntent.submission_id)
+                .where(
+                    LearningIntent.family_id == family_id,
+                    LearningIntent.child_id == submission.child_id,
+                )
+                .limit(1)
+            )
+            is not None
+        )
         allowed = {SubmissionState.pending_confirmation.value}
         if data.manual_entry:
             allowed.update(
@@ -1246,7 +1657,7 @@ class LearningService:
         coverage_confirmed: list[tuple] = []
         occurrences: list[tuple[KnowledgeProposal, str, str]] = []
         for subject, summary, points in plans:
-            record, knowledge_ids, review_ids = cls._create_learning_record(
+            record, knowledge_ids, review_ids = create_learning_record(
                 db,
                 family_id,
                 submission,
@@ -1254,6 +1665,7 @@ class LearningService:
                 summary=summary,
                 points=points,
                 source="人工录入" if data.manual_entry else data.proposal.source,
+                require_canonical=canonical_required,
             )
             records.append(
                 ConfirmedRecord(
@@ -1531,127 +1943,3 @@ class LearningService:
         db.flush()
         catalogue.append(subject)
         return subject
-
-    @classmethod
-    def _create_learning_record(
-        cls,
-        db: Session,
-        family_id: str,
-        submission: LearningSubmission,
-        *,
-        subject: Subject,
-        summary: str,
-        points: list[KnowledgeProposal],
-        source: str,
-    ) -> tuple[LearningRecord, list[str], list[str]]:
-        record = LearningRecord(
-            family_id=family_id,
-            child_id=submission.child_id,
-            subject_id=subject.id,
-            submission_id=submission.id,
-            occurred_at=submission.occurred_at,
-            summary=summary,
-            source=source,
-        )
-        db.add(record)
-        db.flush()
-        knowledge_ids: list[str] = []
-        review_ids: list[str] = []
-        for point in points:
-            name, category = knowledge_identity(subject.name, point.name, point.category)
-            normalized = normalize_knowledge_name(name)
-            if not normalized:
-                continue
-            knowledge_query = select(KnowledgeItem).where(
-                KnowledgeItem.family_id == family_id,
-                KnowledgeItem.child_id == submission.child_id,
-                KnowledgeItem.subject_id == subject.id,
-                KnowledgeItem.normalized_name == normalized,
-                KnowledgeItem.category == point.category,
-            )
-            if point.existing_knowledge_id:
-                knowledge_query = knowledge_query.where(
-                    KnowledgeItem.id == point.existing_knowledge_id
-                )
-            knowledge = (
-                decomposition_identity(
-                    db,
-                    family_id=family_id,
-                    child_id=str(submission.child_id),
-                    subject_id=str(subject.id),
-                    name=point.name,
-                    selected_id=point.existing_knowledge_id,
-                )
-                if is_number_decomposition(subject.name, point.name, point.category)
-                else db.scalar(knowledge_query)
-            )
-            if point.existing_knowledge_id and knowledge is None:
-                raise ValueError("关联知识点与所选科目或编辑内容不一致，请取消关联后重试")
-            if knowledge is None:
-                from push_kids.knowledge.learning_context import record_confirmation
-
-                record_confirmation(db, family_id, str(submission.child_id), new_knowledge=True)
-                knowledge = KnowledgeItem(
-                    family_id=family_id,
-                    child_id=submission.child_id,
-                    subject_id=subject.id,
-                    name=name,
-                    normalized_name=normalized,
-                    category=category,
-                    review_method=point.review_method,
-                    estimated_minutes=point.estimated_minutes,
-                    confidence=point.confidence,
-                    evidence_json=json.dumps(
-                        [item.model_dump() for item in point.direct_evidence], ensure_ascii=False
-                    ),
-                )
-                db.add(knowledge)
-                db.flush()
-            else:
-                # Keep the first recognition provenance; only fill gaps left by older records.
-                if knowledge.confidence is None:
-                    knowledge.confidence = point.confidence
-                # Never fill source evidence from a later submission: its image indices belong
-                # to a different media batch than the review's first source_submission_id.
-            add_search_terms(db, knowledge)
-            ensure_coverage_job(db, knowledge)
-            db.add(
-                KnowledgeOccurrence(
-                    family_id=family_id,
-                    knowledge_item_id=knowledge.id,
-                    learning_record_id=record.id,
-                    occurred_at=submission.occurred_at,
-                )
-            )
-            initial = initial_review_state(local_date(submission.occurred_at), local_date())
-            review = db.scalar(
-                select(ReviewItem)
-                .where(ReviewItem.knowledge_item_id == knowledge.id)
-                .with_for_update()
-                .execution_options(populate_existing=True)
-            )
-            if review is None:
-                review = ReviewItem(
-                    family_id=family_id,
-                    child_id=submission.child_id,
-                    knowledge_item_id=knowledge.id,
-                    source_submission_id=submission.id,
-                    step=initial.step,
-                    due_date=initial.due_date,
-                    interval_days=initial.interval_days,
-                    review_count=initial.review_count,
-                    heat_milli=initial.heat_milli,
-                    lapse_count=initial.lapse_count,
-                    policy_revision="curve_heat_v1",
-                    state_version=initial.state_version,
-                )
-                PlanningService.initialize_queue(review, local_date())
-                db.add(review)
-                db.flush()
-            if knowledge.id is None or review.id is None:
-                raise RuntimeError("confirmed entities have no generated id")
-            knowledge_ids.append(knowledge.id)
-            review_ids.append(review.id)
-        if record.id is None:
-            raise RuntimeError("confirmed record has no generated id")
-        return record, knowledge_ids, review_ids

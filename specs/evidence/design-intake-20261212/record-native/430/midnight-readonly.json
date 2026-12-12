@@ -1,0 +1,189 @@
+{
+  "name": "readonly",
+  "theme": "midnight",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 1246.328125,
+      "width": 430,
+      "height": 1246.328125
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 0,
+      "bottom": 1126.328125,
+      "width": 390,
+      "height": 1126.328125
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 190.390625,
+      "bottom": 339.3828125,
+      "width": 390,
+      "height": 148.9921875
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 352.3828125,
+      "bottom": 545.9609375,
+      "width": 390,
+      "height": 193.578125
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 652.359375,
+      "bottom": 1000.328125,
+      "width": 390,
+      "height": 347.96875
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 371.3828125,
+      "bottom": 396.9765625,
+      "width": 352,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 453.7734375,
+      "bottom": 479.3671875,
+      "width": 352,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 671.359375,
+      "bottom": 696.953125,
+      "width": 352,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 53,
+      "right": 377,
+      "top": 819.546875,
+      "bottom": 845.140625,
+      "width": 324,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 53,
+      "right": 377,
+      "top": 911.9375,
+      "bottom": 937.53125,
+      "width": 324,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-source",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 709.953125,
+      "bottom": 759.75,
+      "width": 352,
+      "height": 49.796875
+    },
+    {
+      "selector": ".intake-option",
+      "id": "",
+      "dataset": {
+        "candidate": "a",
+        "slot": "synthetic-slot"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 805.546875,
+      "bottom": 888.9375,
+      "width": 352,
+      "height": 83.390625
+    },
+    {
+      "selector": ".intake-option",
+      "id": "",
+      "dataset": {
+        "candidate": "b",
+        "slot": "synthetic-slot"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 897.9375,
+      "bottom": 981.328125,
+      "width": 352,
+      "height": 83.390625
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 587.359375,
+      "bottom": 639.359375,
+      "width": 390,
+      "height": 52
+    }
+  ],
+  "errors": [],
+  "screenshot": "midnight-readonly.png",
+  "sha256": "56e8a2b26a33ad7813442aad3be788c3e29b455ebf49f25d32c0ee3176d0ee5b",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

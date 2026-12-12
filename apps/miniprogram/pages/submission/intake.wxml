@@ -1,0 +1,90 @@
+<template name="intake-subject">
+  <view class="pk-field">
+    <text class="lbl">科目</text>
+    <picker range="{{subjects}}" range-key="name" value="{{index}}" disabled="{{busy || !canWrite}}" bindchange="intakeSubject" aria-label="选择学习科目">
+      <view class="pk-picker">{{name}}</view>
+    </picker>
+    <text class="intake-hint" wx:if="{{!subjects.length}}">请先在设置中添加学习科目</text>
+  </view>
+</template>
+
+<template name="intake-content">
+  <view class="intake-content">
+    <view class="theme-header">
+      <text class="rec-title">{{intakeManual ? '手动录入' : intakeSupplement ? '补充知识点' : '学习结果'}}</text>
+      <text class="intake-hint" wx:if="{{submission}}">学习于 {{submission.time_label}}</text>
+      <include src="../../presentation/theme/header-art.wxml" />
+    </view>
+    <view class="pk-notice err" wx:if="{{intakeError}}" role="alert"><text class="n-txt">{{intakeError}}</text></view>
+    <view class="pk-notice quiet" wx:if="{{!canWrite}}"><text class="n-txt">当前为只读，可以查看学习结果。</text></view>
+
+    <block wx:if="{{intakeManual}}">
+      <view class="card intake-card">
+        <template is="intake-subject" data="{{subjects: intakeSubjects, index: intakeSubjectIndex, name: intakeSubjectName, busy: intakeBusy, canWrite}}" />
+        <view class="pk-field" wx:if="{{!submission}}">
+          <text class="lbl">学习日期</text>
+          <picker mode="date" value="{{intakeDate}}" disabled="{{intakeBusy || !canWrite}}" data-field="intakeDate" bindchange="intakeField" aria-label="学习日期"><view class="pk-picker">{{intakeDate}}</view></picker>
+        </view>
+        <view class="pk-field">
+          <text class="lbl">本次学习内容</text>
+          <textarea class="pk-textarea" value="{{intakeText}}" maxlength="120" disabled="{{intakeBusy || !canWrite}}" data-field="intakeText" bindinput="intakeField" aria-label="本次学习内容" placeholder="例如：学习了6的分与合" adjust-position="{{true}}" />
+        </view>
+        <view class="pk-field" wx:if="{{intakeSubjectName === '语文'}}"><text class="lbl">内容类型</text><picker range="{{['一般内容', '单字']}}" value="{{intakeTextKind}}" data-field="intakeTextKind" bindchange="intakeField" disabled="{{intakeBusy || !canWrite}}" aria-label="语文内容类型"><view class="pk-picker">{{intakeTextKind === 1 ? '单字' : '一般内容'}}</view></picker></view>
+      </view>
+      <button class="btn primary intake-button" wx:if="{{canWrite}}" disabled="{{intakeBusy || !intakeText || intakeSubjectIndex === -1}}" loading="{{intakeBusy}}" bindtap="intakeSaveManual">保存本次学习</button>
+      <button class="btn ghost intake-button" wx:if="{{submission}}" disabled="{{intakeBusy}}" bindtap="intakeBack">返回学习结果</button>
+    </block>
+
+    <block wx:elif="{{intakeSupplement}}">
+      <view class="pk-notice"><text class="n-txt">确认后添加为家庭私有知识，仅补充材料中明确涉及的内容。</text></view>
+      <view class="card intake-card">
+        <template is="intake-subject" data="{{subjects: intakeSubjects, index: intakeSubjectIndex, name: intakeSubjectName, busy: intakeBusy, canWrite}}" />
+        <view class="pk-field"><text class="lbl">对象类型</text><picker range="{{intakeKindNames}}" value="{{intakeSupplement.kindIndex}}" data-field="kindIndex" disabled="{{intakeBusy}}" bindchange="intakeSupplementField" aria-label="对象类型"><view class="pk-picker">{{intakeKindNames[intakeSupplement.kindIndex]}}</view></picker></view>
+        <view class="pk-field"><text class="lbl">知识名称</text><input class="pk-input" value="{{intakeSupplement.name}}" maxlength="120" data-field="name" bindinput="intakeSupplementField" disabled="{{intakeBusy}}" aria-label="知识名称" /></view>
+        <view class="pk-field"><text class="lbl">具体对象</text><input class="pk-input" value="{{intakeSupplement.object}}" maxlength="40" data-field="object" bindinput="intakeSupplementField" disabled="{{intakeBusy}}" aria-label="具体对象" placeholder="填写具体单字、词条或概念" /></view>
+        <view class="pk-field" wx:if="{{intakeSupplement.kindIndex === 1}}"><text class="lbl">词条义项</text><input class="pk-input" value="{{intakeSupplement.sense}}" maxlength="120" data-field="sense" bindinput="intakeSupplementField" disabled="{{intakeBusy}}" aria-label="词条义项" /></view>
+        <view class="pk-field" wx:if="{{intakeSupplement.kindIndex > 1}}"><text class="lbl">适用范围</text><input class="pk-input" value="{{intakeSupplement.boundary}}" maxlength="60" data-field="boundary" bindinput="intakeSupplementField" disabled="{{intakeBusy}}" aria-label="适用范围" /></view>
+        <view class="pk-field"><text class="lbl">材料依据</text><textarea class="pk-textarea" value="{{intakeSupplement.evidence}}" maxlength="200" data-field="evidence" bindinput="intakeSupplementField" disabled="{{intakeBusy}}" aria-label="材料依据" /></view>
+        <view class="pk-field"><text class="lbl">与已有知识的区别</text><textarea class="pk-textarea" value="{{intakeSupplement.independent_from}}" maxlength="300" data-field="independent_from" bindinput="intakeSupplementField" disabled="{{intakeBusy}}" aria-label="与已有知识的区别" /></view>
+        <checkbox-group class="intake-consent" data-field="confirmed" bindchange="intakeSupplementField"><label><checkbox value="confirmed" checked="{{intakeSupplement.confirmed}}" disabled="{{intakeBusy}}" />确认添加为家庭私有知识</label></checkbox-group>
+      </view>
+      <button class="btn primary intake-button" disabled="{{intakeBusy || !intakeSupplement.confirmed || !canWrite}}" loading="{{intakeBusy}}" bindtap="intakeSaveSupplement">添加并使用</button>
+      <button class="btn ghost intake-button" disabled="{{intakeBusy}}" bindtap="intakeBack">返回匹配结果</button>
+    </block>
+
+    <block wx:elif="{{intakeView}}">
+      <view class="pk-notice {{intakeView.saved ? 'suc' : ''}}" role="status"><text class="n-txt">{{intakeView.label}}</text></view>
+      <view class="card intake-card">
+        <view class="intake-steps"><text>识别内容</text><text>匹配知识点</text><text>保存结果</text></view>
+        <view class="intake-counts"><view><text class="intake-number">{{intakeView.saved}}</text><text>已保存</text></view><view><text class="intake-number">{{intakeView.unresolved}}</text><text>待补充</text></view><view wx:if="{{intakeView.remaining}}"><text class="intake-number">{{intakeView.remaining}}</text><text>待保存</text></view></view>
+        <text class="intake-hint" wx:if="{{intakeView.cancelled}}">{{intakeView.cancelled}} 项未保存内容已取消</text>
+        <text class="intake-hint" wx:if="{{intakeView.busy}}">可以稍后回来查看处理结果。</text>
+      </view>
+      <view class="card intake-card" wx:for="{{intakeView.receipts}}" wx:key="commit_id" wx:for-item="receipt">
+        <text class="intake-heading">已保存的学习</text>
+        <text class="intake-hint">新增 {{receipt.new_count}} · 补充已有 {{receipt.reused_count}}</text>
+        <view class="intake-saved" wx:for="{{receipt.items}}" wx:key="index" wx:for-item="learned"><text class="intake-heading">{{learned.name}}</text><text class="intake-point" wx:for="{{learned.points}}" wx:key="*this" wx:for-item="point">{{point}}</text><text class="intake-hint" wx:if="{{!learned.points.length}}">本次未记录具体考点</text></view>
+      </view>
+      <block wx:if="{{intakeView.resolutions.length}}">
+        <template is="intake-subject" data="{{subjects: intakeSubjects, index: intakeSubjectIndex, name: intakeSubjectName, busy: intakeBusy, canWrite}}" />
+        <view class="card intake-card" wx:for="{{intakeView.resolutions}}" wx:key="slot_id" wx:for-item="slot">
+          <text class="intake-heading">{{slot.name || '待核对的学习内容'}}</text>
+          <text class="intake-source">{{slot.evidence || '需要补充材料依据'}}</text>
+          <text class="intake-hint" wx:if="{{slot.candidates.length}}">请结合材料选择知识归属</text>
+          <text class="intake-hint" wx:else>尚未找到明确归属，可以手动补充。</text>
+          <button class="intake-option {{slot.selected === candidate.id ? 'is-selected' : ''}}" wx:for="{{slot.candidates}}" wx:key="id" wx:for-item="candidate" data-slot="{{slot.slot_id}}" data-candidate="{{candidate.id}}" bindtap="intakePick" disabled="{{intakeBusy || !canWrite}}" aria-pressed="{{slot.selected === candidate.id}}" aria-label="选择{{candidate.name}}"><text class="intake-heading">{{candidate.name}}</text><text class="intake-hint">{{candidate.description}}</text></button>
+          <block wx:if="{{canWrite}}"><button class="btn primary intake-button" wx:if="{{slot.candidates.length}}" disabled="{{intakeBusy || !slot.selected}}" data-slot="{{slot.slot_id}}" bindtap="intakeResolve">确认归属</button><button class="btn ghost intake-button" data-slot="{{slot.slot_id}}" disabled="{{intakeBusy}}" bindtap="intakeOpenSupplement">手动补充</button></block>
+        </view>
+      </block>
+      <block wx:if="{{canWrite}}">
+        <button class="btn primary intake-button" wx:for="{{intakeView.actions}}" wx:key="*this" wx:if="{{item === 'save-retry' || item === 'retry' || item === 'continue'}}" data-action="{{item}}" disabled="{{intakeBusy}}" loading="{{intakeBusy}}" bindtap="intakeRetry">{{item === 'retry' ? '重试识别' : item === 'continue' ? '保存已核对内容' : '重试保存'}}</button>
+        <button class="btn ghost intake-button" wx:if="{{intakeView.unresolved || submission.state === 'failed'}}" disabled="{{intakeBusy}}" bindtap="intakeStartManual">手动录入</button>
+        <button class="btn ghost intake-button" wx:if="{{intakeView.saved}}" bindtap="intakeShowCorrection">补充说明</button>
+        <view class="card intake-card" wx:if="{{intakeCorrectionOpen}}"><picker range="{{intakeView.receipts}}" range-key="commit_id" value="{{intakeCommitIndex}}" bindchange="intakeSelectCommit" aria-label="选择保存结果"><view class="pk-picker">第 {{intakeCommitIndex + 1}} 次保存结果</view></picker><textarea class="pk-textarea mt3" value="{{intakeCorrectionNote}}" maxlength="300" data-field="intakeCorrectionNote" bindinput="intakeField" aria-label="追加说明" placeholder="填写补充说明" /><button class="btn primary intake-button" disabled="{{intakeBusy || !intakeCorrectionNote}}" bindtap="intakeSaveCorrection">追加说明</button></view>
+        <button class="btn ghost intake-button intake-danger" wx:if="{{intakeView.unresolved || intakeView.busy || intakeView.remaining}}" disabled="{{intakeBusy}}" bindtap="intakeCancel">取消未保存内容</button>
+      </block>
+      <submission-materials wx:if="{{submission.id}}" child-id="{{submission.child_id}}" submission-id="{{submission.id}}" submission-state="{{submission.state}}" default-open="{{false}}" />
+    </block>
+    <view class="safe-tail"></view>
+  </view>
+</template>

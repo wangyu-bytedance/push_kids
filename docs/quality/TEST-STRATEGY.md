@@ -1,5 +1,7 @@
 # Test strategy — FEAT-001
 
+2026-12-12 · `TEST-20261212-INTAKE-01` · [学习与复习验证索引](../../specs/evidence/EVD-20261212-INTAKE-01.md)。本地验证须区分缺模式的旧客户端、明确授权的自动提交和无模型人工输入。分别断言发生数、规范身份数、复习进度和反馈数。文件 SQLite 及隔离 MySQL 5.7 用同步屏障在模型执行期提交人工接管或取消。原生节点和截图按主题、机型、宿主与状态记录，单测与离线设计导出不能替代真机或内容验收。 迁移从空的隔离库升至历史版本后放入测试数据，单独检验 0032 的升级和无新事实时的回退，再向前验证现行版本。复跑[混合客户端与同名异义](regressions/REG-20261212-INTAKE-IDENTITY.md)时保留家长授权、原进度和考点的逐片段来源。
+
 Spec02今日追加已生产交付、DONE/completed：最终默认全量1492PASS/146条件SKIP/254.51s，最终真实MySQL5.7.44的15PASS/43.48s，Ruff/format1312、mypy204、DAG204/5通过；独立R2首轮两MAJOR经真实日期及题单竞争Red/Green修复，第二轮APPROVE/0未解决。生产apply、新连接verify、幂等及READ ONLY原服务6项/30分钟、3pending、3卡/14题通过；HTTP/原生/真机NOT_RUN。旧测试首败及旧404根因PARTIAL保留，不用新PASS覆盖历史。[交付EVD](../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md) · [评审](../../specs/evidence/REVIEW-20261208-ADD-THREE-TODAY.md)。下方Spec01为旧版本历史。
 
 今日追加三条维护Spec01本地验证：当前SQLite/CLI及相邻合同65PASS，5文件Ruff/format通过；默认全量1487PASS/144SKIP/2FAIL，孤立重测2PASS不改变整轮FAIL，根因仍待诊断。隔离MySQL13PASS未封存启动源码，不能代替最终哈希验证。生产prepare/完整dry-run回滚，零提交；跨日停止、独立评审待完成、HTTP/原生/真机NOT_RUN，非发布通过结论。[日志及范围](../../specs/evidence/EVD-20261207-ADD-THREE-TODAY.md)

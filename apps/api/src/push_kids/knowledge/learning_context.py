@@ -28,6 +28,33 @@ class KnowledgeInputClock(Base):
     input_revision = Column(Integer, nullable=False, default=0)
 
 
+def decomposition_alias_predicate():
+    """Bounded legacy names shared by migration suggestions and draft confirmation."""
+    # Limit the name-pattern check to numeric prefixes of the tenant's identity index.
+    # Keep the original separators for cases like 6、7, whose search name loses punctuation.
+    compound_name = func.replace(func.replace(KnowledgeItem.name, " ", ""), "　", "")
+    numeric_prefix = or_(
+        *(KnowledgeItem.normalized_name.like(number + "%") for number in DECOMPOSITION_NUMBERS)
+    )
+    compound = numeric_prefix & compound_name.regexp_match(DECOMPOSITION_PARALLEL_PATTERN)
+    qualified = or_(
+        numeric_prefix, KnowledgeItem.normalized_name.like(DECOMPOSITION_NAME + "%")
+    ) & compound_name.regexp_match(DECOMPOSITION_QUALIFIED_PATTERN)
+    return or_(KnowledgeItem.normalized_name.in_(DECOMPOSITION_ALIASES), compound, qualified)
+
+
+def decomposition_category_predicate():
+    return or_(
+        KnowledgeItem.category.is_(None),
+        ~or_(
+            *(
+                KnowledgeItem.category.contains(marker)
+                for marker in DECOMPOSITION_EXCLUDED_CATEGORIES
+            )
+        ),
+    )
+
+
 def decomposition_identity(
     db: Session,
     *,
@@ -44,15 +71,7 @@ def decomposition_identity(
             KnowledgeItem.family_id == family_id,
             KnowledgeItem.child_id == child_id,
             KnowledgeItem.subject_id == subject_id,
-            or_(
-                KnowledgeItem.category.is_(None),
-                ~or_(
-                    *(
-                        KnowledgeItem.category.contains(marker)
-                        for marker in DECOMPOSITION_EXCLUDED_CATEGORIES
-                    )
-                ),
-            ),
+            decomposition_category_predicate(),
         )
         .with_for_update()
         .execution_options(populate_existing=True)
@@ -77,23 +96,7 @@ def decomposition_identity(
     )
     if len(exact) == 1:
         return exact[0]
-    # Limit the name-pattern check to numeric prefixes of the tenant's identity index.
-    # Keep the original separators for cases like 6、7, whose search name loses punctuation.
-    compound_name = func.replace(func.replace(KnowledgeItem.name, " ", ""), "　", "")
-    numeric_prefix = or_(
-        *(KnowledgeItem.normalized_name.like(number + "%") for number in DECOMPOSITION_NUMBERS)
-    )
-    compound = numeric_prefix & compound_name.regexp_match(DECOMPOSITION_PARALLEL_PATTERN)
-    qualified = or_(
-        numeric_prefix, KnowledgeItem.normalized_name.like(DECOMPOSITION_NAME + "%")
-    ) & compound_name.regexp_match(DECOMPOSITION_QUALIFIED_PATTERN)
-    aliases = list(
-        db.scalars(
-            scoped.where(
-                or_(KnowledgeItem.normalized_name.in_(DECOMPOSITION_ALIASES), compound, qualified)
-            ).limit(2)
-        )
-    )
+    aliases = list(db.scalars(scoped.where(decomposition_alias_predicate()).limit(2)))
     if len(aliases) == 1:
         return aliases[0]
     if len(aliases) > 1 or len(canonical) > 1 or len(exact) > 1:

@@ -5,6 +5,7 @@ const { localParts, toIso } = require("../../utils/date");
 const childContext = require("../../utils/child-context");
 const history = require("./history");
 const recordTypes = require("./record-types");
+const intake = require("./intake");
 const { createVoiceInputController } = require("./voice-input");
 const { PHOTO_LIMIT, chooseLearningPhotos, discardCrops, photoContext, assertPhotosAvailable } = require("../learning-photo-crop/selection");
 
@@ -22,6 +23,7 @@ Page(withThemePage({
     gradeConfirmation: null, gradeConfirmationVisible: false,
     ...history.data,
     ...recordTypes.data,
+    ...intake.blank,
     loading: true, error: "", children: [], childIndex: 0, childId: "",
     date: "", dateLabel: "", time: "", text: "", hasText: false, photos: [], saving: false, uploadProgress: 0,
     submissionKey: "", canWrite: true, today: "", backfill: false, timeOpen: false,
@@ -51,6 +53,7 @@ Page(withThemePage({
   },
   ...history.methods,
   ...recordTypes.methods,
+  ...intake.methods,
   async consumeRecordIntent() {
     const app = getApp();
     const intent = app.globalData.recordIntent;
@@ -120,6 +123,15 @@ Page(withThemePage({
     if (this.timer) clearTimeout(this.timer);
     this.setData({ loading: true, error: "" });
     try {
+      const global = getApp().globalData;
+      const owner = [global.familyId, global.localActorId, global.currentMember?.id].join("/");
+      if (this.recordOwner && this.recordOwner !== owner) {
+        this.clearCroppedPhotos();
+        this.clearIntake();
+        this.clearHistory();
+        this.setData({ text: "", hasText: false, photos: [], childId: "", children: [], voiceOverflowText: "", voiceOverflowOpen: false, submissionKey: api.newIdempotencyKey("record-entry") });
+      }
+      this.recordOwner = owner;
       const profiles = await api.request("/children");
       if (loadId !== this.loadId) return;
       /* 这一页有未提交内容的确认流程，所以先解析、等家长决定后再落回全局态。 */
@@ -143,7 +155,7 @@ Page(withThemePage({
         else { childIndex = children.findIndex((c) => c.id === this.data.childId); if (childIndex < 0) throw new Error("当前学习档案已不可访问"); childId = this.data.childId; }
       }
       if (this.data.childId && childId !== this.data.childId && this.voiceController) this.voiceController.cancel();
-      if (childId !== this.data.childId && this.clearHistory) { this.clearHistory(); this.restoreFilters(childId); }
+      if (childId !== this.data.childId && this.clearHistory) { this.clearHistory(); this.clearIntake(); this.restoreFilters(childId); }
       getApp().selectChild(childId);
       const member = getApp().globalData.currentMember;
       const canWrite = !member || member.role !== "viewer";
@@ -151,7 +163,8 @@ Page(withThemePage({
       this.setData({ canWrite, historyExpanded: false });
       if (loadId !== this.loadId) return;
       this.setData({ loading: false, children, childIndex, childId });
-      if (this.refreshHistory) await this.refreshHistory();
+      await Promise.all([this.refreshHistory?.(), this.loadIntake(loadId)]);
+      if (loadId !== this.loadId) return;
       this.schedulePoll();
     } catch (error) {
       if (loadId !== this.loadId) return;
@@ -314,29 +327,40 @@ Page(withThemePage({
         }
       }
       const occurredAt = toIso(this.data.date, this.data.time);
+      const fields = { child_id: this.data.childId, occurred_at: occurredAt, input_text: inputText, ...intake.authorization(this.data) };
       let submitted;
       if (!hasPhotos) {
-        submitted = await api.request("/submissions", { method: "POST", idempotencyKey: this.data.submissionKey, data: { child_id: this.data.childId, occurred_at: occurredAt, input_text: inputText, source: "manual" } });
+        submitted = await api.request("/submissions", { method: "POST", idempotencyKey: this.data.submissionKey, data: { ...fields, source: "manual" } });
       } else if (getApp().globalData.useCloud) {
         submitted = await cloudMedia.submitCloudPhotoBatch(
           this.data.photos,
-          { child_id: this.data.childId, occurred_at: occurredAt, input_text: inputText },
+          fields,
           (progress) => this.setData({ uploadProgress: progress }),
           this.data.submissionKey
         );
       } else {
         const total = this.data.photos.length;
-        const first = await api.uploadSubmission(this.data.photos[0], { child_id: this.data.childId, occurred_at: occurredAt, input_text: inputText, defer_analysis: "true" }, (progress) => this.setData({ uploadProgress: Math.round(progress / total) }), this.data.submissionKey);
-        this.setData({ uploadProgress: Math.round(first.media_count / total * 100) });
-        for (let index = first.media_count; index < total; index += 1) await api.appendSubmissionMedia(first.id, this.data.photos[index], (progress) => this.setData({ uploadProgress: Math.round((index + progress / 100) / total * 100) }));
-        submitted = await api.request(`/submissions/${first.id}/finalize`, { method: "POST" });
+        const first = await api.uploadSubmission(this.data.photos[0], { ...fields, ...(fields.curriculum_context ? { curriculum_context: JSON.stringify(fields.curriculum_context) } : {}), defer_analysis: "true" }, (progress) => this.setData({ uploadProgress: Math.round(progress / total) }), this.data.submissionKey);
+        if (!scope()) throw new Error("当前档案已变化");
+        if (first.input_revision && !first.awaiting_upload) submitted = first;
+        else {
+          this.setData({ uploadProgress: Math.round(first.media_count / total * 100) });
+          for (let index = first.media_count; index < total; index += 1) {
+            if (!scope()) throw new Error("当前档案已变化");
+            await api.appendSubmissionMedia(first.id, this.data.photos[index], (progress) => this.setData({ uploadProgress: Math.round((index + progress / 100) / total * 100) }));
+          }
+          if (!scope()) throw new Error("当前档案已变化");
+          submitted = await api.request(`/submissions/${first.id}/finalize`, { method: "POST" });
+        }
       }
       this.clearCroppedPhotos();
       if (this.photoPageDisposed) return;
       const now = localParts();
-      this.setData({ submittedId: submitted ? submitted.id : "" });
+      if (!scope() || (submitted?.child_id && submitted.child_id !== this.data.childId)) return this.setData({ saving: false });
+      this.dismissedResult = "";
+      this.setData({ submittedId: submitted?.id || "", batchBook: "", bookOpen: false, anotherEvent: false, resultTitle: intake.resultTitle(submitted) });
       this.setData({ saving: false, photos: [], text: "", hasText: false, voiceOverflowText: "", voiceOverflowOpen: false, uploadProgress: 0, date: now.date, dateLabel: shortDate(now.date), time: now.time, today: now.date, backfill: false, timeOpen: false, submissionKey: api.newIdempotencyKey("record-entry") });
-      wx.showToast({ title: "已提交，正在整理", icon: "success" });
+      wx.showToast({ title: submitted?.input_revision ? "已收到本次提交" : "已提交，正在整理", icon: "none" });
       await this.load();
     } catch (error) {
       if (!this.photoPageDisposed) {

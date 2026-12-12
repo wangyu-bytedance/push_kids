@@ -1,7 +1,9 @@
 # FEAT-016 — 学习截图上传前裁剪
 
+2026-12-12 · `FEAT-016-STATE-20261212-INTAKE-01` · 本地新增保存模式沿用同一相册、预览、裁剪和最多 9 张的约束。未提交时取消选图不会创建任务。新模式按预期张数核验，只有本批上传者可补传和结束上传。表单重试复用原键和已接收数量。服务端返回正式收据后才显示已保存。旧草稿沿用原补传与确认。下述 0.1.23 证据只适用于已交付裁剪功能。[本地验证](../../../specs/evidence/EVD-20261212-INTAKE-01.md)
+
 - Status: PARTIAL。裁剪功能随 0.1.22 开发版上传，云端 044 新增与补传及两档六主题原生模拟器通过。按钮对齐修正随 0.1.23 开发版上传，单机型单场景复测通过。体验版和真机验收待完成。
-- Current-state revision: FEAT-STATE-20261130-LEARNING-PHOTO-CROP-03
+- Current-state revision: FEAT-016-STATE-20261212-INTAKE-01（本地），FEAT-STATE-20261130-LEARNING-PHOTO-CROP-03（已上传）
 - Owner: 学习记录
 - Related Feature: [FEAT-001](FEAT-001-push-kids-mvp.md)
 - Change reference: [获批 Spec01](../../../specs/completed/FEAT-016-LEARNING-PHOTO-CROP.md) · [获批 DREV01](../../design/frontend/snapshots/UI-001/DREV-20261130-LEARNING-PHOTO-CROP-01/APPROVAL.md) · [实施证据](../../../specs/evidence/EVD-20261130-LEARNING-PHOTO-CROP-01.md) · [0.1.22 上传](../../deploy/releases/20261130-client-0.1.22-upload.md) · [0.1.23 上传](../../deploy/releases/20261130-client-0.1.23-upload.md)

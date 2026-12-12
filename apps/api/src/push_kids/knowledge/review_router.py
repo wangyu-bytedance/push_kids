@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from push_kids.knowledge import review_materials, review_queries
+from push_kids.knowledge.observed_queries import observed_points_page
 from push_kids.knowledge.review_material_contracts import EditReviewMaterial
 from push_kids.platform.context import RequestContext, request_context
 from push_kids.platform.dependencies import get_db
@@ -13,6 +14,20 @@ Actor = Annotated[RequestContext, Depends(request_context)]
 DatabaseSession = Annotated[Session, Depends(get_db)]
 Limit = Annotated[int, Query(ge=1, le=20)]
 Cursor = Annotated[str | None, Query(min_length=1, max_length=36)]
+
+
+@router.get("/children/{child_id}/knowledge/{knowledge_id}/observed-points")
+def observed_points(
+    child_id: str,
+    knowledge_id: str,
+    context: Actor,
+    db: DatabaseSession,
+    cursor: Annotated[str | None, Query(min_length=1, max_length=1500)] = None,
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+):
+    return observed_points_page(
+        db, context.family_id, child_id, knowledge_id, cursor=cursor, limit=limit
+    )
 
 
 @router.get("/submissions/{submission_id}/review-materials")

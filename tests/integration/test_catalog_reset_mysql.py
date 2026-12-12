@@ -126,7 +126,10 @@ def test_mysql_reset_schema_has_real_foreign_keys_and_projection_triggers(app):
     database = app.state.database
     with database.engine.connect() as db:
         assert str(db.scalar(text("SELECT VERSION()"))).startswith("5.7.")
-        assert db.scalar(text("SELECT version_num FROM alembic_version")) == "20261206_0031"
+        assert (
+            db.scalar(text("SELECT version_num FROM alembic_version"))
+            == database.expected_cloud_revision
+        )
         assert db.scalar(text("SELECT @@foreign_key_checks")) == 1
         triggers = set(
             db.scalars(

@@ -1,8 +1,13 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Header
 from sqlalchemy.orm import Session
 
+from push_kids.children.curriculum_preferences import (
+    CurriculumPreferences,
+    CurriculumPreferencesView,
+    CurriculumPreferenceUpdate,
+)
 from push_kids.children.grade_confirmation import GradeConfirmationService
 from push_kids.children.schemas import (
     ChildCreate,
@@ -20,6 +25,26 @@ from push_kids.platform.context import RequestContext, family_id, manager_contex
 from push_kids.platform.dependencies import get_db
 
 router = APIRouter(tags=["children"])
+
+
+@router.get("/children/{child_id}/curriculum-preferences", response_model=CurriculumPreferencesView)
+def curriculum_preferences(
+    child_id: str,
+    context: Annotated[RequestContext, Depends(request_context)],
+    db: Annotated[Session, Depends(get_db)],
+):
+    return CurriculumPreferences.read(db, context.family_id, child_id)
+
+
+@router.put("/children/{child_id}/curriculum-preferences", response_model=CurriculumPreferencesView)
+def update_curriculum_preferences(
+    child_id: str,
+    body: CurriculumPreferenceUpdate,
+    context: Annotated[RequestContext, Depends(request_context)],
+    db: Annotated[Session, Depends(get_db)],
+    idempotency_key: Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=100)],
+):
+    return CurriculumPreferences.update(db, context, child_id, body, idempotency_key)
 
 
 @router.get("/children/grade-confirmations", response_model=GradeConfirmations)

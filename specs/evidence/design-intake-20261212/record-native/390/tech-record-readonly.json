@@ -1,0 +1,51 @@
+{
+  "name": "record-readonly",
+  "theme": "tech",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/records/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 238.5,
+      "width": 390,
+      "height": 151.5
+    },
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 238.5,
+      "bottom": 335.5,
+      "width": 390,
+      "height": 97
+    }
+  ],
+  "errors": [],
+  "screenshot": "tech-record-readonly.png",
+  "sha256": "dee4832677c0ae5949bf97f855a97da8765086351e0c27e46785cc85b7143ace",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

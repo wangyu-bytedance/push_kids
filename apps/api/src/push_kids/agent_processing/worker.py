@@ -17,6 +17,7 @@ from push_kids.agent_processing.checkpoints import (
     purge_decision_stages,
     purge_stages,
 )
+from push_kids.agent_processing.completion_contracts import AnalysisCompletionSink
 from push_kids.agent_processing.context import (
     build_analysis_input,
     material_fingerprint,
@@ -113,12 +114,14 @@ class AnalysisWorker:
         poll_seconds: float = 0.25,
         *,
         review_step: Callable[[], Awaitable[bool]] | None = None,
+        completion_sink: AnalysisCompletionSink | None = None,
     ) -> None:
         self.database = database
         self.provider = provider
         self.media_store = media_store
         self.poll_seconds = poll_seconds
         self._review_step = review_step
+        self._completion_sink = completion_sink
         self._review_task: asyncio.Task[tuple[float, int]] | None = None
         self._stop = asyncio.Event()
         self._last_cleanup = 0.0
@@ -472,6 +475,10 @@ class AnalysisWorker:
                 stored[ACCEPTANCE_KEY] = acceptance.model_dump(mode="json")
                 stored[MATERIAL_FINGERPRINT_KEY] = fingerprint
                 submission.proposal_json = curriculum_snapshot_json(stored, curriculum_notes)
+                if self._completion_sink and self._completion_sink(
+                    db, job, submission, proposal, attempt, lease
+                ):
+                    return True
                 prepare_review_materials(db, submission, proposal)
                 submission.state = SubmissionState.pending_confirmation.value
                 submission.error_code = None

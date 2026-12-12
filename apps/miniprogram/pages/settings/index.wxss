@@ -1,3 +1,4 @@
+@import "./curriculum.wxss";
 /* 设置主页（G1）+ 目录半屏（G2）+ 活动安排半屏（G3）：只补本页几何，颜色与字号走 tokens/atoms。 */
 .daily-task-setting-row { min-height: 44px; }
 .daily-task-setting-copy { min-width: 0; overflow-wrap: anywhere; }

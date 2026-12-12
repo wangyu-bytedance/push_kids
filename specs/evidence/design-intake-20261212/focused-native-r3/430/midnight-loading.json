@@ -1,0 +1,43 @@
+{
+  "name": "loading",
+  "theme": "midnight",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 1295.578125,
+      "width": 430,
+      "height": 1201.578125
+    }
+  ],
+  "errors": [],
+  "screenshot": {
+    "file": "midnight-loading.png",
+    "sha256": "68f0355bf588711feb034d42b4f2400dc0f5811d2040b54a07b08086b7d31234"
+  },
+  "screenshotError": null,
+  "provenance": "isolated synthetic native copy; exact production WXML/WXSS; page loading suppressed; no business/network data"
+}

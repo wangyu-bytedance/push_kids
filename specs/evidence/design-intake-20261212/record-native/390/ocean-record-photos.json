@@ -1,0 +1,108 @@
+{
+  "name": "record-photos",
+  "theme": "ocean",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/records/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 238.5,
+      "width": 390,
+      "height": 151.5
+    },
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 238.5,
+      "bottom": 938.453125,
+      "width": 390,
+      "height": 699.953125
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 358.09375,
+      "bottom": 406.59375,
+      "width": 354,
+      "height": 48.5
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "text"
+      },
+      "left": 18,
+      "right": 372,
+      "top": 614.453125,
+      "bottom": 709.453125,
+      "width": 354,
+      "height": 95
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 581.609375,
+      "bottom": 630.609375,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 630.609375,
+      "bottom": 679.609375,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "selector": ".voice-touch",
+      "id": "",
+      "dataset": {},
+      "left": 323,
+      "right": 368,
+      "top": 662.453125,
+      "bottom": 707.453125,
+      "width": 45,
+      "height": 45
+    }
+  ],
+  "errors": [],
+  "screenshot": "ocean-record-photos.png",
+  "sha256": "6c6a4554f0608ad231aaa207a9b88410969eeaeb255581f45fee87800cf07672",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

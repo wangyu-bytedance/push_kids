@@ -41,11 +41,11 @@ async function submitCloudPhotoBatch(photos, fields, onProgress, batchKey) {
     method: "POST",
     idempotencyKey: batchKey,
     data: {
-      child_id: fields.child_id,
-      occurred_at: fields.occurred_at,
+      ...fields,
       input_text: fields.input_text || null
     }
   });
+  if (draft.input_revision && !draft.awaiting_upload) return draft;
   return uploadDraftPhotos(draft, photos, onProgress, batchKey, draft.media_count);
 }
 

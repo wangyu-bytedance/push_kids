@@ -1,0 +1,119 @@
+{
+  "name": "record-entry",
+  "theme": "ocean",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "route": "pages/records/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.03125,
+      "width": 430,
+      "height": 167.03125
+    },
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 261.03125,
+      "bottom": 1074.8203125,
+      "width": 430,
+      "height": 813.7890625
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 387.625,
+      "bottom": 439.625,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "text"
+      },
+      "left": 20,
+      "right": 410,
+      "top": 720.8203125,
+      "bottom": 825.8203125,
+      "width": 390,
+      "height": 105
+    },
+    {
+      "selector": ".add-photo-tile",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 489.0234375,
+      "bottom": 672.0234375,
+      "width": 390,
+      "height": 183
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 667.8046875,
+      "bottom": 722.8046875,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "selector": ".record-cta .btn",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 722.8046875,
+      "bottom": 777.8046875,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "selector": ".voice-touch",
+      "id": "",
+      "dataset": {},
+      "left": 356,
+      "right": 406,
+      "top": 773.8203125,
+      "bottom": 823.8203125,
+      "width": 50,
+      "height": 50
+    }
+  ],
+  "errors": [],
+  "screenshot": "ocean-record-entry.png",
+  "sha256": "a9c1487da39cc924e901d69a38dbd3653588d51314dcf80f74f5c99df5ed626f",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

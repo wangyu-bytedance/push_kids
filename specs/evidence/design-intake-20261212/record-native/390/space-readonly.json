@@ -1,0 +1,189 @@
+{
+  "name": "readonly",
+  "theme": "space",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "screenTop": 0,
+    "windowWidth": 390,
+    "windowHeight": 844,
+    "statusBarHeight": 47
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 1182.828125,
+      "width": 390,
+      "height": 1182.828125
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 0,
+      "bottom": 1070.828125,
+      "width": 354,
+      "height": 1070.828125
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 177.390625,
+      "bottom": 319.3828125,
+      "width": 354,
+      "height": 141.9921875
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 331.3828125,
+      "bottom": 518.9609375,
+      "width": 354,
+      "height": 187.578125
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 619.859375,
+      "bottom": 953.828125,
+      "width": 354,
+      "height": 333.96875
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 348.3828125,
+      "bottom": 373.9765625,
+      "width": 320,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 428.7734375,
+      "bottom": 454.3671875,
+      "width": 320,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 636.859375,
+      "bottom": 662.453125,
+      "width": 320,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 48,
+      "right": 342,
+      "top": 779.046875,
+      "bottom": 804.640625,
+      "width": 294,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-heading",
+      "id": "",
+      "dataset": {},
+      "left": 48,
+      "right": 342,
+      "top": 868.4375,
+      "bottom": 894.03125,
+      "width": 294,
+      "height": 25.59375
+    },
+    {
+      "selector": ".intake-source",
+      "id": "",
+      "dataset": {},
+      "left": 35,
+      "right": 355,
+      "top": 674.453125,
+      "bottom": 722.25,
+      "width": 320,
+      "height": 47.796875
+    },
+    {
+      "selector": ".intake-option",
+      "id": "",
+      "dataset": {
+        "candidate": "a",
+        "slot": "synthetic-slot"
+      },
+      "left": 35,
+      "right": 355,
+      "top": 766.046875,
+      "bottom": 847.4375,
+      "width": 320,
+      "height": 81.390625
+    },
+    {
+      "selector": ".intake-option",
+      "id": "",
+      "dataset": {
+        "candidate": "b",
+        "slot": "synthetic-slot"
+      },
+      "left": 35,
+      "right": 355,
+      "top": 855.4375,
+      "bottom": 936.828125,
+      "width": 320,
+      "height": 81.390625
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 18,
+      "right": 372,
+      "top": 559.359375,
+      "bottom": 607.859375,
+      "width": 354,
+      "height": 48.5
+    }
+  ],
+  "errors": [],
+  "screenshot": "space-readonly.png",
+  "sha256": "3b6a1cabb98547a6edf947848cd1168f269f6d478c20c45b25a2860e3184fec9",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

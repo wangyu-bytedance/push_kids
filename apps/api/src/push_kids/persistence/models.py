@@ -26,6 +26,11 @@ def new_id() -> str:
     return str(uuid.uuid4())
 
 
+def legacy_knowledge_identity(context) -> str:
+    """Keep a unique nonsemantic identity for compatibility writers."""
+    return "legacy:" + str(context.get_current_parameters()["id"])
+
+
 class SubjectKind(enum.StrEnum):
     learning = "learning"
     activity = "activity"
@@ -338,6 +343,7 @@ class Child(Base):
     grade = Column(String(20), nullable=True)
     grade_confirmed_school_year = Column(Integer, nullable=True)
     grade_revision = Column(Integer, nullable=False, default=0, server_default="0")
+    curriculum_revision = Column(Integer, nullable=False, default=0, server_default="0")
     daily_budget_minutes = Column(Integer, nullable=False, default=15)
     review_inventory_revision = Column(Integer, nullable=False, default=0, server_default="0")
     review_queue_resumed_on = Column(Date, nullable=True)
@@ -498,6 +504,13 @@ class LearningRecord(Base):
 class KnowledgeItem(Base):
     __tablename__ = "knowledge_items"
     __table_args__ = (
+        UniqueConstraint(
+            "family_id",
+            "child_id",
+            "subject_id",
+            "identity_key",
+            name="uq_knowledge_canonical_identity",
+        ),
         Index(
             "ix_knowledge_recent_subject",
             "family_id",
@@ -511,13 +524,13 @@ class KnowledgeItem(Base):
         Index("ix_knowledge_discovery", "created_at", "id"),
         Index("ix_knowledge_covering", "superseded_by_knowledge_id"),
         Index("ix_knowledge_scope_minutes_id", "family_id", "child_id", "estimated_minutes", "id"),
-        UniqueConstraint(
+        Index(
+            "ix_knowledge_legacy_lookup",
             "family_id",
             "child_id",
             "subject_id",
             "normalized_name",
             "category",
-            name="uq_knowledge_identity",
         ),
         Index(
             "ix_knowledge_items_family_child_created_id",
@@ -533,6 +546,8 @@ class KnowledgeItem(Base):
     subject_id = Column(String(36), ForeignKey("subjects.id"), nullable=False, index=True)
     name = Column(String(120), nullable=False)
     normalized_name = Column(String(140), nullable=False)
+    identity_key = Column(String(120), nullable=False, default=legacy_knowledge_identity)
+    observed_scope_revision = Column(Integer, nullable=False, default=0, server_default="0")
     category = Column(String(50), nullable=False, default="知识点")
     review_method = Column(String(60), nullable=False, default="口头回顾")
     estimated_minutes = Column(Integer, nullable=False, default=3)

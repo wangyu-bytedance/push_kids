@@ -1,0 +1,26 @@
+{
+  "base_commit": "960bb9e2b0c1cc1ca9cf369910f4659749b8294d",
+  "files": {
+    "apps/api/migrations/env.py": "8e2988a5496a038a87dbc0ea418151f9784e9cb2fe1eae0e94c7fbd996ece48c",
+    "apps/api/migrations/versions/20261212_0032_canonical_learning_intake.py": "d59cd08bece2b855e8ce4e9adddfb6f269838aff7fe4bf578c48e1b123bfb6b4",
+    "apps/api/src/push_kids/children/router.py": "1ef7b9b8836408e722cb785af36f57c3fbc2b2919946f28ed2a5058b16cbdfb0",
+    "apps/api/src/push_kids/children/curriculum_models.py": "79fb5b38fbf86da590417f1997fe33d3a8d761bfb361b594af3a770f2715016c",
+    "apps/api/src/push_kids/children/curriculum_preferences.py": "9104fbb20e6d7f923520fa53731924a3126ee21f2a9adf27563b05d1eefa4978",
+    "apps/api/src/push_kids/persistence/models.py": "02b73f5948548ea765a8e0b9f3935dd2363217bf708ec5824d6eec9ab199357f",
+    "apps/api/src/push_kids/platform/database.py": "7a9d200ac5434d043939828ad290e61a3a0a1d8a1f34673236e5810489bcec24",
+    "apps/api/src/push_kids/knowledge/canonical_cleanup.py": "190e42c4403ef8d6462f45711fbb49e36fbd5e0837c4d8fe5bcd2f76765b191a",
+    "apps/api/src/push_kids/data_management/worker.py": "bd5849b8f3534c69bf219963437005f4fb5cc65a1f88b485c66e7fd8d3bd1637",
+    "apps/miniprogram/pages/settings/index.js": "e5f8f0331d54f4954ab9916bebc844d1fad7d2669271a90c42a6c896919c7c53",
+    "apps/miniprogram/pages/settings/index.wxml": "87d28c92fe579362f3edc6a528d16983cb7b75b7d512c417e056ff540dda7ee9",
+    "apps/miniprogram/pages/settings/index.wxss": "663c90997454d9c69181c0ed2e4f8119186d4c643b40934c9a00edb7b9246419",
+    "apps/miniprogram/pages/settings/curriculum.js": "b87e6896223f16fd17f8a10b94c81265e3a7d714a121166e664912f2b437baca",
+    "apps/miniprogram/pages/settings/curriculum.wxml": "3e64f88434c3dfcdf240690a2fa6c7a6e00cdfe4fad78cbace15a44f5f9f4a33",
+    "apps/miniprogram/pages/settings/curriculum.wxss": "f4ad36101f1e49b96419e01cafc08d001f8ad53699c75eca3be6c1e5f335e856",
+    "tests/integration/test_curriculum_preferences.py": "e991ce38f2d8e18196628011410046bec193c5f6b876f9b9114271e6d28cf012",
+    "tests/integration/test_canonical_deletion.py": "8c939d865d13bfa9d7a401e0aa9a4ba7c86ea2b9584c94c76095a4ebe2057893",
+    "tests/integration/test_canonical_knowledge_migration.py": "1464f7fc2324e398c2bb6fd81a54af780b4baaa745478d945ac9db5d1dd3d637",
+    "tests/integration/test_canonical_knowledge_mysql.py": "aaba2d9ca053cc764dbed3f957db5eb667bed92446c11c15b500d9ebdfbca52b",
+    "tests/integration/test_catalog_reset_mysql.py": "63149b70c767c2ef5dc36bbc7a1ee51e6fa3a2d04d3102026ba552f6b98dccb4",
+    "tests/frontend/curriculum-preferences.test.js": "9f96fde9f5da65bc5262184dd93047c59b1fdae75bc6a7a64301010c7812c642"
+  }
+}

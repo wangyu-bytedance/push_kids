@@ -73,6 +73,7 @@ class Settings(BaseSettings):
         None, alias="PUSH_KIDS_CURRICULUM_SEARCH_API_KEY"
     )
     review_worksheets_enabled: bool = Field(False, alias="PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED")
+    automatic_intake_enabled: bool = Field(False, alias="PUSH_KIDS_AUTOMATIC_INTAKE_ENABLED")
     review_materials_enabled: bool = Field(False, alias="PUSH_KIDS_REVIEW_MATERIALS_ENABLED")
     review_worksheet_search_enabled: bool = Field(
         True, alias="PUSH_KIDS_REVIEW_WORKSHEET_SEARCH_ENABLED"

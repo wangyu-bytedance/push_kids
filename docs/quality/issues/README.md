@@ -1,5 +1,7 @@
 # Issue Learning Records
 
+[跨端学习身份与分段保存](ISS-20261212-INTAKE-IDENTITY.md)追踪 R124-01 至 04 的规范知识、同名异义、单字证据及旧客户端重放。
+
 [MCP HTTP 日志](ISS-20261212-MCP-HTTP-LOGS.md)记录发布前发现的状态短语与会话头日志问题，已在本地修复并加入 INFO/DEBUG 回归。
 
 [内存SQLite与通知调度测试竞争](ISS-20261211-MEMORY-SQLITE-NOTIFICATION-TEST-RACE.md)：OPEN；无调用代码清理验证中捕获孩子行消失/提交404，删除前基线与当前源码均在可用recording通道及scheduler开启时复现。夹具未修复，隔离本机配置不等于永久修复；原两轮全量FAIL保留。

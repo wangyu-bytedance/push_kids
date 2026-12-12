@@ -1,0 +1,32 @@
+{
+  "baseline": "960bb9e2b0c1cc1ca9cf369910f4659749b8294d",
+  "reviewed_scope": "implementation-05.json",
+  "observed": "2026-12-12 Asia/Shanghai",
+  "coverage": "Concurrent FEAT-017 and shared host deltas after the isolated 0032 review. No approval, deployment or device evidence is implied by these hashes.",
+  "subsequent_worker_check": {
+    "observed": "2026-12-12 14:25 Asia/Shanghai",
+    "sha256": {
+      "apps/api/src/push_kids/agent_processing/worker.py": "c6d9a4e2e1fbe6c6fe0519eef31267d81ab68b1dba96e5a62d498f648f2a8761"
+    },
+    "command": "uv run pytest -q tests/integration/test_automatic_intake.py tests/integration/test_worker_acceptance.py tests/integration/test_worker_resilience.py tests/integration/test_learning_flow.py tests/integration/test_intake_guards.py tests/integration/test_canonical_knowledge_intake.py --tb=short",
+    "passed": 101,
+    "skipped": 0,
+    "failed": 0
+  },
+  "shared_host_sha256": {
+    "apps/api/migrations/env.py": "a84789e97aca3bb1256a7762a4fe5dcd7fd6da70206c35b0ed5113ed3f8fbd34",
+    "apps/api/src/push_kids/agent_processing/worker.py": "24d1b5e786e8ce3e28636c2018a85f581322d43c6984411dddfc7ec82b2dcf60",
+    "apps/api/src/push_kids/bootstrap/app.py": "8d997c43e15bc9f38a5887bc7aeb51390e46b878ea3ba2595342b1bda384c1d0",
+    "apps/api/src/push_kids/data_management/worker.py": "182f14b2a0cdba912d8e9982ede10b9d1c2c7b3e4fd7465763c1a729c2e00eec",
+    "apps/api/src/push_kids/learning/history.py": "877f24c1305889fab9a1f812bb62ac65489206d325ff3b289e3580d905e503d2",
+    "apps/api/src/push_kids/learning/router.py": "c55230ee1f76885bb012bcf1e91ab2674046be2c19db91479dbd2b8249eb18f1",
+    "apps/api/src/push_kids/learning/service.py": "cde8ff5faff52463775a1ceacbf4001e1a5efcbb4a2b5f5f970a0708b08fd6f3",
+    "apps/api/src/push_kids/persistence/models.py": "9e6475fe693a4720d7353176a29a84531b6ecc2a24e99cc6d3433a7bacdddace",
+    "apps/api/src/push_kids/platform/database.py": "3e094b3eaaaa2801d446dcaaba3df5e8a7d6bfcb753ca019f9d411bd9337b0db",
+    "apps/api/src/push_kids/reporting/service.py": "7d07dcd09c7b8b432c48ca169482f1a55d619e18576ada54344c86eab7e52a8f",
+    "apps/miniprogram/pages/records/index.js": "3700d8c263ad5773f943a4a5dbd906bd896d0de5a8fa6f3eb55301f14cba4b05",
+    "apps/miniprogram/pages/records/index.wxml": "47531a8364c8426a1c91bd5e2ebc9df170620f2c15529310cf9ebf5acb5f1d87",
+    "apps/miniprogram/pages/settings/index.wxml": "74c9484a800024660d9d21a988ed98a713cb74d57d372f789d3e1f7be4fda704",
+    "apps/miniprogram/utils/cloud-media.js": "46749ac54fa9a822580697b372e17508b33a4d1d576dbfce5b96438914c60834"
+  }
+}

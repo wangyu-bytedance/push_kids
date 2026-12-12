@@ -10,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from push_kids.children.service import ChildrenService
+from push_kids.knowledge.observed_queries import decorate_cards
 from push_kids.persistence.models import (
     Child,
     DailyReviewPlan,
@@ -346,6 +347,7 @@ class PlanningService:
         day: date | None = None,
         *,
         known_child: Child | None = None,
+        include_observed: bool = True,
     ) -> dict:
         """Materialize once and return the day's stable, minute-bounded review plan."""
         child = known_child or ChildrenService.get_child(db, family_id, child_id)
@@ -420,6 +422,10 @@ class PlanningService:
                 "plan_item_id": plan_item.id,
                 "review_id": review.id,
                 "knowledge_id": knowledge.id,
+                "canonical_identity": str(knowledge.identity_key)
+                if str(knowledge.identity_key).startswith("cn:")
+                else None,
+                "observed_scope_revision": int(knowledge.observed_scope_revision or 0),
                 "knowledge_name": knowledge.name,
                 "subject_name": subject.name,
                 "review_method": knowledge.review_method,
@@ -469,6 +475,20 @@ class PlanningService:
             session["estimated_minutes"] += int(plan_item.estimated_minutes)
             session["items"].append(
                 {key: value for key, value in snapshot.items() if key != "subject_name"}
+            )
+        if include_observed:
+            decorate_cards(
+                db,
+                family_id,
+                child_id,
+                all_items + [item for session in sessions for item in session["items"]],
+                {
+                    str(knowledge.id): (
+                        str(knowledge.identity_key),
+                        int(knowledge.observed_scope_revision or 0),
+                    )
+                    for _, _, knowledge, *_ in rows
+                },
             )
         return {
             "plan_id": plan.id,
@@ -638,6 +658,7 @@ class PlanningService:
         limit: int = 20,
         cursor: str | None = None,
         known_child: Child | None = None,
+        include_observed: bool = True,
     ) -> dict:
         child = known_child or ChildrenService.get_child(db, family_id, child_id)
         if child.family_id != family_id or child.id != child_id:
@@ -701,6 +722,8 @@ class PlanningService:
                 ReviewItem.last_reviewed_on.label("last_reviewed_on"),
                 KnowledgeItem.name.label("knowledge_name"),
                 KnowledgeItem.id.label("knowledge_id"),
+                KnowledgeItem.identity_key.label("canonical_identity"),
+                KnowledgeItem.observed_scope_revision.label("observed_scope_revision"),
                 KnowledgeItem.evidence_json.label("evidence_json"),
                 KnowledgeItem.review_method.label("review_method"),
                 minutes.label("minutes"),
@@ -852,12 +875,29 @@ class PlanningService:
                 },
             )
         last_position = preceding_count + len(rows)
+        groups = group_daily_todos(items, budget, starting_minutes=starting_minutes)
+        identities = {
+            str(row["knowledge_id"]): (
+                str(row["canonical_identity"]),
+                int(row["observed_scope_revision"] or 0),
+            )
+            for row in rows
+        }
+        for group in groups:
+            for card in group["items"]:
+                identity, revision = identities[str(card["knowledge_id"])]
+                card["canonical_identity"] = identity if identity.startswith("cn:") else None
+                card["observed_scope_revision"] = revision
+        if include_observed:
+            decorate_cards(
+                db,
+                family_id,
+                child_id,
+                [item for group in groups for item in group["items"]],
+                identities,
+            )
         return {
-            "groups": group_daily_todos(
-                items,
-                budget,
-                starting_minutes=starting_minutes,
-            ),
+            "groups": groups,
             "total_count": total_count,
             "required_count": required_count,
             "estimated_minutes": estimated_minutes,

@@ -130,7 +130,7 @@ test("unknown and technical failures are never converted to permission", () => {
 test("actual todo-card event reaches the synchronous renewal hook only for complete", async () => {
   const order = [];
   const { page } = loadPage("pages/today/index.js", async () => { order.push("feedback-request"); });
-  page.setData({ canWrite: true, childId: "child", dashboard: { todo_groups: [], must_todo_groups: [], optional_todo_groups: [] } });
+  page.setData({ loading: false, canWrite: true, childId: "child", dashboard: { todo_groups: [], must_todo_groups: [], optional_todo_groups: [] } });
   page.renewalController = { complete() { order.push("native-hook"); }, refresh: async () => {}, guideReady: () => false };
   page.load = async () => {};
   const { page: component } = loadPage("components/todo-card/index.js", async () => ({}));

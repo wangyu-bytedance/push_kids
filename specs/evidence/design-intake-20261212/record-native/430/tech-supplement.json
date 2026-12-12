@@ -1,0 +1,171 @@
+{
+  "name": "supplement",
+  "theme": "tech",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "route": "pages/record-detail/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 1389.1796875,
+      "width": 430,
+      "height": 1389.1796875
+    },
+    {
+      "selector": ".intake-content",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 0,
+      "bottom": 1269.1796875,
+      "width": 390,
+      "height": 1269.1796875
+    },
+    {
+      "selector": ".intake-card",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 138.390625,
+      "bottom": 1088.1796875,
+      "width": 390,
+      "height": 949.7890625
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 1101.1796875,
+      "bottom": 1149.6796875,
+      "width": 390,
+      "height": 48.5
+    },
+    {
+      "selector": ".intake-button",
+      "id": "",
+      "dataset": {},
+      "left": 20,
+      "right": 410,
+      "top": 1162.6796875,
+      "bottom": 1213.1796875,
+      "width": 390,
+      "height": 50.5
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 185.7890625,
+      "bottom": 237.7890625,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-picker",
+      "id": "",
+      "dataset": {},
+      "left": 39,
+      "right": 391,
+      "top": 282.1875,
+      "bottom": 334.1875,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-input",
+      "id": "",
+      "dataset": {
+        "field": "name"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 378.5859375,
+      "bottom": 430.5859375,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-input",
+      "id": "",
+      "dataset": {
+        "field": "object"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 474.984375,
+      "bottom": 526.984375,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-input",
+      "id": "",
+      "dataset": {
+        "field": "boundary"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 571.3828125,
+      "bottom": 623.3828125,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "evidence"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 667.78125,
+      "bottom": 817.78125,
+      "width": 352,
+      "height": 150
+    },
+    {
+      "selector": ".pk-textarea",
+      "id": "",
+      "dataset": {
+        "field": "independent_from"
+      },
+      "left": 39,
+      "right": 391,
+      "top": 862.1796875,
+      "bottom": 1012.1796875,
+      "width": 352,
+      "height": 150
+    }
+  ],
+  "errors": [],
+  "screenshot": "tech-supplement.png",
+  "sha256": "466c0a6d90e8c9299d95bae914e758aaf4b16936d9a7cdc7350e80e6b40260e9",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

@@ -2,6 +2,7 @@ const { themeState } = require("../../presentation/theme/state");
 const { withThemePage } = require("../../presentation/theme/adapters");
 const api = require("../../utils/api");
 const childContext = require("../../utils/child-context");
+const curriculum = require("./curriculum");
 const ui = require("../../utils/ui");
 
 const BASIC_LEARNING = ["数学", "语文", "英语"];
@@ -105,6 +106,7 @@ function travelLabel(item) {
 }
 
 Page(withThemePage({
+  ...curriculum.methods,
   onGradeConfirmation(event) {
     const flow = getApp().gradeConfirmation;
     if (flow) return flow.handle(this, event.detail);
@@ -114,6 +116,7 @@ Page(withThemePage({
     if (field) this.setData({ [field]: true });
   },
   data: {
+    ...curriculum.data,
     showThemePicker: false, themePersistFailed: false,
     gradeConfirmation: null, gradeConfirmationVisible: false,
     learningArtFailed: false, activityArtFailed: false, travelArtFailed: false, dailyArtFailed: false,
@@ -158,6 +161,7 @@ Page(withThemePage({
     if (activityIndex >= 0) this.openActivitySchedule({ currentTarget: { dataset: { index: activityIndex } } });
   },
   onHide() {
+    if (this.resetCurriculum) this.resetCurriculum();
     this.closeThemePicker();
     this.scheduleGeneration = (this.scheduleGeneration || 0) + 1;
     this.setData({ scheduleConfirming: false });
@@ -207,6 +211,7 @@ Page(withThemePage({
     }
   },
   async load() {
+    if (this.resetCurriculum) this.resetCurriculum();
     this.resetSubjectManager();
     /* 切换孩子会重新进入 load，用代际号丢弃上一轮迟到的响应，避免串档。 */
     const generation = (this.loadGeneration || 0) + 1;

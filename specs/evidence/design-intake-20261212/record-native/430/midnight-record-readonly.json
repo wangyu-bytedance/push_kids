@@ -1,0 +1,51 @@
+{
+  "name": "record-readonly",
+  "theme": "midnight",
+  "viewport": {
+    "pixelRatio": 3,
+    "safeArea": {
+      "top": 54,
+      "left": 0,
+      "right": 430,
+      "bottom": 898,
+      "width": 430,
+      "height": 844
+    },
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "screenTop": 0,
+    "windowWidth": 430,
+    "windowHeight": 932,
+    "statusBarHeight": 54
+  },
+  "route": "pages/records/index",
+  "baseLibrary": "3.17.4",
+  "nodes": [
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.5859375,
+      "width": 430,
+      "height": 167.5859375
+    },
+    {
+      "selector": ".page",
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 430,
+      "top": 261.5859375,
+      "bottom": 369.5859375,
+      "width": 430,
+      "height": 108
+    }
+  ],
+  "errors": [],
+  "screenshot": "midnight-record-readonly.png",
+  "sha256": "5210eadd427a6b91ed52141dff95af14f51ee7cb53b3cfdd55352a8427d1c99c",
+  "provenance": "isolated synthetic native copy; production WXML/WXSS exact; no business/network writes"
+}

@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from push_kids.children.service import ChildrenService
 from push_kids.knowledge.review_queries import summaries as review_material_summaries
 from push_kids.learning.curriculum import confirmed_curriculum
+from push_kids.learning.intake_models import LearningCommitReceipt
 from push_kids.persistence.models import (
     AgentJob,
     KnowledgeItem,
@@ -163,7 +164,20 @@ class LearningHistory:
         query = query.where(s.family_id == family, s.child_id == child, s.created_at <= upper)
         if view == "confirmed":
             query = query.where(
-                s.state == "confirmed",
+                # A receipt makes the saved segment visible while other slots await input.
+                or_(
+                    s.state == "confirmed",
+                    and_(
+                        s.state == "pending_confirmation",
+                        select(LearningCommitReceipt.id)
+                        .where(
+                            LearningCommitReceipt.family_id == family,
+                            LearningCommitReceipt.child_id == child,
+                            LearningCommitReceipt.submission_id == s.id,
+                        )
+                        .exists(),
+                    ),
+                ),
                 r.family_id == family,
                 r.child_id == child,
                 r.created_at <= upper,
@@ -267,7 +281,7 @@ class LearningHistory:
                     "id": record.id if record else submission.id,
                     "submission_id": submission.id,
                     "record_id": record.id if record else None,
-                    "state": submission.state,
+                    "state": "confirmed" if view == "confirmed" else submission.state,
                     "source": submission.source,
                     "occurred_at": submission.occurred_at.isoformat(),
                     "created_at": submission.created_at.isoformat(),
