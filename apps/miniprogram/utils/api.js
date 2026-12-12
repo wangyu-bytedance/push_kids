@@ -37,6 +37,7 @@ function downloadPreview(capability) {
     return Promise.reject(new Error("照片预览不可用，请稍后重试"));
   }
   if (!capability.download_path || !(capability.download_path.startsWith("/submissions/") ||
+    /^\/mistake-sources\/[a-zA-Z0-9-]+\/content\?/.test(capability.download_path) ||
     /^\/footprints\/photos\/[a-zA-Z0-9-]+\/content\?/.test(capability.download_path))) {
     return Promise.reject(new Error("照片预览不可用"));
   }

@@ -1,0 +1,82 @@
+{
+  "route": "pages/footprints/index",
+  "theme": "original",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".fp-more",
+      "left": 370,
+      "right": 414,
+      "top": 126.3984375,
+      "bottom": 170.3984375,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 19,
+      "right": 149.6640625,
+      "top": 189.3984375,
+      "bottom": 233.3984375,
+      "width": 130.6640625,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 149.6640625,
+      "right": 280.328125,
+      "top": 189.3984375,
+      "bottom": 233.3984375,
+      "width": 130.6640625,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 280.328125,
+      "right": 411,
+      "top": 189.3984375,
+      "bottom": 233.3984375,
+      "width": 130.671875,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".footprints-page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 555.1953125,
+      "width": 430,
+      "height": 555.1953125
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 329,
+      "right": 414,
+      "top": 12,
+      "bottom": 56,
+      "width": 85,
+      "height": 44
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "screenshot": "original--nav-readonly.png",
+  "screenshot_sha256": "7e753639ddc43052e50ed2647bb091437091bd8408a6a63843318a3bf0c9fe62",
+  "fixture": "nav-readonly",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

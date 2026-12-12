@@ -7,6 +7,26 @@ from push_kids.persistence.types import UTCDateTime
 from push_kids.platform.time import utcnow
 
 
+class EditedDraft(Base):
+    """Only the most recent version. Removing a submission also removes its private edits."""
+
+    __tablename__ = "learning_edited_drafts"
+    __table_args__ = (
+        UniqueConstraint("family_id", "child_id", "submission_id", name="uq_edited_draft_scope"),
+    )
+    submission_id = Column(
+        String(36), ForeignKey("learning_submissions.id", ondelete="CASCADE"), primary_key=True
+    )
+    family_id = Column(String(80), nullable=False)
+    child_id = Column(String(36), nullable=False)
+    actor_id = Column(String(36), nullable=False)
+    source_version = Column(String(64), nullable=False)
+    revision = Column(Integer, nullable=False)
+    content_json = Column(Text, nullable=False)
+    created_at = Column(UTCDateTime(), nullable=False, default=utcnow)
+    updated_at = Column(UTCDateTime(), nullable=False, default=utcnow, onupdate=utcnow)
+
+
 class LearningIntent(Base):
     __tablename__ = "learning_intents"
     __table_args__ = (

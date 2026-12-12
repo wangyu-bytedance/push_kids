@@ -1,0 +1,93 @@
+{
+  "route": "pages/settings/index",
+  "theme": "garden",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": -191,
+      "bottom": 931.8515625,
+      "width": 430,
+      "height": 1122.8515625
+    },
+    {
+      "host": "page",
+      "selector": ".theme-header-art",
+      "left": 0,
+      "right": 430,
+      "top": -191,
+      "bottom": -23.4140625,
+      "width": 430,
+      "height": 167.5859375
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry",
+      "left": 21,
+      "right": 409,
+      "top": 680.9609375,
+      "bottom": 754.8515625,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry .r-s",
+      "left": 90,
+      "right": 372,
+      "top": 720.15625,
+      "bottom": 741.8515625,
+      "width": 282,
+      "height": 21.6953125,
+      "fontSize": "14px"
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "styles": {
+    ".diary-entry .r-s": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21.7px",
+      "color": "rgb(93, 108, 75)"
+    },
+    ".diary-heading": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "17px",
+      "line-height": "27.2px",
+      "color": "rgb(41, 63, 41)"
+    }
+  },
+  "screenshot": "garden--nav-archive-only.png",
+  "screenshot_sha256": "783004e306cf14e19dc04c66ea594dd4016e56a520a02c414bd92434af793672",
+  "fixture": "nav-archive-only",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

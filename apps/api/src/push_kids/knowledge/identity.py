@@ -9,6 +9,7 @@ import unicodedata
 
 from push_kids.knowledge.catalog_contracts import (
     CanonicalDefinition,
+    EvidenceFragment,
     IdentityTarget,
     KnowledgeScope,
     PointDefinition,
@@ -18,6 +19,9 @@ from push_kids.knowledge.catalog_contracts import (
 )
 
 CATALOG_REVISION = "CANONICAL-CATALOG-20261212-01"
+_GRAMMAR = re.compile(
+    r"语法|词法|复数|词形变化|(?<![A-Za-z])(?:grammar|plurals?|inflections?)(?![A-Za-z])", re.I
+)
 _NUMBER_PARTS = re.compile(
     r"(?<![0-9])(?:10|[1-9]|十|[一二三四五六七八九])(?:以内)?(?:数)?(?:的)?(?:分与合|分合|分解(?:与组成|和组成|组成)?)(?![0-9])"
 )
@@ -40,6 +44,11 @@ _FRAMES = {
         "询问对方的能力",
     ),
 }
+
+
+def is_grammar_task(name: str, category: str, evidence: str, goal: str = "") -> bool:
+    """Never let a vocabulary label turn an inflection task into a word sense."""
+    return any(_GRAMMAR.search(value) for value in (name, category, evidence, goal))
 
 
 def definition_signature(definition: CanonicalDefinition) -> str:
@@ -194,3 +203,32 @@ def resolve_targets(scope: KnowledgeScope, targets: tuple[IdentityTarget, ...]) 
     return ResolutionBatch(
         ready=tuple(ready), unresolved=tuple(unresolved), remaining_count=remaining
     )
+
+
+def confirmed_scope(target: ResolvedTarget, index: int) -> ResolvedTarget:
+    """Express a parent's confirmed scope independently of the original question and media.
+
+    Retain the literal number or sentence pattern required to verify the same scope.
+    The normal commit still checks the identity and the exact set of points again.
+    """
+    definition = target.definition
+    terms = [definition.name]
+    original = "\n".join(f.detail for f in target.evidence)
+    if definition.kind == "math" and definition.code == "number-parts":
+        # The general label itself implies "combine", even for a split-only task.
+        terms = list(dict.fromkeys(m.group() for m in _NUMBER_PARTS.finditer(original)))
+        if any(p.code == "combine" for p in target.points):
+            terms.append(definition.name)
+    elif definition.kind == "sentence" and definition.code in _FRAMES:
+        match = re.search(_FRAMES[definition.code][0], original)
+        if match:
+            terms = [match.group()]
+    detail = " · ".join([*terms, *(p.name for p in target.points)])
+    if not detail or len(detail) > 200:
+        raise ValueError("请分次确认学习内容")
+    fragment = EvidenceFragment(
+        key="text:" + hashlib.sha256(detail.encode()).hexdigest(),
+        source="parent_text",
+        detail=detail,
+    )
+    return target.model_copy(update={"source_index": index, "evidence": (fragment,)})

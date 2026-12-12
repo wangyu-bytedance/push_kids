@@ -1,0 +1,261 @@
+{
+  "route": "pages/records/index",
+  "theme": "tech",
+  "viewport": [
+    430,
+    932,
+    430,
+    932
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.03125,
+      "width": 430,
+      "height": 167.03125
+    },
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 261.03125,
+      "bottom": 876.765625,
+      "width": 430,
+      "height": 615.734375
+    },
+    {
+      "selector": ".pg-title",
+      "left": 20,
+      "right": 68,
+      "top": 122.640625,
+      "bottom": 153.359375,
+      "width": 48,
+      "height": 30.71875
+    },
+    {
+      "selector": ".m-switch",
+      "left": 20,
+      "right": 410,
+      "top": 284.03125,
+      "bottom": 334.03125,
+      "width": 390,
+      "height": 50
+    },
+    {
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 350.03125,
+      "bottom": 849.765625,
+      "width": 390,
+      "height": 499.734375
+    },
+    {
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 350.03125,
+      "bottom": 446.625,
+      "width": 390,
+      "height": 96.59375
+    },
+    {
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": 350.03125,
+      "bottom": 446.625,
+      "width": 390,
+      "height": 96.59375
+    },
+    {
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": 470.625,
+      "bottom": 717.765625,
+      "width": 390,
+      "height": 247.140625
+    },
+    {
+      "selector": ".btn",
+      "left": 20,
+      "right": 410,
+      "top": 728.765625,
+      "bottom": 783.765625,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 20,
+      "right": 410,
+      "top": 794.765625,
+      "bottom": 849.765625,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "selector": ".m-check",
+      "left": 39,
+      "right": 391,
+      "top": 489.625,
+      "bottom": 558.671875,
+      "width": 352,
+      "height": 69.046875
+    },
+    {
+      "selector": ".m-check",
+      "left": 39,
+      "right": 391,
+      "top": 558.671875,
+      "bottom": 628.71875,
+      "width": 352,
+      "height": 70.046875
+    },
+    {
+      "selector": ".m-check",
+      "left": 39,
+      "right": 391,
+      "top": 628.71875,
+      "bottom": 698.765625,
+      "width": 352,
+      "height": 70.046875
+    },
+    {
+      "selector": ".tab",
+      "left": 2,
+      "right": 87.203125,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 87.203125,
+      "right": 172.40625,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 172.40625,
+      "right": 257.609375,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 257.609375,
+      "right": 342.8125,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 342.8125,
+      "right": 428.015625,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    }
+  ],
+  "tabs": {
+    "nodes": [
+      {
+        "id": "",
+        "dataset": {
+          "index": 0
+        },
+        "left": 2,
+        "right": 87.203125,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 1
+        },
+        "left": 87.203125,
+        "right": 172.40625,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 2
+        },
+        "left": 172.40625,
+        "right": 257.609375,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 3
+        },
+        "left": 257.609375,
+        "right": 342.8125,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 4
+        },
+        "left": 342.8125,
+        "right": 428.015625,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      }
+    ],
+    "route": "/pages/records/index",
+    "theme": "tech"
+  },
+  "sha256": "788d0014d2a95c064922b43ab68bb79cba8d987e589d5c010fd89aa3daa4f7ba",
+  "px": 724,
+  "py": 1566,
+  "overflow": [],
+  "small": []
+}

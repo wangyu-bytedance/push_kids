@@ -1,12 +1,13 @@
 # FEAT-015 — 数学与物理竞赛学习
 
 - Status: READY_FOR_REVIEW
-- Risk: R2（全局导航、独立服务端 API 和增量数据表）
-- Spec revision: COMPETITION-LEARNING-SPEC-02
-- Architecture revision: COMPETITION-LEARNING-ARCH-02
-- Created: 2026-11-15
-- User confirmation: 2026-11-15 用户回复 Q1–Q3，确认导航、沿用 HTML 流程及竞赛进度独立。实施批准待本 Spec、Architecture 和 Design Revision 审阅。
-- 影响范围为拟新增 FEAT-015、FEAT-001 的现有设置导航、FEAT-005 的档案入口，以及 FEAT-006 数据清理验证。
+- 当前安排：2026-12-12 用户补充「竞赛入口 可以先不增加」。本轮暂缓竞赛入口，今日和底栏均不新增入口或占位。下文的 1A 路径、设计与验收仅供未来启动竞赛时使用，不影响导航 6B。
+- Risk: R2（今日入口、独立服务端 API 和增量数据表）
+- Spec revision: COMPETITION-LEARNING-SPEC-03
+- Architecture revision: COMPETITION-LEARNING-ARCH-03
+- Created: 2026-11-15 · Updated: 2026-12-12
+- User confirmation: 2026-12-12 项目用户对 Spec 决策清单第 1 题回复「1A」，确认从今日二级入口进入竞赛，保留设置 Tab。该决定取代 Spec02 的 Q1「设置的入口迁移到孩子选择框里面。把这个入口换成竞赛」。2026-11-15 的 Q2、Q3 继续有效。Spec03、架构和新版设计的实施批准仍待审。
+- 基线为 [FEAT-001](../../docs/domain/features/FEAT-001-push-kids-mvp.md) FEAT-STATE-20261212-TODAY-SCHEDULES-01、[FEAT-005](../../docs/domain/features/FEAT-005-multi-child-profiles.md) FEAT-STATE-20261124-CHILD-PATCH-01、[FEAT-006](../../docs/domain/features/FEAT-006-data-cleanup-and-family-reset.md) FEAT-006-20261212-MISTAKES-01。复用档案和清理合同。
 - 拟新增功能现状文档为 docs/domain/features/FEAT-015-competition-learning.md，待实现验证后登记。
 
 ## 目标与现状
@@ -17,7 +18,7 @@
 | --- | --- |
 | HTML 图谱有数学 169 个、物理 187 个知识点，使用稳定节点 ID。内容按学科、年级及主题组织，学习进度保存在当前浏览器。 | 以新版图谱为导入底稿。小程序按家庭及孩子保存进度。 |
 | HTML 每科有一个顺序待学点。五次复习按 1、3、7、14、30 天间隔，从上次实际操作日计算。 | 使用同一规则，由「竞赛」页呈现进度和复习。 |
-| 底部五个 Tab 中设置在最右侧。今日、日程、报表和活动编辑还存在设置直达路径。 | 原设置位置换为竞赛；设置成为二级页面，直达路径使用同一个设置页并保留来源页返回及定位。 |
+| 设置位于底栏最右侧。[导航 6B](FEAT-001-NAVIGATION-SIMPLIFICATION.md)负责将第二项由日程切换为错题集。 | 本轮不增加竞赛入口。保留设置 Tab、已有直达路径与孩子选择器，不依赖或触发 6B 切换。 |
 | FEAT-005 提供孩子切换、角色权限和归档。FEAT-006 实际删除子档案，外键级联已有先例。 | 复用家庭及档案读取、写入权限。竞赛数据随实际孩子删除级联。 |
 
 参见[原底部导航](../../apps/miniprogram/custom-tab-bar/index.js)、[现有主界面](../../docs/design/frontend/ui/UI-001-parent-miniapp.md)、[多孩子档案](../../docs/domain/features/FEAT-005-multi-child-profiles.md)、[数据清理](../../docs/domain/features/FEAT-006-data-cleanup-and-family-reset.md)。
@@ -30,11 +31,11 @@
 
 | 用户答复 | 本修订采用 |
 | --- | --- |
-| Q1「设置的入口迁移到孩子选择框里面。把这个入口换成竞赛」 | 底栏顺序为「今日／日程／记录／报表／竞赛」。一级页面右上角孩子入口打开既有半屏选择器，下方显示「设置」，打开当前孩子作用域内的二级设置页。选择器继续承载孩子切换和已有添加能力。 |
+| 2026-12-12「1A」，随后明确暂缓入口 | 6B 后底栏为「今日／错题集／记录／报表／设置」。将来若启用竞赛，沿用「今日 → 竞赛 → 课程目录 → 详情」，竞赛进度和到期内容在竞赛页内展示。 |
 | Q2「类似于现在 html 的效果的展示」 | 保留数学／物理切换、按年级／按模块、搜索、该学习及该复习过滤。手机采用目录→详情，返回时恢复筛选、选中项与列表位置。两科直接可浏览，每科顺序首学从一年级开始，进度推进与当前学校年级无关。 |
 | Q3「不用打通」 | 家长的学习、选学和复习完成操作只写竞赛进度。竞赛复习只在「竞赛」显示，不生成正式学习记录、普通复习待办、复习卷、通知或报表数据。 |
 
-首版沿用 HTML 的节奏与顺序。无课时配额、单科开关和跳级入学流程。每科可浏览全部年级；普通主线只允许完成当前待学点，明确标注的选学点可从详情直接记录。年级列表中重复出现的「复习补全」和首次学习共用同一个知识点进度。已加入家庭且无孩子时保留统一孩子选择入口，面板仍可打开「设置」，符合权限时也可添加孩子。回到来源页时使用当前选中的孩子，并按现有逻辑重载。
+首版沿用 HTML 的节奏与顺序。无课时配额、单科开关和跳级入学流程。每科可浏览全部年级；普通主线只允许完成当前待学点，明确标注的选学点可从详情直接记录。年级列表中重复出现的「复习补全」和首次学习共用同一个知识点进度。无孩子时沿用今日的档案引导，设置 Tab 可达。返回今日时沿用当前孩子，保持同一孩子的日程日期与滚动位置。切换孩子后废弃旧孩子的响应。
 
 ## 课程内容基线
 
@@ -51,7 +52,7 @@ sequenceDiagram
     participant U as 小程序
     participant C as 竞赛课程
     participant D as 竞赛进度
-    P->>U: 点底部竞赛并选择孩子
+    P->>U: 在今日选好孩子，点竞赛入口
     U->>C: 读取课程目录和进度
     C-->>U: 下一知识点和到期信息
     P->>U: 打开知识点并确认学习完成
@@ -86,8 +87,9 @@ stateDiagram-v2
 
 ```mermaid
 flowchart LR
-    Tabs[底部导航] --> CoursePage[竞赛目录与节点详情]
-    Shell[一级页孩子选择框] --> Settings[二级设置]
+    Today[今日的竞赛入口] --> CoursePage[竞赛目录与节点详情]
+    Tabs[现有底部导航] --> Today
+    Tabs --> Settings[设置 Tab]
     CoursePage --> CourseAPI[课程 API]
     CourseAPI --> Course[课程目录与竞赛进度]
     Course --> Children[孩子访问及归档合同]
@@ -105,23 +107,23 @@ flowchart TB
 - **数据所有权**。拟由 competition_learning 拥有版本化静态课程目录、确定性五轮策略和服务端进度。课程进度唯一键为家庭、孩子和全局稳定节点 ID；存首学日、最多五轮的日期、轮次、下一到期日和提交版本。未学节点无进度行。复习和首学日期取服务端上海日期。同一孩子事务串行核对首学和预期复习轮次；重放返回此前结果或当期状态，过期的其他操作返回冲突并刷新。learning、knowledge、planning、review_worksheets 维持各自现行契约。
 - **读写边界**。竞赛 API 在 /api/v1/children/{child_id}/competition 下提供 list、summary、detail、learn、review。写入只接受条目标识及必要预期值，服务端校验主线、选学、当前轮次、用户角色及档案。viewer 可读、不可写；归档保留历史只读；删除冻结后拒绝写入，实际删除孩子时以外键级联清理竞赛数据。跨家庭的节点进度和孩子不存在的响应对齐既有规则。
 - **有界读取**。目录与原题页默认 20 条、上限 50；按课程版本和年级顺序／模块次序及稳定节点 ID 排序，复习列表按到期日和节点 ID 排序。同一点在年级目录按课次呈现，搜索与待办按节点去重。筛选后游标绑定课程版本和查询范围，过期刷新。详情按节点独立加载，首屏不打包全量图谱。课程版本设有固定容量；SQL 批量查询分页投影，使用家庭／孩子前导索引，在 SQLite 和 MySQL 5.7 验证类型、并发与查询计划。
-- **导航兼容**。更新 app.json 和 custom-tab-bar 的路由声明及选中态。设置改为二级导航并提供返回。核对现有 wx.switchTab 设置调用，保留日程定位和活动表单返回行为，避免重复入栈。保留旧版客户端的原设置路由。新版先读取服务端能力，旧后端或请求失败时有清晰的竞赛页状态和重试。
+- **导航兼容**。app.json 仅注册竞赛普通页面。通过今日进入，详情返回目录，目录返回今日。保留设置 Tab 及其直达路径。相较于设置让位的旧方案，进入竞赛多一次点击，设置、旅行日记和档案操作路径保持稳定。竞赛服务不可用时在竞赛页独立提示，不能阻塞今日加载。
 - **备选与选择理由**。HTML 同机存储便于独立运行，无法在家庭成员和设备间共享同一孩子进度。统一普通复习会把竞赛任务写入既有日常流。采用独立域和服务端进度，孩子身份与权限继续复用现有合同。
 - **兼容与回退**。向前新增表及能力字段，既有普通数据无回填。回退时停用竞赛能力或回退客户端，保留新表中已产生的进度以便恢复。公共目录只允许经过核对的内容版本，编辑后台、新学科和开放导入延后。
 
 ## 前端、预计改动与验收
 
-- 影响 UI-001 底栏与设置页、UI-015 档案入口及新竞赛目录与详情。设计基线 FDB-20261107-05，工程约束 FEC-20261107-AGENT-DEVICE-MATRIX-03。批准 Task Spec、架构及 Design Revision 后进入实现。[候选设计说明](../../docs/design/frontend/prototypes/DREV-20261115-COMPETITION-LEARNING-01/FRONTEND-SPEC.md) · [预览](../../docs/design/frontend/prototypes/DREV-20261115-COMPETITION-LEARNING-01/index.html) · [候选快照清单](../../docs/design/frontend/snapshots/UI-001/DREV-20261115-COMPETITION-LEARNING-01/APPROVAL.md)
+- Frontend impact / engineering impact: yes / yes。影响 UI-001 今日及新竞赛目录与详情。设计基线 FDB-20261107-05，工程约束 FEC-20261107-AGENT-DEVICE-MATRIX-03。拟定 DREV-20261212-COMPETITION-LEARNING-02，尚未出稿。实施前需批准 Spec03、架构及新设计。[旧设计说明](../../docs/design/frontend/prototypes/DREV-20261115-COMPETITION-LEARNING-01/FRONTEND-SPEC.md) · [旧稿](../../docs/design/frontend/prototypes/DREV-20261115-COMPETITION-LEARNING-01/index.html) · [旧快照](../../docs/design/frontend/snapshots/UI-001/DREV-20261115-COMPETITION-LEARNING-01/APPROVAL.md)仅对应 Spec02。
 - 原生微信小程序按 390×844、430×932 检查六主题，涵盖课程目录、进度状态、长名称或公式、真题与答案展开、空态与失败、只读、切换档案、无孩子设置可达、原有直达和返回。核对主题 token、触控、阅读顺序、状态对比度、包体和分页后的渲染预算。
-- 预期改动为新增 apps/api/src/push_kids/competition_learning/ 目录和迁移并在 bootstrap 注册，新增 apps/miniprogram/pages/competition/，更新 app.json、custom-tab-bar、孩子选择层和设置相关导航宿主。保留 settings 页面既有业务。实现验证后同步 FEAT-015、受影响的已有 Feature、Behavior Catalog、Architecture、UI 当前文档和交付记录。
+- 预期改动为新增 apps/api/src/push_kids/competition_learning/ 目录和迁移并在 bootstrap 注册，新增 apps/miniprogram/pages/competition/，更新 pages/today/、app.json 普通页面表及 utils/api.js。保留现有 custom-tab-bar 和孩子选择器。实现验证后同步 FEAT-015、受影响的已有 Feature、Behavior Catalog、Architecture、UI 当前文档和交付记录。
 
 | 验收点 | 计划验证 |
 | --- | --- |
 | TP-01 目录与内容 | 校验 356 个底稿节点 ID、九个年级及学科模块，按节点核对教材章节、练习、原题、重复题和覆盖缺口。 |
-| TP-02 导航与呈现 | 原生端验证底栏替换、孩子选择框里的设置、零／单／多孩子、从日程定位和从活动编辑返回、主动记录选学、搜索、展开答案及错误重试。 |
+| TP-02 导航与呈现 | 原生端验证今日进入、逐级返回、同孩日程与滚动位置保留、零／单／多孩子与切换、设置 Tab 及直达路径不变、日程和错题集入口随 6B 独立切换。覆盖选学、搜索、答案展开和失败重试。 |
 | TP-03 独立进度 | 验证两个学科各一项待学、并发或重试、家庭隔离及档案切换。前后对照普通学习记录、复习、题单和报表数据。 |
 | TP-04 复习轮次 | 五个间隔、上海时区零点、逾期重算、第五轮完成、复习轮次重复提交和切换设备。 |
 | TP-05 生命周期 | 按现有归档、恢复、删除冻结和真实清理路径验证，覆盖同一家其他孩子保留、旧库升级、版本错序和恢复入口。 |
 | TP-06 工程与交付 | 运行相关后端、原生前端及架构检查，验证有界查询和 MySQL 5.7 查询计划。R2 实现后独立评审，记录实际交付阶段。 |
 
-已在本修订记录产品回复。候选原型通过 Chromium 两档视口的导航、孩子切换与进度演示，共导出六主题 228 个场景，并通过仓库候选设计清单校验。生产代码、微信原生和真机验收尚未开始。Spec 保留在 active，待批准后实施。
+Spec02 旧候选原型的 Chromium 验证及六主题 228 个场景仅作历史参考。Spec03 仅更新需求，设计、实施、TP-01 至 TP-06、真机和交付均 NOT_RUN。保留在 active，待批准后实施。

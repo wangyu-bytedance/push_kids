@@ -1,5 +1,9 @@
 # FEAT-014 — 今日复习题单
 
+2026-12-12 · `FEAT-014-20261212-3456-01` · [本地后端证据](../../../specs/evidence/EVD-20261212-LEARNING-3456-01.md)，未交付。
+
+错题 3B 使用正常排期的有效性规则。确认已学时沿用原有复习进度。存在有效后续安排时，即使今天已完成或未进入今日题单仍为「待复习」。没有有效安排时显示「录入」。题单、预算、反馈和排期算法不变。
+
 2026-12-12 · `FEAT-014-STATE-20261212-FOCUSED-REVIEW-01` · [本地修订](../../../specs/active/FEAT-001-FEAT-014-FOCUSED-REVIEW.md)调整今日复习卡。知识点下优先显示最多 3 个已涉及考点，展开读取稳定分页，缺失时不推断已学内容。材料准备失败不阻断反馈。题单入口、已选题、答案、原始材料权限及排期政策保持。没有新增报表逐题操作。关联错题仍依赖第 3 项。未上传。[复习验证](../../../specs/evidence/design-intake-20261212/focused-review-implementation/README.md)
 
 今日安排数据修订 `FEAT014-DATA-20261208-ADD-THREE-02` 已生产交付：原3complete保持，追加三科各1pending，总6项/30分钟、待复习15分钟；原卡片/题目服务独立只读核验3张卡/14道完整题目，旧picks/反馈及其他家庭保护一致。无新增题单/前端/API/Schema或运行时发布；Spec02 DONE/completed，原题目页沿用，HTTP/原生/真机/家长review未验。[交付证据](../../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)

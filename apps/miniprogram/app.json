@@ -4,6 +4,8 @@
     "pages/today/index",
     "pages/calendar/index",
     "pages/records/index",
+    "pages/mistakes/index",
+    "pages/mistakes/detail",
     "pages/learning-photo-crop/index",
     "pages/footprints/index",
     "pages/reports/index",
@@ -42,10 +44,10 @@
         "selectedIconPath": "assets/tab-today-active.png"
       },
       {
-        "pagePath": "pages/calendar/index",
-        "text": "日程",
-        "iconPath": "assets/tab-calendar.png",
-        "selectedIconPath": "assets/tab-calendar-active.png"
+        "pagePath": "pages/mistakes/index",
+        "text": "错题集",
+        "iconPath": "assets/tab-mistakes.png",
+        "selectedIconPath": "assets/tab-mistakes-active.png"
       },
       {
         "pagePath": "pages/records/index",

@@ -87,6 +87,11 @@ def record_observed_points(
     # the same object must not attribute every action to every source.
     support: dict[str, set[str]] = {}
     for fragment in resolved.evidence:
+        if resolved.definition.source_kind == "parent_private":
+            support[fragment.key] = {
+                code for code, keys in resolved.point_evidence.items() if fragment.key in keys
+            }
+            continue
         observation = resolve_targets(
             scope,
             (

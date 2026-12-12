@@ -170,6 +170,10 @@
 .travel-sheet .pk-picker.is-error { border-color: var(--pk-danger-ink); }
 
 .rowlist .rowitem .pill { flex: none; }
+.diary-group { margin-top: var(--pk-s5); }
+.diary-heading { display: block; margin: 0 0 var(--pk-s2) var(--pk-s1); font-size: 17px; font-weight: 600; }
+.diary-group .diary-entry .r-t { font-size: 16px; font-weight: 600; }
+.diary-group .diary-entry .r-s { color: var(--pk-ink-2); font-size: 14px; }
 
 /* ---------------- G2 目录半屏 ---------------- */
 .pk-sheet .seg { flex: none; }

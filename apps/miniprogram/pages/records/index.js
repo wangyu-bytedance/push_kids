@@ -3,9 +3,11 @@ const api = require("../../utils/api");
 const cloudMedia = require("../../utils/cloud-media");
 const { localParts, toIso } = require("../../utils/date");
 const childContext = require("../../utils/child-context");
+const mistakes = require("./mistakes");
+const { owner: mistakeOwner } = require("../mistakes/actions");
 const history = require("./history");
-const recordTypes = require("./record-types");
 const intake = require("./intake");
+const diary = require("../footprints/navigation");
 const { createVoiceInputController } = require("./voice-input");
 const { PHOTO_LIMIT, chooseLearningPhotos, discardCrops, photoContext, assertPhotosAvailable } = require("../learning-photo-crop/selection");
 
@@ -21,8 +23,8 @@ Page(withThemePage({
   },
   data: {
     gradeConfirmation: null, gradeConfirmationVisible: false,
+    mistakeMode:false, m:mistakes.blank(),
     ...history.data,
-    ...recordTypes.data,
     ...intake.blank,
     loading: true, error: "", children: [], childIndex: 0, childId: "",
     date: "", dateLabel: "", time: "", text: "", hasText: false, photos: [], saving: false, uploadProgress: 0,
@@ -34,7 +36,15 @@ Page(withThemePage({
     const art = event.currentTarget.dataset.art;
     if (art === "upload") this.setData({ uploadArtFailed: true });
   },
-  onLoad() {
+  onLoad(options = {}) {
+    if (options.type === "travel" || options.recordType === "travel") {
+      this.diaryLink = { child_id: options.child_id, family_id: options.family_id };
+    }
+    try {
+      if (wx.getStorageSync("recordType") === "travel") wx.removeStorageSync("recordType");
+    } catch {
+      // The learning form never depends on a legacy local preference.
+    }
     const now = localParts();
     let windowWidth = 375;
     if (typeof wx.getSystemInfoSync === "function") {
@@ -51,12 +61,27 @@ Page(withThemePage({
     });
     this.setData({ date: now.date, dateLabel: shortDate(now.date), time: now.time, today: now.date, submissionKey: api.newIdempotencyKey("record-entry") });
   },
+  ...mistakes.methods,
   ...history.methods,
-  ...recordTypes.methods,
   ...intake.methods,
+  onPageScroll(event) { this.recordScroll = event.scrollTop; },
   async consumeRecordIntent() {
     const app = getApp();
     const intent = app.globalData.recordIntent;
+    if (intent?.view==="new" && this.data.mistakeMode && intent.childId===this.data.childId) {
+      delete app.globalData.recordIntent;
+      const scope=mistakeOwner(), m=this.data.m;
+      if (!this.data.canWrite || this.hidden || m.busy || this.photoSelection) return;
+      if (this.hasMistakeDraft() && !await new Promise(resolve=>wx.showModal({
+        title:"切换记录",content:"当前错题尚未提交，是否切换到学习内容？已填内容会保留。",
+        success:r=>resolve(r.confirm),fail:()=>resolve(false)
+      }))) return;
+      if (this.hidden || scope!==mistakeOwner() || this.data.m.busy || this.photoSelection) return;
+      this.setData({mistakeMode:false,historyExpanded:false});
+      this.recordScroll=0;
+      wx.pageScrollTo({scrollTop:0,duration:0});
+      return;
+    }
     if (intent && intent.view === "history") {
       delete app.globalData.recordIntent;
       app.globalData.historyIntent = intent;
@@ -73,34 +98,41 @@ Page(withThemePage({
     getApp().globalData.historyIntent = { childId: this.data.childId, view: "history", status: "confirmed" };
     wx.switchTab({ url: "/pages/reports/index" });
   },
-  onShow() {
+  async onShow() {
     const tabBar = this.getTabBar && this.getTabBar();
-    if (tabBar) tabBar.setData({ selected: 2 });
-    this.pageVisible = true;
-    this.syncRecordOverlay();
-    if (this.data.recordType === "travel") {
-      if (getApp().globalData.recordIntent) return this.selectRecordType({ currentTarget: { dataset: { type: "learning" } } });
-      return;
-    }
+    if (tabBar?.syncSelected) tabBar.syncSelected();
     this.hidden = false;
-    this.load().then(() => { if (!this.hidden && this.recordScroll && wx.pageScrollTo) wx.pageScrollTo({ scrollTop: this.recordScroll, duration: 0 }); });
+    const state = getApp().globalData;
+    const mistakeIntent = state.recordIntent?.type === "mistake" ? state.recordIntent : null;
+    if (mistakeIntent) delete state.recordIntent;
+    const intent = state.recordIntent?.type === "travel" ? state.recordIntent : this.diaryLink;
+    this.diaryLink = null;
+    if (intent) {
+      if (intent === state.recordIntent) delete state.recordIntent;
+      return diary.viaSettings(this, intent);
+    }
+    await this.load();
+    if (mistakeIntent && !this.hidden && this.data.canWrite && mistakeIntent.childId === this.data.childId &&
+        mistakeIntent.familyId === state.familyId && mistakeIntent.scope === mistakeOwner() && mistakeIntent.expiresAt > Date.now() &&
+        !this.data.saving && !this.data.voiceBusy && !this.data.m.busy && !this.photoSelection) {
+      const accepted = this.data.mistakeMode || !this.hasRecordDraft() || await new Promise(resolve => wx.showModal({
+        title:"切换记录", content:"当前内容尚未提交，是否切换到错题录入？已填内容会保留。",
+        success:r => resolve(r.confirm), fail:() => resolve(false) }));
+      if (accepted && !this.hidden && mistakeIntent.scope === mistakeOwner() && mistakeIntent.expiresAt > Date.now()) {
+        this.setData({mistakeMode:true});
+        if (!this.mScope) await this.newMistake();
+      } else if (!accepted && !this.hidden && mistakeIntent.scope === mistakeOwner()) wx.switchTab({url:"/pages/mistakes/index"});
+    }
+    if (!this.hidden && this.recordScroll && wx.pageScrollTo) wx.pageScrollTo({ scrollTop:this.recordScroll,duration:0 });
   },
   async onPullDownRefresh() {
-    const view = this.travelView();
-    if (this.data.recordType === "travel" && view) return view.onPullDownRefresh();
     await this.load();
     if (wx.stopPullDownRefresh) wx.stopPullDownRefresh();
   },
   toggleTime() { if (!this.data.saving) this.setData({ timeOpen: !this.data.timeOpen }); },
   onHide() {
-    this.pageVisible = false;
-    this.typeSwitchSequence = (this.typeSwitchSequence || 0) + 1;
-    this.setData({ recordTypeOpen: false });
-    this.syncRecordOverlay();
-    this.stopLearning();
-  },
-  stopLearning() {
     this.hidden = true;
+    clearTimeout(this.mTimer);
     this.loadId = (this.loadId || 0) + 1;
     this.historyRequest = (this.historyRequest || 0) + 1;
     this.voiceGestureActive = false;
@@ -109,6 +141,7 @@ Page(withThemePage({
   },
   onUnload() {
     this.photoPageDisposed = true;
+    this.resetMistake();
     if (!this.data.saving) this.clearCroppedPhotos();
     this.onHide();
     if (this.voiceController) this.voiceController.dispose();
@@ -126,6 +159,7 @@ Page(withThemePage({
       const global = getApp().globalData;
       const owner = [global.familyId, global.localActorId, global.currentMember?.id].join("/");
       if (this.recordOwner && this.recordOwner !== owner) {
+        this.resetMistake();
         this.clearCroppedPhotos();
         this.clearIntake();
         this.clearHistory();
@@ -140,12 +174,13 @@ Page(withThemePage({
       if (!children.length) {
         if (this.voiceController) this.voiceController.cancel();
         this.clearHistory();
+        this.resetMistake();
         getApp().selectChild("");
         return this.setData({ loading: false, children, childId: "" });
       }
       let childIndex = selection.childIndex;
       let childId = selection.childId;
-      if (this.data.childId && childId !== this.data.childId && (this.data.text || this.data.photos.length || this.data.voiceOverflowText)) {
+      if (this.data.childId && childId !== this.data.childId && this.hasRecordDraft()) {
         const discard = !this.data.saving && await new Promise((resolve) => wx.showModal({ title: "切换孩子", content: "有尚未提交的内容，切换会放弃这些内容。是否继续？", success: (r) => resolve(r.confirm), fail: () => resolve(false) }));
         if (loadId !== this.loadId) return;
         if (discard) {
@@ -156,6 +191,7 @@ Page(withThemePage({
       }
       if (this.data.childId && childId !== this.data.childId && this.voiceController) this.voiceController.cancel();
       if (childId !== this.data.childId && this.clearHistory) { this.clearHistory(); this.clearIntake(); this.restoreFilters(childId); }
+      if (this.data.childId !== childId && this.mScope) this.resetMistake();
       getApp().selectChild(childId);
       const member = getApp().globalData.currentMember;
       const canWrite = !member || member.role !== "viewer";
@@ -163,6 +199,9 @@ Page(withThemePage({
       this.setData({ canWrite, historyExpanded: false });
       if (loadId !== this.loadId) return;
       this.setData({ loading: false, children, childIndex, childId });
+      if (!canWrite && this.mScope) this.resetMistake();
+      if (canWrite && this.data.mistakeMode && !this.mScope) await this.newMistake();
+      else if (this.data.m.receipt?.phase === "processing" || (this.data.m.receipt?.entries?.length && !this.data.m.busy && !this.data.m.focus)) this.pollMistake();
       await Promise.all([this.refreshHistory?.(), this.loadIntake(loadId)]);
       if (loadId !== this.loadId) return;
       this.schedulePoll();
@@ -172,14 +211,23 @@ Page(withThemePage({
       this.setData({ loading: false, error: error.message });
     }
   },
+  hasRecordDraft() {
+    const { text, photos, voiceOverflowText } = this.data;
+    return text || photos.length || voiceOverflowText || this.hasMistakeDraft();
+  },
+  hasMistakeDraft() {
+    const m=this.data.m;
+    return m.receipt?.phase !== "saved" && (m.photos.length || m.question || m.answer || m.note || m.numbers);
+  },
   async changeChild(event) {
-    if (this.photoSelection) return;
+    if (this.photoSelection || this.data.m.busy) return;
     if (this.data.saving) return wx.showToast({ title: "请等待本次上传结束", icon: "none" });
     const childIndex = Number(event.detail.value);
     if (childIndex === this.data.childIndex) return;
-    if (this.data.text || this.data.photos.length || this.data.voiceOverflowText) {
+    if (this.hasRecordDraft()) {
       const discard = await new Promise((resolve) => wx.showModal({ title: "切换孩子", content: "当前填写内容尚未提交。切换会放弃这些内容，是否继续？", success: (result) => resolve(result.confirm), fail: () => resolve(false) }));
       if (!discard) return;
+      this.resetMistake();
       this.clearCroppedPhotos();
       this.setData({ text: "", hasText: false, photos: [], voiceOverflowText: "", voiceOverflowOpen: false, submissionKey: api.newIdempotencyKey("record-entry") });
     }
@@ -204,7 +252,7 @@ Page(withThemePage({
     const child = this.data.childId;
     const scope = photoContext();
     const isCurrent = () => !this.photoPageDisposed && this.data.childId === child
-      && this.data.recordType === "learning" && this.data.canWrite && scope();
+      && this.data.canWrite && scope();
     this.photoSelection = true;
     try {
       const batch = await chooseLearningPhotos(remaining, "add", isCurrent);

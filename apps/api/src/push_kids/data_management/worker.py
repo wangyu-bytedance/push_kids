@@ -19,6 +19,7 @@ from push_kids.learning.service import LearningService
 from push_kids.learning_suggestions.service import purge_data as purge_suggestions
 from push_kids.media.cleanup import MediaCleanup
 from push_kids.media.store import MediaStore, WeChatCloudMediaStore
+from push_kids.mistakes.sources import purge_data as purge_mistakes
 from push_kids.notifications.service import NotificationsService
 from push_kids.persistence.models import (
     Child,
@@ -184,13 +185,19 @@ class DataDeletionWorker:
         purge_worksheets(db, family_id, child_id)
         submission_ids = LearningService.deletion_submission_ids(db, family_id, child_id)
         NotificationsService.purge_data(db, family_id, child_id)
+        remaining_mistakes = purge_mistakes(db, family_id, child_id)
         purge_canonical_data(
             db,
             family_id,
             child_id,
             preserve_private_definitions=(
                 child_id is not None
-                and LearningService.has_pending_intakes(db, family_id, excluding_child_id=child_id)
+                and (
+                    remaining_mistakes
+                    or LearningService.has_pending_intakes(
+                        db, family_id, excluding_child_id=child_id
+                    )
+                )
             ),
         )
         PlanningService.purge_data(db, family_id, child_id)

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>知芽 · 错题集</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#203f34;background:#f4f4ef;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;min-height:44px;min-width:44px;display:flex;gap:8px;align-items:center;justify-content:center}
+button:disabled{cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+button:not(:disabled):active{opacity:.77}
+svg,img{display:block;flex-shrink:0}
+h1,h2,h3,p{margin:0}
+svg{width:21px;height:21px}
+[hidden]{display:none!important}
+#layout{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:center;gap:clamp(48px,9vw,134px);padding:32px;min-height:100vh}
+aside{width:346px;flex-shrink:0}
+.stamp{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:.12em;color:#38634e}
+.stamp svg{width:28px;height:28px}
+aside h1{font:700 32px/1.32 "Songti SC",serif;margin:26px 0 12px}
+aside p{color:#52685d;min-height:48px}
+aside .pair{display:flex;background:#e4e9e1;border-radius:13px;padding:3px;margin:24px 0 12px;gap:3px}
+aside button{font-size:14px;flex:1;border-radius:10px}
+aside button[aria-pressed=true]{background:#fff;color:#144936;box-shadow:0 1px 6px #203f3412;font-weight:650}
+aside label,.label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
+aside select{width:100%;min-height:46px;border:1px solid #d6dfd5;background:white;padding:0 12px;border-radius:10px;font-size:15px}
+#themes{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#themes button{justify-content:flex-start;padding:0 11px;border:1px solid transparent}
+#themes button[aria-pressed=true]{border-color:#b8c9bc}
+#themes i{width:18px;height:18px;border-radius:50%;border:1px solid #1a403724}
+#sizes{display:flex;gap:8px}
+#sizes button{border:1px solid #d2dcd3;font-variant-numeric:tabular-nums}
+#steps{margin:20px 0 0;padding-top:15px;border-top:1px solid #d3dbd4;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#steps button{color:#185539;font-weight:600;background:#e3ebe1}
+#steps span{font-variant-numeric:tabular-nums;font-size:14px;padding:0 5px}
+aside footer{font-size:13px;color:#52685d;margin-top:16px}
+#frame{position:relative;flex-shrink:0}
+#phone{position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;transform-origin:0 0;
+  font:15px/1.5 var(--pk-sans);background:var(--pk-canvas);color:var(--pk-ink);border-radius:38px;
+  box-shadow:0 0 0 7px #fff,0 20px 65px -15px #234b3642;--p:var(--pk-primary-strong);--sub:var(--pk-ink-2);
+  --fill:var(--pk-surface);--tint:var(--pk-primary-tint);--gap:var(--pk-line);--rad:var(--pk-r-md);--wide:var(--pk-r-xl)}
+.export #layout{padding:0;display:block;min-height:0}
+.export aside{display:none}
+.export #phone{border-radius:0;box-shadow:none}
+@media(max-width:880px){
+  #layout{padding:18px 12px;flex-direction:column;gap:24px}aside{width:min(100%,430px)}
+  aside h1,aside p,.stamp,#steps,aside footer,aside label,.label{display:none}
+  aside .pair{margin:0 0 6px}#themes{grid-template-columns:repeat(6,1fr);margin-top:4px}
+  #themes button{justify-content:center;padding:0;font-size:0;gap:0}#themes i{width:23px;height:23px}
+  #sizes{display:none}
+}
+.brand{position:relative;display:flex;align-items:center;justify-content:center;color:var(--p);font-size:17px;font-weight:650;
+  padding-top:22px;height:68px;flex-shrink:0;background:var(--pk-canvas)}
+.brand button{position:absolute;left:10px}
+.brand svg{margin-right:5px;width:18px;height:18px}
+.chev{width:8px;height:8px;flex:none;display:inline-block;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 4px}
+.chev.left{transform:rotate(-135deg);width:12px;height:12px}
+.chev.down{transform:rotate(135deg);margin-top:-4px}
+main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:34px}
+main::-webkit-scrollbar{display:none}
+header{isolation:isolate;position:relative;padding:17px 18px 19px;min-height:86px}
+header.art{min-height:148px}
+.cover{display:block;position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:center;
+  mask-image:linear-gradient(transparent,#000 15%,#000 74%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect;pointer-events:none}
+header.art:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,var(--pk-canvas),transparent 78%);opacity:.85;pointer-events:none}
+.spot{height:78px;width:125px;position:absolute;bottom:0;right:45px;object-fit:contain;opacity:.28;z-index:-1}
+.heading,.flex,.row,.between,.panel-title,.child,.cap,.chips{display:flex;align-items:center;gap:10px}
+.heading{position:relative;align-items:flex-start;justify-content:space-between}
+.heading h1{font:700 24px/1.34 var(--pk-serif);margin:6px 0;text-wrap:balance}
+.large .heading h1{font-size:28px}
+.child{flex-shrink:0;color:var(--pk-ink);border:1px solid var(--gap);background:var(--fill);border-radius:30px;
+  gap:6px;padding:5px 9px 5px 5px;font-weight:650;font-size:14px;max-width:42%}
+.avatar,.symbol,.bubble,.mark{display:grid;place-items:center;background:var(--tint);color:var(--p);flex-shrink:0}
+.avatar{height:27px;width:27px;border-radius:50%}
+.truncate{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub,.muted,.date,.caption,small{color:var(--sub);font-weight:400;font-size:14px;line-height:1.5}
+.sub{position:relative;margin-top:4px;max-width:65%}
+.stack{padding:0 17px;display:flex;flex-direction:column;gap:14px}
+.panel{border-radius:var(--wide);background:var(--fill);padding:16px;box-shadow:var(--pk-e1)}
+.rows{padding:1px 16px}
+.row{width:100%;text-align:left;min-height:64px;padding:11px 0;justify-content:flex-start}
+.row + .row,.line{border-top:1px solid var(--pk-line-soft)}
+.row b,.row small{display:block}
+.row b{font-size:16px;font-weight:600}
+.row small{margin-top:2px}
+.symbol{width:36px;height:36px;border-radius:var(--rad)}
+.row .chev,.muted svg{color:var(--sub)}
+.grow{flex:1;min-width:0}
+h2{font-size:17px;line-height:1.4;font-weight:650}
+h3,.label-inline{font-size:15px;font-weight:600}
+.panel-title,.between{justify-content:space-between}
+.group{padding:6px 3px 0}
+.group + .panel{margin-top:-5px}
+.link{color:var(--p);font-size:15px;font-weight:650}
+.btn{background:var(--p);color:var(--pk-ink-inv);border-radius:var(--rad);min-height:48px;padding:0 17px;font-weight:600;font-size:16px}
+.btn svg{width:20px;height:20px}
+.btn.small{min-height:44px;font-size:15px;padding:0 13px}
+.btn.light{background:var(--tint);color:var(--p)}
+.btn:disabled{background:var(--pk-surface-sunken);color:var(--sub)}
+.btn.full{width:100%}
+.segment{display:flex;gap:4px;padding:4px;background:var(--pk-surface-sunken);border-radius:var(--pk-r-lg)}
+.segment button{flex:1;font-weight:550;border-radius:var(--rad);color:var(--sub)}
+.segment [aria-pressed=true]{background:var(--fill);color:var(--p);box-shadow:var(--pk-e1);font-weight:650}
+.note{background:var(--tint);padding:11px 13px;font-size:14px;border-radius:var(--rad);display:flex;align-items:center;gap:8px;line-height:1.6;color:var(--p)}
+.note.alert{background:var(--pk-danger-bg);color:var(--pk-ink)}
+.tabs{flex-shrink:0;display:flex;background:var(--fill);padding:7px 2px 24px;border-top:1px solid var(--gap);box-shadow:0 -3px 18px -11px var(--pk-overlay);z-index:1}
+.tabs button{position:relative;display:flex;flex:1;flex-direction:column;justify-content:flex-start;gap:2px;
+  color:var(--sub);font-size:14px;font-weight:500;line-height:20px}
+.tabs .mark{position:relative;display:grid;place-items:center;background:transparent;border-radius:50%;width:29px;height:29px;color:inherit}
+.tabs button[aria-current=page]{font-weight:650;color:var(--p)}
+.tabs [aria-current=page] .mark{background:var(--tint)}
+.tabs .camera .mark,.tabs .camera[aria-current=page] .mark{width:54px;height:54px;margin-top:-25px;border:3px solid var(--fill);
+  box-shadow:0 7px 14px -6px var(--pk-primary-hairline);background:var(--p);color:var(--pk-ink-inv)}
+.tabs .camera svg{width:25px;height:25px}
+.badge{position:absolute;top:-6px;right:-17px;border-radius:15px;padding:0 5px;font:650 14px/19px var(--pk-sans);color:var(--pk-ink-inv);background:var(--pk-primary-strong);outline:2px solid var(--fill)}
+#overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;background:#06191670}
+.sheet{background:var(--fill);border-radius:var(--wide) var(--wide) 0 0;width:100%;padding:12px 20px 32px;max-height:83%;overflow:auto}
+.sheet .panel-title{margin-bottom:10px}
+.sheet p{line-height:1.7;margin-bottom:16px}
+.sheet .btn{margin-top:10px}
+#toast{position:absolute;bottom:125px;left:50%;width:max-content;transform:translateX(-50%);text-align:center;background:var(--pk-ink);color:var(--fill);
+  font-size:14px;max-width:85%;border-radius:var(--rad);padding:12px 18px;z-index:5}
+
+
+.sheet h2{font:650 21px var(--pk-serif)}
+#phone h2{letter-spacing:.015em}
+.grid{display:grid;gap:11px}
+.top-actions{display:flex;gap:6px;justify-content:space-between;align-items:center}
+.top-actions .btn{border-radius:25px}
+.sheet .btn{width:100%}
+.danger{color:var(--pk-danger)}
+.warn{background:var(--pk-danger);color:var(--pk-ink-inv)}
+.pill{border-radius:18px;font-size:14px;line-height:1.55;background:var(--tint);color:var(--p);padding:3px 9px;font-weight:550;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pill svg{width:16px;height:16px}
+#phone .btn{font-size:15px}
+.pill.pending{background:var(--pk-surface-sunken);color:var(--sub)}
+.question{width:100%;display:block;text-align:left;white-space:normal}
+.question .prompt{font-size:16px;line-height:1.65;font-weight:550;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:9px;overflow-wrap:anywhere}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.controls{display:flex;gap:5px}
+.controls button{flex:1;border-radius:var(--rad);font-weight:550;color:var(--p);background:var(--fill);font-size:14px}
+.illustration{background:var(--tint);border:1px solid var(--gap);border-radius:var(--rad);padding:11px;line-height:1.8}
+.paper{border-radius:10px;background:var(--fill);border:1px solid var(--gap);font:550 16px/1.72 var(--pk-serif);padding:12px 14px;box-shadow:var(--pk-e1)}
+.paper button{width:100%;text-align:left;justify-content:flex-start;border-radius:10px;border:1.5px dashed var(--gap);padding:10px;line-height:1.68;min-height:72px}
+.paper [aria-pressed=true]{background:var(--tint);border-color:var(--p);border-style:solid}
+.paper .answer{font-size:18px;color:var(--p);font-family:var(--pk-serif)}
+.paper .cross{color:var(--pk-danger);font-size:24px;transform:rotate(-14deg);font-family:var(--pk-sans);margin-left:14px;display:inline-block}
+.rule{border-top:1px solid var(--gap);padding-top:13px}
+.detail b,.detail h3{display:block;margin:0 0 5px}
+.detail p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+textarea,input{display:block;min-width:0;width:100%;padding:10px 12px;min-height:46px;font-size:16px;background:var(--pk-canvas);border:1px solid var(--gap);border-radius:var(--rad);margin-top:6px;outline-offset:1px}
+textarea{min-height:101px;resize:vertical}
+label{font-size:14px}
+.empty{text-align:center;padding:32px 20px}
+.empty .bubble{border-radius:26px;width:68px;height:68px;margin:0 auto 10px}
+.empty .bubble svg{width:34px;height:34px}
+#phone .empty button{margin:10px auto}
+.choice{justify-content:flex-start;width:100%;text-align:left}
+.choice b{display:block;font-size:15px}
+.ring{width:19px;height:19px;flex-shrink:0;border-radius:100%;border:1px solid var(--gap)}
+[aria-pressed=true] .ring{border:6px solid var(--p)}
+.thumb{width:70px;border-radius:9px;background:var(--pk-canvas);padding:7px;flex:none;border:1px solid var(--gap);display:grid;gap:5px}
+.thumb i{border-top:2px solid var(--gap)}
+.thumb strong{font-size:14px;font-family:var(--pk-serif);color:var(--p);font-weight:500}
+.bar{padding:12px 18px 24px;background:var(--fill);border-top:1px solid var(--gap);flex:none}
+.bar>*{flex:1}
+.side{width:46px;flex:none}
+#phone .hero-num{font:650 32px/1.4 var(--pk-serif);color:var(--p);margin-right:4px}
+#phone .weak{color:var(--sub);font-weight:500}
+#phone .btn:disabled{cursor:not-allowed}
+#phone .segment{font-size:14px}
+#phone .link{font-size:14px}
+#phone .segment button{min-width:0;padding:0 3px}
+#phone .form label{display:block}
+#phone .block{display:block;width:100%}
+#phone .tight{gap:6px}
+#phone .sub{max-width:100%}
+#phone .stack{padding-bottom:15px}
+#phone .ex{font-size:14px;color:var(--sub);line-height:1.6}
+</style>
+<div id="layout">
+  <aside aria-label="设计预览控制">
+    <div class="stamp" id="stamp"></div>
+    <h1>知芽 · 错题集</h1>
+    <p id="intro"></p>
+    
+    <label for="scenes">起始场景</label><select id="scenes" aria-label="起始场景"></select>
+    <span class="label">界面风格</span><div id="themes"></div>
+    <span class="label">预览尺寸</span><div id="sizes"></div>
+    <div id="steps"><button data-step="-1">上一个</button><span id="count"></span><button data-step="1">下一个</button></div>
+    <footer>所示题目、作答和批注均为虚构示例。操作只在此预览中生效。</footer>
+  </aside>
+  <div id="frame"><div id="phone" aria-label="知芽交互预览"></div></div>
+</div>
+<script>
+'use strict';
+const themes=__THEMES__, media=__MEDIA__, sizes=__SIZES__, glyphs=__GLYPHS__;
+
+(()=>{
+
+const $ = s=>document.querySelector(s);
+const params=new URLSearchParams(location.search), exporting=params.has('export');
+document.body.classList.toggle('export',exporting);
+const byId=id=>scenes.find(row=>row[0]===id);
+const themeBy=id=>themes.find(t=>t.id===id)||themes[0];
+let theme=themeBy(params.get('theme')), width=Number(params.get('width'))||390;
+function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name].replaceAll('CURRENT','currentColor')}</svg>`}
+function asset(role,cls=''){const url=media[theme.assets[role]];return url?`<img class="${cls}" src="${url}" alt="">`:''}
+const chev='<i aria-hidden="true" class="chev"></i>',down='<i aria-hidden="true" class="chev down"></i>';
+const btn=(act,txt,cls='btn',attrs='')=>`<button class="${cls}" data-act="${act}" ${attrs}>${txt}</button>`;
+const row=(act,key,title,subtitle='',trailing=chev)=>btn(act,`<span class="symbol">${icon(key)}</span><span class="grow"><b>${title}</b>${subtitle?`<small>${subtitle}</small>`:''}</span>${trailing}`,'row');
+const note=(t,level='')=>`<div role="${level?'alert':'status'}" class="note ${level}">${icon(level?'warn':'info')}<span class="grow">${t}</span></div>`;
+const group=(items,cur,type)=>`<div class="segment">${items.map((v,i)=>btn(type+i,v,'',`aria-pressed="${cur===i}"`)).join('')}</div>`;
+function resize(){
+  const fit=exporting?1:Math.min(1,(innerWidth<=880?innerWidth-38:innerWidth-520)/width,
+    innerWidth<=880?1:Math.max(.67,(innerHeight-75)/sizes[width]));
+  $('#frame').style.cssText=`width:${width*fit}px;height:${sizes[width]*fit}px`;
+  $('#phone').style.transform=`scale(${fit})`;
+}
+function tell(message){
+  const el=$('#toast');el.textContent=message;el.hidden=false;
+  clearTimeout(toast);toast=setTimeout(()=>el.hidden=true,2200);
+}
+
+const scenes=Object.entries({
+ list:'错题集',empty:'还没有错题',filter:'筛选题目',filtered:'筛选结果',none:'筛选无结果',more:'下一页失败',offline:'加载失败',viewer:'只读成员',
+ record:'记录 · 错题',upload:'确认错题范围',markers:'未找到错题标记',regions:'圈选多道题',numbers:'指定题号',manual:'手动录入',progress:'识别并保存',receipt:'保存结果',missing:'待补图',ambiguous:'知识点待归类',
+ detail:'查看原题与作答',unknown:'未记录作答或答案',long:'长题干',expired:'原图授权过期',history:'同题多次作答',similar:'可能已有此题',edit:'编辑错题',conflict:'编辑冲突',learning:'确认加入复习',remove:'删除错题',readonly:'只读详情',saved:'已加入复习'
+}).map(([id,label])=>[id,'错题集',label,'']);
+const qs=[
+ ['数学','12 月 12 日','一根绳子长 24 米，第一次用去全长的 1/3，第二次用去 5 米。还剩多少米？','分数应用题','求一个数的几分之几'],
+ ['英语','12 月 10 日','Choose the right word. Lily ___ to school by bus every day.','一般现在时','第三人称单数'],
+ ['语文','12 月 9 日','读拼音，写汉字。公园里的小鹿在草地上奔 pǎo。','待归类',''],
+ ['数学','12 月 7 日','三盒彩笔共 36 支，照这样计算，五盒彩笔共多少支？','归一问题','先求单一量']
+];
+const supports=['已有批改标记','指定题目','整张都是错题'];
+const listModes=['list','empty','filter','filtered','none','more','offline','viewer'];
+const uploadModes=['record','upload','markers','regions','numbers','manual','progress','receipt','missing','similar'];
+const sheets=['filter','conflict','learning','remove','similar','child','subject','concept','state','photo','confirmAll','date'];
+let active='list', modal='', widthMode=0, choice=0, current=0, page='list', selected=new Set([0,2]), child=0, input={}, toast, readonly=false, filters=[0,0,0], subject=0, entry='list', last='list';
+const kids=['小满','小禾'];
+const options=[['全部科目','数学','英语','语文'],['全部知识点','分数应用题','一般现在时','归一问题'],['全部状态','待归类','待整理','已整理']];
+const labels=['科目','知识点','状态'];
+const edit=(text='',tag='')=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const topic=(text,muted=false)=>`<span class="pill ${muted?'pending':''}">${text}</span>`;
+const field=(name,label,initial='',long=false)=>`<label>${label}${long?`<textarea data-field="${name}">${edit(input[name]??initial)}</textarea>`:`<input data-field="${name}" value="${edit(input[name]??initial)}">`}</label>`;
+function show(id,t){
+ active=byId(id)?id:'list';if(t)theme=themeBy(t);
+ current=0;child=0;input={};filters=[active==='filtered'?1:0,0,active==='none'?3:0];widthMode=0;
+ selected=new Set([0,2]);choice=active==='regions'||active==='numbers'?1:0;
+ readonly=['readonly','viewer'].includes(active);
+ entry=uploadModes.includes(active)?'record':'list';
+ page=active==='filter'?'list':active==='similar'?'upload':active==='conflict'?'edit':['remove','learning'].includes(active)?'detail':active;
+ modal=sheets.includes(active)?active:'';last=page;render();
+}
+function go(id){last=page;page=id;modal='';render();}
+const mainButton=(id,label,disabled=false)=>btn(id,label,'btn full',disabled?'disabled':'');
+const childButton=()=>btn('child',`<span class="avatar">${child?'禾':'满'}</span>${kids[child]}${down}`,'child');
+function heading(title,subtitle='',withChild=false){
+ return `<header class="${theme.assets.hero&&withChild?'art':''}">${withChild?asset('hero','cover'):''}<div class="heading"><h1>${title}</h1>${withChild?childButton():''}</div>${subtitle?`<p class="sub">${subtitle}</p>`:''}</header>`;
+}
+function blank(title,msg,act,label,ico='book'){
+ return `<section class="panel empty grid"><div class="bubble">${icon(ico)}</div><h2>${title}</h2><p class="caption">${msg}</p>${act?btn(act,label,'btn small'):''}</section>`;
+}
+function item(q,i){
+ return btn('q'+i,`<div class="between"><b>${q[0]}</b><small>${q[1]}</small></div><div class="flex" style="margin:10px 0 4px"><span class="prompt grow">${q[2]}</span>${i===0?'<span class="thumb" aria-hidden="true"><i></i><i></i><strong>24 × ⅓</strong><i></i><i></i></span>':''}${chev}</div>
+ <div class="tags">${topic(q[3],!q[4])}${i===0?topic('2 次作答',true):''}</div>${q[4]?`<small style="display:block;margin-top:8px">考点　${q[4]}</small>`:''}`,'panel question');
+}
+function list(){
+ const off=page==='offline',empty=page==='empty'||child,filtered=filters.some(Boolean);
+ const display=qs.filter((q,i)=>(!filters[0]||options[0][filters[0]]===q[0])&&(!filters[1]||options[1][filters[1]]===q[3])&&(!filters[2]||(filters[2]===1?!q[4]:filters[2]===2?!!q[4]:false)));
+ const count=page==='more'?23:display.length;
+ return heading('错题集',readonly?'只读 · 可查看题目和作答':'',true)+`<div class="stack">
+ ${off?blank('错题暂时没加载出来','请检查网络后重试。','retry','重新加载','cloud-off'):empty?blank('还没有错题','从一张有批改标记的照片开始，也可以手动记下题目。',readonly?'':'add','添加错题'):`<div class="top-actions"><span><b class="hero-num">${count}</b>道题${filtered?' · 筛选结果':''}</span>${readonly?'':btn('add',icon('plus')+'添加错题','btn small')}</div>
+ <div class="controls">${labels.map((x,i)=>btn(['subject','concept','state'][i],`${filters[i]?options[i][filters[i]]:x}${down}`,'')).join('')}</div>
+ ${filtered?btn('reset','清除筛选','link'):''}
+ ${!count?blank('没有符合条件的错题','换个科目或状态看看。','','','search'):''}
+ ${page==='more'?note('下一页加载失败，已保留当前列表。','alert')+btn('retry','重新加载下一页','link'):''}
+ ${display.map(q=>item(q,qs.indexOf(q))).join('')}`}</div>`;
+}
+function sheetPicture(mode){
+ const stems=[qs[0][2],'把 2.5 米换算成厘米。',qs[3][2]];
+ return `<div class="illustration"><div class="paper grid">${mode==='regions'?stems.map((q,i)=>btn('select'+i,`<span class="grow">${i+1}. ${q}</span>${selected.has(i)?icon('check'):''}`,'',`aria-pressed="${selected.has(i)}"`)).join(''):`<span>1. ${stems[0]}</span><div class="answer">24 − 8 = 16（米）<span class="cross">×</span></div>`}</div></div>`;
+}
+const section=(title,body)=>`<section class="panel grid detail"><h2>${title}</h2>${body}</section>`;
+function upload(){
+ const title=page==='record'?'学习记录':page==='manual'?'手动录入':page==='regions'?'圈选错题':page==='receipt'?'保存结果':page==='missing'?'补充题目':'添加错题';
+ const head=heading(title,page==='record'?'':`${kids[child]} · 数学 · 人教版 · 12 月 12 日`,page==='record');
+ let body='';
+ if(page==='record')body=group(['学习','错题'],1,'mode')+`<section class="panel grid"><h2>记录错题</h2><p class="caption">保存到错题集，学习记录和复习计划保持不变。</p>${mainButton('photo',icon('camera')+'添加照片')}${btn('manual','手动录入','btn light')}</section><section class="panel rows">${row('list','book','查看错题集','按科目和知识点查找')}</section>`;
+ else if(page==='manual')body=`<section class="panel form grid">${field('prompt','原题','',true)}${btn('photo',icon('image')+'添加题图','btn light')}${field('answer','孩子作答（选填）')}${field('date','错题日期','2026-12-12')}${field('note','备注（选填）')}</section>${mainButton('submitManual','保存到错题集')}`;
+ else if(page==='progress')body=blank('正在识别指定的题目','保存完成后可在错题集查看。','cancelJob','取消识别','sparkle');
+ else if(page==='receipt')body=blank('已保存 2 道错题','还有 1 道需要补充题图。','list','查看错题集','check')+`<div class="panel rows">${row('missing','image','第 3 题 · 题图不完整','补上图形和题干后再识别')}${row('ambiguous','note','第 2 题 · 待归类','题目已保存，可稍后补充知识点')}</div>`;
+ else if(page==='missing')body=note('第 3 题缺少图形，尚未作为完整错题保存。','alert')+section('补充原图',`<p>如图，长方形的长是宽的 3 倍……</p>${btn('photo','补充照片','btn light')}`);
+ else if(page==='regions'||page==='numbers')body=group(['圈选区域','指定题号'],page==='regions'?0:1,'range')+(page==='regions'?`<p class="ex">点选题目区域，可同时选择多道题。再次点选可取消。</p>${sheetPicture('regions')}<div class="between"><b>已选 ${selected.size} 道</b>${btn('clear','清空','link')}</div>${mainButton('extract','识别并保存错题',!selected.size)}`:section('照片 1',field('numbers','题号，用逗号分隔','1，3'))+mainButton('extract','识别并保存错题'));
+ else body=`${page==='markers'?note('没有找到清楚的批改标记。请圈选错题或填写题号。','alert'):''}
+ <section class="panel rows">${row('photo','image','已添加 1 张照片','预览或重新裁剪')}${row('metadata','book','数学 · 人教版','错题日期　2026 年 12 月 12 日')}</section>
+ ${section('哪些题是错题？',supports.map((x,i)=>btn('choose'+i,`<span class="ring"></span><span class="grow"><b>${x}</b><small>${['只识别清楚的错题标记','圈选区域或填写题号','仅在确认整张都错时使用'][i]}</small></span>`,'choice',`aria-pressed="${i===choice}"`)).join(''))}
+ ${mainButton(page==='markers'||choice===1?'regions':choice===2?'confirmAll':'extract',page==='markers'||choice===1?'指定错题':'识别并保存错题')}${btn('manual','手动录入','link')}`;
+ return head+`<div class="stack">${body}</div>`;
+}
+function detail(){
+ const q=qs[current], missing=page==='unknown', has=!!q[4]&&page!=='ambiguous';
+ const title=page==='edit'?'编辑错题':page==='history'?'历次作答':'错题详情';
+ const question=q[2]+(page==='long'?'请分别画出两次用去的部分，写出每一步的算式，并用另一种方法验证。'.repeat(5):'');
+ let body='';
+ if(page==='edit')body=`<section class="panel grid form">${field('prompt','原题',q[2],true)}${field('answer','孩子作答','16 米')}${field('note','家长备注','留意第二次用去的长度。')}${btn('classify','选择知识点和考点','btn light')}</section>${mainButton('save','保存修改')}${btn('detail','取消','link')}`;
+ else if(page==='history')body=section('12 月 12 日',`<p>16 米</p><small>原图有批改标记</small>`)+section('12 月 6 日','<p>14 米</p><small>家长指定</small>')+mainButton('manual','记录又一次作答');
+ else body=`${page==='saved'?note('已记录本次学习，可到今日查看复习安排。'):''}${readonly?note('只读成员可以查看题目和作答。'):''}
+ ${!has?note('已保存原题。归类后可单独加入复习。'):''}
+ ${section('原题',`<p>${question}</p>${page==='expired'?note('原图预览已过期。','alert')+btn('refresh','重新获取原图','link'):current===0&&!missing?btn('photo',icon('image')+'查看原图和批注','btn light'):''}`)}
+ ${section('孩子作答',`<p>${missing?'未记录作答':['16 米','go','跑','48 支'][current]}</p><div class="rule"><small>批改依据　${missing?'家长指定':'原图有错误标记'}</small><br><small>参考答案　${missing||current!==0?'未记录答案':'11 米（原图可见）'}</small></div>`)}
+ ${section('知识点与考点',has?`<div class="tags">${topic(q[3])}</div><p>${q[4]}</p>`:`<p>待归类</p>${readonly?'':btn('classify','核对知识点','btn light')}`)}
+ ${section('家长备注','<p>未填写</p>')}${btn('history','查看历次作答','link')}${readonly?'':btn('remove','删除错题','link danger')}`;
+ return heading(title,`${kids[child]} · ${q[0]} · ${q[1]}`)+`<div class="stack">${body}</div>`;
+}
+function overlay(){
+ let title='',body='';
+ const choose=(arr,idx,key)=>arr.map((v,i)=>btn(key+i,`<span class="grow">${v}</span>${i===idx?icon('check'):''}`,'row')).join('');
+ const confirm=(txt,ok,action,danger=false)=>`<p>${txt}</p>${btn(action,ok,danger?'btn warn':'btn')}${btn('close','取消','btn light')}`;
+ if(modal==='photo'){title='原图 · 第 1 张';body=sheetPicture()+`<p class="ex">仅供家庭成员查看</p>`+btn('close','完成','btn light');}
+ if(modal==='child'){title='选择孩子';body=choose(kids,child,'kid');}
+ if(modal==='confirmAll'){title='整张都是错题？';body=confirm('将这张照片里的每道题保存为错题。','确认并识别','extract');}
+ if(modal==='filter'){title='筛选错题';body=labels.map((v,i)=>row(['subject','concept','state'][i],['book','list','filter'][i],v,options[i][filters[i]])).join('')+btn('apply','查看结果','btn');}
+ if(['subject','concept','state'].includes(modal)){const i=['subject','concept','state'].indexOf(modal);title=labels[i];body=choose(options[i],filters[i],'opt');}
+ if(modal==='classify'){title='选择知识点与考点';body='<p class="caption">人教版 · 数学 · 六年级上册</p>'+row('classified','book','分数应用题','求一个数的几分之几')+row('classified','book','分数应用题','已知部分量反求整体')+btn('close','稍后归类','btn light');}
+ if(modal==='conflict'){title='其他家长刚刚更新了这道题';body=note('你的修改已保留。')+'<p>最新备注<br>画图表示各部分的长度。</p><p>我的备注<br>'+edit(input.note||'留意第二次用去的长度。')+'</p>'+btn('overwrite','核对并重新应用我的修改','btn')+btn('close','返回编辑','btn light');}
+ if(modal==='similar'){title='可能已有这道题';body='<p>'+qs[0][2]+'</p><p class="caption">上次记录于 12 月 6 日。选择同一道题会保留两次作答。</p>'+btn('history','是同一道题，追加作答','btn')+btn('receipt','作为新题保存','btn light');}
+ if(modal==='learning'){title='已学习，加入复习';body=`<p>${kids[child]} · ${qs[current][0]}</p>${section(qs[current][3],'<p>考点　'+qs[current][4]+'</p>')}${field('day','实际学习日期','2026-12-12')}<div style="height:14px"></div>`+confirm('确认后记录这次学习，并按复习计划安排复习。','确认已学习','saved');}
+ if(modal==='remove'){title='删除这道错题？';body=confirm('这道题的作答和错题资料将一并删除。已单独保存的学习记录会保留。','删除错题','delete',true);}
+ return `<div id="overlay"><section class="sheet" role="dialog" aria-modal="true" aria-label="${title}"><div class="panel-title"><h2>${title}</h2>${btn('close',icon('close'),'side','aria-label="关闭"')}</div>${body}</section></div>`;
+}
+function content(){
+ const home=listModes.includes(page),creating=uploadModes.includes(page),detailPage=!home&&!creating;
+ const canSave=detailPage&&!readonly&&!['history','edit','saved'].includes(page);
+ $('#phone').innerHTML=`<div class="brand">${btn('back','<i class="chev left"></i>','side','aria-label="返回"')}${icon('sprout')}知芽</div><main ${modal?'inert':''}>${home?list():creating?upload():detail()}</main>
+ ${modal?overlay():canSave?`<div class="bar flex">${btn('edit','编辑','btn light')}${page==='ambiguous'||!qs[current][4]?btn('classify','补充归类','btn'):btn('learning','已学习，加入复习','btn')}</div>`:''}<div id="toast" role="status" hidden></div>`;
+ resize();
+ if(modal)$('#overlay button').focus({preventScroll:true});
+}
+function render(){
+ const info=byId(active);
+ $('#stamp').innerHTML=icon('sprout')+'交互预览　/　03';
+ $('#intro').textContent='打开一道题查看原题和作答，或试试从「添加错题」开始圈选。';
+ $('#scenes').innerHTML=scenes.map(([id,st,name])=>`<option value="${id}" ${active===id?'selected':''}>${name}</option>`).join('');
+ $('#themes').innerHTML=themes.map(t=>`<button data-theme="${t.id}" aria-label="${t.name}" aria-pressed="${theme.id===t.id}"><i style="background:${t.tokens['pk-primary']}"></i>${t.name}</button>`).join('');
+ $('#sizes').innerHTML=Object.entries(sizes).map(([w,h])=>`<button data-size="${w}" aria-pressed="${+w===width}">${w} × ${h}</button>`).join('');
+ $('#count').textContent=`${scenes.indexOf(info)+1} / ${scenes.length}`;
+ const phone=$('#phone');
+ phone.style.cssText=theme.style.replace(/([\d.]+)rpx/g,(_,n)=>Number(n)*width/750+'px')+`;width:${width}px;height:${sizes[width]}px;`;
+ phone.style.colorScheme=theme.night?"dark":"light";
+ content();
+}
+function act(a){
+ const index=Number(a.slice(-1));
+ if(a==='back'||a==='close'){
+    if(modal){modal='';render();return;}
+    if(listModes.includes(page))return show('record');
+    return go(page==='edit'||page==='history'?'detail':page==='regions'||page==='numbers'?'upload':'list');
+ }
+ if(a==='photo'&&page==='record')return go('upload');
+ if(a==='metadata')return tell('沿用记录页的科目、教材与日期选择');
+ if(a==='submitManual'){if(!input.prompt?.trim())return tell('请填写原题或添加题图');return go('ambiguous');}
+ if(a==='save'||a==='overwrite'){go('detail');return tell('修改已保存');}
+ if(a==='classified'){go('detail');return tell('已保存归类');}
+ if(a==='add'){choice=0;return go('record');}
+ if(a==='delete'){show('empty');return tell('已删除这道错题');}
+ if(a==='refresh')return go('detail');
+ if(a==='retry'||a==='reset')return show('list');
+ if(a==='mode0')return tell('返回原有学习记录流程');
+ if(a==='mode1')return go('record');
+ if(a==='clear'){selected.clear();return render();}
+ if(a==='apply')return go('filtered');
+ if(a==='cancelJob')return go('upload');
+ if(a==='extract'){
+    if(page==='numbers'&&input.numbers?.trim()==='')return tell('请指定题号');
+    go('progress');setTimeout(()=>{if(page==='progress')go('receipt')},650);return;
+ }
+ if(a.startsWith('kid')){child=index;filters=[0,0,0];return go('list');}
+ if(a.startsWith('range'))return go(index?'numbers':'regions');
+ if(a.startsWith('choose')){choice=index;return go('upload');}
+ if(a.startsWith('select')){if(selected.has(index))selected.delete(index);else selected.add(index);render();return;}
+ if(a.startsWith('opt')){filters[['subject','concept','state'].indexOf(modal)]=index;return go('filtered');}
+ if(a.startsWith('q')){current=index;return go(readonly?'readonly':'detail');}
+ if(sheets.includes(a)||a==='classify'){modal=a;return render();}
+ if(byId(a))return go(a);
+}
+document.addEventListener('input',e=>{if(e.target.dataset.field)input[e.target.dataset.field]=e.target.value;});
+document.addEventListener('change',e=>{if(e.target.id==='scenes')show(e.target.value);});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {act:a,theme:t,size,step}=b.dataset;
+ if(t){theme=themeBy(t);render();}
+ if(size){width=+size;render();}
+ if(step)show(scenes[(scenes.indexOf(byId(active))+Number(step)+scenes.length)%scenes.length][0]);
+ if(a)act(a);
+});
+window.addEventListener('resize',resize);
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)act('close');});
+window.preview={scenes,show,view:()=>({active,modal,page,readonly})};
+show(params.get('scene')||'list');
+})();
+</script>
+</html>

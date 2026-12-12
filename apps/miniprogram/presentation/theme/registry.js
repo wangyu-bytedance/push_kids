@@ -156,7 +156,7 @@ function palette(p) {
 }
 
 const definitions = [
-  { id: "original", name: "原始风格", description: "纸面与松绿", fallback: "book", preview: "/assets/illustrations/record-books.png", tokens: {} },
+  { id: "original", name: "原始风格", description: "纸面与松绿", fallback: "book", preview: "/assets/illustrations/record-books.webp", tokens: {} },
   { id: "garden", name: "成长花园", description: "纸雕花园与嫩芽", fallback: "sprout", tokens: palette({
     canvas: "#eef2dc", surface: "#fffbee", sunken: "#f0efdb", accent: "#527a21", strong: "#375c21",
     tint: "#e2ecc3", wash: "#f2f5e4", ink: "#293f29", secondary: "#5d6c4b", muted: "#768564",
@@ -193,10 +193,10 @@ const definitions = [
   }) }
 ];
 const originalAssets = {
-  learning: "/assets/illustrations/record-books.png", activity: "/assets/illustrations/settings-activity.png",
+  learning: "/assets/illustrations/record-books.webp", activity: "/assets/illustrations/settings-activity.png",
   daily: "/assets/illustrations/settings-daily.png", travel: "/assets/illustrations/settings-travel.png",
   calendar: "/assets/illustrations/calendar-still-life.png", report: "/assets/illustrations/report-growth.png",
-  upload: "/assets/illustrations/record-camera.png"
+  upload: "/assets/illustrations/record-camera.webp"
 };
 const themes = definitions.map((item) => {
   const hero = item.id === "original" ? "" : `/assets/themes/${item.id}.jpg`;

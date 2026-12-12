@@ -162,6 +162,7 @@ class ReportingService:
                 select(func.count(LearningSubmission.id)).where(
                     LearningSubmission.family_id == family_id,
                     LearningSubmission.child_id == child_id,
+                    LearningSubmission.intake_kind == "learning",
                     LearningSubmission.state == SubmissionState.pending_confirmation.value,
                 )
             )
@@ -172,6 +173,7 @@ class ReportingService:
                 select(func.count(LearningSubmission.id)).where(
                     LearningSubmission.family_id == family_id,
                     LearningSubmission.child_id == child_id,
+                    LearningSubmission.intake_kind == "learning",
                     LearningSubmission.state.in_(
                         [SubmissionState.queued.value, SubmissionState.analyzing.value]
                     ),
@@ -184,6 +186,7 @@ class ReportingService:
                 select(func.count(LearningSubmission.id)).where(
                     LearningSubmission.family_id == family_id,
                     LearningSubmission.child_id == child_id,
+                    LearningSubmission.intake_kind == "learning",
                     LearningSubmission.state == SubmissionState.failed.value,
                 )
             )

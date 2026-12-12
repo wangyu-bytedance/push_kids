@@ -25,7 +25,7 @@
     <view class="sk form-sk mt3"></view>
   </block>
 
-  <view class="pk-empty" wx:elif="{{!subjects.length}}">
+  <view class="pk-empty" wx:elif="{{!subjects.length && !error}}">
     <view class="em"><theme-icon class="ico  lg" name="{{iconClass}}" tone="primary" size="lg"></theme-icon></view>
     <text class="et">还没有课外活动可以记录</text>
     <text class="ec">在设置里添加一项课外活动之后，就可以记下每次练习。</text>
@@ -34,7 +34,7 @@
     </view>
   </view>
 
-  <block wx:else>
+  <block wx:elif="{{!error}}">
     <view class="pk-card form-card mt3">
       <view class="pk-field">
         <text class="lbl">活动</text>

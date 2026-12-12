@@ -29,6 +29,7 @@ function harness(name, request) {
       if (module.includes("/ui")) return { subjectClass: () => "", subjectMark: () => "",
         readPreference() { throw Error("old folding preference must not be read"); },
         writePreference() { throw Error("folding must not persist"); } };
+      if (module.includes("/schedule-date")) return { watchMidnight() { return () => {}; } };
       if (module.includes("/date")) return require("../../apps/miniprogram/utils/date");
       if (module.includes("/review-materials")) return require("../../apps/miniprogram/utils/review-materials");
       return { request: async (...args) => { calls.push(args); return request(...args); } };
@@ -69,8 +70,8 @@ function todayHarness(getDashboard) {
 test("empty sections collapse and remain manually expandable without storage", async () => {
   const { page } = todayHarness(() => dashboard());
   await page.load();
-  assert.deepEqual(plain(page.data.sections), { review: false, daily: false, learning: false, activity: false });
-  for (const section of ["review", "daily", "learning", "activity"]) {
+  assert.deepEqual(plain(page.data.sections), { review: false, daily: false, learning: false });
+  for (const section of ["review", "daily", "learning"]) {
     page.toggleSection(event({ section }));
     assert.equal(page.data.sections[section], true);
   }
@@ -85,7 +86,7 @@ test("full remaining aggregates expand even when rendered preview is empty", asy
     daily_tasks: { total_count: 2, remaining_count: 1, items: [] },
     daily_summary: { record_count: 40, subjects: [] }, activity_remaining_count: 3 }));
   await page.load();
-  assert.deepEqual(plain(page.data.sections), { review: true, daily: true, learning: true, activity: true });
+  assert.deepEqual(plain(page.data.sections), { review: true, daily: true, learning: true });
   assert.equal(page.data.sectionMeta.daily, "1 / 2 已完成");
 });
 
@@ -97,7 +98,7 @@ test("finished sections collapse; stable plan uses selected count rather than ba
   await page.load();
   assert.equal(page.data.sections.review, false);
   assert.equal(page.data.sections.daily, false);
-  assert.equal(page.data.sections.activity, false);
+  assert.equal(page.data.scheduleContext.completed[0].completed, true);
   assert.equal(page.data.planCompleted, true);
 });
 
@@ -293,7 +294,7 @@ test("settings write failure retains form; pending blocks edits and late save ca
   assert.equal(other.data.dailyTasks.length, 0);
 });
 
-test("daily task markup orders the region below review and empty learning/activity obey collapse", () => {
+test("daily task markup orders the region below review and learning obeys collapse", () => {
   const source = fs.readFileSync(path.join(__dirname, "../../apps/miniprogram/pages/today/index.wxml"), "utf8");
   assert.ok(source.indexOf('data-section="review"') < source.indexOf('data-section="daily"'));
   assert.ok(source.indexOf('data-section="daily"') < source.indexOf('data-section="learning"'));

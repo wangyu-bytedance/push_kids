@@ -248,7 +248,7 @@ test("production App lifecycle and five tab bridges wire the shared controller",
   definition.onLaunch({ path: "pages/today/index" }); definition.onShow(); await tick();
   assert.ok(definition.gradeConfirmation);
   definition.onHide();
-  for (const name of ["today", "calendar", "records", "reports", "settings"]) {
+  for (const name of ["today", "mistakes", "records", "reports", "settings"]) {
     const { page, app } = loadPage(`pages/${name}/index.js`, async () => []);
     let called = false;
     app.gradeConfirmation = { handle(host, event) { called = host === page && event.action === "show"; } };

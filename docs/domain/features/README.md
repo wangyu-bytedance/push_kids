@@ -1,5 +1,7 @@
 # Feature Current-State Directory
 
+2026-12-12 · [FEAT-017 错题集](FEAT-017-mistake-notebook.md)已在本地接入第二个 Tab，独立判题开关默认关闭。[本地验证](../../../specs/evidence/EVD-20261212-AI-MISTAKE-AND-NAV-01.md)
+
 2026-12-07：[FEAT-001](FEAT-001-push-kids-mvp.md)、[FEAT-006](FEAT-006-data-cleanup-and-family-reset.md)、[FEAT-014](FEAT-014-daily-review-worksheet.md)已同步获批清旧重建02的生产事实：仅126项，旧学习/复习/提交及学习媒体清理，12月8日起分批首检；目录与微信读取PASS，完整题库/缺图内容PARTIAL。[交付证据](../../../specs/evidence/EVD-20261207-CLEAN-REBUILD.md)
 
 本地实现：[FEAT-016 学习截图上传前裁剪](FEAT-016-learning-photo-crop.md)。新增和补传共用逐张预览及自由裁剪，现有学习上传入口接收家长选定的临时文件。原生、设备和上传状态见该页。

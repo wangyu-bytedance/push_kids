@@ -301,6 +301,8 @@ class AnalysisProposal(BaseModel):
     todo_matches: list[TodoCandidate] = Field(default_factory=list, max_length=20)
     uncertainties: list[str] = Field(default_factory=list, max_length=20)
     _curriculum_notes: list[CurriculumNote] = PrivateAttr(default_factory=list)
+    _textbook_hints: dict[int, dict] = PrivateAttr(default_factory=dict)
+    _ai_supplement_enabled: bool = PrivateAttr(default=False)
 
     def curriculum_notes(self) -> list[CurriculumNote]:
         """Server-generated notes for surviving proposal entries, outside the public proposal."""
@@ -316,6 +318,8 @@ class AnalysisInput(BaseModel):
     occurred_at: str | None = None
     grade: str | None = None
     curriculum_grade: str | None = None
+    frozen_curriculum: dict = Field(default_factory=dict, exclude=True)
+    intake_authorized: bool = Field(default=False, exclude=True)
     text: str | None = None
     image_paths: list[Path] = Field(default_factory=list)
     todo_candidates: list[TodoCandidate] = Field(default_factory=list)

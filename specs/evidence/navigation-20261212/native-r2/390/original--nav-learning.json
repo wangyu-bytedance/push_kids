@@ -1,0 +1,92 @@
+{
+  "route": "pages/records/index",
+  "theme": "original",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 166,
+      "width": 390,
+      "height": 79
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 166,
+      "bottom": 859.28125,
+      "width": 390,
+      "height": 693.28125
+    },
+    {
+      "host": "page",
+      "selector": ".record-heading .pg-title",
+      "left": 18,
+      "right": 114,
+      "top": 113.640625,
+      "bottom": 144.359375,
+      "width": 96,
+      "height": 30.71875
+    },
+    {
+      "host": "page",
+      "selector": ".record-heading .child-chip",
+      "left": 288,
+      "right": 372,
+      "top": 107,
+      "bottom": 151,
+      "width": 84,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 288,
+      "right": 372,
+      "top": 107,
+      "bottom": 151,
+      "width": 84,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".pk-cta-bar",
+      "left": 0,
+      "right": 390,
+      "top": 637.8046875,
+      "bottom": 738,
+      "width": 390,
+      "height": 100.1953125
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 390,
+      "top": 754,
+      "bottom": 844,
+      "width": 390,
+      "height": 90
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "screenshot": "original--nav-learning.png",
+  "screenshot_sha256": "65f5397eac252776a5d6bedce895e073ff8829ee884caaaab1bc85d678e7049c",
+  "fixture": "nav-learning",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

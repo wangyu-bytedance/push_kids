@@ -2,7 +2,6 @@
 .today-page { padding-top: 0; }
 .daily-task-card { padding: 0 28rpx; }
 .today-page .sec-bar { min-height: 44px; }
-.today-page .sec-bar .workday-status { font-size: 14px; color: var(--pk-ink-2); text-align: right; }
 .daily-task-row { display: flex; align-items: center; gap: 24rpx; padding: 24rpx 0; }
 .daily-task-row + .daily-task-row { border-top: var(--pk-border-soft); }
 .daily-task-copy { min-width: 0; }
@@ -34,7 +33,6 @@
 .pk-hero.guide .step { display: flex; align-items: flex-start; gap: 16rpx; min-height: 64rpx; }
 .pk-hero.guide .step .sn { flex: none; width: 38rpx; height: 38rpx; margin-top: 6rpx; border-radius: 50%; background: var(--pk-primary-tint); color: var(--pk-primary-strong); font-family: var(--pk-serif); font-size: 12px; font-weight: 600; line-height: 38rpx; text-align: center; }
 .pk-hero.guide .step .sc { flex: 1; min-width: 0; font-size: 13px; line-height: 1.65; color: var(--pk-ink-2); }
-.pk-hero.guide .guide-link { position: relative; display: flex; justify-content: center; margin-top: 8rpx; }
 
 /* 可选 Todo 分组小标题 */
 .opt-head { display: flex; align-items: center; gap: 16rpx; margin-top: 32rpx; padding: 0 4rpx; }
@@ -56,7 +54,6 @@
 /* 今日复习空态。 */
 .review-today-clear { display: flex; align-items: center; gap: 14rpx; min-height: 72rpx; color: var(--pk-primary); font-size: 13px; font-weight: 500; }
 .review-clear-mark { flex: none; width: 36rpx; height: 36rpx; border-radius: 50%; background: var(--pk-primary-tint); font-size: 12px; line-height: 36rpx; text-align: center; }
-.sec-body .tl-card .link-btn { min-height: 72rpx; }
 .pk-empty.inline .ea { margin-top: 24rpx; display: flex; justify-content: center; }
 
 /* 孩子切换半屏（B4） */

@@ -1,0 +1,455 @@
+{
+  "route": "pages/today/index",
+  "theme": "ocean",
+  "component_theme": "ocean",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": -324,
+      "bottom": 844.1328125,
+      "width": 390,
+      "height": 1168.1328125
+    },
+    {
+      "host": "page",
+      "selector": ".theme-header",
+      "left": 18,
+      "right": 372,
+      "top": -324,
+      "bottom": -172.5,
+      "width": 354,
+      "height": 151.5
+    },
+    {
+      "host": "page",
+      "selector": ".theme-heading-row",
+      "left": 18,
+      "right": 372,
+      "top": -304,
+      "bottom": -260,
+      "width": 354,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 301,
+      "right": 372,
+      "top": -304,
+      "bottom": -260,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".pk-hero",
+      "left": 18,
+      "right": 372,
+      "top": -158.5,
+      "bottom": 70.9453125,
+      "width": 354,
+      "height": 229.4453125
+    },
+    {
+      "host": "page",
+      "selector": ".sec",
+      "left": 18,
+      "right": 372,
+      "top": 94.9453125,
+      "bottom": 139.9453125,
+      "width": 354,
+      "height": 45
+    },
+    {
+      "host": "page",
+      "selector": ".sec",
+      "left": 18,
+      "right": 372,
+      "top": 606.1328125,
+      "bottom": 651.1328125,
+      "width": 354,
+      "height": 45
+    },
+    {
+      "host": "page",
+      "selector": ".sec",
+      "left": 18,
+      "right": 372,
+      "top": 675.1328125,
+      "bottom": 720.1328125,
+      "width": 354,
+      "height": 45
+    },
+    {
+      "host": "page",
+      "selector": ".daily-task-section",
+      "left": 18,
+      "right": 372,
+      "top": 606.1328125,
+      "bottom": 651.1328125,
+      "width": 354,
+      "height": 45
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 37,
+      "right": 190,
+      "top": 6.9453125,
+      "bottom": 51.9453125,
+      "width": 153,
+      "height": 45
+    },
+    {
+      "host": "schedule",
+      "selector": ".schedule-panel",
+      "left": 18,
+      "right": 372,
+      "top": 151.9453125,
+      "bottom": 582.1328125,
+      "width": 354,
+      "height": 430.1875
+    },
+    {
+      "host": "schedule",
+      "selector": ".schedule-heading",
+      "left": 33,
+      "right": 357,
+      "top": 166.9453125,
+      "bottom": 210.9453125,
+      "width": 324,
+      "height": 44
+    },
+    {
+      "host": "schedule",
+      "selector": ".wk-nav",
+      "left": 33,
+      "right": 357,
+      "top": 216.9453125,
+      "bottom": 261.9453125,
+      "width": 324,
+      "height": 45
+    },
+    {
+      "host": "schedule",
+      "selector": ".wk-picker",
+      "left": 78,
+      "right": 312,
+      "top": 216.9453125,
+      "bottom": 261.9453125,
+      "width": 234,
+      "height": 45
+    },
+    {
+      "host": "schedule",
+      "selector": ".week",
+      "left": 33,
+      "right": 357,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 324,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".wd",
+      "left": 33,
+      "right": 78.421875,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 45.421875,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".wd",
+      "left": 79.421875,
+      "right": 124.8515625,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 45.4296875,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".wd",
+      "left": 125.8515625,
+      "right": 171.28125,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 45.4296875,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".wd",
+      "left": 172.28125,
+      "right": 217.7109375,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 45.4296875,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".wd",
+      "left": 218.7109375,
+      "right": 264.140625,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 45.4296875,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".wd",
+      "left": 265.140625,
+      "right": 310.5703125,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 45.4296875,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".wd",
+      "left": 311.5703125,
+      "right": 356.9921875,
+      "top": 271.9453125,
+      "bottom": 335.9453125,
+      "width": 45.421875,
+      "height": 64
+    },
+    {
+      "host": "schedule",
+      "selector": ".day-bar",
+      "left": 33,
+      "right": 357,
+      "top": 335.9453125,
+      "bottom": 403.9453125,
+      "width": 324,
+      "height": 68
+    },
+    {
+      "host": "schedule",
+      "selector": ".day-title",
+      "left": 33,
+      "right": 297,
+      "top": 357.6171875,
+      "bottom": 382.265625,
+      "width": 264,
+      "height": 24.6484375
+    },
+    {
+      "host": "schedule",
+      "selector": ".back-today",
+      "left": 305,
+      "right": 357,
+      "top": 347.9453125,
+      "bottom": 391.9453125,
+      "width": 52,
+      "height": 44
+    },
+    {
+      "host": "schedule",
+      "selector": ".add-schedule",
+      "left": 309,
+      "right": 357,
+      "top": 166.9453125,
+      "bottom": 210.9453125,
+      "width": 48,
+      "height": 44
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl",
+      "left": 33,
+      "right": 357,
+      "top": 403.9453125,
+      "bottom": 567.1328125,
+      "width": 324,
+      "height": 163.1875
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-item",
+      "left": 93,
+      "right": 357,
+      "top": 403.9453125,
+      "bottom": 485.5390625,
+      "width": 264,
+      "height": 81.59375
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-item",
+      "left": 93,
+      "right": 357,
+      "top": 485.5390625,
+      "bottom": 567.1328125,
+      "width": 264,
+      "height": 81.59375
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-time",
+      "left": 33,
+      "right": 74,
+      "top": 418.9453125,
+      "bottom": 438.140625,
+      "width": 41,
+      "height": 19.1953125
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-time",
+      "left": 33,
+      "right": 74,
+      "top": 500.5390625,
+      "bottom": 519.734375,
+      "width": 41,
+      "height": 19.1953125
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-card",
+      "left": 93,
+      "right": 357,
+      "top": 403.9453125,
+      "bottom": 473.5390625,
+      "width": 264,
+      "height": 69.59375
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-card",
+      "left": 93,
+      "right": 357,
+      "top": 485.5390625,
+      "bottom": 555.1328125,
+      "width": 264,
+      "height": 69.59375
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-name",
+      "left": 109,
+      "right": 154,
+      "top": 417.0703125,
+      "bottom": 438.8203125,
+      "width": 45,
+      "height": 21.75
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-name",
+      "left": 107,
+      "right": 167,
+      "top": 498.6640625,
+      "bottom": 520.4140625,
+      "width": 60,
+      "height": 21.75
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-sub",
+      "left": 109,
+      "right": 343,
+      "top": 441.9453125,
+      "bottom": 460.5390625,
+      "width": 234,
+      "height": 18.59375
+    },
+    {
+      "host": "schedule",
+      "selector": ".tl-sub",
+      "left": 107,
+      "right": 343,
+      "top": 523.5390625,
+      "bottom": 542.1328125,
+      "width": 236,
+      "height": 18.59375
+    },
+    {
+      "host": "schedule",
+      "selector": ".icon-btn",
+      "left": 33,
+      "right": 78,
+      "top": 216.9453125,
+      "bottom": 261.9453125,
+      "width": 45,
+      "height": 45
+    },
+    {
+      "host": "schedule",
+      "selector": ".icon-btn",
+      "left": 312,
+      "right": 357,
+      "top": 216.9453125,
+      "bottom": 261.9453125,
+      "width": 45,
+      "height": 45
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 390,
+      "top": 754,
+      "bottom": 844,
+      "width": 390,
+      "height": 90
+    }
+  ],
+  "fixture_status": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 2
+  },
+  "state": {
+    "selectedDay": "2026-12-13",
+    "todayKey": "2026-12-12",
+    "itemCount": 2,
+    "showEditor": false,
+    "saving": false,
+    "eventName": "放学后图书馆阅读",
+    "eventDate": "2026-12-13",
+    "canWrite": true,
+    "workdayWarning": "",
+    "eventError": "",
+    "editorNotice": "",
+    "dashboardDay": "2026-12-12"
+  },
+  "source": "native component.createSelectorQuery and screenshot; synthetic fixtures; exact production WXML/WXSS; business loading suppressed",
+  "validation_errors": [],
+  "horizontal_overflow": [],
+  "touch_errors": [],
+  "fixture": "future",
+  "unverified": [],
+  "screenshot": "ocean--future.png",
+  "screenshot_sha256": "f869221c12a73c7ca7e6a74bc54ad0404da4f4a9fe8843e43a9dc61e06c8d773",
+  "screenshot_dimensions": {
+    "file": "ocean--future.png",
+    "sha256": "f869221c12a73c7ca7e6a74bc54ad0404da4f4a9fe8843e43a9dc61e06c8d773",
+    "pixel_width": 688,
+    "pixel_height": 1486,
+    "logical_width": 390,
+    "logical_height": 844,
+    "scale_x": 1.764102564102564,
+    "scale_y": 1.7606635071090047
+  },
+  "host_screenshot": null,
+  "screenshot_position": "schedule panel scrolled into view",
+  "screenshot_errors": []
+}

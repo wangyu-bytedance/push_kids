@@ -192,7 +192,7 @@ Page(withThemePage({
   ...history.methods,
   onShow() {
     const tabBar = this.getTabBar && this.getTabBar();
-    if (tabBar) tabBar.setData({ selected: 3 });
+    if (tabBar?.syncSelected) tabBar.syncSelected();
     this.hidden = false;
     this.historyIntentKey = "historyIntent";
     this.historySectionId = "#report-history";

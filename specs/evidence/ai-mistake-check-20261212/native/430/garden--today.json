@@ -1,0 +1,171 @@
+{
+  "route": "pages/today/index",
+  "theme": "garden",
+  "viewport": [
+    430,
+    932,
+    430,
+    932
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 2,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 1225.4296875,
+      "width": 430,
+      "height": 1131.4296875
+    },
+    {
+      "selector": ".pg-title",
+      "left": 20,
+      "right": 188,
+      "top": 122.640625,
+      "bottom": 153.359375,
+      "width": 168,
+      "height": 30.71875
+    },
+    {
+      "selector": ".btn",
+      "left": 41,
+      "right": 209.5,
+      "top": 340.4375,
+      "bottom": 390.4375,
+      "width": 168.5,
+      "height": 50
+    },
+    {
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "selector": ".tab",
+      "left": 2,
+      "right": 87.203125,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 87.203125,
+      "right": 172.40625,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 172.40625,
+      "right": 257.609375,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 257.609375,
+      "right": 342.8125,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    },
+    {
+      "selector": ".tab",
+      "left": 342.8125,
+      "right": 428.015625,
+      "top": 846,
+      "bottom": 896,
+      "width": 85.203125,
+      "height": 50
+    }
+  ],
+  "tabs": {
+    "nodes": [
+      {
+        "id": "",
+        "dataset": {
+          "index": 0
+        },
+        "left": 2,
+        "right": 87.203125,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 1
+        },
+        "left": 87.203125,
+        "right": 172.40625,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 2
+        },
+        "left": 172.40625,
+        "right": 257.609375,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 3
+        },
+        "left": 257.609375,
+        "right": 342.8125,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 4
+        },
+        "left": 342.8125,
+        "right": 428.015625,
+        "top": 846,
+        "bottom": 896,
+        "width": 85.203125,
+        "height": 50
+      }
+    ],
+    "route": "/pages/today/index",
+    "theme": "garden"
+  },
+  "sha256": "0881e72bb8bc41e3ae24bf201f87da7d26f1cde95ce6ea7028ab2ff305db0a19",
+  "px": 724,
+  "py": 1566,
+  "overflow": [],
+  "small": []
+}

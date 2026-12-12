@@ -1,0 +1,114 @@
+{
+  "route": "pages/records/index",
+  "theme": "original",
+  "viewport": [
+    430,
+    932,
+    430,
+    932
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 177,
+      "width": 430,
+      "height": 83
+    },
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 177,
+      "bottom": 488.1953125,
+      "width": 430,
+      "height": 311.1953125
+    },
+    {
+      "selector": ".pg-title",
+      "left": 20,
+      "right": 116,
+      "top": 122.640625,
+      "bottom": 153.359375,
+      "width": 96,
+      "height": 30.71875
+    },
+    {
+      "selector": ".m-switch",
+      "left": 20,
+      "right": 410,
+      "top": 200,
+      "bottom": 250,
+      "width": 390,
+      "height": 50
+    },
+    {
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 266,
+      "bottom": 461.1953125,
+      "width": 390,
+      "height": 195.1953125
+    },
+    {
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 266,
+      "bottom": 395.1953125,
+      "width": 390,
+      "height": 129.1953125
+    },
+    {
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": 266,
+      "bottom": 395.1953125,
+      "width": 390,
+      "height": 129.1953125
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 321.1953125,
+      "bottom": 376.1953125,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 406.1953125,
+      "bottom": 461.1953125,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    }
+  ],
+  "sha256": "f24f040f6410f31da85dbfd2d17ed8526c0a16d2b502cb8a87f556cb479ea4a0",
+  "px": 724,
+  "py": 1566,
+  "overflow": [],
+  "small": []
+}

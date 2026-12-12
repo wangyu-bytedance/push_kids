@@ -82,7 +82,7 @@
         <view class="grow">
           <text class="c-t">在学科目</text>
         </view>
-        <image class="settings-card-art" wx:if="{{!learningArtFailed}}" src="{{theme.assets.learning}}" mode="aspectFit" aria-hidden="{{true}}" data-art="learning" binderror="onIllustrationError"></image>
+        <image class="settings-card-art" wx:if="{{!learningArtFailed}}" webp="{{true}}" src="{{theme.assets.learning}}" mode="aspectFit" aria-hidden="{{true}}" data-art="learning" binderror="onIllustrationError"></image>
       </view>
       <view class="act-list subject-list">
         <view class="act-row" wx:for="{{baseLearning}}" wx:key="name" aria-role="{{canWrite ? 'button' : 'text'}}" aria-label="{{canWrite ? '管理' : ''}}{{item.name}}，{{item.selected ? '已加入' : '未加入'}}" data-kind="base" data-index="{{index}}" bindtap="openSubjectManager">
@@ -233,6 +233,20 @@
     </view>
   </block>
 
+  <view id="diary-entry" class="diary-group" wx:if="{{!loading || children.length}}">
+    <text class="diary-heading" aria-role="heading">更多记录</text>
+    <view class="rowlist">
+      <view class="rowitem diary-entry" aria-role="button" aria-label="旅行日记，查看孩子足迹与旅行照片" bindtap="openTravelDiary">
+        <view class="act-mark"><theme-icon name="compass" tone="primary" size="sm" aria-hidden="{{true}}"></theme-icon></view>
+        <view class="grow">
+          <text class="r-t">旅行日记</text>
+          <text class="r-s">查看孩子足迹与旅行照片</text>
+        </view>
+        <view class="chev right"></view>
+      </view>
+    </view>
+    <view wx:if="{{diaryError}}" class="pk-notice err mt2" aria-role="alert"><text class="n-txt">{{diaryError}}</text></view>
+  </view>
   <view class="safe-tail"></view>
 </view>
 

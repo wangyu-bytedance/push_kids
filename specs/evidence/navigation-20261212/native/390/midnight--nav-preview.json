@@ -1,0 +1,112 @@
+{
+  "route": "pages/footprints/index",
+  "theme": "midnight",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".fp-more",
+      "left": 330,
+      "right": 374,
+      "top": 56,
+      "bottom": 100,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 19,
+      "right": 136.328125,
+      "top": 119,
+      "bottom": 163,
+      "width": 117.328125,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 136.328125,
+      "right": 253.6640625,
+      "top": 119,
+      "bottom": 163,
+      "width": 117.3359375,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 253.6640625,
+      "right": 371,
+      "top": 119,
+      "bottom": 163,
+      "width": 117.3359375,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-drafts",
+      "left": 16,
+      "right": 374,
+      "top": 166,
+      "bottom": 214,
+      "width": 358,
+      "height": 48
+    },
+    {
+      "host": "page",
+      "selector": ".fp-import",
+      "left": 16,
+      "right": 374,
+      "top": 486.796875,
+      "bottom": 534.796875,
+      "width": 358,
+      "height": 48
+    },
+    {
+      "host": "page",
+      "selector": ".fp-sheet",
+      "left": 0,
+      "right": 390,
+      "top": 248.703125,
+      "bottom": 753,
+      "width": 390,
+      "height": 504.296875
+    },
+    {
+      "host": "page",
+      "selector": ".footprints-page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 600.796875,
+      "width": 390,
+      "height": 600.796875
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 290,
+      "right": 374,
+      "top": 12,
+      "bottom": 56,
+      "width": 84,
+      "height": 44
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "screenshot": "midnight--nav-preview.png",
+  "screenshot_sha256": "0c064351f3e16d255bd7a07fde7c1e1358c481ad15000a8d0a3821292b78f0b7",
+  "fixture": "nav-preview",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

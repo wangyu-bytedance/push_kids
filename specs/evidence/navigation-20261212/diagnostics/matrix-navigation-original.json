@@ -1,0 +1,28 @@
+{
+  "width": 430,
+  "themes": [
+    "original"
+  ],
+  "groups": 0,
+  "elapsed_ms": 12562,
+  "results": [],
+  "failures": [
+    {
+      "theme": "original",
+      "name": "nav-learning",
+      "error": "{\"message\":\"timeout waiting for automator response\"}"
+    },
+    {
+      "theme": "original",
+      "name": "nav-long-name",
+      "error": "{\"message\":\"Uncaught Error: An object could not be cloned.\"}"
+    },
+    {
+      "theme": "original",
+      "name": "nav-settings",
+      "error": "{\"message\":\"Uncaught Cannot read properties of undefined (reading 'getTabBar')\"}"
+    }
+  ],
+  "navigation_diagnostics": [],
+  "source_manifest_sha256": "a29689cbb5dee5952a604884df0a1c2a62734b508e076c5675788cdac03d60b5"
+}

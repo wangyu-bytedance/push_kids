@@ -64,6 +64,7 @@ from push_kids.agent_processing.stage_contracts import (
 )
 from push_kids.agent_processing.stage_io import stage_io
 from push_kids.agent_processing.telemetry import AnalysisTrace
+from push_kids.agent_processing.textbook_chapter import TextbookResearch
 from push_kids.knowledge.math_concepts import (
     DECOMPOSITION_CATEGORY,
     DECOMPOSITION_NAME,
@@ -85,6 +86,14 @@ CURRICULUM_MATERIAL_CONTEXT_RULE = """
 CURRICULUM_ALIAS_RULE = """
 curriculum_name 是同一目标的已核验教材术语，可辅助判等价。name 和直接材料证据仍决定本次范围，
 教材名相同本身不能证明已学对象、范围或技能相同。"""
+TEXTBOOK_SCOPE_RULE = """
+教材候选只描述本次直接材料支持的教学目标。每个学习目标的 teaching_scope：
+goal 写材料体现的学习动作与独立教学意图，不能重复标题代替目标或宣称已掌握；
+boundary 写区分相近目标的适用条件、规则、义项或对象范围，不能泛写“仅限本次材料”；
+focus_evidence_key 选本目标 evidence_keys 中一条确实体现本次考点的直接证据。
+同一目标换数值和例子不新建范围，不按整课目标扩充。缺乏材料依据时为 null。
+复核 teaching_scope 与原图/parent_text 和所选证据一致，不允许加入未见内容。
+"""
 
 
 class StageProvider(Protocol):
@@ -126,6 +135,8 @@ class StagedPipeline:
         )
         if research_deadline <= started:
             self.trace.info("analysis_curriculum_skipped", reason="history_reserve")
+            if isinstance(research, TextbookResearch):
+                return await research.align(data, merged, self.provider, self.trace, started)
             return unverified_alignments(data, merged)
         try:
             async with asyncio.timeout(research_deadline - started):
@@ -498,6 +509,10 @@ class StagedPipeline:
                     item.subject not in subjects
                     or len(item.evidence_keys) != len(set(item.evidence_keys))
                     or not set(item.evidence_keys) <= evidence.keys()
+                    or (
+                        item.teaching_scope is not None
+                        and item.teaching_scope.focus_evidence_key not in item.evidence_keys
+                    )
                 ):
                     raise StageFailure("validation", diagnostics=("stage.items:reference",))
             if any(not omission.basis.strip() for omission in value.omissions):
@@ -521,8 +536,12 @@ class StagedPipeline:
 
         candidate_payload = {k: v.model_dump() for k, v in candidates.items()}
         with_curriculum = getattr(self.provider, "curriculum_research", None) is not None
+        with_textbook = isinstance(
+            getattr(self.provider, "curriculum_research", None), TextbookResearch
+        )
         merge_instructions = MERGE_INSTRUCTIONS + (
-            CURRICULUM_MATERIAL_CONTEXT_RULE if with_curriculum else ""
+            (CURRICULUM_MATERIAL_CONTEXT_RULE if with_curriculum else "")
+            + (TEXTBOOK_SCOPE_RULE if with_textbook and data.intake_authorized else "")
         )
         source_payload = {
             **common,
@@ -584,7 +603,7 @@ class StagedPipeline:
             result = await self._call(
                 "review",
                 unit,
-                REVIEW_INSTRUCTIONS,
+                REVIEW_INSTRUCTIONS + (TEXTBOOK_SCOPE_RULE if with_textbook else ""),
                 {
                     **source_payload,
                     "candidates": candidate_payload,
@@ -1065,8 +1084,20 @@ class StagedPipeline:
             verified_new_keys=frozenset(valid_new_names),
         )
         notes: list[CurriculumNote] = []
+        proposal._ai_supplement_enabled = bool(
+            data.intake_authorized
+            and (data.text and data.text.strip() or data.image_paths)
+            and getattr(self.provider, "ai_knowledge_supplement_enabled", False)
+        )
+        hints_by_key = {
+            (item.subject, normalize_knowledge_name(item.name)): alignments[index].textbook_hint
+            for index, item in enumerate(merged.items)
+            if index in alignments and alignments[index].textbook_hint is not None
+        }
         for index, point in enumerate(proposal.knowledge_points):
             subject = point.subject_name or proposal.subject_name
+            if hint := hints_by_key.get((subject, normalize_knowledge_name(point.name))):
+                proposal._textbook_hints[index] = dict(hint)
             if point_content := new_content.get((subject, normalize_knowledge_name(point.name))):
                 notes.append(
                     CurriculumNote(

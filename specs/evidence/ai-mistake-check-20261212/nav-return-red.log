@@ -1,0 +1,108 @@
+TAP version 13
+# Subtest: 6B registers the mistake tab while retaining the calendar compatibility route
+ok 1 - 6B registers the mistake tab while retaining the calendar compatibility route
+  ---
+  duration_ms: 5.265917
+  type: 'test'
+  ...
+# Subtest: calendar forwards only a bounded schedule intent without any request or write
+ok 2 - calendar forwards only a bounded schedule intent without any request or write
+  ---
+  duration_ms: 4.583709
+  type: 'test'
+  ...
+# Subtest: invalid legacy links fall back to Today without forwarding an edit intent
+ok 3 - invalid legacy links fall back to Today without forwarding an edit intent
+  ---
+  duration_ms: 2.969042
+  type: 'test'
+  ...
+# Subtest: opening notebook uses switchTab, while a detail retains the current tab stack
+ok 4 - opening notebook uses switchTab, while a detail retains the current tab stack
+  ---
+  duration_ms: 0.763625
+  type: 'test'
+  ...
+# Subtest: mistake entry refuses an unscoped or stale intent and protects existing learning input
+ok 5 - mistake entry refuses an unscoped or stale intent and protects existing learning input
+  ---
+  duration_ms: 14.6335
+  type: 'test'
+  ...
+# Subtest: confirmed scoped entry preserves learning input and initialises the mistake form once
+ok 6 - confirmed scoped entry preserves learning input and initialises the mistake form once
+  ---
+  duration_ms: 7.967292
+  type: 'test'
+  ...
+# Subtest: viewer, busy, expired and other-child entry intents cannot change the active form
+ok 7 - viewer, busy, expired and other-child entry intents cannot change the active form
+  ---
+  duration_ms: 31.410666
+  type: 'test'
+  ...
+# Subtest: a failed calendar handoff clears the shared intent and retry keeps the original date
+ok 8 - a failed calendar handoff clears the shared intent and retry keeps the original date
+  ---
+  duration_ms: 2.13575
+  type: 'test'
+  ...
+# Subtest: explicit learning entry restores the learning form without erasing a mistake draft
+not ok 9 - explicit learning entry restores the learning form without erasing a mistake draft
+  ---
+  duration_ms: 10.343917
+  type: 'test'
+  location: 'tests/frontend/navigation-6b.test.js:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/navigation-6b.test.js:113:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+not ok 10 - reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+  ---
+  duration_ms: 6.851709
+  type: 'test'
+  location: 'tests/frontend/navigation-6b.test.js:124:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/navigation-6b.test.js:135:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: custom tab selection comes from its pagePath and stale calendar badges do not move
+ok 11 - custom tab selection comes from its pagePath and stale calendar badges do not move
+  ---
+  duration_ms: 3.478291
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.570208

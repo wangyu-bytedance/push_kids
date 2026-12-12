@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from push_kids.agent_processing.contracts import AnalysisProposal
 from push_kids.agent_processing.curriculum_contracts import CURRICULUM_MAX_NOTES, CurriculumNote
 from push_kids.agent_processing.presentation import DisplayGroup
+from push_kids.knowledge.textbook_definitions import PrivateDefinitionSuggestion
 
 
 class SubjectGroupView(BaseModel):
@@ -29,7 +30,16 @@ class IntakeOptions(BaseModel):
     input_revision: int | None = Field(None, ge=1, le=1)
     curriculum_context: (
         dict[
-            Literal["publisher", "edition", "grade", "volume", "term", "starting_grade"],
+            Literal[
+                "publisher",
+                "edition",
+                "grade",
+                "volume",
+                "term",
+                "starting_grade",
+                "subject_id",
+                "subject_name",
+            ],
             Annotated[str, Field(min_length=1, max_length=80)],
         ]
         | None
@@ -97,6 +107,9 @@ class Correction(BaseModel):
 
 class ResolutionCommand(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    draft_revision: int | None = Field(
+        None, ge=0, strict=True, exclude_if=lambda value: value is None
+    )
     expected_input_revision: int = Field(ge=1)
     resolution_id: str = Field(min_length=1, max_length=36)
 
@@ -108,15 +121,36 @@ class ManualReplacement(ResolutionCommand):
     input_text: str = Field(min_length=1, max_length=120)
 
 
+class TextbookConfirmation(PrivateDefinitionSuggestion):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    independent_from: str | None = Field(None, min_length=1, max_length=300)
+    confirmed: bool = Field(strict=True)
+
+    @model_validator(mode="after")
+    def explicit_consent(self):
+        if not self.confirmed:
+            raise ValueError("请确认本次新增知识")
+        return self
+
+
 class ResolveSelection(ResolutionCommand):
     subject_id: str | None = Field(None, max_length=36)
     slot_id: str = Field(min_length=1, max_length=36)
     candidate_id: str | None = Field(None, min_length=1, max_length=120)
     supplement: PrivateSupplement | None = None
+    textbook_confirmation: TextbookConfirmation | None = Field(
+        None, exclude_if=lambda value: value is None
+    )
 
     @model_validator(mode="after")
     def one_selection(self):
-        if bool(self.candidate_id) == bool(self.supplement):
+        if (
+            sum(
+                v is not None
+                for v in (self.candidate_id, self.supplement, self.textbook_confirmation)
+            )
+            != 1
+        ):
             raise ValueError("请选择一个候选或明确补充")
         return self
 
@@ -177,6 +211,7 @@ class SubmissionView(BaseModel):
 
 
 class SubmissionDetailView(SubmissionView):
+    edit_draft_source: str | None = None
     review_materials_enabled: bool = False
     curriculum_notes: list[CurriculumNote] = Field(
         default_factory=list, max_length=CURRICULUM_MAX_NOTES
@@ -214,6 +249,9 @@ class ConfirmGroup(BaseModel):
 
 
 class ConfirmSubmission(BaseModel):
+    draft_revision: int | None = Field(
+        None, ge=0, strict=True, exclude_if=lambda value: value is None
+    )
     manual_entry: bool = False
     subject_id: str | None = None
     create_subject: bool = False

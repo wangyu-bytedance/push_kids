@@ -1,5 +1,13 @@
 # Push Kids 发布手册
 
+2026-12-12 · [DEPLOY-3456-0035](../../specs/evidence/EVD-20261212-LEARNING-3456-01.md)。以下 0032 和 0033 为先行版本。包含本次增量的服务须在备份、停写、兼容性和发布批准完成后依次迁移 0034（家长编辑副本）与 0035（家庭、学习记录、知识项复合索引），核对单 head、外键级联、唯一约束和查询计划，再启用兼容的 API 与 worker。先交付读写及版本保护，再开放相应客户端。不得由缺少版本保护的旧服务提交已有编辑的草稿。
+
+`PUSH_KIDS_TEXTBOOK_CHAPTER_ENABLED` 与 `PUSH_KIDS_AI_KNOWLEDGE_SUPPLEMENT_ENABLED` 默认关闭。章节检索需已有 MCP 配置。开放前核对原自动录入权限、公开出站、来源使用条件、内容、独立评审与两端验收。回退先停新入口与新写、分别关闭两开关。保留授权读取、版本保护和已确认的学习与复习。0035 仅撤索引，0034 在草稿非空时拒绝降级。没有执行云端迁移、部署或上传。
+
+2026-12-12 · `DEPLOY-20261212-MISTAKES-02` · 本地验证中，未上传。第 3 项 [0033 增量](../../specs/evidence/EVD-20261212-MISTAKE-NOTEBOOK-01.md)仅本地验证。包含本次错题代码的版本须在下述 0032 后执行 20261212_0033，核实旧行 intake_kind 为 learning、八张新表与单 head 后再启用兼容的 API 和 worker。禁止旧消费者领取错题任务。回退保留兼容读取和已保存事实，关闭新入口和新增任务，非空数据拒绝降级。未授权云操作。
+
+[判题和 6B](../../specs/evidence/EVD-20261212-AI-MISTAKE-AND-NAV-01.md)仅本地。沿用 0033。先交付兼容 API 和 Worker，核对第 2、3、5 项及旧日程链接后再上传含 6B 的版本。PUSH_KIDS_MISTAKE_ASSISTED_ENABLED 在 API 和 Worker 进程默认关闭，须在匹配版本的独立评审、真实模型内容验收、权限、删除、并发和设备验证完成并获得发布授权后再启用。旧端仅使用旧模式。停用时停止新请求，取消未完成的核对任务，保留新端收据读取和家长纠正能力。不能把新来源回退显示为老师标记。
+
 2026-12-12 · `DEPLOY-INTAKE-0032` · [第 1、2、4 项](../../specs/evidence/EVD-20261212-INTAKE-01.md)仅本地实现。未来发布按下文审批与备份流程停用旧写入方，包括旧 API、worker 和积压任务消费者。备好兼容新身份的应用和 worker，停写窗口内执行 `20261212_0032`。先核对旧行的 `legacy:<id>` 回填及非空，再由规范唯一键替换名称唯一键。校验旧记录数、进度、外键、触发器和两个检索索引，按待发布版本检查后续迁移及其独立批准。只恢复使用兼容写入路径的进程。`PUSH_KIDS_AUTOMATIC_INTAKE_ENABLED` 默认关闭，启用前须完成对应内容、权限、兼容与发布验收。回退保持兼容代码，关闭自动保存并保留新增事实，禁止恢复按名称写入的旧进程。未执行云端迁移、部署、上传、体验、送审或正式发布。
 
 [今日追加Spec02](../../specs/completed/OPS-20261208-ADD-THREE-REVIEWS-TODAY.md) / ARCH02已生产交付：保留3complete、追加3pending，总6项/30分钟。Schema/触发器、干跑回滚、正式apply/新连接verified、already_applied及READ ONLY原服务3卡/14题通过；全量1492PASS、MySQL15PASS、独立第二轮APPROVE。无Schema/API/运行配置/后端部署/小程序上传，原平台阶段保持；HTTP/原生/真机未验。[交付记录](releases/20261208-add-three-today.md) · [EVD](../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md)。

@@ -7,7 +7,7 @@
 - Created / Last updated: 2026-12-12；Owner / Implementer / merge owner: 主会话；Reviewer: 独立reviewer；Verifier: 工程验证者/家长。
 - User confirmation / Additional R2 approval: APPROVED。用户于 2026-12-12 指示“落地另外一个session中的1，2，4”，对应 FOCUSED-REVIEW-SPEC-01 及 FOCUSED-REVIEW-ARCH-01。不含第 3 项错题集、未批视觉稿或发布。
 - Features / baselines: [FEAT-001](../../docs/domain/features/FEAT-001-push-kids-mvp.md) FEAT-STATE-20261207-REUSE-DETAILS-02 / FEAT-ENG-20261211-UNUSED-CODE-01；[FEAT-014](../../docs/domain/features/FEAT-014-daily-review-worksheet.md) FEAT-014-CURRENT-20261207-REUSE-DETAILS-02。
-- Dependencies: [Spec1知识/考点](FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)；关联错题入口依赖Spec3（`FEAT-017-MISTAKE-NOTEBOOK.md`）；Target release待验证，本轮不发布。
+- Dependencies: [Spec1知识/考点](FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)；关联错题入口依赖[Spec3](FEAT-017-MISTAKE-NOTEBOOK.md)；Target release待验证，本轮不发布。
 
 ## Frontend Design Impact and Repository-native Approval
 

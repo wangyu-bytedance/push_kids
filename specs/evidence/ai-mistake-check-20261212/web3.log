@@ -1,0 +1,17 @@
+
+> push-kids-workspace@0.1.0 test
+> node --test tests/frontend/*.test.js
+
+1..512
+# tests 512
+# suites 0
+# pass 512
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1961.102458
+
+> push-kids-workspace@0.1.0 lint:miniapp
+> eslint apps/miniprogram tests/frontend --ext .js
+

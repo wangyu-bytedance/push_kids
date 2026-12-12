@@ -1,0 +1,90 @@
+<view class="{{theme.classes}} theme-page" style="{{theme.style}}">
+<view class="page notebook">
+  <view class="pg-title">{{panel==='edit'?'编辑错题':panel==='learn'?'加入复习':panel==='history'?'历次作答':panel==='again'?'再次作答':'错题详情'}}</view>
+  <view wx:if="{{loading}}" aria-live="polite">正在加载原题…</view>
+  <view wx:if="{{error}}" class="pk-notice err" aria-live="polite">{{error}}</view>
+  <button wx:if="{{!q && !loading}}" class="btn" bindtap="load">重新加载</button>
+  <view wx:if="{{notice}}" class="pk-notice" aria-live="polite">{{notice}}</view>
+  <block wx:if="{{q}}">
+    <view class="t-sub c-ink-2">{{q.subject_name}} · {{q.date}} · {{q.status}} {{canWrite?'':'· 只读'}}</view>
+    <block wx:if="{{!panel}}">
+      <view class="pk-card">
+        <view class="t-h2">原题</view>
+        <text class="question">{{q.question}}</text>
+        <text wx:if="{{q.diagram}}" class="t-sub">图示 · {{q.diagram}}</text>
+        <button class="btn neutral" wx:for="{{q.sources}}" wx:key="id" data-id="{{item.id}}" bindtap="showPhoto">查看原图和批注 {{index+1}}</button>
+      </view>
+      <view class="pk-card">
+        <view class="t-h2">孩子作答</view>
+        <text>{{q.answer || '未记录作答'}}</text>
+        <view class="t-sub c-ink-2">批改依据　{{q.evidence}} {{q.mark || ''}}</view>
+        <view class="t-sub c-ink-2">参考答案　{{q.reference_answer || '未记录答案'}}</view>
+        <view wx:if="{{q.expected}}" class="pk-notice">AI 参考结果　{{q.expected}}<view>{{q.explanation}}</view></view>
+        <button wx:if="{{canWrite && q.can_decide}}" class="btn neutral" disabled="{{busy}}" bindtap="correctAttempt">这次答对了</button>
+        <view wx:if="{{q.reason}}">家长记录的错因　{{q.reason}}</view>
+      </view>
+      <view class="pk-card">
+        <view class="t-h2">知识点与考点</view>
+        <view wx:for="{{q.links}}" wx:key="index"><text class="c-pri">{{item.name}}</text>　{{item.point || ''}}</view>
+        <text wx:if="{{!q.links.length}}">待归类 · 归类后可单独加入复习。</text>
+        <button wx:if="{{canWrite && !q.links.length}}" class="btn secondary" data-panel="edit" bindtap="panel">核对知识点</button>
+      </view>
+      <view class="pk-card"><view class="t-h2">家长备注</view><text>{{q.note || '未填写'}}</text></view>
+      <button wx:for="{{q.similar_ids}}" wx:key="*this" class="btn neutral" bindtap="related" data-id="{{item}}">可能已有此题 · 查看相似题 {{index+1}}</button>
+      <button class="btn neutral" bindtap="panel" data-panel="history">查看历次作答（{{q.attempt_count}}）</button>
+      <block wx:if="{{canWrite}}">
+        <button wx:if="{{q.links.length}}" class="btn" data-panel="learn" bindtap="panel">已学习，加入复习</button>
+        <button class="btn neutral" data-panel="edit" bindtap="panel">编辑错题</button>
+        <button class="btn neutral" wx:if="{{q.links.length}}" data-action="organize" bindtap="save">{{q.state==='organized'?'改为待整理':'标记已整理'}}</button>
+        <button class="btn danger" data-action="remove" bindtap="save">删除错题</button>
+      </block>
+    </block>
+    <block wx:elif="{{panel==='history'}}">
+      <view class="pk-card" wx:for="{{entries}}" wx:key="attempt_id" data-id="{{item.attempt_id}}" bindtap="showAttempt" aria-role="button">
+        <view class="t-h3">{{item.date}}</view><text>{{item.answer || '未记录作答'}}{{item.truncated?'…':''}}</text>
+        <text class="t-sub">{{item.evidence}} · 查看详情</text>
+      </view>
+      <button wx:if="{{cursor || error}}" class="btn neutral" bindtap="history">{{error?'重试':entries.length>=100?'查看下一组':'加载更多'}}</button>
+      <button wx:if="{{canWrite}}" class="btn" data-panel="again" bindtap="panel">记录又一次作答</button>
+    </block>
+    <view wx:elif="{{panel==='attempt'}}" class="pk-card">
+      <text>{{previous.date}} · {{previous.evidence}}</text>
+      <text>{{previous.answer || '未记录作答'}}</text>
+      <view wx:if="{{previous.expected}}" class="pk-notice">AI 参考结果　{{previous.expected}}<view>{{previous.explanation}}</view></view>
+      <button wx:if="{{canWrite && previous.can_decide}}" class="btn neutral" disabled="{{busy}}" bindtap="correctAttempt">这次答对了</button>
+      <text>参考答案　{{previous.reference_answer || '未记录答案'}}</text>
+      <button class="btn neutral" wx:for="{{previous.sources}}" wx:key="id" data-id="{{item.id}}" bindtap="showPhoto">查看原图 {{index+1}}</button>
+      <button class="btn secondary" data-panel="history" bindtap="panel">返回历次作答</button>
+    </view>
+    <block wx:elif="{{canWrite}}">
+      <view class="pk-card" wx:if="{{latest}}">
+        <view class="t-h3">其他家长已更新 · 最新版本</view>
+        <text>{{latest.question}}</text><text>作答　{{latest.answer || '未记录作答'}}</text><text>备注　{{latest.note || '未填写'}}</text>
+        <text>下方保留了你的修改，请核对后重新应用。</text>
+      </view>
+      <view class="pk-card" wx:if="{{panel==='edit'}}">
+        <block wx:for="{{form}}" wx:key="key">
+          <view class="t-sub-m">{{item.label}}</view>
+          <textarea class="pk-textarea" auto-height maxlength="{{item.max}}" aria-label="{{item.label}}" data-field="{{item.key}}" value="{{fields[item.key]}}" bindinput="field" disabled="{{busy}}" />
+        </block>
+      </view>
+      <block wx:else>
+        <view class="pk-card" wx:if="{{panel==='learn'}}">
+          <view class="t-h3">确认实际学过的内容</view>
+          <view wx:for="{{q.links}}" wx:key="index">{{item.name}}　{{item.point || ''}}</view>
+          <text class="t-sub">确认后将创建独立学习记录并安排复习。</text>
+        </view>
+        <view class="pk-card" wx:else>
+          <text>{{q.question}}</text>
+          <textarea class="pk-textarea" auto-height maxlength="4000" aria-label="本次作答" placeholder="本次作答" data-field="answer" value="{{fields.answer}}" bindinput="field" />
+        </view>
+        <picker mode="date" value="{{fields.date}}" end="{{today}}" data-field="date" bindchange="field">
+          <view class="pk-picker">{{panel==='learn'?'学习日期':'错题日期'}}　{{fields.date}}<view class="chev" /></view>
+        </picker>
+      </block>
+      <button class="btn" disabled="{{busy}}" data-action="{{latest?'reapply':panel}}" bindtap="save">{{busy?'正在保存…':latest?'重新应用我的修改':panel==='learn'?'确认已学习':panel==='again'?'确认再次作答':'保存修改'}}</button>
+    </block>
+    <button class="btn neutral" disabled="{{busy}}" wx:if="{{panel}}" bindtap="close">{{panel==='history'||panel==='attempt'?'返回原题':'取消'}}</button>
+  </block>
+</view>
+</view>

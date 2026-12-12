@@ -15,6 +15,7 @@ from push_kids.knowledge import (
 )
 from push_kids.learning import intake_models  # noqa: F401 - ORM registration
 from push_kids.learning_suggestions import models as suggestion_models  # noqa: F401
+from push_kids.mistakes import models as mistake_models  # noqa: F401 - ORM registration
 from push_kids.persistence.models import Base
 from push_kids.platform.config import Settings
 from push_kids.review_worksheets import models as worksheet_models  # noqa: F401

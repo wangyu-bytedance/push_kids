@@ -11,6 +11,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from push_kids.children.curriculum_preferences import CurriculumPreferences
+from push_kids.children.grade_policy import canonical_grade, school_year
 from push_kids.children.service import ChildrenService
 from push_kids.learning.intake_models import (
     LearningCommitReceipt,
@@ -25,6 +26,7 @@ from push_kids.persistence.models import (
     FamilyMember,
     LearningSubmission,
     MediaObject,
+    Subject,
     SubmissionMedia,
     SubmissionRequest,
     WeChatActorBinding,
@@ -86,6 +88,85 @@ def get_intent(db: Session, family: str, sid: str, *, lock: bool = False) -> Lea
     if lock:
         query = query.with_for_update().execution_options(populate_existing=True)
     return db.scalar(query)
+
+
+def analysis_context(db: Session, sub: LearningSubmission) -> tuple[dict, bool]:
+    """Worker port. Never rebuild a historical or in-flight batch from today's profile."""
+    intent = get_intent(db, str(sub.family_id), str(sub.id))
+    if (
+        not intent
+        or intent.child_id != sub.child_id
+        or intent.phase != "analyzing"
+        or intent.save_mode != "auto"
+        or not intent.expires_at
+        or intent.expires_at <= utcnow()
+    ):
+        return {}, False
+    require_author(db, str(sub.family_id), str(intent.actor_id))
+    snapshot = json.loads(str(intent.context_json))
+    if "historical" not in snapshot:
+        return {}, False
+    return snapshot, True
+
+
+def _freeze_curriculum(
+    db: Session, profile: Child, sub: LearningSubmission, options: IntakeOptions
+) -> dict:
+    family, child = str(profile.family_id), str(profile.id)
+    snapshot = CurriculumPreferences.snapshot(db, family, child).model_dump(mode="json")
+    year = school_year(local_date(sub.occurred_at))
+    historical = year != school_year(local_date())
+    snapshot.update(
+        historical=historical,
+        grade=canonical_grade(profile.grade)
+        if not historical and profile.grade_confirmed_school_year == year
+        else None,
+        grade_revision=profile.grade_revision,
+        school_year=year,
+    )
+    if historical:
+        snapshot.update(items=[], total_count=0, revision=0, grade_revision=0)
+    override = options.curriculum_context
+    ids = {item["subject_id"] for item in snapshot["items"]}
+    if override and override.get("subject_id"):
+        ids.add(override["subject_id"])
+    if ids or (override and override.get("subject_name")):
+        named = override.get("subject_name") if override else None
+        targets = Subject.id.in_(ids) | (Subject.name == named)
+        names = dict(
+            db.execute(
+                select(Subject.id, Subject.name)
+                .where(
+                    Subject.family_id == family,
+                    Subject.child_id == child,
+                    Subject.kind == "learning",
+                    Subject.active.is_(True),
+                    targets,
+                )
+                .limit(22)
+            )
+            .tuples()
+            .all()
+        )
+        snapshot["items"] = [
+            {**item, "subject_name": names[item["subject_id"]]}
+            for item in snapshot["items"]
+            if item["subject_id"] in names
+        ]
+        snapshot["total_count"] = len(snapshot["items"])
+        if override:
+            sid, name = override.get("subject_id"), override.get("subject_name")
+            if (
+                (sid and sid not in names)
+                or (name and name not in names.values())
+                or (sid and name and names[sid] != name)
+            ):
+                raise NotFoundError("请核对本次教材所属的科目")
+            if sid:
+                override = {**override, "subject_name": str(names[sid])}
+    if override:
+        snapshot["override"] = override
+    return snapshot
 
 
 def replay(db: Session, family: str, command: str, key: str, fingerprint: str) -> str | None:
@@ -221,9 +302,7 @@ def start(
         raise ValueError("请确认本次上传的照片数量")
     if not sub.occurred_at or sub.occurred_at.tzinfo is None:
         raise ValueError("学习时间必须带时区")
-    snapshot = CurriculumPreferences.snapshot(db, family, child).model_dump(mode="json")
-    if options.curriculum_context:
-        snapshot["override"] = options.curriculum_context
+    snapshot = _freeze_curriculum(db, locked, sub, options)
     if subject_id:
         snapshot["manual_subject"] = [subject_id, manual_kind]
     nonce = new_id() if options.record_another_event else None
@@ -394,6 +473,7 @@ def read_state(db: Session, sub: LearningSubmission) -> dict:
                 "candidates": details.get("candidates", []),
                 "reason": details["reason"],
                 "candidate_ids": details.get("candidate_ids", []),
+                **({"textbook": details["textbook"]} if "textbook" in details else {}),
             }
         )
     phase = str(intent.phase)

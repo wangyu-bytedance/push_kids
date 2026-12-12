@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: 6B registers the mistake tab while retaining the calendar compatibility route
+ok 1 - 6B registers the mistake tab while retaining the calendar compatibility route
+  ---
+  duration_ms: 4.053042
+  type: 'test'
+  ...
+# Subtest: calendar forwards only a bounded schedule intent without any request or write
+ok 2 - calendar forwards only a bounded schedule intent without any request or write
+  ---
+  duration_ms: 2.855583
+  type: 'test'
+  ...
+# Subtest: invalid legacy links fall back to Today without forwarding an edit intent
+ok 3 - invalid legacy links fall back to Today without forwarding an edit intent
+  ---
+  duration_ms: 1.92925
+  type: 'test'
+  ...
+# Subtest: opening notebook uses switchTab, while a detail retains the current tab stack
+ok 4 - opening notebook uses switchTab, while a detail retains the current tab stack
+  ---
+  duration_ms: 0.65075
+  type: 'test'
+  ...
+# Subtest: mistake entry refuses an unscoped or stale intent and protects existing learning input
+ok 5 - mistake entry refuses an unscoped or stale intent and protects existing learning input
+  ---
+  duration_ms: 12.322792
+  type: 'test'
+  ...
+# Subtest: confirmed scoped entry preserves learning input and initialises the mistake form once
+ok 6 - confirmed scoped entry preserves learning input and initialises the mistake form once
+  ---
+  duration_ms: 4.742208
+  type: 'test'
+  ...
+# Subtest: viewer, busy, expired and other-child entry intents cannot change the active form
+ok 7 - viewer, busy, expired and other-child entry intents cannot change the active form
+  ---
+  duration_ms: 18.890208
+  type: 'test'
+  ...
+# Subtest: a failed calendar handoff clears the shared intent and retry keeps the original date
+ok 8 - a failed calendar handoff clears the shared intent and retry keeps the original date
+  ---
+  duration_ms: 1.529292
+  type: 'test'
+  ...
+# Subtest: custom tab selection comes from its pagePath and stale calendar badges do not move
+ok 9 - custom tab selection comes from its pagePath and stale calendar badges do not move
+  ---
+  duration_ms: 1.518958
+  type: 'test'
+  ...
+# Subtest: 6B replaces the calendar tab and retains the independent footprints host
+ok 10 - 6B replaces the calendar tab and retains the independent footprints host
+  ---
+  duration_ms: 2.478708
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for active
+ok 11 - settings opens the diary once without prefetch or writes for active
+  ---
+  duration_ms: 6.390916
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for archived only
+ok 12 - settings opens the diary once without prefetch or writes for archived only
+  ---
+  duration_ms: 3.207625
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for viewer
+ok 13 - settings opens the diary once without prefetch or writes for viewer
+  ---
+  duration_ms: 2.933084
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for empty
+ok 14 - settings opens the diary once without prefetch or writes for empty
+  ---
+  duration_ms: 2.759458
+  type: 'test'
+  ...
+# Subtest: an explicit travel intent is consumed once, narrowed to a permitted archived child and goes back to settings
+ok 15 - an explicit travel intent is consumed once, narrowed to a permitted archived child and goes back to settings
+  ---
+  duration_ms: 12.3625
+  type: 'test'
+  ...
+# Subtest: legacy targets fail closed for unknown children, changed families, members and missing IDs
+ok 16 - legacy targets fail closed for unknown children, changed families, members and missing IDs
+  ---
+  duration_ms: 35.667875
+  type: 'test'
+  ...
+# Subtest: a stale requested child never falls through to a different child's photos
+ok 17 - a stale requested child never falls through to a different child's photos
+  ---
+  duration_ms: 5.476917
+  type: 'test'
+  ...
+# Subtest: archived-only access preserves draft visibility for editors, with no new import or viewer write
+ok 18 - archived-only access preserves draft visibility for editors, with no new import or viewer write
+  ---
+  duration_ms: 6.861375
+  type: 'test'
+  ...
+# Subtest: a legacy travel preference is removed in isolation while the learning entry remains usable
+ok 19 - a legacy travel preference is removed in isolation while the learning entry remains usable
+  ---
+  duration_ms: 4.085209
+  type: 'test'
+  ...
+# Subtest: a root diary link waits for family binding, then gets exactly one settings return frame
+ok 20 - a root diary link waits for family binding, then gets exactly one settings return frame
+  ---
+  duration_ms: 9.537166
+  type: 'test'
+  ...
+# Subtest: a failed legacy tab handoff or a departure during the family read never replays a diary intent
+ok 21 - a failed legacy tab handoff or a departure during the family read never replays a diary intent
+  ---
+  duration_ms: 10.008375
+  type: 'test'
+  ...
+# Subtest: diary system back keeps dirty edits and pending uploads until explicit discard
+ok 22 - diary system back keeps dirty edits and pending uploads until explicit discard
+  ---
+  duration_ms: 3.122041
+  type: 'test'
+  ...
+# Subtest: system back closes a clean layer first, blocks a busy operation and ignores a stale confirmation
+ok 23 - system back closes a clean layer first, blocks a busy operation and ignores a stale confirmation
+  ---
+  duration_ms: 4.3645
+  type: 'test'
+  ...
+# Subtest: schedule context metadata preserves selected day and draft without more requests
+ok 24 - schedule context metadata preserves selected day and draft without more requests
+  ---
+  duration_ms: 8.085667
+  type: 'test'
+  ...
+# Subtest: schedule practice links retain selected historical day and block future and readonly
+ok 25 - schedule practice links retain selected historical day and block future and readonly
+  ---
+  duration_ms: 2.64625
+  type: 'test'
+  ...
+# Subtest: server day corrects an untouched fallback date within the week without another read
+ok 26 - server day corrects an untouched fallback date within the week without another read
+  ---
+  duration_ms: 3.042083
+  type: 'test'
+  ...
+# Subtest: late server day never overrides an explicit link and the same link works on a later visit
+ok 27 - late server day never overrides an explicit link and the same link works on a later visit
+  ---
+  duration_ms: 2.641625
+  type: 'test'
+  ...
+# Subtest: rapid day changes discard old responses, bound week cache and global reads to three
+ok 28 - rapid day changes discard old responses, bound week cache and global reads to three
+  ---
+  duration_ms: 4.365125
+  type: 'test'
+  ...
+# Subtest: midnight retains editor input and revalidates its date before write
+ok 29 - midnight retains editor input and revalidates its date before write
+  ---
+  duration_ms: 2.887
+  type: 'test'
+  ...
+# Subtest: stale delete confirmation cannot delete another child draft
+ok 30 - stale delete confirmation cannot delete another child draft
+  ---
+  duration_ms: 3.1955
+  type: 'test'
+  ...
+# Subtest: same IDs from different sources keep separate occurrences and completed state
+ok 31 - same IDs from different sources keep separate occurrences and completed state
+  ---
+  duration_ms: 8.567
+  type: 'test'
+  ...
+# Subtest: changing the selected day cancels a pending deep link editor
+ok 32 - changing the selected day cancels a pending deep link editor
+  ---
+  duration_ms: 3.596375
+  type: 'test'
+  ...
+# Subtest: save success cannot be submitted again when its refresh fails
+ok 33 - save success cannot be submitted again when its refresh fails
+  ---
+  duration_ms: 2.75825
+  type: 'test'
+  ...
+# Subtest: cancel leaves zero writes and changing family invalidates an in-flight write response
+ok 34 - cancel leaves zero writes and changing family invalidates an in-flight write response
+  ---
+  duration_ms: 3.058125
+  type: 'test'
+  ...
+# Subtest: calendar preserves an initial day link for Today to resolve the active child
+ok 35 - calendar preserves an initial day link for Today to resolve the active child
+  ---
+  duration_ms: 1.743917
+  type: 'test'
+  ...
+# Subtest: calendar compatibility consumes legacy create once without bypassing Today permissions
+ok 36 - calendar compatibility consumes legacy create once without bypassing Today permissions
+  ---
+  duration_ms: 1.693875
+  type: 'test'
+  ...
+# Subtest: the child can read schedules while the dashboard is still pending or has failed
+ok 37 - the child can read schedules while the dashboard is still pending or has failed
+  ---
+  duration_ms: 10.45275
+  type: 'test'
+  ...
+# Subtest: Today sends the server day and per-source completion, never an activity name match
+ok 38 - Today sends the server day and per-source completion, never an activity name match
+  ---
+  duration_ms: 5.521667
+  type: 'test'
+  ...
+# Subtest: switching child or role invalidates the former schedule context and editor
+ok 39 - switching child or role invalidates the former schedule context and editor
+  ---
+  duration_ms: 3.854958
+  type: 'test'
+  ...
+# Subtest: external child selection cancels stale data and a background receipt cannot reactivate Today
+ok 40 - external child selection cancels stale data and a background receipt cannot reactivate Today
+  ---
+  duration_ms: 3.759791
+  type: 'test'
+  ...
+# Subtest: synchronous archived-child fallback keeps the current load and does not reread children
+ok 41 - synchronous archived-child fallback keeps the current load and does not reread children
+  ---
+  duration_ms: 3.548333
+  type: 'test'
+  ...
+# Subtest: historical practice preserves the Shanghai date and child from the selected occurrence
+ok 42 - historical practice preserves the Shanghai date and child from the selected occurrence
+  ---
+  duration_ms: 3.281125
+  type: 'test'
+  ...
+# Subtest: future, invalid dates and stale practice targets cannot submit
+ok 43 - future, invalid dates and stale practice targets cannot submit
+  ---
+  duration_ms: 6.953708
+  type: 'test'
+  ...
+# Subtest: Shanghai midnight reschedules once while visible and a late timer cannot restart after hiding
+ok 44 - Shanghai midnight reschedules once while visible and a late timer cannot restart after hiding
+  ---
+  duration_ms: 0.512291
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.513709

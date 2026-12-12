@@ -2,13 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const calendarJs = fs.readFileSync("apps/miniprogram/pages/calendar/index.js", "utf8");
-const calendarWxml = fs.readFileSync("apps/miniprogram/pages/calendar/index.wxml", "utf8");
-const calendarWxss = fs.readFileSync("apps/miniprogram/pages/calendar/index.wxss", "utf8");
+const calendarJs = fs.readFileSync("apps/miniprogram/components/schedule-panel/index.js", "utf8");
+const calendarWxml = fs.readFileSync("apps/miniprogram/components/schedule-panel/index.wxml", "utf8");
+const calendarWxss = fs.readFileSync("apps/miniprogram/components/schedule-panel/index.wxss", "utf8");
 const settingsWxml = fs.readFileSync("apps/miniprogram/pages/settings/index.wxml", "utf8");
 const { loadPage } = require("./harness");
 
-test("travel is configured in settings and explicitly excluded from today", () => {
+test("travel settings preserve schedule-only copy and owner write actions", () => {
   assert.match(settingsWxml, />出行安排</);
   assert.match(settingsWxml, /只显示在日程，不生成待办/);
   /* 同一条边界只在卡片副标题上说明一次，弹层里不再重复。 */
@@ -19,7 +19,7 @@ test("travel is configured in settings and explicitly excluded from today", () =
 
 test("calendar conflict state has text semantics in addition to red styling", () => {
   assert.match(calendarJs, /travel: "出行"/);
-  assert.match(calendarJs, /conflictLines/);
+  assert.match(calendarJs, /conflict_lines/);
   assert.match(calendarWxml, /项存在时间冲突，请核对安排/);
   assert.match(calendarWxml, /item\.conflict_lines/);
   assert.match(calendarWxml, /时间冲突/);
@@ -39,13 +39,14 @@ test("calendar lists every conflict object with its time and overlap", async () 
       ]
     }]
   };
-  const { page } = loadPage("pages/calendar/index.js", async (requestPath) => {
-    if (requestPath === "/children") return [{ id: "child", name: "小芽", active: true }];
+  const { page } = loadPage("components/schedule-panel/index.js", async (requestPath) => {
     if (requestPath.includes("/schedule?")) return schedule;
     throw new Error(`unexpected path: ${requestPath}`);
   });
-  page.onLoad();
-  await page.load();
+  Object.assign(page, page.methods);
+  page.triggerEvent = () => {};
+  page.lifetimes.attached.call(page);
+  await page.updateContext({ childId: "child", canWrite: true, active: true, revision: 1, today: "2026-12-12" });
 
   assert.equal(page.data.items[0].conflict_summary, "与 2 项安排时间重叠");
   assert.deepEqual(Array.from(page.data.items[0].conflict_lines), [

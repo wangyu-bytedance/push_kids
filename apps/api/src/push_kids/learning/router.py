@@ -9,6 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
+from push_kids.learning.draft_contracts import DiscardDraft, DraftView, SaveDraft
 from push_kids.learning.media_router import router as media_router
 from push_kids.learning.schemas import (
     ConfirmationResult,
@@ -124,6 +125,8 @@ def claim_media(
     item = LearningService.claim_media(db, store, context, body)
     if item.id is None:
         raise RuntimeError("submission id was not generated")
+    if item.intake_kind == "mistake":
+        return SubmissionView.model_validate(item)
     return LearningService.get_view(db, context.family_id, item.id)
 
 
@@ -216,6 +219,8 @@ async def append_submission_media(
     )
     if item.id is None:
         raise RuntimeError("submission id was not generated")
+    if item.intake_kind == "mistake":
+        return SubmissionView.model_validate(item)
     return LearningService.get_view(db, family, item.id)
 
 
@@ -304,6 +309,30 @@ def correct_submission(
     return LearningService.correct(db, context, submission_id, body, key)
 
 
+@router.get("/submissions/{submission_id}/edit-draft", response_model=DraftView)
+def read_edited_draft(
+    submission_id: str,
+    response: Response,
+    context: Annotated[RequestContext, Depends(request_context)],
+    db: Annotated[Session, Depends(get_db)],
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    return LearningService.edit_draft(db, context, submission_id)
+
+
+@router.put("/submissions/{submission_id}/edit-draft", response_model=DraftView)
+def keep_edited_draft(
+    submission_id: str,
+    body: SaveDraft,
+    response: Response,
+    context: Annotated[RequestContext, Depends(request_context)],
+    db: Annotated[Session, Depends(get_db)],
+    key: Annotated[str, _idempotency_header()],
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    return LearningService.edit_draft(db, context, submission_id, body, key)
+
+
 @router.get("/submissions/{submission_id}", response_model=SubmissionDetailView)
 def get_submission(
     submission_id: str,
@@ -371,5 +400,6 @@ def cancel_submission(
     request: Request,
     family: Annotated[str, Depends(family_id)],
     db: Annotated[Session, Depends(get_db)],
+    body: DiscardDraft | None = None,
 ):
-    return LearningService.cancel(db, request.app.state.media_store, family, submission_id)
+    return LearningService.cancel(db, request.app.state.media_store, family, submission_id, body)

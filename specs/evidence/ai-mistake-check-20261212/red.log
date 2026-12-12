@@ -1,0 +1,48 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_mixed_sheet_blind_solution_and_separate_original_review _________
+tests/unit/test_assisted_mistake_check.py:63: in test_mixed_sheet_blind_solution_and_separate_original_review
+    items, calls = run(rows,[solve(rows[2]),solve(rows[3])],
+tests/unit/test_assisted_mistake_check.py:52: in run
+    result = engine([Path("a"),Path("b")], {"mode":"assisted"})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/api/src/push_kids/agent_processing/mistake_extraction.py:91: in __call__
+    raise DependencyError("错题资料暂未识别成功") from None
+E   push_kids.platform.errors.DependencyError: 错题资料暂未识别成功
+___ test_competing_answers_equivalence_and_unsupported_items_never_auto_save ___
+tests/unit/test_assisted_mistake_check.py:97: in test_competing_answers_equivalence_and_unsupported_items_never_auto_save
+    items,_=run(rows,solutions,checks)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_assisted_mistake_check.py:52: in run
+    result = engine([Path("a"),Path("b")], {"mode":"assisted"})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/api/src/push_kids/agent_processing/mistake_extraction.py:91: in __call__
+    raise DependencyError("错题资料暂未识别成功") from None
+E   push_kids.platform.errors.DependencyError: 错题资料暂未识别成功
+_ test_partial_service_failure_preserves_teacher_and_routes_unknown_to_parent __
+tests/unit/test_assisted_mistake_check.py:103: in test_partial_service_failure_preserves_teacher_and_routes_unknown_to_parent
+    items, calls=run(rows,[solve(rows[1])],TimeoutError("private-data"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_assisted_mistake_check.py:52: in run
+    result = engine([Path("a"),Path("b")], {"mode":"assisted"})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/api/src/push_kids/agent_processing/mistake_extraction.py:91: in __call__
+    raise DependencyError("错题资料暂未识别成功") from None
+E   push_kids.platform.errors.DependencyError: 错题资料暂未识别成功
+_ test_untrusted_transcription_is_never_a_decision_or_a_successful_empty_sheet _
+tests/unit/test_assisted_mistake_check.py:117: in test_untrusted_transcription_is_never_a_decision_or_a_successful_empty_sheet
+    with pytest.raises(DependencyError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'push_kids.platform.errors.DependencyError'>
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  .venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_assisted_mistake_check.py::test_mixed_sheet_blind_solution_and_separate_original_review
+FAILED tests/unit/test_assisted_mistake_check.py::test_competing_answers_equivalence_and_unsupported_items_never_auto_save
+FAILED tests/unit/test_assisted_mistake_check.py::test_partial_service_failure_preserves_teacher_and_routes_unknown_to_parent
+FAILED tests/unit/test_assisted_mistake_check.py::test_untrusted_transcription_is_never_a_decision_or_a_successful_empty_sheet
+4 failed, 1 warning in 0.10s

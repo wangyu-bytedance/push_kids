@@ -69,6 +69,12 @@ class CatalogStorage(Protocol):
 
 
 def _bounded_ids(db, model, family, child):
+    if model is LearningSubmission and db.scalar(
+        select(model.id)
+        .where(model.family_id == family, model.child_id == child, model.intake_kind != "learning")
+        .limit(1)
+    ):
+        raise ValueError("catalog_protected_mistake_input")
     rows = list(
         db.scalars(
             select(model.id)

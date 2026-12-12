@@ -29,7 +29,7 @@ App({
       "pages/family-join/index"
     ].includes(options.path);
     if ((!config.useCloud || wx.cloud.callContainer) && !isFamilyEntryLaunch) {
-      this.refreshBootstrap(true).catch(() => {});
+      this.bootstrapReady = this.refreshBootstrap(true).then(() => {}, () => {});
     }
   },
   onShow() {

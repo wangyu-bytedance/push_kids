@@ -1,0 +1,226 @@
+{
+  "scope": "DevTools native controllers, synthetic isolated data. Methods invoked programmatically, no live API or write.",
+  "history": [
+    {
+      "name": "initial",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-12",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 7,
+        "dashboards": 1
+      },
+      "practice": true,
+      "live": true
+    },
+    {
+      "name": "tomorrow",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-13",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 8,
+        "dashboards": 1
+      },
+      "practice": false,
+      "live": true
+    },
+    {
+      "name": "overlay",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-13",
+      "n": 3,
+      "week": 7,
+      "overlay": true,
+      "bar": true,
+      "editor": true,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 8,
+        "dashboards": 1
+      },
+      "practice": false,
+      "live": true
+    },
+    {
+      "name": "cancel",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-13",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 8,
+        "dashboards": 1
+      },
+      "practice": false,
+      "live": true
+    },
+    {
+      "name": "yesterday",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-11",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 9,
+        "dashboards": 1
+      },
+      "practice": true,
+      "live": true
+    },
+    {
+      "name": "practice",
+      "route": "pages/activity/edit",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 9,
+        "dashboards": 1
+      },
+      "day": "2026-12-11",
+      "subject": "piano",
+      "live": false
+    },
+    {
+      "name": "return",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-11",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 16,
+        "dashboards": 2
+      },
+      "practice": true,
+      "live": true
+    },
+    {
+      "name": "backToday",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-12",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 17,
+        "dashboards": 2
+      },
+      "practice": true,
+      "live": true
+    },
+    {
+      "name": "originalTab",
+      "route": "pages/calendar/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "selected": "2026-12-12",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 24,
+        "dashboards": 2
+      },
+      "practice": true,
+      "live": false
+    },
+    {
+      "name": "todayTab",
+      "route": "pages/today/index",
+      "loading": false,
+      "error": false,
+      "child": "synthetic",
+      "anchor": "2026-12-12",
+      "daily": "2026-12-12",
+      "selected": "2026-12-12",
+      "n": 3,
+      "week": 7,
+      "overlay": false,
+      "bar": false,
+      "editor": false,
+      "proof": {
+        "marker": "schedule-lifecycle",
+        "writes": 0,
+        "weekly": 31,
+        "dashboards": 3
+      },
+      "practice": true,
+      "live": true
+    }
+  ]
+}

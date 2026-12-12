@@ -27,7 +27,7 @@
 - 每次 UI 变更按[通用设计“界面文案与减法”](FRONTEND-DESIGN.md#界面文案与减法)执行删字检查；文案、必要后果与真实未知状态由该正文统一约束，不维护重复清单。2026-11-05批准[工作日备注Spec01 / DREV03](../../../specs/completed/FEAT-001-WORKDAY-COPY-CLEANUP.md)后，维护年份/假想后果备注与同一异常重复说明也按该规则删除；FEC主revision与必要授权/错误恢复合同不变。
 - 删除文案同步收紧布局、清除空容器和无消费者样式，保留44px/14px下限。用真实操作及当前视口矩阵的原生渲染验证，不新增逐字镜像测试；不以“可能有人不懂”为由堆提示。
 
-- Primary tabs remain 今日、日程、记录、报表、设置; onboarding, submission, confirmation, family application and approval are deep flows.
+- Primary tabs are 今日、错题集、记录、报表、设置 under the approved [6B menu amendment](prototypes/DREV-20261212-NAVIGATION-01/FRONTEND-SPEC.md). Today hosts schedules. The former calendar route validates old links and forwards them to Today. Onboarding, submission, confirmation, family application and approval are deep flows.
 - Each page exposes one dominant action. Secondary and destructive actions are visually separated.
 - Manager-only actions may be hidden for usability, but server authorization remains authoritative.
 

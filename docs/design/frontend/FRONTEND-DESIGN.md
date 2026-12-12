@@ -1,14 +1,22 @@
 # Push Kids 前端设计基线
 
+2026-12-12 · `FRONTEND-DESIGN-20261212-3456-01` · AWAITING_APPROVAL。[按教材匹配与 AI 补充](prototypes/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/index.html)（[清单](snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/APPROVAL.md)）、[错题录入与待复习](prototypes/DREV-20261212-MISTAKE-REVIEW-01/index.html)（[清单](snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/APPROVAL.md)）、[保留家长编辑的草稿](prototypes/DREV-20261212-KEEP-EDITED-DRAFT-01/index.html)（[清单](snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/APPROVAL.md)）。各 10 个状态、六主题、390×844 及 430×932，共 360 个设计导出。源稿可交互，未替换已批准基线。新页面未接入，小程序原生节点、截图和真机均待验。
+
+2026-12-12 · `FRONTEND-DESIGN-20261212-MISTAKES-02` · 本地验证中，未上传。[UI-019](ui/UI-019-mistake-notebook.md) · [交互稿](prototypes/DREV-20261212-MISTAKE-NOTEBOOK-01/index.html) · [批准清单](snapshots/UI-019/DREV-20261212-MISTAKE-NOTEBOOK-01/APPROVAL.md)。记录页切换、第二项错题集和独立详情已接入。另见[核对与纠正](prototypes/DREV-20261212-AI-MISTAKE-CHECK-01/index.html)及其[批准清单](snapshots/UI-019/DREV-20261212-AI-MISTAKE-CHECK-01/APPROVAL.md)。两张记录插画仅改变无损包格式。
+
 2026-12-12 · `DESIGN-20261212-INTAKE-01` · [知识身份及教材](snapshots/UI-001/DREV-20261212-CANONICAL-KNOWLEDGE-01/APPROVAL.md)、[上传和保存](snapshots/UI-001/DREV-20261212-AUTO-INTAKE-01/APPROVAL.md)、[知识与考点复习](snapshots/UI-001/DREV-20261212-FOCUSED-REVIEW-01/APPROVAL.md)三份 01 版获批。记录页按当前孩子的服务能力呈现保存动作。复习卡优先显示已确认的考点，题目和原图继续按需打开。[六主题设计与导出](../../../specs/evidence/EVD-20261212-INTAKE-DESIGNS-01.md)和[双档原生验证](../../../specs/evidence/design-intake-20261212/native-audit-03.json)分别记录。仅本地验证。
 
-获批的 `DREV-20261108-CHILD-SWITCH-01` 已随 0.1.20 开发版交付，覆盖五个 Tab 与独立孩子足迹的标题行。标题在左，已有孩子切换在右。原始风格的日程和报表插画移到页头右下背景，脱离布局和触控。记录页两种模式各保留一个孩子入口。252 张批准导出已冻结。[DESIGN-005 Spec01](../../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) · [批准设计](snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)
+2026-12-12 · `DESIGN-20261212-TODAY-SCHEDULES-01` · [DREV-20261212-TODAY-SCHEDULES-01](snapshots/UI-001/DREV-20261212-TODAY-SCHEDULES-01/APPROVAL.md) 获批。今日复习之后使用共享日程面板，6B 将原日程页收为兼容路由。切换日期仅影响面板。六主题和两档视口沿用现行基线。[第 5 项 Spec](../../../specs/active/FEAT-001-TODAY-SCHEDULES.md) · [本地验证，未上传](../../../specs/evidence/EVD-20261212-TODAY-SCHEDULES-01.md)
+
+2026-12-12 · `DESIGN-20261212-NAVIGATION-6B` · 本地实现，未上传。[导航 Spec](../../../specs/active/FEAT-001-NAVIGATION-SIMPLIFICATION.md) · [执行记录](../../../specs/evidence/EVD-20261212-AI-MISTAKE-AND-NAV-01.md)。[DREV-20261212-NAVIGATION-01](snapshots/UI-001/DREV-20261212-NAVIGATION-01/APPROVAL.md) 与[导航条款](prototypes/DREV-20261212-NAVIGATION-01/FRONTEND-SPEC.md) 已批准。当前标题为「记录」，下设学习内容和错题，右侧保留孩子选择。设置末尾「更多记录 → 旅行日记」直达独立孩子足迹。6B 的五项为今日、错题集、记录、报表、设置，日程由今日承接。
+
+获批的 `DREV-20261108-CHILD-SWITCH-01` 已随 0.1.20 开发版交付，覆盖五个 Tab 与独立孩子足迹的标题行。标题在左，已有孩子切换在右。原始风格的日程和报表插画移到页头右下背景，脱离布局和触控。该版本记录页的旅行模式已在 6A 移至独立足迹页。252 张批准导出已冻结。[DESIGN-005 Spec01](../../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) · [批准设计](snapshots/UI-001/DREV-20261108-CHILD-SWITCH-01/APPROVAL.md)
 
 随 0.1.19 开发上传的 `DREV-20261107-HEADER-BLEND-01` 定义 13 个页面的共用无框装饰层。五个有横幅的主题按原图比例渲染，四边渐入主题底色。主 Tab 标题叠图，子页标题可在图上方换行，原始风格和缺图态用主题底色。216 张批准设计导出保持冻结。390×844 与 430×932 的六主题原生矩阵及记录菜单已验证。真机与用户 Review 待验。[DESIGN-004 Spec01](../../../specs/completed/DESIGN-004-HEADER-BLEND.md) · [页头对照稿](prototypes/DREV-20261107-HEADER-BLEND-01/index.html) · [版本证据](../../../specs/evidence/client-release-20261108/README.md)
 
 前序视觉调优 [DESIGN-003 Spec01](../../../specs/completed/DESIGN-003-THEME-VISUAL-REFINEMENT.md) / [DREV09 批准清单](snapshots/UI-001/DREV-20261106-UI-CONSISTENCY-09/APPROVAL.md)定义报表首行标题、记录完整比例横幅、上传相机装饰和容器描边。其报表标题和记录比例继续由现行页头实现遵守。162 组设计 HTML 导出及两张总览保持冻结，DREV06 视觉方向与 DREV08 设置入口继续有效。[原调优证据](../../../specs/evidence/design003-20261107/README.md)
 
-当前[旅行入口Spec01/Architecture01](../../../specs/completed/FEAT-012-TRAVEL-ENTRY-CLEANUP.md)与DREV01批准源/22张导出保持冻结，其余DREV/FDB/FEC不变。2026-11-01交付revision `DESIGN-EVD-20261101-0.1.17-UPLOAD-01`：168份冻结源覆盖0.1.17官方成功上传1,191,019字节；三尺寸两宿主42组原生节点/PNG/SHA与局部动作证据保持，用户正向focus/分页/双账号门禁确认PASS。设备/读屏/键盘仍未验，体验/审核/正式发布未执行；开发DONE归档不代全部验收。[当前上传](../../deploy/releases/20261101-client-0.1.17-upload.md)与[原生矩阵](../../quality/evidence/client-release-20261101/native-matrix-resumed.json)分别绑定；批准资产不因Spec迁移改写。
+此前[旅行入口Spec01/Architecture01](../../../specs/completed/FEAT-012-TRAVEL-ENTRY-CLEANUP.md)与DREV01批准源/22张导出保持冻结，其余DREV/FDB/FEC不变。2026-11-01交付revision `DESIGN-EVD-20261101-0.1.17-UPLOAD-01`：168份冻结源覆盖0.1.17官方成功上传1,191,019字节；三尺寸两宿主42组原生节点/PNG/SHA与局部动作证据保持，用户正向focus/分页/双账号门禁确认PASS。设备/读屏/键盘仍未验，体验/审核/正式发布未执行；开发DONE归档不代全部验收。[当前上传](../../deploy/releases/20261101-client-0.1.17-upload.md)与[原生矩阵](../../quality/evidence/client-release-20261101/native-matrix-resumed.json)分别绑定；批准资产不因Spec迁移改写。
 
 编辑计划局部验证revision `DESIGN-EVD-20261101-REPORT-FOOTER-TIPS-03-NATIVE`：
 [BUG-037 Spec01](../../../specs/completed/BUG-037-REPORT-FOOTER-TIPS.md)与
@@ -105,7 +113,7 @@ approval snapshot，获得 Task Spec revision + DREV 的明确批准后才能实
 
 ## Style consistency baseline
 
-记录入口当前增量 `DREV-20261024-RECORD-ENTRY-01` 与BUG-032 Spec05于2026-10-24获用户「可以」批准并本地实施：标题下方锚定菜单切换学习记录/旅行日记，菜单展开保留五Tab；旅行照片/编辑面板继续隐藏导航。右侧复用纸色child-chip、首字头像与线性箭头，长名整块换行；明确学习入口经原保护切回学习。旅行默认全部时间，整行日期筛选删除，三视图内容之后使用唯一48px普通导入按钮；历史以有界窗口续看。UI-001/018共用旅行领域组件，暖纸/松绿和14px/44px约束保持。[当前批准清单](snapshots/UI-001/DREV-20261024-RECORD-ENTRY-01/APPROVAL.md)与旧批准快照冻结，当前验证边界见[本轮证据](../../quality/evidence/record-entry-20261024/README.md)。该增量已随0.1.16开发上传，开发DONE；未体验/审核/正式发布，完整真机验收仍开放。
+历史记录入口（已由 6A 取代） `DREV-20261024-RECORD-ENTRY-01` 与BUG-032 Spec05于2026-10-24获用户「可以」批准并本地实施：标题下方锚定菜单切换学习记录/旅行日记，菜单展开保留五Tab；旅行照片/编辑面板继续隐藏导航。右侧复用纸色child-chip、首字头像与线性箭头，长名整块换行；明确学习入口经原保护切回学习。旅行默认全部时间，整行日期筛选删除，三视图内容之后使用唯一48px普通导入按钮；历史以有界窗口续看。UI-001/018共用旅行领域组件，暖纸/松绿和14px/44px约束保持。[当前批准清单](snapshots/UI-001/DREV-20261024-RECORD-ENTRY-01/APPROVAL.md)与旧批准快照冻结，当前验证边界见[本轮证据](../../quality/evidence/record-entry-20261024/README.md)。该增量已随0.1.16开发上传，开发DONE；未体验/审核/正式发布，完整真机验收仍开放。
 
 本地背景增量 `VISUAL-20261021-HERO-ARC-01`：用户批准的
 [DREV-20261021-HERO-ARC-REMOVAL-01](prototypes/DREV-20261021-HERO-ARC-REMOVAL-01/FRONTEND-SPEC.md)
@@ -206,16 +214,16 @@ Agent 按第 9 节的 iPhone 14 及以后代表视口检查手机竖屏。安全
 
 | Tab | 主要任务 | 不放什么 |
 |---|---|---|
-| 今日 | 今日 Todo、课程、活动建议、待确认提醒、快速记录 | 完整历史报表 |
-| 日程 | 课外活动时间线、创建与编辑重复安排 | 学习复习 Todo |
-| 记录 | 照片/文字记录、补录、异步任务与确认入口 | 复杂统计 |
+| 今日 | 今日 Todo、日程安排、每日任务、活动建议、待确认提醒、快速记录 | 完整历史报表 |
+| 错题集 | 按孩子筛选错题、查看历次作答和原图、发起添加 | 整卷评分、自动掌握结论 |
+| 记录 | 学习内容与错题独立录入、补录、异步处理和核对 | 复杂统计 |
 | 报表 | 7/30/100 天紧迫度、复习活跃度和科目记录 | 未来负荷、掌握率 |
 | 设置 | 科目、课外活动安排、家庭成员入口 | 学习档案创建、复习时间配置、每日行动 |
 
 ### 孩子选择
 
 - 最近使用的孩子保持选中，不要求每次启动重新选择。
-- “今日、记录、报表”顶部统一显示当前孩子头像/昵称和切换入口。
+- “今日、错题集、记录、报表”顶部统一显示当前孩子头像/昵称和切换入口。
 - 点击后使用底部半屏选择器，而不是进入一个空白选择页面。
 - 每个孩子卡片同时展示：今日 Todo 数/预计分钟、待确认数量、本周复习完成数。
 - 切换孩子后保留当前 Tab，但清空上一孩子的临时选择和筛选。
@@ -226,7 +234,7 @@ Agent 按第 9 节的 iPhone 14 及以后代表视口检查手机竖屏。安全
 - 今日页首屏提供主按钮“记录今天学了什么”。
 - 点击后使用 Action Sheet：`拍照`、`从相册选择`、`手动记录`。
 - 记录页提供相同入口，但不使用会遮挡 Tab 的自定义悬浮按钮作为唯一入口。
-- 活动练习从今日活动卡或活动详情进入，避免与知识照片上传混在同一表单。
+- 活动练习从共享日程中的当日/历史活动或活动详情进入，避免与知识照片上传混在同一表单。
 
 ## 5. 关键页面交互
 
@@ -239,8 +247,8 @@ Agent 按第 9 节的 iPhone 14 及以后代表视口检查手机竖屏。安全
 3. 待确认/分析失败提示条。
 4. “建议完成”Todo。
 5. “有余力再做”。
-6. 今日课程与活动建议。
-7. 已完成内容折叠区。
+6. 日程安排（周条、活动、接送、冲突、当日建议和唯一添加入口）。
+7. 每日任务、今天记录的学习。
 
 已批准的[今日复习题单增量](snapshots/UI-001/DREV-20261114-REVIEW-WORKSHEET-01/APPROVAL.md)沿用此排序：启用时位于「复习安排」内部、第一张 Todo 卡之前，以二级原生页面呈现题单。折叠与 Todo 反馈行为沿用既有约定；当前为本地增量。
 
@@ -473,7 +481,7 @@ Todo 卡片必须包含：
 请产品负责人对 `FDB-20260830-01` 明确确认或修改以下内容：
 
 1. 是否认可“安静、温暖、可信、非游戏化”的总体气质？
-2. 是否认可底部五 Tab：今日、日程、记录、报表、设置？
+2. 是否认可底部五 Tab：今日、错题集、记录、报表、设置？
 3. 是否认可主色为低饱和青绿色，而非儿童化多彩主题？
 4. 是否认可 Todo 的主操作为完成，次操作为需要巩固/稍后？
 5. 是否认可报告以本周和可追溯数字为主，不展示掌握率和排名？

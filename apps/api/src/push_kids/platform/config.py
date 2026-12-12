@@ -53,6 +53,10 @@ class Settings(BaseSettings):
         False, alias="PUSH_KIDS_LEARNING_SUGGESTIONS_ENABLED"
     )
     curriculum_enabled: bool = Field(False, alias="PUSH_KIDS_CURRICULUM_ENABLED")
+    textbook_chapter_enabled: bool = Field(False, alias="PUSH_KIDS_TEXTBOOK_CHAPTER_ENABLED")
+    ai_knowledge_supplement_enabled: bool = Field(
+        False, alias="PUSH_KIDS_AI_KNOWLEDGE_SUPPLEMENT_ENABLED"
+    )
     mcp_config: str | None = Field(
         None, alias="PUSH_KIDS_MCP_CONFIG", validate_default=False, repr=False
     )
@@ -74,6 +78,7 @@ class Settings(BaseSettings):
     )
     review_worksheets_enabled: bool = Field(False, alias="PUSH_KIDS_REVIEW_WORKSHEETS_ENABLED")
     automatic_intake_enabled: bool = Field(False, alias="PUSH_KIDS_AUTOMATIC_INTAKE_ENABLED")
+    mistake_assisted_enabled: bool = Field(False, alias="PUSH_KIDS_MISTAKE_ASSISTED_ENABLED")
     review_materials_enabled: bool = Field(False, alias="PUSH_KIDS_REVIEW_MATERIALS_ENABLED")
     review_worksheet_search_enabled: bool = Field(
         True, alias="PUSH_KIDS_REVIEW_WORKSHEET_SEARCH_ENABLED"

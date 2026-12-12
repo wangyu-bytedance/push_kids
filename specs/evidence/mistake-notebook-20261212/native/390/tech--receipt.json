@@ -1,0 +1,123 @@
+{
+  "route": "pages/records/index",
+  "theme": "tech",
+  "viewport": [
+    390,
+    844,
+    390,
+    844
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 238.5,
+      "width": 390,
+      "height": 151.5
+    },
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 238.5,
+      "bottom": 583.6953125,
+      "width": 390,
+      "height": 345.1953125
+    },
+    {
+      "selector": ".pg-title",
+      "left": 18,
+      "right": 114,
+      "top": 113.640625,
+      "bottom": 144.359375,
+      "width": 96,
+      "height": 30.71875
+    },
+    {
+      "selector": ".m-switch",
+      "left": 18,
+      "right": 372,
+      "top": 259.5,
+      "bottom": 309.5,
+      "width": 354,
+      "height": 50
+    },
+    {
+      "selector": ".m-form",
+      "left": 18,
+      "right": 372,
+      "top": 323.5,
+      "bottom": 559.6953125,
+      "width": 354,
+      "height": 236.1953125
+    },
+    {
+      "selector": ".m-form",
+      "left": 18,
+      "right": 372,
+      "top": 323.5,
+      "bottom": 500.6953125,
+      "width": 354,
+      "height": 177.1953125
+    },
+    {
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 323.5,
+      "bottom": 500.6953125,
+      "width": 354,
+      "height": 177.1953125
+    },
+    {
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 375.6953125,
+      "bottom": 424.6953125,
+      "width": 184,
+      "height": 49
+    },
+    {
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 434.6953125,
+      "bottom": 483.6953125,
+      "width": 184,
+      "height": 49
+    },
+    {
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 510.6953125,
+      "bottom": 559.6953125,
+      "width": 184,
+      "height": 49
+    },
+    {
+      "selector": ".child-chip",
+      "left": 301,
+      "right": 372,
+      "top": 107,
+      "bottom": 151,
+      "width": 71,
+      "height": 44
+    }
+  ],
+  "sha256": "5ab029b2f945c1fde1981014e1c557ff35e4938a82389dc31cb7cef1148e64f3",
+  "px": 726,
+  "py": 1570,
+  "overflow": [],
+  "small": []
+}

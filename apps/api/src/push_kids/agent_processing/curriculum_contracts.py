@@ -65,6 +65,7 @@ class CurriculumContent(BaseModel):
 class CurriculumAlignment:
     content: CurriculumContent
     canonical_name: str | None = None
+    textbook_hint: dict[str, Any] | None = None
 
 
 class CurriculumNote(CurriculumContent):

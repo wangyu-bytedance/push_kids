@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: assisted capability, bounded scope and manual fallback on old service
+ok 1 - assisted capability, bounded scope and manual fallback on old service
+  ---
+  duration_ms: 23.597417
+  type: 'test'
+  ...
+# Subtest: only a versioned parent decision is sent, repeated taps cannot save twice
+ok 2 - only a versioned parent decision is sent, repeated taps cannot save twice
+  ---
+  duration_ms: 6.913125
+  type: 'test'
+  ...
+# Subtest: conflict retains evidence until refresh, viewer and switched child cannot decide
+ok 3 - conflict retains evidence until refresh, viewer and switched child cannot decide
+  ---
+  duration_ms: 6.127708
+  type: 'test'
+  ...
+# Subtest: history labels match the source of each attempt
+ok 4 - history labels match the source of each attempt
+  ---
+  duration_ms: 3.502291
+  type: 'test'
+  ...
+# Subtest: correction has a confirmation and targets just the selected attempt
+ok 5 - correction has a confirmation and targets just the selected attempt
+  ---
+  duration_ms: 3.37475
+  type: 'test'
+  ...
+# Subtest: 6B registers the mistake tab while retaining the calendar compatibility route
+ok 6 - 6B registers the mistake tab while retaining the calendar compatibility route
+  ---
+  duration_ms: 5.456167
+  type: 'test'
+  ...
+# Subtest: calendar forwards only a bounded schedule intent without any request or write
+ok 7 - calendar forwards only a bounded schedule intent without any request or write
+  ---
+  duration_ms: 4.22275
+  type: 'test'
+  ...
+# Subtest: invalid legacy links fall back to Today without forwarding an edit intent
+ok 8 - invalid legacy links fall back to Today without forwarding an edit intent
+  ---
+  duration_ms: 3.753125
+  type: 'test'
+  ...
+# Subtest: opening notebook uses switchTab, while a detail retains the current tab stack
+ok 9 - opening notebook uses switchTab, while a detail retains the current tab stack
+  ---
+  duration_ms: 0.823583
+  type: 'test'
+  ...
+# Subtest: mistake entry refuses an unscoped or stale intent and protects existing learning input
+ok 10 - mistake entry refuses an unscoped or stale intent and protects existing learning input
+  ---
+  duration_ms: 16.036625
+  type: 'test'
+  ...
+# Subtest: confirmed scoped entry preserves learning input and initialises the mistake form once
+ok 11 - confirmed scoped entry preserves learning input and initialises the mistake form once
+  ---
+  duration_ms: 6.766458
+  type: 'test'
+  ...
+# Subtest: viewer, busy, expired and other-child entry intents cannot change the active form
+ok 12 - viewer, busy, expired and other-child entry intents cannot change the active form
+  ---
+  duration_ms: 24.209583
+  type: 'test'
+  ...
+# Subtest: a failed calendar handoff clears the shared intent and retry keeps the original date
+ok 13 - a failed calendar handoff clears the shared intent and retry keeps the original date
+  ---
+  duration_ms: 1.73075
+  type: 'test'
+  ...
+# Subtest: explicit learning entry restores the learning form without erasing a mistake draft
+ok 14 - explicit learning entry restores the learning form without erasing a mistake draft
+  ---
+  duration_ms: 28.890625
+  type: 'test'
+  ...
+# Subtest: reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+ok 15 - reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+  ---
+  duration_ms: 6.038208
+  type: 'test'
+  ...
+# Subtest: learning intent is consumed once and ignores busy or late confirmations across owners
+ok 16 - learning intent is consumed once and ignores busy or late confirmations across owners
+  ---
+  duration_ms: 41.145667
+  type: 'test'
+  ...
+# Subtest: custom tab selection comes from its pagePath and stale calendar badges do not move
+ok 17 - custom tab selection comes from its pagePath and stale calendar badges do not move
+  ---
+  duration_ms: 1.400167
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 193.171041

@@ -4,6 +4,16 @@ const { loadPage } = require("./harness");
 const tap = (dataset) => ({ currentTarget: { dataset } });
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
+function calendar(request) {
+  const fixture = loadPage("components/schedule-panel/index.js", request);
+  const page = fixture.page;
+  Object.assign(page, page.methods);
+  page.triggerEvent = () => {};
+  page.lifetimes.attached.call(page);
+  page.active = true;
+  return fixture;
+}
+
 function settings(options = {}) {
   const calls = [];
   const fixture = loadPage("pages/settings/index.js", async (...args) => {
@@ -78,7 +88,9 @@ test("activity workday validation, readonly, duplicate save and failure recovery
 
 test("calendar workday roundtrip keeps series start date and exclusive repeat flags", async () => {
   const calls = [];
-  const { page } = loadPage("pages/calendar/index.js", async (...args) => { calls.push(args); return {}; });
+  const { page } = calendar(async (...args) => { calls.push(args); return {}; });
+  await page.updateContext({ childId: "child", canWrite: true, active: true, revision: 1, today: "2026-01-04" });
+  calls.length = 0;
   Object.assign(page.data, { childId: "child", selectedDay: "2026-01-04", canWrite: true,
     items: [{ id: "event", name: "阅读时间", kind: "other", source: "calendar", day: "2026-01-04",
       event_date: "2026-01-01", start_time: "18:00", end_time: "19:00", workday_only: true, repeat_weekly: false }] });
@@ -96,7 +108,7 @@ test("calendar workday roundtrip keeps series start date and exclusive repeat fl
 });
 
 test("calendar activity source opens its own settings editor", () => {
-  const { page, app } = loadPage("pages/calendar/index.js", async () => ({}));
+  const { page, app } = calendar(async () => ({}));
   page.data.items = [{ id: "schedule", source: "activity_schedule", subject_id: "subject" }];
   page.openEvent(tap({ id: "schedule" }));
   assert.equal(app.globalData.openActivitySubjectId, "subject");
@@ -104,7 +116,9 @@ test("calendar activity source opens its own settings editor", () => {
 
 test("calendar readonly blocks changes; failed writes retain mode, time and inline error", async () => {
   let writes = 0;
-  const { page } = loadPage("pages/calendar/index.js", async () => { writes += 1; throw new Error("离线"); });
+  const { page } = calendar(async () => { writes += 1; throw new Error("离线"); });
+  await page.updateContext({ childId: "child", canWrite: true, active: true, revision: 1, today: "2026-01-04" });
+  writes = 0;
   Object.assign(page.data, { canWrite: true, childId: "child", selectedDay: "2026-01-04" });
   page.openCreate();
   page.chooseRepeatMode(tap({ mode: "workday" }));
@@ -149,13 +163,10 @@ test("returning to weekday mode submits the original distinct slots with explici
 
 test("coverage warning survives cached day selection and avoids false whole-week empty", async () => {
   const warning = { code: "workday_calendar_coverage_missing", coverage_end: "2026-12-31" };
-  const { page } = loadPage("pages/calendar/index.js", async (path) => {
-    if (path === "/children") return [{ id: "child", name: "合成孩子", active: true }];
+  const { page } = calendar(async () => {
     return { items: [], workday_calendar_warning: warning };
   });
-  page.onLoad();
-  page.data.selectedDay = "2027-01-04";
-  await page.load();
+  await page.updateContext({ childId: "child", canWrite: true, active: true, revision: 1, today: "2027-01-04" });
   assert.ok(page.data.workdayWarning);
   await page.fillWeek("child", "2027-01-04", page.loadGeneration);
   assert.equal(page.data.weekEmpty, false);
@@ -163,7 +174,7 @@ test("coverage warning survives cached day selection and avoids false whole-week
   assert.ok(page.data.workdayWarning);
 });
 
-test("Today exposes unsupported workday data and expands its activity warning", async () => {
+test("Today keeps a standalone schedule on unsupported workdays without a duplicate warning", async () => {
   const dashboard = { day: "2027-01-04", todo_groups: [], todo_count: 0, required_todo_count: 0,
     estimated_minutes: 0, pending_confirmation_count: 0, analyzing_count: 0, failed_count: 0,
     daily_summary: { subjects: [], record_count: 0 }, schedule_items: [], activity_suggestions: [],
@@ -177,7 +188,7 @@ test("Today exposes unsupported workday data and expands its activity warning", 
   });
   await page.load();
   assert.equal(page.data.dashboard.workday_calendar_warning.code, "workday_calendar_coverage_missing");
-  assert.equal(page.data.sections.activity, true);
-  assert.ok(page.data.sectionMeta.activity);
+  assert.equal(page.data.scheduleContext.today, dashboard.day);
+  assert.equal(page.data.sectionMeta.activity, undefined);
   assert.equal(page.data.dashboard.is_empty, false);
 });

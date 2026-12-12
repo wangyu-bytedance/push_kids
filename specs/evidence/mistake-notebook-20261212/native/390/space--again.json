@@ -1,0 +1,96 @@
+{
+  "route": "pages/mistakes/detail",
+  "theme": "space",
+  "viewport": [
+    390,
+    844,
+    390,
+    844
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 543.8046875,
+      "width": 390,
+      "height": 543.8046875
+    },
+    {
+      "selector": ".pg-title",
+      "left": 18,
+      "right": 372,
+      "top": 20,
+      "bottom": 50.71875,
+      "width": 354,
+      "height": 30.71875
+    },
+    {
+      "selector": ".notebook",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 543.8046875,
+      "width": 390,
+      "height": 543.8046875
+    },
+    {
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 97.1171875,
+      "bottom": 290.3046875,
+      "width": 354,
+      "height": 193.1875
+    },
+    {
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 362.8046875,
+      "bottom": 411.8046875,
+      "width": 184,
+      "height": 49
+    },
+    {
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 423.8046875,
+      "bottom": 472.8046875,
+      "width": 184,
+      "height": 49
+    },
+    {
+      "selector": ".pk-picker",
+      "left": 18,
+      "right": 372,
+      "top": 302.3046875,
+      "bottom": 350.8046875,
+      "width": 354,
+      "height": 48.5
+    },
+    {
+      "selector": ".pk-textarea",
+      "left": 35,
+      "right": 355,
+      "top": 173.3046875,
+      "bottom": 273.3046875,
+      "width": 320,
+      "height": 100
+    }
+  ],
+  "sha256": "ae7ef8e04d3f4f4c099babe37c7374f9d93cb7f35644aca225e341a1fcc9b7e2",
+  "px": 726,
+  "py": 1570,
+  "overflow": [],
+  "small": []
+}

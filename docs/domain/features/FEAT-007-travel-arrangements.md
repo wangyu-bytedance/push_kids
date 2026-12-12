@@ -1,5 +1,7 @@
 # FEAT-007 — 出行安排
 
+2026-12-12 · `FEAT-STATE-20261212-NAVIGATION-6B` · 接送沿用 travel 投影，今日读取按日时间线，旧日程链接转入今日。设置继续管理出行，旅行日记属于独立功能。[第 5 项 Spec](../../../specs/active/FEAT-001-TODAY-SCHEDULES.md) · [本地验证，未上传](../../../specs/evidence/EVD-20261212-TODAY-SCHEDULES-01.md)
+
 2026-10-26开发归档：已交付037后端/0.1.16客户端所覆盖的需求按用户批准规则标记开发DONE，验收缺项独立保留；后续BUG-035和旅行导入精简尚未交付，继续active。当前归档和待验入口见[Spec状态清单](../../../specs/STATUS.md)，依据为[治理Spec](../../../specs/completed/GOV-002-CLOUD-DELIVERY-DEVELOPMENT-COMPLETION.md)。本轮不改产品合同、测试结论、设计或发布阶段。
 
 - Feature ID: `FEAT-007`
@@ -17,7 +19,7 @@
 
 ## Purpose and scope
 
-让家长按孩子维护上学、放学、接送等每周重复时段，并只在“日程” Tab 查看这些时间占用；当同一天的
+让家长按孩子维护上学、放学、接送等每周重复时段，在今日的日程区查看这些时间占用；当同一天的
 明确时段相交时，在日程中用红色与文字同时提示冲突，方便人工核对。
 
 ## Previous behavior
@@ -35,7 +37,7 @@ DREV-20261021-HERO-ARC-REMOVAL-01已批准；[本轮证据](../../quality/eviden
 
 - 设置页按当前孩子新增“出行安排”卡，可新增、编辑、停用/删除每周重复时段。
 - 每项包含名称、星期集合、开始时间和结束时间；上学、放学、接送是快捷名称而非封闭枚举。
-- 出行只投影到“日程”，不进入“今日”、Todo、报表、AI、活动提醒或活动练习记录。
+- 出行只投影到共享日程，不进入今日 dashboard、Todo、报表、AI、活动提醒或活动练习记录。
 - 同一孩子、同一天的全部明确时段按半开区间 `[start, end)` 检测；相交双方均带冲突信息。
 - 冲突只警告，不阻止保存；相邻端点不算冲突。
 - 每个孩子的 CalendarEvent、固定 ActivitySchedule 与 TravelArrangement 在用事项合计最多 20 项；

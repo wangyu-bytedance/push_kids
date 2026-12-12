@@ -5,7 +5,7 @@
 - Architecture revision: LEARNING-IDENTITY-ARCH-01
 - Decision owner: 产品负责人/主会话；R3独立评审在实施后按REVIEW.md执行。
 - Approval: 用户于 2026-12-12 指示“落地另外一个session中的1，2，4”，批准本修订的规范知识、学习输入和复习读取部分。用户同日明确指示“再执行3”，批准第 3 项 MISTAKE-NOTEBOOK-SPEC-01 及本修订的错题领域与写入范围。
-- Specs: [规范知识](../../../specs/active/FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)、[自动保存](../../../specs/active/FEAT-001-AUTOMATIC-INTAKE-SAVE.md)、错题集（`FEAT-017-MISTAKE-NOTEBOOK.md`）。
+- Specs: [规范知识](../../../specs/active/FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)、[自动保存](../../../specs/active/FEAT-001-AUTOMATIC-INTAKE-SAVE.md)、[错题集](../../../specs/active/FEAT-017-MISTAKE-NOTEBOOK.md)。
 
 ## 背景
 
@@ -80,4 +80,4 @@ Schema先增量、旧行legacy身份回填后加非空唯一约束；规范写�
 
 open：已审核规范目录/考点数据与现有provider/media适配合同，必须有稳定ID/版本、隔离、来源/资源校验、安全日志、删除规则及contract tests。完成sink仅closed的learning/mistake两个显式分流，不是通用插件平台。closed：租户身份、正式写入owner、排期和反馈、自动等价合并。deferred：公共发布私有概念、自动整卷评分、语义模糊自动并题。
 
-执行各Spec的身份正反例、并发/崩溃/迁移、MySQL5.7、隐私/删除、混合客户端、内容与UI验收；固定任务快照做R3独立评审。本 ADR 学习部分已在本地实现，当前架构与[验证索引](../../../specs/evidence/EVD-20261212-INTAKE-01.md)已区分本地与云端。
+执行各Spec的身份正反例、并发/崩溃/迁移、MySQL5.7、隐私/删除、混合客户端、内容与UI验收；固定任务快照做R3独立评审。本 ADR 学习部分已在本地实现，当前架构与[验证索引](../../../specs/evidence/EVD-20261212-INTAKE-01.md)已区分本地与云端。[错题命令与独立学习](../../../specs/evidence/EVD-20261212-MISTAKE-NOTEBOOK-01.md)已在本地接入，未云交付。

@@ -29,6 +29,7 @@ function loadPage(entry, request, options = {}) {
       Page(value) { page = value; },
       Component(value) { component = value; },
       wx, getApp: () => app,
+      getCurrentPages: options.getCurrentPages,
       Date: options.Date || Date,
       requirePlugin: options.requirePlugin || (() => { throw new Error("Plugin not configured in test"); }),
       setTimeout(fn) { timers.add(fn); return fn; },

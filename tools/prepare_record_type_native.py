@@ -33,7 +33,7 @@ local_date:'2024-02-03',has_display:false,version:1};
 const visit={id:'synthetic-visit',local_date:'2024-02-03',place_name:'合成地点',
 latitude:39.9,longitude:116.4,photo_count:1,photos:[photo]};
 module.exports={newIdempotencyKey:()=> 'synthetic-key',removePreview(){},
-downloadPreview:async()=>'/assets/illustrations/record-camera.png',
+downloadPreview:async()=>'/assets/illustrations/record-camera.webp',
 async request(url,options={}){
 if(options.method&&options.method!=='GET')throw Error('Synthetic copy forbids business writes');
 if(url==='/me')return {state:'bound',family:{id:'synthetic'},

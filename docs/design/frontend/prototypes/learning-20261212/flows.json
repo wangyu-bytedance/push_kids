@@ -1,0 +1,100 @@
+[
+  {
+    "title": "知识点核对",
+    "intro": "点开 AI 补充的知识点，核对材料和学习目标。第一次确认后，后续相同目标沿用原进度。",
+    "scenes": {
+      "receipt": "学习结果 · 部分保存",
+      "edit": "编辑首次新增的知识点",
+      "choose": "改选已有知识点",
+      "done": "确认并保存",
+      "edition": "孩子与学科教材设置",
+      "verified": "核验教材出处",
+      "conflict": "版本与材料不一致",
+      "offline": "教材服务不可用",
+      "retry": "核对未完成",
+      "readonly": "只读查看"
+    },
+    "body": "const name='分数的基本性质', scope='分子和分母同时乘同一个非零数', copy='练习把 2/3 的分子和分母同时乘 2。';\nif(active==='edition') body=card('<h2>小满 · 数学</h2>'+field('出版社 / 版本','人教版')+field('教材年级','小学五年级')+field('册次','下册')+'<small>默认采用孩子已确认的年级。更换教材只影响后续录入。</small>'+action('receipt','保存教材'));\nelse if(active==='done') body=note('本次已保存 2 项，已安排复习。')+card('<h2>'+name+'</h2><p>'+scope+'</p>'+action('receipt','返回记录',true));\nelse if(active==='edit') body=card('<div class=\"between\"><h2>确认新知识点</h2>'+tag('AI 补充')+'</div>'+field('知识名称',name)+field('学习目标','用分数的基本性质变换分数')+field('适用范围','分子、分母同乘或同除以非零数')+field('本次考点',scope)+field('材料依据',copy)+check('确认添加为家庭私有知识','apply')+action('done','确认并保存')+action('choose','改选已有知识点',true)+action('receipt','返回匹配结果',true));\nelse if(active==='choose') body=card('<h2>核对已有知识点</h2><p>同分母分数的大小比较</p><small>只在实际练习的是比较大小时选择。</small>'+action('done','确认选择')+action('edit','返回编辑',true));\nelse body=note(readonly?'当前为只读，可以查看学习结果。':active==='retry'?'历史核对未完成，请重试。':'已保存 1 项，还有 1 项待处理。',active==='retry'?'alert':'')+card('<div class=\"between\"><h2>'+name+'</h2>'+tag(active==='verified'?'教材参考':active==='conflict'?'待核对':'AI 补充')+'</div><small>数学 · '+(active==='verified'?'人教版 五年级下册':active==='offline'?'教材服务暂不可用':active==='conflict'?'材料与教材版本不一致':'未找到与本册匹配的内容')+'</small><p>学习目标　用分数的基本性质变换分数</p><p>本次考点　'+scope+'</p><small>材料依据　'+copy+'</small>'+(readonly?'':active==='retry'?action('receipt','重试'):active==='conflict'?action('edition','核对教材',true):action('edit','核对并编辑')+action('choose','选择已有知识点',true)))+(!readonly?action('edition','查看教材设置',true):'');",
+    "path": [
+      "edit",
+      "choose",
+      "edit",
+      "done"
+    ],
+    "desc": "在原学习结果、知识补充及学科教材设置中展示教材来源或 AI 补充原因、学习目标、考点与材料依据。手填和改选沿用原入口，有候选才显示改选。明确确认后才能写入。未命中、超时和冲突分别提示。",
+    "key": "TEXTBOOK-MCP-KNOWLEDGE",
+    "ui": "UI-001",
+    "spec": "specs/active/FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md",
+    "titles": {
+      "receipt": "学习结果",
+      "edit": "补充知识点",
+      "edition": "教材设置"
+    }
+  },
+  {
+    "title": "错题与复习",
+    "intro": "先勾选已讲解的题，再确认学习日期。错题集按是否还有安排显示录入或待复习。",
+    "scenes": {
+      "receipt": "上传结果 · 未勾选",
+      "selected": "逐题选择",
+      "confirm": "确认题目与日期",
+      "done": "已加入正常复习",
+      "partial": "部分失败与重试",
+      "list": "两态筛选",
+      "detail": "错题详情",
+      "unlinked": "待归类",
+      "readonly": "只读查看",
+      "conflict": "作答变更"
+    },
+    "body": "const pending=['done','detail','list'].includes(active), status=pending?'待复习':'录入';\nconst q='<div class=\"between\"><h2>第 1 题 · 数学</h2>'+tag(status)+'</div><p>计算 36 ÷ 4。</p><small>表内除法 · 用乘法口诀求商</small>';\nif(active==='list') body=group(['全部','录入','待复习'],2,'filter')+card(q+action('detail','查看错题',true));\nelse if(active==='confirm') body=card('<h2>确认已学习</h2><p>小满 · 第 1 题</p>'+q+field('学习日期','2026-12-12')+note('将生成独立学习记录，并按知识点安排复习。')+action('done','确认已学习')+action('selected','取消',true));\nelse if(active==='detail') body=card(q+action('confirm','已学习，加入复习')+action('list','返回错题集',true));\nelse body=note(readonly?'当前为只读。':active==='partial'?'第 1 题已保存，第 2 题提交失败。':active==='conflict'?'作答已更新，请重新核对。':pending?'已加入复习，后续安排可在今日查看。':'已收录 2 道错题。仅勾选已经学习的题。',active==='partial'||active==='conflict'?'alert':'')+card(q+(readonly||pending||active==='partial'||active==='conflict'?'':btn(active==='selected'?'receipt':'selected',(active==='selected'?'☑':'☐')+'　已学习，加入复习','btn light')))+card('<div class=\"between\"><h2>第 2 题 · 数学</h2>'+tag('录入')+'</div><p>48 ÷ 6 的商是多少？</p>'+(active==='partial'?action('confirm','重试未成功的题',true):'<small>待归类 · 归类后可加入复习</small>'+(readonly?'':action('detail','查看错题',true))))+(active==='selected'?action('confirm','核对已选的 1 道题'):active==='conflict'?action('receipt','重新核对',true):action('list','查看错题集',true));",
+    "path": [
+      "selected",
+      "confirm",
+      "done",
+      "list",
+      "detail"
+    ],
+    "desc": "上传结果中按题选择，默认不选。仅已归类且有权限者可以进入学习确认。列出对应孩子、具体作答、知识、考点、日期和影响，逐题反馈和重试。沿用详情页学习流程和日期选择器，列表与详情统一为录入、待复习。",
+    "key": "MISTAKE-REVIEW",
+    "ui": "UI-019",
+    "spec": "specs/active/FEAT-017-MISTAKE-REVIEW.md",
+    "titles": {
+      "receipt": "已收录 2 道错题",
+      "list": "错题集",
+      "detail": "错题详情",
+      "confirm": "加入复习"
+    }
+  },
+  {
+    "title": "保留学习草稿",
+    "intro": "试试修改摘要或知识点后保留草稿。重进恢复的是已保存的编辑内容，学习确认仍需单独操作。",
+    "scenes": {
+      "receipt": "确认页 · 已编辑",
+      "saving": "保留中",
+      "done": "成功回执",
+      "reopen": "历史详情 · 继续编辑",
+      "supplement": "新待处理项 · 编辑补充",
+      "failure": "失败重试",
+      "conflict": "并发修改",
+      "compare": "对照最新版",
+      "leave": "离开前保护",
+      "readonly": "只读查看"
+    },
+    "body": "const saved=active==='done', saving=active==='saving',conflict=active==='conflict',compare=active==='compare',pending=active==='supplement';\nif(saved) body=note('草稿已保留，未生成记录。')+card('<h2>待处理记录</h2><p>语文 · 听写了三个生字</p>'+action('reopen','继续编辑'));\nelse if(active==='leave') body=card('<h2>还有未保留的修改</h2><p>离开后将丢失本次修改。</p>'+action('done','保留草稿')+action('receipt','继续编辑',true)+action('reopen','放弃本次修改',true));\nelse body=(readonly?note('当前为只读。'):active==='failure'?note('未能保留草稿，编辑内容仍在。','alert'):conflict?note('其他家长已更新草稿，你的修改仍保留在本页。','alert'):active==='reopen'?note('已恢复上次保留的修改。'):pending?note('已保存 1 项。保留只影响本条待处理内容。'):'')+(compare?card('<h2>已保存的版本</h2><p>听写了两个生字</p><small>语文 · 清、晴</small>'):'')+card('<h2>'+(compare?'我的修改':pending?'补充知识点':'本次学习')+'</h2>'+field(pending?'学习目标':'摘要','听写了三个生字')+field('科目','语文')+field('知识点','清、晴、情')+(readonly?'':saving?btn('','正在保留…','btn','disabled'):conflict?action('compare','对照最新版本'):compare?action('reopen','使用已保存的版本',true)+action('receipt','继续编辑我的内容'):action('confirm','确认学习')+action('done',active==='failure'?'重试保留':'先保留草稿，稍后再来',true)))+(readonly?'':btn('leave','返回','link'));",
+    "path": [
+      "done",
+      "reopen",
+      "leave",
+      "receipt"
+    ],
+    "desc": "保留入口覆盖确认页、历史详情及待处理编辑表单。以服务端回执为准，失败留页重试，重进恢复输入而不恢复授权。版本冲突时可对照，放弃或继续编辑，旧数据不被静默覆盖。可拦截的离开动作提示保护输入。",
+    "key": "KEEP-EDITED-DRAFT",
+    "ui": "UI-001",
+    "spec": "specs/active/FEAT-001-KEEP-EDITED-DRAFT.md",
+    "titles": {
+      "receipt": "确认学习",
+      "reopen": "待处理记录",
+      "supplement": "补充知识点"
+    }
+  }
+]

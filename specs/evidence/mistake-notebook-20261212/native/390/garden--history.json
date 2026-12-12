@@ -1,0 +1,78 @@
+{
+  "route": "pages/mistakes/detail",
+  "theme": "garden",
+  "viewport": [
+    390,
+    844,
+    390,
+    844
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 412.7578125,
+      "width": 390,
+      "height": 412.7578125
+    },
+    {
+      "selector": ".pg-title",
+      "left": 18,
+      "right": 372,
+      "top": 20,
+      "bottom": 50.71875,
+      "width": 354,
+      "height": 30.71875
+    },
+    {
+      "selector": ".notebook",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 412.7578125,
+      "width": 390,
+      "height": 412.7578125
+    },
+    {
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 97.1171875,
+      "bottom": 219.7578125,
+      "width": 354,
+      "height": 122.640625
+    },
+    {
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 231.7578125,
+      "bottom": 280.7578125,
+      "width": 184,
+      "height": 49
+    },
+    {
+      "selector": ".btn",
+      "left": 103,
+      "right": 287,
+      "top": 292.7578125,
+      "bottom": 341.7578125,
+      "width": 184,
+      "height": 49
+    }
+  ],
+  "sha256": "eb68f9c2cda5f2a973ab01ace57b6384e07ce4c576911e694c54d0e1a60a2b04",
+  "px": 726,
+  "py": 1570,
+  "overflow": [],
+  "small": []
+}

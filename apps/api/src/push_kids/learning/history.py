@@ -63,6 +63,7 @@ class LearningHistory:
         item = db.scalar(
             select(LearningSubmission).where(
                 LearningSubmission.id == sid,
+                LearningSubmission.intake_kind == "learning",
                 LearningSubmission.family_id == family,
                 LearningSubmission.child_id == child,
             )
@@ -161,7 +162,12 @@ class LearningHistory:
                 )
                 .outerjoin(Subject, and_(Subject.id == r.subject_id, Subject.family_id == family))
             )
-        query = query.where(s.family_id == family, s.child_id == child, s.created_at <= upper)
+        query = query.where(
+            s.family_id == family,
+            s.child_id == child,
+            s.intake_kind == "learning",
+            s.created_at <= upper,
+        )
         if view == "confirmed":
             query = query.where(
                 # A receipt makes the saved segment visible while other slots await input.

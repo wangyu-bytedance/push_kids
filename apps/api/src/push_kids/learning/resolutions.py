@@ -24,9 +24,11 @@ from push_kids.knowledge.learning_context import (
     decomposition_category_predicate,
 )
 from push_kids.knowledge.normalization import normalize_knowledge_name
+from push_kids.knowledge.textbook_definitions import merge_textbook_targets
 from push_kids.learning.intake import canonical, digest
 from push_kids.learning.intake_models import LearningIntent, ResolutionSlot
 from push_kids.learning.schemas import ResolveSelection
+from push_kids.learning.textbook_resolution import accept_definition, proposed_definition
 from push_kids.persistence.models import KnowledgeItem, LearningSubmission, Subject
 from push_kids.platform.errors import ConflictError, NotFoundError
 
@@ -181,8 +183,39 @@ def make_plan(
                 continue
             original = point.name
         offset = 0
+        hint = proposal._textbook_hints.get(idx)
         while True:
-            batch = resolve_proposal_points(db, scope, [point], original, offset=offset)
+            batch = resolve_proposal_points(
+                db,
+                scope,
+                [point],
+                original,
+                offset=offset,
+                teaching_goals=(hint["goal"],) if hint else (),
+            )
+            origin = {}
+            if (
+                hint
+                and intent.save_mode == "auto"
+                and (proposal._ai_supplement_enabled or hint.get("source") == "textbook")
+                and not offset
+                and not batch.remaining_count
+                and (
+                    hint.get("conflict")
+                    or (
+                        len(batch.unresolved) == 1
+                        and not batch.ready
+                        and batch.unresolved[0].reason == "unregistered_identity"
+                    )
+                )
+            ):
+                details, ready = proposed_definition(db, scope, proposal, idx, original)
+                if not ready:
+                    details["fragment"] = original if original != sub.input_text else None
+                    append(idx, subject, details, "textbook")
+                    break
+                batch = batch.model_copy(update={"ready": ready, "unresolved": ()})
+                origin = details
             for pending in batch.unresolved:
                 candidates = []
                 for key in pending.candidate_ids:
@@ -220,20 +253,12 @@ def make_plan(
                     row = seen[k]
                     value = json.loads(str(row.decision_json))
                     prior = ResolvedTarget.model_validate(value["target"])
-                    value["target"] = prior.model_copy(
-                        update={
-                            "evidence": tuple(
-                                {f.key: f for f in (*prior.evidence, *target.evidence)}.values()
-                            ),
-                            "points": tuple(
-                                {p.code: p for p in (*prior.points, *target.points)}.values()
-                            ),
-                        }
-                    ).model_dump(mode="json")
+                    value["target"] = merge_textbook_targets(prior, target).model_dump(mode="json")
                     row.decision_json = canonical(value)
                     continue
                 choices = legacy_candidates(db, scope, target)
                 decision = {
+                    **origin,
                     "target": target.model_dump(mode="json"),
                     "catalog_revision": batch.catalog_revision,
                 }
@@ -273,7 +298,25 @@ def choose(
     scope = scope_for(sub, subject)
     data = json.loads(str(row.decision_json))
     idx = int(row.source_index or 0)
-    if body.supplement:
+    if body.textbook_confirmation and not data.get("textbook", {}).get("suggestion"):
+        raise ConflictError("没有本次可以确认的知识建议")
+    if data.get("textbook", {}).get("suggestion") and data["reason"] != "legacy_progress":
+        result = accept_definition(
+            db,
+            scope,
+            AnalysisProposal.model_validate_json(str(sub.proposal_json)),
+            idx,
+            data.get("fragment") or str(sub.input_text or ""),
+            data,
+            body,
+        )
+        choices = legacy_candidates(db, scope, result)
+        if choices:
+            data.update(_legacy_options(db, scope, choices))
+            data["target"] = result.model_dump(mode="json")
+            row.decision_json = canonical(data)
+            return row
+    elif body.supplement:
         if data["reason"] not in {"unregistered_identity", "subject_required", "missing_evidence"}:
             raise ConflictError("请先核对已登记的候选")
         extra = body.supplement

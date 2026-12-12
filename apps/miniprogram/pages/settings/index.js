@@ -2,6 +2,7 @@ const { themeState } = require("../../presentation/theme/state");
 const { withThemePage } = require("../../presentation/theme/adapters");
 const api = require("../../utils/api");
 const childContext = require("../../utils/child-context");
+const diary = require("../footprints/navigation");
 const curriculum = require("./curriculum");
 const ui = require("../../utils/ui");
 
@@ -128,7 +129,7 @@ Page(withThemePage({
     savingDailyTask: false, deletingDailyTask: false,
     baseLearning: [], addedLearning: [], addedActivities: [],
     showSubjectManager: false, managedSubject: null, subjectBusy: false, subjectConfirming: false, subjectError: "",
-    pendingRequests: 0, requestsLabel: "",
+    pendingRequests: 0, requestsLabel: "", diaryError: "",
     showCatalog: false, catalogType: "learning", catalogTitle: "", catalogWord: "科目",
     catalogOptions: [], allCatalogOptions: [], catalogMode: "catalog", catalogQuery: "",
     selectedCatalogName: "", customCatalogName: "", addingCatalog: false, catalogError: "",
@@ -149,8 +150,19 @@ Page(withThemePage({
   },
   async onShow() {
     const tabBar = this.getTabBar && this.getTabBar();
-    if (tabBar) tabBar.setData({ selected: 4 });
-    await this.load();
+    if (tabBar?.syncSelected) tabBar.syncSelected();
+    this.openingDiary = false;
+    const entry = diary.takeEntry();
+    const loading = this.load();
+    const generation = this.loadGeneration;
+    await loading;
+    if (generation !== this.loadGeneration) return;
+    if (entry) {
+      if (diary.accessible(entry, this.data)) return this.navigateToDiary(entry.childId);
+      this.setData({ diaryError: "已无法访问这份旅行日记，请确认家庭和孩子。" });
+      if (wx.pageScrollTo) wx.pageScrollTo({ selector: "#diary-entry", duration: 0 });
+      return;
+    }
     const app = getApp();
     const travelId = app.globalData.openTravelArrangementId;
     app.globalData.openTravelArrangementId = "";
@@ -177,6 +189,20 @@ Page(withThemePage({
   openFamily() { wx.navigateTo({ url: "/pages/family-members/index" }); },
   openDeleteSettings() { wx.navigateTo({ url: "/pages/delete-settings/index" }); },
   openNotifications() { wx.navigateTo({ url: "/pages/notifications/index" }); },
+  openTravelDiary() { this.navigateToDiary(this.data.childId); },
+  navigateToDiary(childId) {
+    if (this.openingDiary) return;
+    this.openingDiary = true;
+    this.setData({ diaryError: "" });
+    const generation = this.loadGeneration;
+    wx.navigateTo({
+      url: "/pages/footprints/index" + (childId ? "?child_id=" + encodeURIComponent(childId) : ""),
+      fail: () => {
+        this.openingDiary = false;
+        if (generation === this.loadGeneration) this.setData({ diaryError: "暂时无法打开旅行日记，请重试。" });
+      }
+    });
+  },
   openThemePicker() {
     this.setData({ showThemePicker: true });
     const bar = this.getTabBar && this.getTabBar();

@@ -1,0 +1,252 @@
+{
+  "route": "pages/mistakes/index",
+  "theme": "original",
+  "viewport": [
+    390,
+    844,
+    390,
+    844
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 738.78125,
+      "width": 390,
+      "height": 651.78125
+    },
+    {
+      "selector": ".pg-title",
+      "left": 18,
+      "right": 308,
+      "top": 130.640625,
+      "bottom": 161.359375,
+      "width": 290,
+      "height": 30.71875
+    },
+    {
+      "selector": ".notebook",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 738.78125,
+      "width": 390,
+      "height": 651.78125
+    },
+    {
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 339.9921875,
+      "bottom": 500.28125,
+      "width": 354,
+      "height": 160.2890625
+    },
+    {
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 512.28125,
+      "bottom": 611.78125,
+      "width": 354,
+      "height": 99.5
+    },
+    {
+      "selector": ".btn",
+      "left": 33,
+      "right": 91.8046875,
+      "top": 396.6875,
+      "bottom": 440.6875,
+      "width": 58.8046875,
+      "height": 44
+    },
+    {
+      "selector": ".pk-picker",
+      "left": 18,
+      "right": 132.6640625,
+      "top": 283.9921875,
+      "bottom": 327.9921875,
+      "width": 114.6640625,
+      "height": 44
+    },
+    {
+      "selector": ".pk-picker",
+      "left": 137.6640625,
+      "right": 252.328125,
+      "top": 283.9921875,
+      "bottom": 327.9921875,
+      "width": 114.6640625,
+      "height": 44
+    },
+    {
+      "selector": ".pk-picker",
+      "left": 257.328125,
+      "right": 371.9921875,
+      "top": 283.9921875,
+      "bottom": 327.9921875,
+      "width": 114.6640625,
+      "height": 44
+    },
+    {
+      "selector": ".question",
+      "left": 99.8046875,
+      "right": 341,
+      "top": 381.4921875,
+      "bottom": 455.8828125,
+      "width": 241.1953125,
+      "height": 74.390625
+    },
+    {
+      "selector": ".question",
+      "left": 33,
+      "right": 341,
+      "top": 553.78125,
+      "bottom": 597.78125,
+      "width": 308,
+      "height": 44
+    },
+    {
+      "selector": ".filters",
+      "left": 18,
+      "right": 372,
+      "top": 283.9921875,
+      "bottom": 327.9921875,
+      "width": 354,
+      "height": 44
+    },
+    {
+      "selector": ".child-chip",
+      "left": 316,
+      "right": 372,
+      "top": 125,
+      "bottom": 169,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "selector": ".tab",
+      "left": 2,
+      "right": 79.203125,
+      "top": 762,
+      "bottom": 807,
+      "width": 77.203125,
+      "height": 45
+    },
+    {
+      "selector": ".tab",
+      "left": 79.203125,
+      "right": 156.40625,
+      "top": 762,
+      "bottom": 807,
+      "width": 77.203125,
+      "height": 45
+    },
+    {
+      "selector": ".tab",
+      "left": 156.40625,
+      "right": 233.609375,
+      "top": 762,
+      "bottom": 807,
+      "width": 77.203125,
+      "height": 45
+    },
+    {
+      "selector": ".tab",
+      "left": 233.609375,
+      "right": 310.8125,
+      "top": 762,
+      "bottom": 807,
+      "width": 77.203125,
+      "height": 45
+    },
+    {
+      "selector": ".tab",
+      "left": 310.8125,
+      "right": 388.015625,
+      "top": 762,
+      "bottom": 807,
+      "width": 77.203125,
+      "height": 45
+    }
+  ],
+  "tabs": {
+    "nodes": [
+      {
+        "id": "",
+        "dataset": {
+          "index": 0
+        },
+        "left": 2,
+        "right": 79.203125,
+        "top": 762,
+        "bottom": 807,
+        "width": 77.203125,
+        "height": 45
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 1
+        },
+        "left": 79.203125,
+        "right": 156.40625,
+        "top": 762,
+        "bottom": 807,
+        "width": 77.203125,
+        "height": 45
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 2
+        },
+        "left": 156.40625,
+        "right": 233.609375,
+        "top": 762,
+        "bottom": 807,
+        "width": 77.203125,
+        "height": 45
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 3
+        },
+        "left": 233.609375,
+        "right": 310.8125,
+        "top": 762,
+        "bottom": 807,
+        "width": 77.203125,
+        "height": 45
+      },
+      {
+        "id": "",
+        "dataset": {
+          "index": 4
+        },
+        "left": 310.8125,
+        "right": 388.015625,
+        "top": 762,
+        "bottom": 807,
+        "width": 77.203125,
+        "height": 45
+      }
+    ],
+    "route": "/pages/mistakes/index",
+    "theme": "original"
+  },
+  "sha256": "c582a3480b938a2d4a20e304ff1f4745fd90ea589307322c02c712928be2f866",
+  "px": 726,
+  "py": 1570,
+  "overflow": [],
+  "small": []
+}

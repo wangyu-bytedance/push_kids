@@ -34,6 +34,7 @@ from push_kids.learning_suggestions.router import router as suggestions_router
 from push_kids.learning_suggestions.worker import SuggestionWorker
 from push_kids.media.preview_limit import MediaPreviewLimiter
 from push_kids.media.store import build_media_store
+from push_kids.mistakes.router import router as mistakes_router
 from push_kids.notifications.router import router as notifications_router
 from push_kids.notifications.scheduler import NotificationScheduler
 from push_kids.notifications.service import build_channel
@@ -85,13 +86,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     review_material_worker = (
         ReviewMaterialWorker(database, config) if config.review_materials_enabled else None
     )
+    from push_kids.agent_processing.mistake_extraction import build_mistake_extractor
     from push_kids.bootstrap.analysis_completion import complete_analysis
+    from push_kids.learning.intake import analysis_context
+    from push_kids.mistakes.intake import complete as complete_mistakes
 
     worker = AnalysisWorker(
         database,
         provider,
         media_store,
         config.worker_poll_seconds,
+        curriculum_context_reader=analysis_context,
+        mistake_extractor=build_mistake_extractor(config),
+        mistake_sink=complete_mistakes,
         completion_sink=lambda db, job, submission, proposal, attempt, lease: complete_analysis(
             db,
             job,
@@ -395,6 +402,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(data_management_router, prefix=api_prefix)
     app.include_router(families_router, prefix=api_prefix)
     app.include_router(learning_router, prefix=api_prefix)
+    app.include_router(mistakes_router, prefix=api_prefix)
     app.include_router(suggestions_router, prefix=api_prefix)
     app.include_router(planning_router, prefix=api_prefix)
     app.include_router(activities_router, prefix=api_prefix)

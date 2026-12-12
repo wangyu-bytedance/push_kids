@@ -56,7 +56,12 @@ def repeated_material(db: Session, submission: LearningSubmission, fingerprint: 
 
 
 def build_analysis_input(
-    db: Session, submission: LearningSubmission, paths: list[Path]
+    db: Session,
+    submission: LearningSubmission,
+    paths: list[Path],
+    *,
+    frozen_curriculum: dict | None = None,
+    intake_authorized: bool = False,
 ) -> AnalysisInput:
     if not submission.family_id or not submission.child_id or not submission.occurred_at:
         raise AnalysisInputError("submission context is incomplete")
@@ -111,15 +116,21 @@ def build_analysis_input(
         today_plan = selection["all_items"]
     configured_subjects = [subject.name for subject in subjects]
     analysis_subjects = list(dict.fromkeys([*configured_subjects, *PRESET_LEARNING_SUBJECTS]))
+    analysis_grade = child.grade
+    curriculum_grade = (
+        canonical_grade(child.grade) if school_year(occurrence_day) == school_year(today) else None
+    )
+    if intake_authorized:
+        snapshot = frozen_curriculum or {}
+        analysis_grade = snapshot.get("grade")
+        curriculum_grade = None if snapshot.get("historical") else analysis_grade
     return AnalysisInput(
         text=submission.input_text,
         occurred_at=submission.occurred_at.isoformat(),
-        grade=child.grade,
-        curriculum_grade=(
-            canonical_grade(child.grade)
-            if school_year(occurrence_day) == school_year(today)
-            else None
-        ),
+        grade=analysis_grade,
+        frozen_curriculum=frozen_curriculum or {},
+        intake_authorized=intake_authorized,
+        curriculum_grade=curriculum_grade,
         image_paths=paths,
         existing_subjects=configured_subjects,
         analysis_subjects=analysis_subjects,

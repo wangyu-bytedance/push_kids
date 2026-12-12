@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from pydantic.json_schema import SkipJsonSchema
 
 from push_kids.agent_processing.contracts import DisplayKind, ReviewMethod
 from push_kids.knowledge.math_concepts import DECOMPOSITION_RULES
@@ -32,6 +33,12 @@ class MaterialResult(StageModel):
     items: list[ExtractedPoint] = Field(max_length=20)
 
 
+class TeachingScope(StageModel):
+    goal: str = Field(min_length=1, max_length=200)
+    boundary: str = Field(min_length=1, max_length=200)
+    focus_evidence_key: str = Field(pattern=r"^e(?:[0-9]|[1-3][0-9])$")
+
+
 class MergedPoint(StageModel):
     members: list[str] = Field(max_length=200)
     subject: str = Field(min_length=1, max_length=40)
@@ -42,6 +49,7 @@ class MergedPoint(StageModel):
     estimated_minutes: int = Field(ge=1, le=5)
     evidence_keys: list[str] = Field(min_length=1, max_length=20)
     confidence: Literal["high", "medium", "low"]
+    teaching_scope: SkipJsonSchema[TeachingScope | None] = None
 
 
 class AuditedEvidence(StageModel):

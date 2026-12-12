@@ -34,12 +34,10 @@ test("record illustration failures preserve form, upload state and permission wi
   assert.equal(requests, 0);
 });
 
-test("calendar illustration failure preserves selected date, items and open editor without requests", () => {
+test("calendar compatibility shell owns no artwork, editor or schedule requests", () => {
   let requests = 0;
   const { page } = loadPage("pages/calendar/index.js", () => { requests += 1; });
-  page.setData({ selectedDay: "2026-10-13", items: [{ id: "synthetic" }], showEditor: true, error: "保留错误" });
-  const before = { ...page.data };
-  page.onIllustrationError();
-  assert.deepEqual({ ...page.data }, { ...before, introArtFailed: true });
+  assert.equal(page.onIllustrationError, undefined);
+  assert.equal(page.data.scheduleContext, undefined);
   assert.equal(requests, 0);
 });

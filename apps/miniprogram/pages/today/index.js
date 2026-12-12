@@ -4,11 +4,11 @@ const ui = require("../../utils/ui");
 const childContext = require("../../utils/child-context");
 const renewal = require("../../utils/notification-renewal");
 const { dayLabel } = require("../../utils/date");
+const { watchMidnight, validDay } = require("../../utils/schedule-date");
 const reviewMaterials = require("../../utils/review-materials");
 const focusedReview = require("./focused-review");
 
-const KIND_LABELS = { class: "课外活动", activity: "自主活动", other: "其他安排" };
-const DEFAULT_SECTIONS = { review: false, daily: false, learning: false, activity: false };
+const DEFAULT_SECTIONS = { review: false, daily: false, learning: false };
 const TODO_PREVIEW = 3;
 const RING_TICKS = 12;
 const WORKSHEET_POLL_LIMIT = 10;
@@ -52,8 +52,7 @@ function defaultSections(dashboard) {
   return {
     review: Number(dashboard.todo_count) > 0,
     daily: !!(dashboard.daily_tasks && dashboard.daily_tasks.remaining_count > 0),
-    learning: Number(dashboard.daily_summary.record_count) > 0,
-    activity: Boolean(dashboard.workday_calendar_warning) || Number(dashboard.activity_remaining_count) > 0
+    learning: Number(dashboard.daily_summary.record_count) > 0
   };
 }
 
@@ -136,9 +135,21 @@ Page(withThemePage({
     dailyTaskPendingId: "", dailyTaskError: "",
     worksheetEntryVisible: false, worksheetEntryStatus: "", worksheetDay: "", worksheetPlanId: "",
     showRenewalGuide: false, renewalGuideSaving: false, showLearningSheet: false,
-    sectionMeta: { review: "", daily: "", learning: "", activity: "" }
+    scheduleContext: null, scheduleOverlay: false,
+    sectionMeta: { review: "", daily: "", learning: "" }
+  },
+  onLoad(options = {}) {
+    if (options.day) this.scheduleLink = { day: options.day, childId: options.child_id,
+      eventId: options.event_id || options.eventId, source: options.source };
   },
   onShow() {
+    const state = getApp().globalData;
+    this.scheduleHidden = false;
+    if (this.scheduleScopeChanged(state)) this.clearScheduleScope();
+    this.scheduleLink = state.scheduleIntent || this.scheduleLink;
+    delete state.scheduleIntent;
+    if (this.stopMidnight) this.stopMidnight();
+    this.stopMidnight = watchMidnight(() => this.load(false, true));
     if (this.renewalController) this.renewalController.show();
     const returning = reviewMaterials.isCurrent(this.questionReturnScope, getApp().globalData);
     this.questionReturnScope = null;
@@ -146,11 +157,17 @@ Page(withThemePage({
     this.resetDailyTaskRequest();
     this.setData({ canWrite: canWriteToday() });
     const tabBar = this.getTabBar && this.getTabBar();
-    if (tabBar) tabBar.setData({ selected: 0 });
-    this.load(returning);
+    if (tabBar?.syncSelected) tabBar.syncSelected();
+    return this.load(returning, true);
   },
   onHide() {
+    this.scheduleHidden = true;
     this.closeSourceSheet();
+    if (this.stopMidnight) this.stopMidnight();
+    this.stopMidnight = null;
+    this.scheduleLink = null;
+    this.setData({ scheduleContext: null });
+    this.scheduleVisibility({ detail: { open: false } });
     focusedReview.reset(this);
     this.resetWorksheet(reviewMaterials.isCurrent(this.questionReturnScope, getApp().globalData));
     const learning = this.selectComponent && this.selectComponent("#today-learning");
@@ -167,7 +184,7 @@ Page(withThemePage({
   },
   onUnload() { this.onHide(); },
   onFamilyScopeChanged() {
-    if (this.syncingChild) return;
+    if (this.syncingChild || this.scheduleHidden) return;
     const state = getApp().globalData;
     if (this.reviewMaterialScope && !reviewMaterials.isCurrent(this.reviewMaterialScope, state)) {
       focusedReview.reset(this);
@@ -178,6 +195,36 @@ Page(withThemePage({
       this.reviewMaterialScope = null;
       if (this.data.dashboard?.review_materials_enabled) this.setData({ "dashboard.review_materials_enabled": false });
     }
+    if (this.scheduleScopeChanged(state)) {
+      this.clearScheduleScope();
+      if (!state.useCloud || state.currentMember) return this.load(false, true);
+      this.loadGeneration = (this.loadGeneration || 0) + 1;
+    }
+  },
+  scheduleScopeChanged(state) {
+    return this.scheduleIdentity && (this.scheduleIdentity !== this.familyKey() ||
+      this.data.childId !== (state.selectedChildId || ""));
+  },
+  clearScheduleScope() {
+    this.scheduleIdentity = null;
+    this.scheduleLink = null;
+    this.setData({ scheduleContext: null, dashboard: null, canWrite: false, children: [], childId: "",
+      showChildSheet: false, todoCards: [] });
+    this.scheduleVisibility({ detail: { open: false } });
+  },
+  familyKey() {
+    const { familyId, localActorId, currentMember } = getApp().globalData;
+    return JSON.stringify([familyId, localActorId, currentMember?.id, currentMember?.role]);
+  },
+  scheduleVisibility(event) {
+    const open = !this.scheduleHidden && !!event.detail.open;
+    this.setData({ scheduleOverlay: open });
+    const bar = this.getTabBar && this.getTabBar();
+    if (bar) bar.setData({ scheduleOverlayVisible: open });
+  },
+  scheduleChanged() {
+    // The panel refreshes its own week. Only refresh the current-day facts here.
+    if (!this.scheduleHidden) return this.load();
   },
   learningModal(event) {
     const open = !!event.detail.open;
@@ -188,10 +235,10 @@ Page(withThemePage({
   learningRecorded() { this.load(); },
   async onPullDownRefresh() {
     this.manualSections = {};
-    await this.load();
+    await this.load(false, true);
     if (wx.stopPullDownRefresh) wx.stopPullDownRefresh();
   },
-  async load(preserveWorksheet = false) {
+  async load(preserveWorksheet = false, refreshSchedule = false) {
     const generation = (this.loadGeneration || 0) + 1;
     this.loadGeneration = generation;
     focusedReview.reset(this);
@@ -206,8 +253,9 @@ Page(withThemePage({
         if (!this.renewalController) this.renewalController = renewal.createController();
         this.renewalController.refresh().catch(() => {});
       }
+      const identity = this.familyKey();
       const profiles = await api.request("/children");
-      if (generation !== this.loadGeneration) return;
+      if (generation !== this.loadGeneration || identity !== this.familyKey()) return;
       // selectChild notifies the visible page synchronously. This load already owns that change.
       let selection;
       this.syncingChild = true;
@@ -218,7 +266,10 @@ Page(withThemePage({
       if (!children.length) {
         this.resetDailyTaskRequest();
         this.manualSections = {};
-        this.setData({ loading: false, children, dashboard: null, childId: "", multiChild: false,
+        this.scheduleIdentity = null;
+        this.scheduleVisibility({ detail: { open: false } });
+        this.scheduleLink = null;
+        this.setData({ loading: false, children, dashboard: null, childId: "", multiChild: false, scheduleContext: null,
           canAddChild });
         return;
       }
@@ -229,17 +280,27 @@ Page(withThemePage({
         this.resetDailyTaskRequest();
         this.setData({ childId, dashboard: null, sections: { ...DEFAULT_SECTIONS } });
       }
-      const [dashboard, subjects] = await Promise.all([
-        api.request(`/children/${childId}/dashboard`, { capabilities: "empty-day-v1" }),
-        api.request(`/children/${childId}/subjects`)
-      ]);
-      if (generation !== this.loadGeneration) return;
+      const link = this.scheduleLink;
+      this.scheduleLink = null;
+      const previous = this.data.scheduleContext;
+      const changed = !previous || previous.childId !== childId || this.scheduleIdentity !== identity;
+      this.scheduleIdentity = identity;
+      const context = changed || refreshSchedule
+        ? { childId, canWrite: canWriteToday(), active: true, revision: generation, today: "" }
+        : { ...previous };
+      delete context.intent;
+      if (link) {
+        if (validDay(link.day) && (!link.childId || link.childId === childId) &&
+            (!link.familyId || link.familyId === app.globalData.familyId)) {
+          context.intent = { day: link.day, eventId: link.eventId || "", source: link.source || "", create:!!link.create };
+        } else wx.showToast({ title: "日程链接已失效", icon: "none" });
+      }
+      this.setData({ children, childId, childIndex, multiChild: selection.multiChild, canAddChild,
+        scheduleContext: context });
+      if (link && wx.pageScrollTo) wx.pageScrollTo({ selector: "#schedule", duration: 0 });
+      const dashboard = await api.request(`/children/${childId}/dashboard`, { capabilities: "empty-day-v1" });
+      if (generation !== this.loadGeneration || identity !== this.familyKey()) return;
       dashboard.daily_tasks = dashboard.daily_tasks || { day: dashboard.day, items: [], total_count: 0, remaining_count: 0 };
-      const activitiesByName = Object.fromEntries(subjects.filter((item) => item.kind === "activity" && item.active).map((item) => [item.name, item.id]));
-      dashboard.schedule_items = dashboard.schedule_items.map((item) => ({ ...item, subject_id: item.subject_id || activitiesByName[item.name] || "",
-        kind_label: KIND_LABELS[item.kind] || "其他安排",
-        time_text: `${item.start_time}–${item.end_time}${item.workday_only ? " · 工作日" : item.repeat_weekly ? " · 每周重复" : ""}`,
-        action_text: item.completed ? "查看或补充记录" : item.past ? "补记这次练习" : "记录这次练习" }));
       dashboard.daily_summary.subjects = dashboard.daily_summary.subjects.map((item) => ({ ...item, summary_text: item.summaries.join("；"),
         subject_class: ui.subjectClass(item.subject_name), subject_mark: ui.subjectMark(item.subject_name) }));
       const plan = stableReviewPlan(dashboard);
@@ -258,7 +319,8 @@ Page(withThemePage({
       dashboard.is_empty = !dashboard.workday_calendar_warning && !dashboard.todo_groups.length && !dashboard.daily_summary.record_count && !dashboard.schedule_items.length && !dashboard.optional_activity_suggestions.length;
       dashboard.show_guide = !dashboard.todo_groups.length && !(plan && plan.plannedCount)
         && !dashboard.daily_summary.record_count && !dashboard.next_review;
-      dashboard.activity_count = dashboard.schedule_items.length + dashboard.optional_activity_suggestions.length;
+      const completed = dashboard.schedule_items.map(({ id, source, completed }) =>
+        ({ id, source, day: dashboard.day, completed: !!completed }));
       const view = todoView(dashboard.must_todo_groups, dashboard.optional_todo_groups, this.data.todosExpanded);
       const remoteTodoCount = Number(dashboard.todo_remaining_count) || 0;
       const sectionScope = `${app.globalData.familyId || ""}:${childId}:${dashboard.day}`;
@@ -276,6 +338,7 @@ Page(withThemePage({
           ? `今天 ${plan.completedCount} 项已完成`
           : "今天 0 项");
       this.setData({ loading: false, children, childIndex, childId, dashboard,
+        scheduleContext: { ...context, today: dashboard.day, completed, suggestions: dashboard.optional_activity_suggestions },
         multiChild: selection.multiChild, canAddChild,
         dayLabel: dayLabel(dashboard.day),
         hero: {
@@ -295,8 +358,7 @@ Page(withThemePage({
           daily: dashboard.daily_tasks.total_count
             ? `${dashboard.daily_tasks.total_count - dashboard.daily_tasks.remaining_count} / ${dashboard.daily_tasks.total_count} 已完成`
             : "还未设置",
-          learning: `已确认 ${dashboard.daily_summary.record_count} 条`,
-          activity: dashboard.workday_calendar_warning ? "工作日安排待更新" : `${dashboard.activity_count} 项`
+          learning: `已确认 ${dashboard.daily_summary.record_count} 条`
         },
         todoCards: view.cards, hiddenTodoCount: view.hidden + remoteTodoCount,
         loadingMoreTodos: false });
@@ -544,9 +606,9 @@ Page(withThemePage({
     this.resetDailyTaskRequest();
     const childIndex = Number(event.currentTarget.dataset.index);
     const childId = this.data.children[childIndex].id;
-    getApp().selectChild(childId);
-    this.setData({ childIndex, childId, dashboard: null, sections: { ...DEFAULT_SECTIONS }, showChildSheet: false, showSourceSheet: false,
+    this.setData({ childIndex, childId, dashboard: null, scheduleContext: null, sections: { ...DEFAULT_SECTIONS }, showChildSheet: false, showSourceSheet: false,
       sourceSheet: null, todosExpanded: false });
+    getApp().selectChild(childId);
     await this.load();
   },
   async changeChild(event) {
@@ -554,12 +616,11 @@ Page(withThemePage({
     this.resetDailyTaskRequest();
     const childIndex = Number(event.detail.value);
     const childId = this.data.children[childIndex].id;
+    this.setData({ childIndex, childId, dashboard: null, scheduleContext: null, sections: { ...DEFAULT_SECTIONS }, showSourceSheet: false, sourceSheet: null });
     getApp().selectChild(childId);
-    this.setData({ childIndex, childId, dashboard: null, sections: { ...DEFAULT_SECTIONS }, showSourceSheet: false, sourceSheet: null });
     await this.load();
   },
   recordLearning() { getApp().globalData.recordIntent = { childId: this.data.childId, view: "new" }; wx.switchTab({ url: "/pages/records/index" }); },
-  addSchedule() { getApp().globalData.openCalendarCreate = true; wx.switchTab({ url: "/pages/calendar/index" }); },
   openPending() { getApp().globalData.historyIntent = { childId: this.data.childId, view: "history", status: "pending" }; wx.switchTab({ url: "/pages/reports/index" }); },
   openLearningHistory(event) {
     const filters = { from: this.data.dashboard.day, to: this.data.dashboard.day };
@@ -573,7 +634,6 @@ Page(withThemePage({
     wx.navigateTo({ url: `/pages/submission/confirm?id=${this.data.reviewReturn.submissionId}` });
   },
   openSettings() { wx.switchTab({ url: "/pages/settings/index" }); },
-  openActivity(event) { wx.navigateTo({ url: `/pages/activity/edit?subjectId=${event.currentTarget.dataset.subjectId}` }); },
   async feedback(event) {
     const { reviewId, action } = event.detail;
     if (!this.data.canWrite || this.data.loading || !this.data.dashboard || this.feedbackRequest

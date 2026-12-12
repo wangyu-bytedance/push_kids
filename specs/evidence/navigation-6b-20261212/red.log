@@ -1,0 +1,180 @@
+TAP version 13
+# Subtest: 6B registers the mistake tab while retaining the calendar compatibility route
+not ok 1 - 6B registers the mistake tab while retaining the calendar compatibility route
+  ---
+  duration_ms: 1.615125
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'pages/today/index',
+    +   'pages/calendar/index',
+    -   'pages/mistakes/index',
+        'pages/records/index',
+        'pages/reports/index',
+        'pages/settings/index'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'pages/today/index'
+    1: 'pages/mistakes/index'
+    2: 'pages/records/index'
+    3: 'pages/reports/index'
+    4: 'pages/settings/index'
+  actual:
+    0: 'pages/today/index'
+    1: 'pages/calendar/index'
+    2: 'pages/records/index'
+    3: 'pages/reports/index'
+    4: 'pages/settings/index'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:9:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: calendar forwards only a bounded schedule intent without any request or write
+not ok 2 - calendar forwards only a bounded schedule intent without any request or write
+  ---
+  duration_ms: 6.514375
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '/pages/today/index'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '/pages/today/index'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:19:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid legacy links fall back to Today without forwarding an edit intent
+not ok 3 - invalid legacy links fall back to Today without forwarding an edit intent
+  ---
+  duration_ms: 3.704666
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:31:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: opening notebook uses switchTab, while a detail retains the current tab stack
+not ok 4 - opening notebook uses switchTab, while a detail retains the current tab stack
+  ---
+  duration_ms: 0.802792
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '/pages/mistakes/index'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '/pages/mistakes/index'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:38:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mistake entry refuses an unscoped or stale intent and protects existing learning input
+not ok 5 - mistake entry refuses an unscoped or stale intent and protects existing learning input
+  ---
+  duration_ms: 6.617667
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:50:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: custom tab selection comes from its pagePath and stale calendar badges do not move
+not ok 6 - custom tab selection comes from its pagePath and stale calendar badges do not move
+  ---
+  duration_ms: 2.221083
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/navigation-6b.test.js:60:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.061334

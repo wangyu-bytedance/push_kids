@@ -3,13 +3,14 @@
 - Status: VERIFYING
 - Risk: R3（第三方内容/网络信任边界及儿童材料处理；Schema/身份兼容部分为 R2）。
 - Spec revision: CANONICAL-KNOWLEDGE-SPEC-01
+- 后续产品决定（2026-12-12）见[教材按需匹配与 AI 补充](FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md)。决策 ④、⑤ 取消预录覆盖门槛。外部教材不可用或无适用结果时允许生成建议，首次新增由家长确认。下文 §1–5 的登记要求和缺项行为记录本版已批准范围，原有粒度、直接证据、身份防重和历史保护继续适用。新能力已按后续批准修订接入本地服务，默认关闭。
 - Architecture revision: LEARNING-IDENTITY-ARCH-01；[ADR](../../docs/architecture/decisions/ADR-20261212-LEARNING-IDENTITY-AND-INTAKE.md)。
 - Created / Last updated: 2026-12-12。
 - Spec owner / Implementer / Feature merge owner: 主会话；Reviewer: 独立 critical_reviewer；Verifier: 工程验证者与产品负责人。
 - User confirmation / Additional R3 approval: APPROVED。用户于 2026-12-12 指示“落地另外一个session中的1，2，4”，对应 CANONICAL-KNOWLEDGE-SPEC-01 及 LEARNING-IDENTITY-ARCH-01 的学习部分。不含第 3 项错题集、未批视觉稿或发布。
 - Target release: 待验证；依赖另一会话 MCP 公共契约的匹配交付，不接管其实现。
 - Affected Features / baselines: [FEAT-001](../../docs/domain/features/FEAT-001-push-kids-mvp.md) FEAT-ENG-20261211-UNUSED-CODE-01 / FEAT-STATE-20261207-REUSE-DETAILS-02；[FEAT-005](../../docs/domain/features/FEAT-005-multi-child-profiles.md)；[FEAT-014](../../docs/domain/features/FEAT-014-daily-review-worksheet.md) FEAT-014-CURRENT-20261207-REUSE-DETAILS-02；清理接入 [FEAT-006](../../docs/domain/features/FEAT-006-data-cleanup-and-family-reset.md)。
-- Plan: 六项顺序与未决决策（`PRODUCT-REFACTOR-20261212.md`）。本文件拥有规范身份/归并合同，其他五份只消费，不各写一套。
+- Plan: [六项顺序与未决决策](../PRODUCT-REFACTOR-20261212.md)。本文件拥有规范身份/归并合同，其他五份只消费，不各写一套。
 
 ## Frontend Design Impact and Repository-native Approval
 

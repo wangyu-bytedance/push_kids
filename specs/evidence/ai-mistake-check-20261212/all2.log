@@ -1,0 +1,177 @@
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+...............................................s..ss.................... [ 44%]
+...............sssssssssss..................................ssssssssssss [ 48%]
+ssssss........................................................sss....... [ 51%]
+................sss.......sssssss....................................... [ 55%]
+..................sssssssssssssss....................................... [ 59%]
+......ssss.............................................................. [ 62%]
+.....ssss.....................s............ssss.......sssssss........... [ 66%]
+........................................................................ [ 70%]
+...................................................................ss... [ 73%]
+..............ssssssss.................................................. [ 77%]
+...................s..............s..............ss..................... [ 81%]
+.sssssssss........................................ss...sss...s.......... [ 84%]
+....s.s.s.s.s.sss..................F......sssssssssssssssssss........... [ 88%]
+.............................ssssssssssssss.sssssssssssss..........ssss. [ 92%]
+s....................................................................... [ 96%]
+........................................................................ [ 99%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_analysis_exposes_bound_review_material __________________
+tests/integration/test_review_materials.py:138: in test_analysis_exposes_bound_review_material
+    submission_id = _submission(client, family_headers, child, "数学课堂练习十以内加法")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_review_materials.py:54: in _submission
+    assert response.status_code == 202
+E   assert 404 == 202
+E    +  where 404 = <Response [404 Not Found]>.status_code
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  .venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_canonical_knowledge_migration.py: 12 warnings
+tests/integration/test_china_workday_migration.py: 4 warnings
+tests/integration/test_daily_task_migration.py: 2 warnings
+tests/integration/test_fair_review_migration.py: 3 warnings
+tests/integration/test_footprints_migration.py: 4 warnings
+tests/integration/test_grade_confirmation_migration.py: 6 warnings
+tests/integration/test_migration_field_backfill.py: 1 warning
+tests/integration/test_mistake_migration.py: 2 warnings
+tests/integration/test_notification_renewal_migration.py: 4 warnings
+tests/integration/test_supersession_migration.py: 2 warnings
+tests/integration/test_system_one_index_migration.py: 2 warnings
+tests/integration/test_today_learning_migrations.py: 2 warnings
+  .venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:952: DeprecationWarning: The default date adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+tests/integration/test_canonical_knowledge_migration.py: 41 warnings
+tests/integration/test_child_profile_lifecycle_migration.py: 5 warnings
+tests/integration/test_china_workday_migration.py: 14 warnings
+tests/integration/test_footprints_migration.py: 7 warnings
+tests/integration/test_grade_confirmation_migration.py: 14 warnings
+tests/integration/test_migration_field_backfill.py: 26 warnings
+tests/integration/test_migration_multi_subject.py: 10 warnings
+tests/integration/test_mistake_migration.py: 7 warnings
+tests/integration/test_notification_migration.py: 14 warnings
+tests/integration/test_notification_renewal_migration.py: 7 warnings
+  .venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:952: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_automatic_intake_mysql.py:68: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_automatic_intake_mysql.py:85: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:55: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:74: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:96: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:104: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:191: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:242: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:246: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:254: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:275: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:280: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_canonical_knowledge_mysql.py:285: isolated MySQL5.7 not configured
+SKIPPED [7] tests/integration/test_catalog_detail_backfill_mysql.py:25: isolated MySQL5.7 not configured
+SKIPPED [9] tests/integration/test_catalog_detail_backfill_mysql.py:43: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_detail_backfill_mysql.py:61: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_detail_backfill_mysql.py:88: isolated MySQL5.7 not configured
+SKIPPED [3] tests/integration/test_catalog_refresh_mysql.py:27: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_catalog_reschedule_mysql.py:35: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reschedule_mysql.py:45: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reset_mysql.py:125: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reset_mysql.py:166: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reset_mysql.py:213: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reset_mysql.py:242: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reset_mysql.py:271: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reset_mysql.py:355: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_reset_mysql.py:390: isolated MySQL5.7 not configured
+SKIPPED [3] tests/integration/test_catalog_today_arrangement_mysql.py:31: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_today_arrangement_mysql.py:45: isolated MySQL5.7 not configured
+SKIPPED [6] tests/integration/test_catalog_today_arrangement_mysql.py:49: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_catalog_today_arrangement_mysql.py:57: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_catalog_today_arrangement_mysql.py:94: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_catalog_today_arrangement_mysql.py:122: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_curriculum_mysql.py:55: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_curriculum_mysql.py:62: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_curriculum_mysql.py:68: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_focused_review_mysql.py:31: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_focused_review_mysql.py:35: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_focused_review_mysql.py:39: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_focused_review_mysql.py:43: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_footprints_mysql.py:17: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_grade_confirmation_mysql.py:48: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_grade_confirmation_mysql.py:89: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_grade_confirmation_mysql.py:94: isolated migration database not configured
+SKIPPED [6] tests/integration/test_historical_review_materials_mysql.py:39: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_historical_review_materials_mysql.py:46: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_math_decomposition_identity.py:306: requires review material bank
+SKIPPED [7] tests/integration/test_math_decomposition_mysql.py:23: isolated MySQL 5.7 required
+SKIPPED [1] tests/integration/test_math_decomposition_mysql.py:48: isolated MySQL 5.7 required
+SKIPPED [1] tests/integration/test_mcp_curriculum.py:346: isolated MySQL5.7
+SKIPPED [1] tests/integration/test_mistake_assisted_mysql.py:14: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_mistake_notebook_mysql.py:14: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_mistake_notebook_mysql.py:46: isolated MySQL 5.7 not configured
+SKIPPED [2] tests/integration/test_mysql_runtime.py:52: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [1] tests/integration/test_mysql_runtime.py:189: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [1] tests/integration/test_mysql_runtime.py:272: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [1] tests/integration/test_mysql_runtime.py:372: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [2] tests/integration/test_mysql_runtime.py:485: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [1] tests/integration/test_mysql_runtime.py:583: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [1] tests/integration/test_mysql_runtime.py:717: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [1] tests/integration/test_notification_renewal_mysql.py:34: isolated migration DB not configured
+SKIPPED [1] tests/integration/test_notification_renewal_mysql.py:64: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_notification_resilience.py:256: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_notification_resilience.py:318: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_notification_resilience.py:350: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_notification_resilience.py:481: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_review_fairness.py:109: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_review_fairness.py:151: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_review_fairness.py:176: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_review_fairness.py:200: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_review_fairness.py:220: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_review_fairness.py:240: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_review_fairness.py:320: requires MySQL repeatable-read isolation
+SKIPPED [1] tests/integration/test_review_fairness.py:317: isolated MySQL URL not configured
+SKIPPED [3] tests/integration/test_review_materials_mysql.py:31: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_review_materials_mysql.py:43: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_review_materials_mysql.py:74: isolated MySQL5.7 not configured
+SKIPPED [2] tests/integration/test_review_schedule_mysql.py:31: PUSH_KIDS_TEST_MYSQL_URL is not configured
+SKIPPED [1] tests/integration/test_review_worksheet_mysql.py:71: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_review_worksheet_mysql.py:144: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_review_worksheet_mysql.py:148: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_review_worksheet_mysql.py:216: isolated MySQL 5.7 not configured
+SKIPPED [4] tests/integration/test_review_worksheet_mysql.py:223: isolated MySQL 5.7 not configured
+SKIPPED [4] tests/integration/test_review_worksheet_mysql.py:316: isolated MySQL 5.7 not configured
+SKIPPED [1] tests/integration/test_schema_readiness_mysql.py:70: isolated local MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_schema_readiness_mysql.py:108: isolated local MySQL5.7 not configured
+SKIPPED [3] tests/integration/test_schema_readiness_mysql.py:123: isolated local MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_schema_readiness_mysql.py:155: isolated local MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_staged_mysql.py:76: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_staged_mysql.py:146: isolated MySQL URL not configured
+SKIPPED [2] tests/integration/test_staged_mysql.py:233: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_staged_mysql.py:301: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_staged_mysql.py:356: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_staged_mysql.py:393: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_staged_mysql.py:425: isolated MySQL URL not configured
+SKIPPED [1] tests/integration/test_supersession_mysql.py:89: isolated MySQL5.7 not configured
+SKIPPED [4] tests/integration/test_supersession_mysql.py:96: isolated MySQL5.7 not configured
+SKIPPED [5] tests/integration/test_supersession_mysql.py:101: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_supersession_mysql.py:106: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_supersession_mysql.py:123: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_supersession_mysql.py:181: isolated MySQL5.7 not configured
+SKIPPED [3] tests/integration/test_system_one_mysql.py:25: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_system_one_mysql.py:30: isolated MySQL5.7 not configured
+SKIPPED [1] tests/integration/test_today_learning_mysql.py:103: task-owned MySQL5.7 not configured
+1 failed, 1780 passed, 168 skipped, 190 warnings in 341.24s (0:05:41)

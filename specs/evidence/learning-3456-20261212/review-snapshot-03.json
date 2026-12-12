@@ -1,0 +1,3266 @@
+{
+  "base": "fdd14d497ec69dd7dabdb6dd25223e04a6b12d16",
+  "prior": "Existing dirty tree recorded before this task. before/after use SHA-256. Snapshot excludes its own generated file and subsequent review reports.",
+  "specs": [
+    "TEXTBOOK-MCP-KNOWLEDGE-SPEC-01",
+    "MISTAKE-REVIEW-SPEC-01",
+    "KEEP-EDITED-DRAFT-SPEC-01"
+  ],
+  "files": [
+    {
+      "path": ".env.example",
+      "operation": "modify",
+      "untracked": false,
+      "before": "4f812ff57a519af9f2adb4ba3fa3608badba560e21b7c853c3aca81da9add68f",
+      "after": "4dc858995c1dd7569e795b8031a71f4afd87953d419e2b94c45d0ec47ce74243"
+    },
+    {
+      "path": "apps/api/migrations/versions/20261212_0034_learning_edited_drafts.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "833890a6df8a9166d1f8220cd658403645cc7f379810517d0b42685aa3571eea"
+    },
+    {
+      "path": "apps/api/migrations/versions/20261212_0035_mistake_review_index.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b7f1c6ecf0fc5818d4c88d699d03b5f49412d6aec6b356e171d31737e3ef0e4b"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/completion_contracts.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "886e555ff67a2d84b992723eef5ba622318bd1060fffb5b177b6e5bbf328d804",
+      "after": "00e222b557778f46fe5da756b096c95c66945805dcc92222d211ada487a656e1"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/context.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "2a039cb4ee91902f3fe3675be10e76002541be334e32a8fa289ed8fa7d0ce718",
+      "after": "6fbe2fef04edc28b6acdd7e9ae70e565d1584eece917cf3995c465472a06ae9c"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/contracts.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "ff5af650f52e1f01395d73ff44fd8fd226034d8c0d72ad4f65bc2a930dfc1010",
+      "after": "6021a88719a53de1e498ceb7f7c03fde73b772b0b48d2f787e6bdd53386bd557"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/curriculum_contracts.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "2a1c262f51f0589739b1bbb701b7f15178c2d83c17a05400b9abaf2713c55d56",
+      "after": "d864ebf0d4d0631e250927492a953c29e597828c6e4d696e21e6cd8d2b90c54b"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/mcp_client.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "ac4ebdf17e6ed08f48d6e31ef1978a6d2ded46091c45ff11aa7fb80680109ab7",
+      "after": "537dd08fce6290fbb46c8ba7db9088c67582d6b0608f8ca931af9207a1d375fd"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/pipeline.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "07c7d42c4da882e48f721f9b545497a2aa30a8eca8c322351cf8d30b5a5991c7",
+      "after": "60c001b4d8f5016b522e7dcde570eeb743227a36b9731677be4d095aa3f5c125"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/stage_contracts.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "2f64b3cc1c3e0530944bded017e372c7584cf95d40e907332693f6bcb0e7a555",
+      "after": "246af02aefbfe4db6b5a9466b44509773c207c1be408d29a9e2744ee5f8be8e0"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/stage_provider.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "e0024e78448d6cf7cf2c0ad7ddafae084a4a3dc79ead01a3c28a8f310fa035ca",
+      "after": "e8f812c03dbaf97f04dd2ad30da60dc2e0417e918cc08c9eed704b68751de235"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/textbook_chapter.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ac3e0b6bad7f45b52d952b6759b6f73a45960628415e73b61b96b2f7aa61d8ef"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/worker.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "c6d9a4e2e1fbe6c6fe0519eef31267d81ab68b1dba96e5a62d498f648f2a8761",
+      "after": "d4034d4251832acf60370490157370949e147ea672e4d4f41cdbac5b25bd3053"
+    },
+    {
+      "path": "apps/api/src/push_kids/bootstrap/analysis_completion.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "f6fb21036c27ea7105efbc475fb36128dce818d93a704ac7439769311fe595ca",
+      "after": "f9142b3057e27a0a10f883d26b65ab8b128e5f534231be0ea89afb1eec9fac31"
+    },
+    {
+      "path": "apps/api/src/push_kids/bootstrap/app.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "8d997c43e15bc9f38a5887bc7aeb51390e46b878ea3ba2595342b1bda384c1d0",
+      "after": "9208cf2b8551be41c302bbb0c219303546f40850ac0d6821de5b6452e5f0c3ed"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/catalog_contracts.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "6cb7f5bd3dd32f3b6f07021db1fc6a640fcbc6fada82530c23f6ff0cd966f01f",
+      "after": "01ff9ceebb22255c19fc034f4ff5ec00486f0344ddb2852396ac4ace86282d15"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/catalog_repository.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "557e5f7964c75767224e6ffddebdb3235809ff2bed4d30015d0c53d349e2a385",
+      "after": "64bfa5c77e2538f7de3434dceacaa6af00a469c3b8764a4beedd696889e1d16a"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/identity.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "af3d4833a36212a0d6d9d3c650d4ea1a558f24bb02e9d27336929ba57a454396",
+      "after": "70732b1b3b300348663aea8b72f3f048451342a4c42cd70b2cb56cbdfb798996"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/observed_points.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "e43036cdb1f7bdd0f256ceddcf7f2f7214fc124c8f7338ecd21c4bbfb5dcb627",
+      "after": "15298c31f318195034d5d6b5091192a0bbc7b1aa32abd0344746c10970fb23d7"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/private_observations.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "09162cfecbf4f07dcf95fee80bb5e74853a53756803627e1dfcf9a0d421473ea"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/textbook_definitions.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d58e4ba433b25aed20d7cfa99c2bb649bf3a7ae0f8e90a3b2af7572e5fe12525"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/draft_contracts.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9cd5a3827ce284f6165eb9010ee88c0b29401a67ae386c7e2a68edc0dbb9cf45"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/edit_drafts.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "86c1cbab728de5521220320eb3e7787564f0271feb63c15aae89c20d007f91ba"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/intake.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "2b50a48342a3e3811ec86d06fc2521185ee973aa670a19f712ff21bc3cae7b81",
+      "after": "492fc3eee68541f7db9852fd8a261706ce74195a0fc17a78e94f32ec5b002a4b"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/intake_models.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "8792492c1257b99ac0694cb2d474ce7be3e19a380f13792f764995fa59d01001",
+      "after": "bf780a061261fe56d11fd062101df014bd98ca2b73d06cb8d61437e42332ac79"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/mistake_commands.py",
+      "operation": "modify",
+      "untracked": true,
+      "before": "fb58a5dafe8ed5a1de7e83d895988dd5dcf734684926e18aa8c2e9abeed8c6df",
+      "after": "1a214b913bf96d055ecb643c463df47f8a9a028bc99f54e840677c58e60bea95"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/mistake_queries.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f690790c81209812430604c8b72742a8c7152cfe35999f9a20c8058253be2ee6"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/resolutions.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "c13b4a2bceeacce6e5065de3e55d731b0fcaf727fc9e8d7aa6acd410c40de40b",
+      "after": "627ef155121ed7f40f444fe33da20bb72214018f7b76d12143dec542ad80c9dd"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/router.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "c55230ee1f76885bb012bcf1e91ab2674046be2c19db91479dbd2b8249eb18f1",
+      "after": "40878773a67b44463896ef5ca71505ccb4d1cd900ae38ba96df6bc0f1a2ffe0f"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/schemas.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "cc13e44e97812c57eac59ff3acc98ff5b2c1ad838609dae0c6a6df1a2d7244db",
+      "after": "36db8b5cd949eba20567eaa461e66c6196df15985478801c5e5c45d1bbb16c4d"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/service.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "cde8ff5faff52463775a1ceacbf4001e1a5efcbb4a2b5f5f970a0708b08fd6f3",
+      "after": "858519881f631ddbccaf642050aff4429a8777609b981cb8dcfb01c31d24f414"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/textbook_resolution.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fdf4668457d4c1b2ca9f2da0f3d5fe50eb5478855936816bf0bcf4a8da149a7a"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/intake.py",
+      "operation": "modify",
+      "untracked": true,
+      "before": "9edfe5678f03299f6170c35a54b385a3d8c52500a773c6cf9c8235c2d0e125c8",
+      "after": "ba4ef4772f483398ab86e2c5718ec68078a619b4b6d22b93fdb640144419b6a8"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/learning_link.py",
+      "operation": "modify",
+      "untracked": true,
+      "before": "c9740f6dc396e07561edc96d5287ef43b7764a55e2088acb4c65bfc53ebfe9c1",
+      "after": "b1f793b908993cb84cd436bb4556910a56e51608a593d993c38f0e643274b01b"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/queries.py",
+      "operation": "modify",
+      "untracked": true,
+      "before": "5d663620723210f0beed8ea672be14bd51cade8b6b34c6fe3a9ad72eb9084c3a",
+      "after": "d268cdce29a60af6474db1a41ed742bd6b21a38bc4838b86fa154e15d7a7086d"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/review_queries.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "33a857b5b78231e4fab6061af6ef751c7e50b4fdeac42e73f16ca10c491f2563"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/router.py",
+      "operation": "modify",
+      "untracked": true,
+      "before": "f4533b68d56b5b4594862424139482fceb8f7d29bd0c0bdadcbfeda5189fc90c",
+      "after": "1ac190bac586aa96b33503a37519a7653f0d1d853f11b22f74910bf2afa9d177"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/service.py",
+      "operation": "modify",
+      "untracked": true,
+      "before": "07f894af0dabc7eb85840615585d629233751c020d6af72a0fb897d1aed57c2c",
+      "after": "0dddeec0c59ade6bcbd2951d901aaa632fda868746aab70d85be38903ed9f8ea"
+    },
+    {
+      "path": "apps/api/src/push_kids/persistence/models.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "9e6475fe693a4720d7353176a29a84531b6ecc2a24e99cc6d3433a7bacdddace",
+      "after": "d499ffef51ae4a5c3ecf30dee9a47aeef03f92db5438b8b0056d4ea4b4ae8966"
+    },
+    {
+      "path": "apps/api/src/push_kids/planning/effective_reviews.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a47348b5653f01eeb0eb7de428c58fc1cdece321aba6f9a115da282907329eaa"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/config.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "2ae94b773cff606c612b4f85075f6e92a678653074c1ff722815450dbc42c4c9",
+      "after": "f476a310d91b8ba693a179b87a7b69e5f6a3c295d6226757e599055bee193ee7"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/database.py",
+      "operation": "modify",
+      "untracked": false,
+      "before": "b9ff1eb92c79dff84faee913840ba3dfd0c9725f70348ef55539b46c9deb9bd3",
+      "after": "b223432e486a1c8699a666a30b60872d7be25224a6a60207e3e5701e70ac0153"
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "8542c917566d5fbeb5061a7fe923440d5103b3f12ed9887c9c2a6fc98e1e4a46",
+      "after": "d48834e6ebc04f6bc8386728e2e2a648dae683ab2cf21e0a91a0a5b8a8f75b9f"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-20261212-KEEP-EDITED-DRAFT.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "1327674da88d4d64bce74db8119b756306a07020b7f198ce0d874d5160dce7c7",
+      "after": "9dbeb51d8be016d40af4c6435e150f9f2b5a1244b77ccb86ccd9e251057d23de"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-20261212-TEXTBOOK-MCP-KNOWLEDGE.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "2ad42c0a2428e613d7525d0f796d86ae24c7bf3c79883a8bdc1759a5f006c5eb",
+      "after": "9b2836e04ad6c75f8ed14f726431ba9a2b48d43a73c156279f739442d2bfc119"
+    },
+    {
+      "path": "docs/deploy/README.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "a0f6a6039404729e1b9daaaf6a0e4476d2c3f1b03d5caff7a188f5cac5b746bb",
+      "after": "f48828a51dc616e28d28b18bd8c729cd34942eb18be80e19d1dc1191cb3561bb"
+    },
+    {
+      "path": "docs/design/frontend/FRONTEND-DESIGN.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "0c3dc0d29a871d148a1cd8ddf4aa09314523fa3a46a6be644c2af594227871e1",
+      "after": "06a6be46e5b5bd9093f1c514134924cec54d4afd58d6e0a749e080698d7d88ee"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-KEEP-EDITED-DRAFT-01/FRONTEND-SPEC.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e7b61da85fd1961ad785652d7f0d2f86dc85e97f3c622b5aed78a4013ed1a078"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-KEEP-EDITED-DRAFT-01/index.html",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ab8d2481a54b61cdd82c674864795f4994859b4d566e361a8ca4012646c7afa5"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-MISTAKE-REVIEW-01/FRONTEND-SPEC.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9ab0903a3b73a5eb85bcecdb38a120f2f2d23062d614d8f09bfd5ddd642ee87f"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-MISTAKE-REVIEW-01/index.html",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1319737ac094e92fd24dfe0a49f251332ff4c86e4e4a2716cf85e93b4a8755a6"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/FRONTEND-SPEC.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "860f2e57990e9df0c854e924629edde33aea252b5410ffb9d68c64b1cf526efc"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/index.html",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5a488bf3881f3ac47b108a83900db68cb0c584963cdc64e996f5624c49cd37e9"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/learning-20261212/flows.json",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "30174eeab1203b0d710b9865d6de14bc4b6b89b568ff165d3907f71a488ba379"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/learning-20261212/render.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "aa73b665adac0acfd13255f7c275f18132213110e69ac948da43035be6be6949"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/learning-20261212/template.html",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "057317851d025054daa7e81612acddbb7d2588ae911d217a33c78af5b88663d9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/APPROVAL.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8d684eddb794fe898058e222f7d8055070eaf58a1f9ac2d625369c9cce4f175b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-compare-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5015e4683bb613c7777834b9ae4e98b186e660c6050bde6d954c8621ddec975a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-compare-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "df3e89a875654faa54ff3856755e7fa1fd82ccaf9c71792f0eb499efbe47f4f1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "96109461874ec7ece47bb9391ec181da29f4e7e74a51dc649de39f77ad07e07e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "17d6fddcc4bebc7615e518500649b5a2b3f0c886fdddeb8ac1f661526f9ee00e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3b457db8bcf527f7400b436bd63de825676aa392d91f0d9e965665fb7006c90f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "41afd4134ffaea60d73694445d88c749253295de2a44a2dfcc485ba39cc7b6f1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-failure-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "dc83652408f6e5bf34a1e0f08fab3ee031de41ce33c23af066b879c0cc549c18"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-failure-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "477257d598dc7bc46a87263d252da91a0362b873e717c627578d41af565746e2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-leave-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "88319d77075272285094826e55247bcb4246f34b71d88edcca379b721afcd35b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-leave-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fe4fcd9caf5ee31ad3175fd79f48fb9d47b45d557bb6fe4f7c80e3be48d54e36"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "6735d924ea81a9921ae57663544c7233ce5907948ed5bcd0936952cf413d061c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2c2fc845643b544cb41ab2ae02b0f2694f0c0d1520fc94e76f576cd6f81abdac"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fb635674d15306cc5621ebc3b8da19e1d48a462a0821374c7a61965714ea93aa"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "711bd764c27ed90450cd3a75b1181ad90b23f8002f16edb5c1913c634ea2da70"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-reopen-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "06549016300e04b47c6f69e9862771bd2b0bb9ef8e61046160d307b0e8c3ba03"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-reopen-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "011bdf08f8391ae2c26e8522554a94919fffdb85e1d709aacaf62c6e7b837729"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-saving-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e97a89dff5e0362b6960cba14daae95e6743261ced212d2623ab4b656330dae2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-saving-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f79471438d9cf8681493949e0c7e56f95c09f1c7fc7401cbae9fe808907bc40c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-supplement-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1ca16c1215c0292162c72f0b0070bb49706604183408e78a9090b59489dad67d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/garden-supplement-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "84d76a19818c74c8442e59339940a09dfd9a337da95cb57de103f1f08bd16e4b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-compare-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "91c079efac47c8258446b7fdd9c1da17d3eab99f31a2ec29452745d7146d269b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-compare-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9bfec149b5f4f2d3aa5e2494c09eeccc304f25d82fe9c4b0cf96d40647503b40"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0321f8fb4900a940f0ce9aedb2aedd42a8c79f53a2bea63e5316006a602d012e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ad0f4759b16c3cd66d5e92f28181b17a9219bd0e542187ef966c747a0af269b1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b228ee50e80314a1ff77e87b752b2f6402f771727a11958ca68f2b47ac1a2764"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "bc7014b68af4e976b8968dec636d080c0c2e6e5d8990d4cea258f1053cc11caa"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-failure-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1ce5643108caa9bf72fcbf75b16c360ef22d5c9af73ca301bf84c051891aef1a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-failure-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "14a4921a2828a7aba2da96d25b1d8a413ea0ebcefc05010050bf4f83c618ffb3"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-leave-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "31552a3a72427c448f9651c012e250ee3e03e052371ecda2631628112000841f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-leave-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "153292d7ad66371ebb5c9686ab1401b92081a04437e08092700a764264ab4637"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "dfc50ea0259dba120b2a75e28daebec11d308ade5b09248cc672eac911ae0dd8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "114c123847d0343e3457a3d433f33e1caf6315acf857772b41f32206df80b900"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c9fd6915d47d5aad5fcf3110b1fe021cea287ef0d2e8a6d7fcf8c92ae66b2787"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d8ea8d3147aa6df7bd63c535b423f2df077ad2b673712704493345cd99848432"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-reopen-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "32157bb60a88e5156d2cb1b5c2f894c827ff0a7d29af5f065ada2be67b7feb14"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-reopen-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9aa20dc9edeaf0d2d28c330f6959e1d2f4b23eb4f70737d313990c6f7706cc37"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-saving-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7c0189d533d9531b8aa9d63115457b73b2d6574dc2be7b94bdddb8b09ae7301e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-saving-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7630ea42b6c29617fe4239faa6a631b5d54cb091e56d4ed208ed9fa953d5b046"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-supplement-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "640cdf023b7a67a1e1f051cc836b65ef6f7eae6446e7518b4f99d7df24c585f5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/midnight-supplement-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "871646851969d2af6ee9b28f16ba932f8873fe890ea8581ab4f50d282b612c77"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-compare-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b399d68ab1c408c705c316d6295dea994c3c2eb18aa95f70d8eb7ba675792014"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-compare-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8b99e528da86a8d3b9f2746495bad72a2bb805bd9de5ecf231c5c272cdb12628"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "75cd34d3e6f06403fe2617960664cd07c01cd61365e7520ad6a6756f2cf839ae"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5d10b13e8e2bbcc01eff179ff080e714c604403aff78ad5497c0685fe2666961"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2ab97f9c37d5e3060db01ec7a6e11e78d5b4327adc11d0f42fc2718915771add"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "95829e4553b57798dfb69106ef888cc24101e28bc514e740a89ecf8514a99f38"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-failure-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3ee126154253c7d9c02c3a4d8c91be63d4aba8320f1b2994c73e81e920181397"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-failure-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a0b10c09b522d1fb729b23efcb8d844df31edb382fda7b51c90d989e731741c2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-leave-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e8918bbc4a2e1bde0c8a435ea41be86e064453cf00855abba5809937dd49d21b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-leave-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "266353e26042901db2cad980eacba1e1a60021a0b8b7fc3e017fdcb9a9bbcad2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f3a0150d1a1ed397f1d57770697368762c10358c776305e749228580b59b77f6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "481c17136788bd5a4f9cd79d7265b8eeea7ca5efc6e63c8efdf0250088611997"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "164ed74a603969c66e60f22d15ab833a8d8673325ed4fc9a8edb3a532817b5d5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d8ab15490991e0e2db635fab091d34f959738400d43b4e8887abaf60bfb698ec"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-reopen-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0782e8b1bf908ddd2eea5ad306c4d08b9e5bf5a44e61d9e8d6bcb99242415428"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-reopen-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4cd734c75bb362aea8fe0452e49bb609d7e44c410ecc53080829e43a155f12fb"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-saving-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5691adda2bbb7fb02d7daaa0cd3846b4af72b9a9a25039e4b5bd07d7b9ed0f2b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-saving-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "186512fb38982d058b0342240be9bb256881c65cfc52f84e0ba2568a7512c5cc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-supplement-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5dbff06051f2fb2f40f41028fa90eab908ca718cfdb7981de3938440e6a8fb68"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/ocean-supplement-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f282aff7a038b638e187a28d8b5fa560e047b9031b81db70651031e72536c72e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-compare-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b9f8957bea0c7f36e6e45b0cfc7f40c13b7f3e6d02697b888fba45fe916b643e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-compare-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "24b952d8e57abaa0563ddd94dd988833b4b85ed0ac0bf37b46b6208f263b3958"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c2b3a66057f398d441cf7eec492a91de0c6e3f48650d05cc56c9d007820c81d2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7c0e0c7c90a42b5069ac3b34504217d333922e29f77091d36639af58118cc8ae"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "de76104a99ba64d06ac1d6592e92e468c1d858e8a85f29578a6421e0435a491c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7f4c2843412d5c6f4a59815a6e4d9a54ab566ada328df8a1ba1cdeb95ef3728f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-failure-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "746430d91654eca0e3154e0c7856f6fc1f70dbe891571871c21e0c5d25a9d3f5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-failure-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1846af9b3661991722ffe6001ac2d6e1b325477e6298472a160e2c8fab62e665"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-leave-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3ee9d70dc6956e4840eac84e01a5c045a80b3faad9f15e435c21200ceb292d41"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-leave-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "bbc74ec32516f6902b76026a7962c1fd0f427fe93e0e8988efad69be65951738"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "63b3de69fe2585026c82e14c2d562b7cbe2e88e95c478e10e85b481d93af2903"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a55c047f56ce4a0ffb49b6b4d94f8794644cda7a1ae41fbfa949c0d78b87e131"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "32f5249ccd013698da573f21d9d75e69c2766f866cea0475f0e7a770e97cc560"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3d3e2cff1ddb4cd62024390d925798b0576f8130201e01e4b6af0075b836e1e8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-reopen-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "189a551c9c6c44b46466578257b05566853e89489408c2107cb47ee157061aef"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-reopen-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "523e063c98ed076ee8f8d217258beb29bfd51504a61e1dee856549f45ce4996b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-saving-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "01423ed21975659d07a096bbd50979ecee8d7b094521766b5a31f3faa34d8c9b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-saving-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ddcf59acc5790c2ee738533435b469fc4d35647cbba359405e396624b944f500"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-supplement-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a15f2d4a03c873af4815247510ababd8a619bbc99421905056764819426deeee"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/original-supplement-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1660abbb756c619200545c99558a7aaf514fe1292cc9fd5500d02f5125c1c5bc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-compare-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "235ea4d33aacba84df7cc754853f19b3beecf068a665da86d3ba7d16a2f502dd"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-compare-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b2f8f59fea3245727d8d9624e1c45a74eed1306e41ff5813a98b1f72eb57e127"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1439bc961bfa49e0dddceaaca36483a616658afecbd706b9ffa64c2feef9f7e4"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c147cb4949d5a22e51424cf9b91cfccb6c1a04e8b4f176beee124a7353dd1e7e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ed7c057dfa51f9ec212a2a15a00de6e811706e0f0d9b6207e78a73fdd2b7dc81"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c39c03569a2a507ea64de3844e8cd3ac9bbbc39013c4bd6b095f284e78b5d70b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-failure-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "727600faa757388241139793af4fac2ae5db7e46b35286b37d12815554afdec2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-failure-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ff11d0ecb11e727a8b55204fa4a932fdcee12df4e0cf074414bcf886af923bd6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-leave-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1473bb034366310b4220540d383393e464788b186e2302b15d7e95f3a97f2285"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-leave-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5462c3137f1c14715a3a3241cdd1b9f3eac7e9c1f036f1a4eac85691c158ab44"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "45d066ef20c2adf644b47916be9b1751067eb07654cb4b1d89e7eadc18626ec0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "989014b5abd8e1437af2654cda323b3f6448b300efcdf382676ab6149d7bf1f8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0bb1a541de52e2b6c112ebc65931458800209c51794e806064f73575b372afb9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c3d6f1df493bb357f9d2667504c6f76e0f7f88b68edca6838e0f726b4011c0d9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-reopen-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "befe4c1d3c021bad1a5dfd8cda825993c965b71712fee13113c8aa89c0970f94"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-reopen-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e254439213b3189d3db66d317f3eb325f49913b11685139ec18ffd155135652c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-saving-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ff95ba9f7f3c9c615530a95d6ef3fc881ffc3c7bbe78444c11f46943132a4018"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-saving-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "81b9a6da8e8f12d2677070c1220753a56b8077b6a21255d9d59431673c8db5b5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-supplement-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f41b8dc8fee3e24434df5be8a73f7cc1b7d6992f9c18cc47c4dec5be405bd3e5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/space-supplement-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "91f75f410638f051cccdfd358687f58688628297d3b34d8ede98290af755a562"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-compare-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4e3e35d115b0ab8b3b0d7e055d1994f82bba0b2655ea44738efe81473215323f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-compare-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4ef21c29736f43dfe9536c5f2231b994d6e94cb0044d72ea43919919023eeee8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1862a4883a9bbbb308b07afdb3ae33fe2e462b89c28fe528d5b2f17ab8b6c336"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "42d88e5837cb0205c313827b9b6b71aad51fcf15484348963b550bb5eee9420b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "26a590376f0b8cd3df33bb72474c7c875cee2f22be18cd907f42d3b4425ab1db"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "6e5fa7b507e8d13427c260ad9a466a9bda902cd0e8a8af89689138547c07b0d0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-failure-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a2eb0faddd09fe06b7d7e996db25455e6ebfd75315eae10f667820dfa2230470"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-failure-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "381da79888a362ea49ba5a2122e4759e1748d4a76f10755467c01ecb3b7882cc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-leave-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "cb685001d4da56b9224213919c559dd7eb297286f134f9c2f738941de66369f1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-leave-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ce266a3a605696b49a0c6ec309d74593d59678c3599fe4c83e53b90495a51cf4"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "283fd8383bc8ceaf90e4475a4350b771ed25f10126afb5461599bc6e162776f5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9bdf96e057813c6a2931a620276bad3adce1d72ee8dc369eff02696d70198e9b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2f600bea56ba4626f89152057c32ad44cee4d64d00ea15f44cd8c95024c71069"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d178c0f72800d982739ea59913bcb34443106f8d52cf6d2d5bd825f6c5d3b8e0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-reopen-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1bbbb85344f08dab02b863524a2900264dff66b179370d74d7af605f8522c896"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-reopen-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5c32037470d86115a883e0d177bed1f4935a4210edea16f462d4d4d371b7aa4d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-saving-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "25143c6e47a07d62a4e365fe0cab1b9f9d2262422cbc35c68b1c38a34616d52a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-saving-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "04e089cddd44d30aad4619fa8bfa8b04c1f24efe50d194e3f14a4d26ef7b4aa1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-supplement-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "17d6b01c7498ca9f2b12a1babb84d11ff7b0d6a8b7a53f255ab911744e39d06b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/tech-supplement-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "def50d503392b0e1d1e270755eb7c365f4a3bde2360ad6b85c8b1a913b02b2ea"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/APPROVAL.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1f0def134d8aab8d359c167bb7957ba3628e6d773d9384d31fd538bb82705c23"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-choose-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a569a16884e78a89b7160bbcb8124c322fa48875a0a998c87d239a925641cf6a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-choose-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "83feffecd38d562bff0565778e05916c5e48044d0cac52181d800cbe08c9ab51"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b3e69765ecc1f231af0d77942a266a0a3fb0eb6329a11bd7954689ac501e6684"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "584aac1f61e1d22b0ce3514c564930cbf7c90725d5529e52358f60e32dc8de90"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9b37371250aa7d22e32a8a4ad14f4d57d3c75e228095ef1338fd57031b2d934b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "babd64fb09c9929e0ba653f2039c7c66e121452c03571d36dffb5410cec3113a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-edit-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "60e00c0ffcca9316e1f02b366aa5c4f61d2a9c7286f7ffbb11b1c4a5cc1eb917"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-edit-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a4bdc05afc59d2516bfa2f4345b182ef379e50db1625641fe3317abb03a38ad5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-edition-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a2ff8ccaa6f93ef86b32781b4ccdcd7cd0e389da56abe168f12b13a2a75e2f24"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-edition-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "722eba3d399ba731bdb5c6ee9f6c88bfbc50d061f8aefe672340f9ac5de676d2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-offline-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a5fb64d09e82c17f0cfbe1c9bf4a05402f1c360fdee2ad1a9e4193d9590c49b8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-offline-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b6170b09035636a82da791aff3acf9d31bf113368efee42e717540fcc704472d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "538bb5e04d413dcd3e4c04bb2901fc10faf54d5723feaced3a4813a698f1d220"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "90649fc325c6a7f217899f71d1a407df2d93eddd26ba87999ea5331a8b786485"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "dc4711f3c88acaae84616eb81d4a6018b15aee02c374386298725a63336aa90e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "41cdf82f07e0839c1d64bc495c0c6475393aa198c7e6dec9e1c3121c7acb4797"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-retry-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "81c5a3952025157aab46579760fe74744892c0c5ae1764c69e59f2ff35eb3437"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-retry-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b3c06f429c9a581c08df13e1bb704d0010ca9c45bd17cb555d265b644c1fd01e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-verified-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "eee973989d780e0c081409b832f55f629734fbf5306512e159ba845c75f74e6f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/garden-verified-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "862bf78fb20005224a2a9b07c4655fab659fcbf0c4c9b87cf1d8d711d4c9c143"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-choose-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2c0f97c2c985d5e07f6f662a834c8170348bbea9c38dfa53f34d8ad6f9b6661e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-choose-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0099ee259e72ea92caf923e215652edd51cb734f8666b42fac8f1c792dba1f0e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "334534621d70f6c86bb2d6cbfcb6cf91fc67c9c3ecc0c8f91a739b5af2681bb1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "86962fa4dba0385e3f0b6897bc87f8a5bae2b49c1b74fe585a75b80c59c3326b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ddfd7b1fd7449230d025c788e4f021d4d7808e17389d441471b735a7063316b5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fa2e22dfd2d605e5417e2a0a88d1af61f7586f68f2a3d5fd66df5e47b5413a17"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-edit-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0146364fd53dbc994fe88ec8575154d5e819d33502563fde6c587643b85b8f2a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-edit-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "70c33131be22d80238c5c12104215121a1ae43f944e79d3b9a4ea1b468f5cbe3"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-edition-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0f2899a552cce8e70d900a25c75d644afd6d19039d58ac23a373408c4e9de046"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-edition-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "27ea980ef2bc00e167e9ab6a255c71246f9b2a7625d0efdf111bbfc43ce9df6b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-offline-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1d816bfa4e20b105629d78d213fd7ae8a214d134c9bc5b8b5493c366f31c1d4e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-offline-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "de7cb931afa7094ba4b39a9e3ecc1a6307110aa2201b8a1f8be20fa3ac7c575b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c98882ff4ad480d0e30e77ab2d6a003a089165727c4a9baf575efe41a53b9fe6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "702528b1eae7f32e8988ec7012af868978c986cdc78626e496a20feab7f5946e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "657c7802e0d0fb1ece36aaa571e7f98ff9f08cb2bc54a2b85da456b1f674d97f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9ab62bc3b25dd9767526d027614972232e8cff64569bb396261bce880be20480"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-retry-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d833207540e415659d237e49276fe7619f91569ee6caae8415ee16333a28dc3c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-retry-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0d1e590b1cd07ee0e867eadc00b437046fa163a7bcdcdfb8357e8e980de529aa"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-verified-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "84bb49cf60d9029e7370eaa2da580d303a72b0f1285845ca9b1d198a5224dc88"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/midnight-verified-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f787f9674d63e487182f569586c70395b9bef2dcc1da5caf6dfc2c3c1e905044"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-choose-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "94216167eb10c966d2f08f914b56169c3403f25ee2f7e24ac819fecb0f9da3e5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-choose-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e6b0d98e061b24f441608eb4de0a5b98fbe6cf1e829b9bfa48e188f373d9a9fd"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "60579d69282b1d7afec99944bf9f2fc1184f2dc11faa8384f61020c3944fc2a7"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1c680e70181d1b992205af95c669c5056bab4588bd967c8ff98f474b7499a3cd"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "06646a90d2419c713f4f8612ff45268377d3706943edda731ac65900eb3f4107"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0f8fd74e9b484821aab6b2ada4cf854380b02c7e6033e40a9004025a68cf8ad9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-edit-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f81103700056c21272bbd2c71a4de8b00ca9dbe9122465c546b41efe022727ed"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-edit-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "994856abe37492a442d7e7be5183921d6dcdc7d5f6113a22b386ef099cdfd9fe"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-edition-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b4f97e38c329f4641dae4f03ae526773d0a1b0ae24ab3a6cfaf0cc3ff8133383"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-edition-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "468218c9568cc9848ccf6c44e8da5384d454521a473923b615ef9da99b13bcb6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-offline-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "aca08ea7490bb55f672519394d1a63040bb0d2a674d1b2ed084a6585bb8edf89"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-offline-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "96dfaae04a1e5f8abf32494032530794f1e589aa52a43cfa143a4f506ae1bfe9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "de6b9cb45535af1f03b052c4027114a0eec7f2a65da8379089805df4e5cdfa77"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "de019a4c6a40cc0a217a03d7b043b5bd9e67c3eaf759c2029ba3b6d648703067"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a31faf546a2b2436ea755e3b8ad605e321b89dfc873adf2f5b9202485b6cc65a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7c16e1f94efc7465e587ac6b58b2fa8a4d2514e717ba05013a4e4aaeb6b77dbb"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-retry-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "cd6c27fb7f442e705f30cfff852fb6f8da24a5349fe3c2720863b3a612f97316"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-retry-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d8b420d8fd2a308a83b4b657e3bef3b74c4caa1230a771db2a4525f821664a25"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-verified-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a508f07e45822825f9cc2226d6f76db72fed17755e1ad0fc9083db5d879e0c0b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/ocean-verified-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "11450cc59272928476b6c4e0d586c16321f0d4a313df4d26cf5e63ed9ab443c4"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-choose-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8e46ede0228d4883f5e2c7acc2ad926e05ed8144bee3ee9b7a865adedc0e16bf"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-choose-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "6c70f3826445a83698d6e1cc7126aa0107f70cdb047b1ceee85382cb71c7460b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "67922c4c902820d1c17592f612b6f3367bb3a6929240dafd024255e70faa871e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c3965b7e8bff38678bbc16543023fe9c6e9a54a532457da5babd7d05c25efd7a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e67d53e5780d4bb9a430262395dc8dbabcc46ec419ba7b28b10e7f8e3f2af3fa"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "575d09099b9bef146b0d2eeb41e9786b4a704aa0492f6eef865b7f30d884f45b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-edit-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8166e9217caf8c5a0466e6101b46bdbee180d421e8d8d0a803bd54f9765276dc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-edit-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0361d2c7dca134c39ecb4899aa008ea39a5218d16983347ed9080f32e856e476"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-edition-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "38ddd52db941166d8141702e0d7ae85bcdc4b37993f837be133224827e88d007"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-edition-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "39706c674ca077883c519f528413b3af2cf9fcc438c5bb0deb2e82dc973ba1f4"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-offline-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1c8deb99f160e1a4c71ffc69812df2b7ade9fef254d209b227c0e916025b3c56"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-offline-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ff9eed3afb5f54469c49f327f11eabf08ee4801bdbe0ed3f2a700945a668221b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a7c781ce481460ea4d9a85aa2a65e70a0d054ae4d5a326cde8df471d2494ffff"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7c03fdd66ab63413727e4e9bacf03f1b56a1976058f223c90d73a9c25d7a2679"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "bea5e65e70e2eb62d4ffbd2ded9c23a3acd8944609da091fbf85a624031452cf"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "41fb6a5aa1ae6ecd4d14cf20bc8f9e5fd210f2b726bb51d30dd89011690f9da7"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-retry-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "aad01ff584b90962dd01923700a63b2e5a3b6d5db45cd91f56fa8fff0e8f8970"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-retry-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "25101a13d749aef2fbd6ac778bbd54947939a485eaba520f5a767d24b9ef2d83"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-verified-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "24252bb3dd139a457526c33be27306748da4357e7db303b1d95de4e4772b8a93"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/original-verified-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "af4a67bd59c052d568e2b3ca33e519f39b5f1493c49a3936adf6c2e213bae4c1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-choose-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7af4361cbd8f8c60e25d039fe1985cebc39bd39b2f65b6ccb893493900c5c8cc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-choose-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ae39dd8e233c4dacf549c1c2ef9f8978a8ea3db144b99a8033b61199868a62f0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ac46317cdfbba141227c77bc50bde2dbc0f58c7f4139c2f9ca9d0de49d6a2704"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9243be40ca90417a2bcd2186e06df6a9e73dd904b12d583b791a6af723821941"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "81ef4b8f243d464b03033797375137ac19375b71fe598b0bc1a74ba953b7031a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e4f570e17912cd80d63e3a7edd466ce0004f5f057d3b94b7ea180f7c5843178a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-edit-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "92fa17dee9a0316fd0fce4e4532a5f286996df3a1e4115d7ba026fe2a5ef99cf"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-edit-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "cc617f26babf99bc2fda7c972d559f82aea3650edbd81f3129eb412391b9f8e8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-edition-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "86de67ddd58cd9c64c288283bacdfe44ef23b40f2acb72cf653bb1b2d8da1b01"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-edition-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "34683d0013e4439e4b9d0c77c50e6c87a73859c85982e60a1ca661d0e0b2b343"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-offline-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "68429e487e4236466ebe38eb43fd1a9f6d3620618de95521418cd6614257ca63"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-offline-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4665157f9aa9d6c45ec88a2ff5aeacf7c7f3a1d35ced280b366dfd44b037df4f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b7363ed64099dcd803f7906bde799c07076b1b9b6da41e44cbb27d19a5ed50ba"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5f76663fae3eed961e7cac7da8b0105976b6b3f64289e9b99c8c592b1162be42"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2a3f2a2c8e54737f56cc0120f93715f4c5aa0e7ae989fda51df9b5d62904e0e0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "bf03748ea8149c4453c7a066f5d896f6bcd1d388cc0122298d540694550bdcd5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-retry-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fc55b16066be4c3ffb812c31ea320e0d8d0148f7e54f168ff748135a7ab9222c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-retry-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4a2a3caa89c920a0c01d1b9857d45b44ae5017f958c112168dada6796aca22a8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-verified-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "57e9f392bdb1f6580141274d072f81b3b0e7a97f6e24885e2d8261a3237e5eb1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/space-verified-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "484518d3321d3398812d2a926de5b334b9d5b9b1f39da28e9e053136750aa24c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-choose-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a35fe413f1d756b14e32e411867d23d2942cf2558826bbe998ee76eae504d46a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-choose-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5e0e026a1b0634d03bfbafdd3d0f9e8579a271daba35492a7a5fc2e18742d6dd"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "73d543f6a061bd420030e528019274d802842727bcbfa6d9f5e2528191955020"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "41730765afd50e680386fa00d8fcb43ec0b50f8abf4c9dbe32ac013bdeab17ae"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8c75d98ffb6bb422ea2426e8d5c3afe17a06ab3590921b53ba9c8dfef6037a07"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c8b821d3274a11f065af3d9a190524ebd193264ec4bd3f3aed67ae218d94e081"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-edit-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5ef0d3298ee8152b32b9da0976818df84d4e8fc45790d2346bc65ceb265f59bf"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-edit-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f5a0530a6670d82874361a39c158d2577b879505294b796be2299b4f0b44be48"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-edition-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fd0b9d3a03e82110cec956aca67b75c7c8159d82debecc67ede5e60f388d15c1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-edition-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "82ee0d4cb3072e622e371ec07b0e62545781623f80cb9ef0454ad3e83a98258c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-offline-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "40c903c0536c01905cf77a1f939f58cf63674c9959406753bcc175d973de84ac"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-offline-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a397f0856b340f43569f69b73f0a293d20b9f57eaee09301a8bfc7b8c1b2ac47"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "922e56b9a2cc5484ceb5a3a9fad3e525a544be57c1ca2b43b1b441d49dd1e17a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ca49c6681f34ee4ce73a1314d0aecf128a24f117216d337042a3b92705823800"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "606f362e5350cc26fa8e2e175b220dc76f18a7bd4e37490e16a25c0add67412c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "28a21c8d49e02da2bb1a92b7ee70fd544616639ba8e3327b268c6ddc41c123e4"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-retry-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3434af5770d7f8706d0a7b4f5d5052bebfcecb45bbab8d7bb4fce08467e75a56"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-retry-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0ac9cea2425f3e5fdf294726e2c6c5ee68960ec96b7be0d177531d898ca54b6a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-verified-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9b8b35429893e02b8ca3eb7fc0f8449471cd71d4f5623a679b33b9d711c40e99"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/tech-verified-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3a89fb667caefe5572cf065651cfd3ecae929b15c2b388b63681f0010fbb4628"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/APPROVAL.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c1083858ff4cf49e2ba3399100933eae6a66a6d4b20e5ccc494aab5cbb4fdd2d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-confirm-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5c7ee16d7c6f7b71c6e037ab343995aff3766dde7eb584fcb5b88450b32514f3"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-confirm-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "405c72e378c1b391fd02bfe4f350f5325a982047b9c051620ecb90534005009f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9ded0a83895ca91c9996e2029e5dfdd3406b45535e786030eb16a03467ec30e9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "63e0d20cf25d17f4e194bb4cbf09fbc5b9eb9712ef3fd33927e428134822f420"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-detail-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "448f51cb8d9b15382a5c9a672d16deebf41363b70045d5a3d00bd514108dca77"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-detail-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "446eb125522f91479d9695fc319d98d5f380f66946918c26e631819ac69d1fae"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ca17736fe4957b2768b63d209d994ded5afdd8cdce1a35a3a54082eb3ce40257"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "165c6b048dbff8e0084eb679584c88079f0062a4a58e71d7b1c6f45ec3d7e9bc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-list-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "54f83f2dcd31cf34d4b5480597d5b6cc8b90209e5c97215c82c8ab02a5ab6f87"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-list-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "74ed545f212f175f56a01e2da1e9616bea93e67cd488eb740f90ba68fcf83a38"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-partial-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "35ac7eb3d976cacce490c8985a13bbf9f6b59efc0985c418ba48d2dfc198acb6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-partial-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5407e02334d96ec9fae1bcded9613a7aea4eed3f7db0f41734dedb8f6d58f5da"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ee00e7d7c6f329059db7c52576f2318901a97cc22f66d61688b72f57bb41f943"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "488102b37bbad57acd587b130381593b71c39dcb1f81e64e35add836f8ae040d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3f467dd063cea8c942f3f681be404304e65e0d043e7d0f093a4e38d22ed67a7f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0dcbd93c88c2c18a3365906374d100917ab383e8399e9537548e4427ba409415"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-selected-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b683e4314ff0d9f9811d86d44120e1ddbe340a00fd03f44e1bd229453d63d5a2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-selected-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7a6a09e3b79e214669a6b2a9c25977e87a204310a25da59ce4008f413e186f4d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-unlinked-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0ae762b049b7aa997c8de5f443f243727520d321475ae3704be710ee7c285201"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/garden-unlinked-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9198bcf185fafe73af637a75d75b9651195dfa9e015f1da297d747e04c7a1914"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-confirm-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "60b20c1051b5453c89f4719e949817d082b46f799e31da6eef1e4d3492b4517a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-confirm-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1c257c2f639724315e0d26537b258b5cf4998908ae04e57a352ee3f8362868ce"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "bb0d5c0866b97dcbdef9a5f25a93e076d8b69f5f3d7a32799bb8ea7616415609"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "82ae05d3f0bbae2db8ee53eec1a7650baf754635ef43f12c52cf77062e228ee0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-detail-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "751e472930f8a603754ccf5d483a54d4456185a151927796827719b15da8c6c2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-detail-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "94cf5dd0e0a2da92a999fd5512d11b4bbfc7af0388d988ecadd6f3013dcd6950"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2293346fdea3a23cc3951abcc3f5aad149bcb77da761bc2d1d3c0acacc236807"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4c4b4676f06fcaf7e56cb818af8e55280ed68614a13296c58815d05ba7d5aa96"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-list-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "88df3f84288fb77bdea0ed07baee29df890189697436033042b593a1437c8cd0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-list-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "23d362cfae76f5ed96e0eccd517e2c6685b832850097d0a265dda356d75c13f9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-partial-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f76d7a6a5278f868172d8aaeeefe842cba995de7834725214c4ef6260baa30b5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-partial-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0796cb6dcf2c64adbf241f12c9aca332c4d3801d0e6044df3f1191344b877909"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8e7bf4b34e05b0ff10dedd7b23bd15df2c0052bd0ecc5d24d1cf88c5fa555236"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "445e3c5ea3c02713c45fb10b1997f1b32e14d5b1b35e511f39a45176f9871f8b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e93c33f6a2d6b9842eb73af3109c709ede6fb6bca48f56067b534f2e6708b3dc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0f6291b5576b509e2bdad8056e585a3fe7672a5e4f1b2dd7622683b2cf927e33"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-selected-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2dda11ffd8b14e7ebcc8e2e6c681a7d09f851095230cadadac18cf5685039411"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-selected-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "33104e12d4f6a541c30bc56d8a331cca51b3c28207ab477b62f55976b4e7418f"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-unlinked-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "25a9d21abfbff0efd2f23b93c0ccc6330cfad805774549c88b472d04f4f4b16b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/midnight-unlinked-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "20d79f3521b0e7de4b274d20ec5cb94405e0a74580fe43661708fe295c64ca37"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-confirm-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "de71458a7411c12016a9ea887bb8a20550688dc3018c65cfca2e76d3c780a986"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-confirm-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a71668b0705662cf987e2286a625b107377dc96350cac3f81076528a56c1fa79"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4d23f8a54e9bf35a2c72430808da6d730243b9339cf1756b6337544419b66870"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "962fac14768bae67130e82d350317f67ae8e8ab258e696e518f203e5204f45b8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-detail-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e821264e49fd03bf08c55ea07c5f9599a9afd3f07ab18d382c2cf1f75d2c97cc"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-detail-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7a1c74c7c8433f8233de4849e0ef4cf48a0d24d0071de554ba5c954389a014ba"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "7d9a31584e348bdc230a05c6062ae992ee0191631a7287cb2bf72fc79f61768e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "dbbfc7eedb0497c7e0f8bdba3a8f5032aed1912d574566a7a2ec7d60686d0d5a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-list-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "945fa585b555532a44d6119cc378444a627b583355ee56cfb03a1053ce3b520d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-list-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "daa238b73823720b2808ec757def5b8631d527c9a986f93c4e4ff7786ceedbf2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-partial-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f997f4002f062dea2c25f73cfa88996d3ed880ba2b76cef390cfea8af1d5a120"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-partial-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "4e123e5db014805d60bd18d1f0720f17912ffccda374ebc119bd1ae758264ac1"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "9de86755c4cb07b33a42e6fe50d6d9b493eaa853fd7c962d779506ebaf58c24e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f2ea5e86d6787e7acb86696ac04b00c1913fe284fd38dd40c463abc70f32b6da"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "db18e7812edd09e4264bad36abd06b9a4c81f2768597913d9c3d46d1366a56b8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1f466b0af0980716b6d0514fc53bc17457263b2279472d016bbb1a1f4fa3392d"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-selected-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f560e9dc4b3a95b004e25f9ce73c19a17af108fc277d5217b404af63f86e76d0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-selected-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3e6e1e36362c1451cf6038dc7a6e3a23a0ee982facd5ab2a04ad81ba765e3524"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-unlinked-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "abfbc2e57570df43e6f61ece783701a24298223cb3bcbb1e379eb0728acec827"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/ocean-unlinked-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "93d4c86f68c526a914cc8ce79a42e8cc5358416fa4c4b64cd2cc60501dbfada9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-confirm-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "48f8a8da9217f608a73580427220c747c195e8bdd72e5cd4848e03e9bd4f6ec2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-confirm-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "03af4d88d35fc24921a6336bc40d5ccbe053f24eb70af4dd40330ed4457359b9"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0bd0249c457cf91dbfe9cb80b51e15ba058ff4520419a6c0ab4a1b9b14d0aad6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "66ea4f41ee5c97d4329c10a62729df8dfcd2e886bf800e4fc080b2470b475a06"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-detail-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d2229b90edc0f973d81f227e5eda5e9634fa195b76d318380c154d62d63f5d40"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-detail-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "6d37e3ecf19841bb1dcb91cb59d8b01499ad48d56ff83a9367ba434931e2bef7"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "11d79e2bfb4510322b49739f519809b576b954fb681c6378480a7b9d0032b1f8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ebe3a12035d312c4a67e56d4a7e3ea91ab21b32acf5faf30a02ac306c0b3d973"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-list-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "03f9594fe3f191f5a8c74ab228ef711abd0e35648ea7243f991c7d92ce3f3601"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-list-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fc1fb896bf62268215f48e7123a7e4ddbfe7ea76930821129a6ad3981939011c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-partial-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5478d950fcba4394e527be7081beeb5ca86e16ca3c9a9a65b69f87e5a07b5d00"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-partial-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2ed9652c2ed512353f5d3f4e41c416720d00eed211ff72e9d47c2eeeb19bdbc6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "27ed61327178413e60606df851085c1ae84c3d1ff346851fc3313f36ef1034ef"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5a6c4890d7a9125eb842f8dd9e24a7a22c83442a3fb85e434c443d05c0078882"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "48d0c7f04ad3700cdb6d89e82802add2b0951db17933fb7d8906540bf77becd0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "78eee43f017eaa3e459d97ca0b4cedb3da61f640383b6665797e5e18975b95aa"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-selected-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "df3b79ad2d9f4d69e54b92e0b327a9cbe9ec46c89acec53a2e8941ed69ba1cbe"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-selected-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2f3ec717fbeab9bf2fde5a4164de96ddaeb882b4a568b5eee1631a74714ee4e0"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-unlinked-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "df8afcd0b5aef0e9d31c1715af5b34e51ca420f6382fb33da87380a949e504b3"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-unlinked-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "863da025b8d5e6e09df1f6645bcb4999f9b15a63ee12f7b0e853e44ddabb8105"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-confirm-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1be284071791d5481e7d54723a04278211746759d4b9112ec9bbd176a216092a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-confirm-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1a6d7c68d6044947c703bae25650c16a150bb4756bbb148d9e1678981d4a213c"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3c5805ff9ce98236a1738e1064836091bfaa674980dcb9f56106afdb096a5a61"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "cef7551ff36f234bf4c8340724855c4ea159ae9f41dddcc2190feb87f4472440"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-detail-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b1bcd9bd596622fa321e2844d0f1ea2fb4f4eb67cb360f85489a960152b66b4e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-detail-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "6519cfe6ed630a181b7a8ae0401ad4a6549fda2e927cc5dff49e3166fa664be6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "57c5c3b20d1583206da47ded746547d610d0d874c58fb98ceae94d7072e1def6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "81bc56d489437d77d6db051ccc3abfcf60debd8d101e72f6bce9239aa7c78372"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-list-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "85f8ed64062d01d6a6b8a5689649add3e009959529193de8a5e28a3a3ebfe970"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-list-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "e7da58685dec43a82fa7a0b06a5cf882557ec1e84e84702200951bd5e8b76d43"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-partial-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "6c8fa651d3bb9c717faab7e53510fc7db7db3a032c5e09f8a65bf6c112521eb6"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-partial-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "43b417284aeca4fa59e3a09d581641b6c66d3707f1a9e2557a1d58a0b432d5cd"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "fc8ed199d446e36b94d88b7a694481ba23e5d130e5251335c9ab7d0d072b40cf"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "facaf1c7690549b536800fb8a99b7c604b193d8428e42d8db91953d77456e612"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1cb43f2ae548714646fdcb3dd6a6a6f00454a44bac3b4822bcde00bce16426c8"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "befb686552b52cb7f01235d6ce7c000dab2a8a8c2e4aa98f7441f2d86438b107"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-selected-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "3f5f0758150050a1aa3f3cb3ace24664b40faa51466ce3757a47653bfa0be6f5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-selected-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "5030cee0f0c8edf0017dba43f05c4288ca109e98dc18aea1175c720a12531de4"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-unlinked-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "65040591852318b06e3884b37a356e50fac8021fc1e16ca763193653aaeda047"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/space-unlinked-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2591be497787708fbd60f29930fc2894c59ce11c3db536745d9ae33388b29655"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-confirm-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ad82f54f932a9e96a5972db217bc185c62cafaa5339e37722c113a1dc0e9d72a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-confirm-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "69f2bb566e48d548a60b0c93587fbdfb47aa0d161a1d0b70ff0dbe95518cec59"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-conflict-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "762d6c1849f6f0d9a23ec505cb588a51bfa70e54d27efa1ac36af10b437c27c2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-conflict-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d87950361a891614ab8c91532335cac3d37c70413b3c53aa5b33b0697a8cc625"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-detail-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "eb1d2ebfb5e1f0154b654fbfcb090da94d86b1459e3c787e23aed7959d1228f4"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-detail-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2f5027af9e12a73e337a0c22a64651a501a521ca122a81073a86ffd160934866"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-done-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "87e584e97f44e8b4395709aa0ca6c7bb388887144ec4a6f492c980d9d7cdcd5b"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-done-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "722ea9ef17f4cf5709739d9afdf8223691732639f5cc33756c3ed6758c67b49a"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-list-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "17bd9690ae9a4b41a98fe43e2f088d56b616a5487cfda4bab774fb1550342060"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-list-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a49230f43254e3f10e76bde364698f2b5d1116dc4ddd2846c113d5fe105661b5"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-partial-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8e1d31418ea143a855d5b80ac66717d36daf1c26bac711b6284eea2cd107e7d2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-partial-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "8c851fa6598c2fefe680388805d3d63c73c5491751eb87aa71fc1cb73cb56729"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-readonly-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1cf4ca173dc22a001808ba1bc80c5690eecbc583a7470fab96659a29f094ef28"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-readonly-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "d781eae9e0744cf338967ef3e8c3f73805418126754d1d42d64304e5868eb230"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-receipt-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "03add4c74c4daab76a3c2b300c134c611d75d410e669c44dd5dd9c77567c3082"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-receipt-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0f99e48059d7e16546426633ba2091a08671e696ca53b16189405ddff31b2c86"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-selected-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "6d1f55b1d7f874c8e78e0c819426f4374ed1225849fa3e2846e67f75f9d5cdb2"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-selected-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "78bfb28dd777b2537ff8df410d08ce195601a4fc91b6dfd9e9055f29734d6f8e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-unlinked-390x844.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "0ea48f6f7f3007c4ee94d4433dbe3fe023762acdee459fbb2f2d245fe020303e"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/tech-unlinked-430x932.png",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "22e73c5f89cd6762d11150f20e4f6cb6537b022d08e5b17fe43f677f5adf0c5c"
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-001-parent-miniapp.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "6f35a6cc3394f04e266e7cfe9787d38b5bbdd5e6464dc05b60d5c3a5a75f8648",
+      "after": "7771a1a7e706cab40883bd6da1713a227e083ca1c08cca22cff5abca9ce5a972"
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-019-mistake-notebook.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "3ebeb3802269a51aedf0705f6776b76efbb6d05dfe455ebff7e185da2aff57a3",
+      "after": "88979025d9c7eeda19e36b57b74f12bb1b6cbe8f9307f41654f310c15035e6f0"
+    },
+    {
+      "path": "docs/domain/BEHAVIOR-CATALOG.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "f5c3366a2c984e8b7afc9e730de0a5d3388dbcd1637afe2d7de169d8202f2b8b",
+      "after": "891a95e7bc5950204beeb26ae411e59770eaba0a0ae1d67bebfb1ff2c1d5e26a"
+    },
+    {
+      "path": "docs/domain/features/FEAT-001-push-kids-mvp.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "8e84f88ca5397965e156d3c0ffa9a49d93319399b2508461f0888eba245e4814",
+      "after": "70d50663e98825140f37349ef87bb7d29e1fa7ac4c04d90e44dbad81ef816115"
+    },
+    {
+      "path": "docs/domain/features/FEAT-002-family-collaboration.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "80567a4cdcf3e85fc0539eaba4aa0e883d7e1df1a102a6933c62994e6da8802d",
+      "after": "3c2a230fd2de3dee1f5f24595005c51847ebdc214fcb4047ac124d3c38b73ceb"
+    },
+    {
+      "path": "docs/domain/features/FEAT-005-multi-child-profiles.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "8111eb33c76e22f1fb2408ca8ec14b6e26df45a6586b8a33da67b6a50c5c278e",
+      "after": "29a9edd5caa8600a806df3def1ec3734d9c5b6ec5d190aaa6db7118775115771"
+    },
+    {
+      "path": "docs/domain/features/FEAT-006-data-cleanup-and-family-reset.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "38d2bac2234c027f499a0cce16d86a90814889e1dfa9e102d2611563f8a97a9a",
+      "after": "f0209e30c70cc9120dde59e813c01af6572548f9d95618f20a56cf19359772a2"
+    },
+    {
+      "path": "docs/domain/features/FEAT-013-annual-grade-promotion.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "eae33ea9ec1d57c62330af8010fc9a5519da4cff8ff2316137aca945711fcfe0",
+      "after": "1ca99df7ff43c59e5600427d18ff736937daae588ba008b76a7dde0228d838f6"
+    },
+    {
+      "path": "docs/domain/features/FEAT-014-daily-review-worksheet.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "b483b07f371efbaa2827359c8091c9184daaa5f263ce0136e91018e3fd859969",
+      "after": "868df3a697336096791a4182b483f078cdfe914d77ea49142735f05b9fa32902"
+    },
+    {
+      "path": "docs/domain/features/FEAT-017-mistake-notebook.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "c2bcca1d9280d582cba7ddeca890dd08d0a518a883e4498bd0e94da35eacbb8a",
+      "after": "5d1ce0fc7f9f7a848fefcc44e85e9d5e3b5d82a5cddc5eb9c7553ec69b59f9ac"
+    },
+    {
+      "path": "docs/quality/TEST-STRATEGY.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "155becc5a79c881d373f70b19aac9b124fc990d3b6a0d3245aec9941a06b51e2",
+      "after": "1c8de7392b9089f5923978f56dd03fc03d7f98234076f352321fccc6c82db131"
+    },
+    {
+      "path": "docs/quality/issues/ISS-20261212-EDITED-DRAFT-VERSION.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "91912c13e6c056926636c466a5a4a698f2f6dab954b8e78301b052bb8ca94777"
+    },
+    {
+      "path": "docs/quality/issues/ISS-20261212-TEXTBOOK-BATCH-EDITION.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1c8835f95fd42ccc710e28bdb47bc1544572a78535e35ddd64b80eda65a7c1b2"
+    },
+    {
+      "path": "docs/quality/issues/ISS-20261212-TEXTBOOK-GRAMMAR.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ac71b23060179e846c57813ea49d474fd980e58836849a2fdc2a0e51455e5abf"
+    },
+    {
+      "path": "docs/quality/issues/README.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "34450cf214b7361605f2ea9ae302de440b40d761aa89e43b3b7eec5a89346490",
+      "after": "bd477af0d3233fb48642246fa518df51964b547f8cfba460ae38e3b216f92186"
+    },
+    {
+      "path": "docs/quality/regressions/README.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "c3c73f65237db16d841e03228830050ddeee44c65f61f4fa0685b0c927c560cb",
+      "after": "bf57a113efd048a4eeb2de811f4b048c605155e49b7214009de435dba7ac1cef"
+    },
+    {
+      "path": "docs/quality/regressions/REG-20261212-EDITED-DRAFT-VERSION.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "a8116309df45abf92c9415f900a421d872b19aad68f015ce0ef579aedea4dbd2"
+    },
+    {
+      "path": "docs/quality/regressions/REG-20261212-TEXTBOOK-BATCH-EDITION.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "615e7621668b5222a833c881bfc89c86e13951b0c9a60c528edbdb5f84dc6ca4"
+    },
+    {
+      "path": "docs/quality/regressions/REG-20261212-TEXTBOOK-GRAMMAR.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "cf13a958005fb0ca979e95b216fd00db9639bca97665f987e3b0a3d6b42ae984"
+    },
+    {
+      "path": "specs/PRODUCT-REFACTOR-20261212.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "1c73d2e8ad7663d4d4f945f55b1bba7182e9a2767e94280e17793c0b3bb73877",
+      "after": "737dcd1114a7c2236e28406a50a19632b93c11fac686555c43350cccaf7c8e15"
+    },
+    {
+      "path": "specs/README.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "1ef5da32484a8bd404e6ea8e984b493c3c3ba5b67fcd3565b4d3dcfbe73de092",
+      "after": "f8ee079c4ed3a12ec0a028ac0a9bd39b62723cf650393aec5fcb74391716dbeb"
+    },
+    {
+      "path": "specs/STATUS.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "10c9f4a481453f64d378aef6feca65b12f497adb32e723c5a08a88ea7ff1d744",
+      "after": "38926b20a52dc9d76ede6d92e0fc7ba77a6639617c61057aa2735165d2311aa3"
+    },
+    {
+      "path": "specs/active/FEAT-001-AUTOMATIC-INTAKE-SAVE.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "e8e66f5ef3fa193285090c03c379951d674989f0e2382144ce27a4f9f70f013c",
+      "after": "6d9feb1c253d0b64f548dec594520dc0a9b8e2c91552b5263c61e69982395783"
+    },
+    {
+      "path": "specs/active/FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md",
+      "operation": "modify",
+      "untracked": false,
+      "before": "d329ffd159b820933b560916845f84b5cf0f881002fae64a3829a85b0feb5428",
+      "after": "040b9faae41c4787d90c48640951e7763c8be3ef4d92a5912e5e43226e029a0b"
+    },
+    {
+      "path": "specs/active/FEAT-001-KEEP-EDITED-DRAFT.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "dcfc95999d901c8d558ee0c411cb9b19a65e85746e40933b6212c9dedacd7910",
+      "after": "0b8828a2cc8311a0191ca0a044f9391a480f9c6152c96b3eaee56612ea51aa49"
+    },
+    {
+      "path": "specs/active/FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "9cc0253fd3f5a76aab0b4f2f0f6b1bbea26bd36a9da84ee79afde19a9474d035",
+      "after": "60da27f2d555345c231b3915bfc08ad1bd529ad8fd071ac4d2968b92e7cf963f"
+    },
+    {
+      "path": "specs/active/FEAT-017-MISTAKE-NOTEBOOK.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "e04e7e79f3390d48bf57962ad049b453962806c3b6a7d16268ec78bb1284dee4",
+      "after": "de2243f471cbff2b61b0be5dad549a8cff70e884b0b379149ed2c2cbb41e4570"
+    },
+    {
+      "path": "specs/active/FEAT-017-MISTAKE-REVIEW.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "9770f83b504cd7fcd3c39cd3bc8c9d797aa183d4234440308cf65fdce00cc99a",
+      "after": "bccc111ba119273931f2fe20bc1f50d31c6ebfeb8b8803b7634443c2fbc6a732"
+    },
+    {
+      "path": "specs/active/REVIEW-20261212-POST-INTEGRATION.md",
+      "operation": "modify",
+      "untracked": true,
+      "before": "92b1a82516899e81a449e38b72ad4f5df56a916f73a4391dd27c94c00df4595f",
+      "after": "d19eaa5b7b21727c7b5e4f0bb2914f7ba7f70dcfa5a523c3d619777ae9eb7dbe"
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-LEARNING-3456-01.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "32399c54ddc16bba0f23d204011705da51540d7ab500bbb39386f58ebdf7babf"
+    },
+    {
+      "path": "specs/evidence/learning-3456-20261212/REVIEW-01.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f521348adb3a57dccec86ca61834406d4d31f8194003b6b1d2b0f70b2976ad4c"
+    },
+    {
+      "path": "specs/evidence/learning-3456-20261212/REVIEW-02.md",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "544e29cc4804f1787b5e5615c379eab2d027eed5146f871d69c0eb8034da5516"
+    },
+    {
+      "path": "specs/evidence/learning-3456-20261212/checks.json",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "dc58f3e65587e25a40b3ace9a1c6abcf221a9c56e6b5fcfbd056d6825ee52361"
+    },
+    {
+      "path": "tests/contract/test_textbook_chapter_mcp.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1266910e09db6d86413b5fa5a5bdc51bfacfc4a3905985a77805339d6ffaad05"
+    },
+    {
+      "path": "tests/integration/test_edit_draft_storage.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "499045718299225217783d0feb77d4cbb65b23b3dd516b0ef873d59d5e76a6e4"
+    },
+    {
+      "path": "tests/integration/test_edit_drafts.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "c84651da0a8cf484d5f4510cb28105460d2ae049f4e5144b0ea7391a553a1a94"
+    },
+    {
+      "path": "tests/integration/test_mistake_review.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "1b3f2bbeed6c808f523e18976ba8b9bfda1c6c31770dbacc4426077161ad07d4"
+    },
+    {
+      "path": "tests/integration/test_mistake_review_migration.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "47ae0905ff31405765a75bbb622e298959d966b0b968a3e0b25db76734d25b57"
+    },
+    {
+      "path": "tests/integration/test_mistake_review_mysql.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "f66a2bbd57f1e61fafe2dd817b0cce3e7b33ec11f4ec98cc1b61f3e48cb0a073"
+    },
+    {
+      "path": "tests/integration/test_mistake_review_scale.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "063f88a3932ce24c361f41b39ab8308bdb0e03be39b68336390c8bbda4623e23"
+    },
+    {
+      "path": "tests/integration/test_textbook_chapter_worker.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "2a1641b20b76a456986a9eb675f8ce3d35ab2fa871730e53dd5063c924971639"
+    },
+    {
+      "path": "tests/integration/test_textbook_definitions.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "ee30108a4a5ab21eb2a1e01827dc5fdafba8e79f97bcae4590c0887c111a2bd4"
+    },
+    {
+      "path": "tests/integration/test_textbook_definitions_mysql.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "b0165f5693e350b26f07c30ebb3c80ee4f3038693718215f77879ebae67cc374"
+    },
+    {
+      "path": "tests/integration/test_textbook_intake.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "167525ef50e2764ceda2798df6f9d29e8cdc18d61b5463c2c72742af48c03bd4"
+    },
+    {
+      "path": "tests/textbook_chapter_fakes.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "cfbaffea271877266698280c081073c0b07590b63107669e7a4f01099e9efeb6"
+    },
+    {
+      "path": "tests/unit/test_textbook_chapter.py",
+      "operation": "add",
+      "untracked": true,
+      "before": null,
+      "after": "061eb94843efc59f1311def5423fedb70d1385ba831f399b85e2ff9be7bbd71e"
+    }
+  ]
+}

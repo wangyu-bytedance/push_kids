@@ -1,0 +1,98 @@
+/* 周导航：左右各一个 88rpx 触控块，中间是原生日期 picker */
+.wk-nav { display: grid; grid-template-columns: 88rpx minmax(0, 1fr) 88rpx; align-items: center; margin-bottom: 20rpx; }
+.wk-nav .icon-btn { flex: 0 0 88rpx; width: 88rpx; height: 88rpx; min-height: var(--pk-touch-min); background: transparent; }
+.wk-picker { min-width: 0; }
+.wk-month { min-height: 88rpx; display: flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1.45; font-weight: 600; }
+
+/* 7 列等宽，单元 124rpx，圆点表示这天有安排 */
+.week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8rpx; width: 100%; box-sizing: border-box; }
+
+.day-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16rpx; padding: 40rpx 4rpx 24rpx; }
+.day-bar .day-title { font-size: 17px; line-height: 1.45; font-weight: 600; }
+.day-bar .day-count { flex: none; font-size: 13px; color: var(--pk-text-muted); }
+
+.calendar-conflict-summary {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-height: 56rpx;
+  padding: 0 4rpx 20rpx;
+  color: var(--pk-danger-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.conflict-dot {
+  flex: none;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--pk-danger);
+}
+.tl-item.conflict .tl-node { background: var(--pk-danger); }
+.tl-item .conflict-card {
+  border-color: var(--pk-danger-line);
+  border-left: 8rpx solid var(--pk-danger);
+  background: var(--pk-danger-bg);
+}
+.pill.danger-outline {
+  border: 1rpx solid var(--pk-danger-line);
+  background: var(--pk-surface);
+  color: var(--pk-danger-ink);
+}
+.conflict-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  margin-top: 16rpx;
+  color: var(--pk-danger-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.conflict-detail .ico { flex: none; margin-top: 2rpx; }
+.conflict-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 6rpx; }
+.conflict-summary { display: block; font-weight: 600; }
+.conflict-line { display: block; overflow-wrap: anywhere; }
+.tl-item.past.conflict { opacity: .72; }
+
+.tl .tl-card .link-btn { min-height: 72rpx; }
+
+/* 编辑半屏（C3） */
+.editor-sheet .time-row { display: flex; align-items: center; gap: 20rpx; }
+.editor-sheet .time-row .grow { flex: 1; min-width: 0; }
+.editor-sheet .time-to { flex: none; font-size: 14px; color: var(--pk-text-muted); }
+.editor-sheet .pk-picker.is-error { border-color: var(--pk-danger-ink); }
+.editor-sheet .repeat-card { margin-top: 32rpx; }
+.editor-sheet .del-row { display: flex; justify-content: center; margin-top: 8rpx; }
+.editor-sheet .del-link { color: var(--pk-danger-ink); }
+
+/* Approved DREV-20261105-WORKDAY-02; retain native scroll-body and pinned footer. */
+.editor-sheet .seg > view { min-height: 44px; font-size: 14px; }
+.editor-sheet .pk-picker { min-height: 44px; box-sizing: border-box; }
+.editor-sheet .sheet-foot .btn { width: 100%; min-height: 44px; }
+.editor-sheet .sheet-head .icon-btn { width: 44px; height: 44px; min-height: 44px; flex: none; }
+.editor-sheet .del-link { min-height: 44px; }
+.editor-sheet .sheet-sub, .editor-sheet .lbl { font-size: 14px; }
+.workday-status .n-txt { font-size: 14px; line-height: 1.55; }
+.editor-sheet .seg > view[aria-disabled="true"] { opacity: .5; }
+
+.schedule-panel { display: block; min-width: 0; }
+.schedule-panel .schedule-content { margin-bottom: 24rpx; padding: 28rpx; }
+.schedule-heading, .suggestion-row { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
+.schedule-title { font-family: var(--pk-serif); font-size: 17px; font-weight: 600; }
+.schedule-panel .add-schedule, .schedule-panel .back-today, .schedule-panel .schedule-retry,
+.schedule-panel .practice-link, .schedule-panel .tl-card .practice-link { min-height: 44px; min-width: 44px; }
+.add-schedule { display: flex; align-items: center; gap: 12rpx; }
+.back-today { justify-content: flex-end; }
+.schedule-panel .week { gap: 2rpx; grid-template-columns: repeat(7, minmax(44px, 1fr)); }
+.schedule-panel .day-bar { align-items: center; padding: 24rpx 0; }
+.schedule-panel .day-title { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.schedule-dates { margin-top: 12rpx; }
+.schedule-mask { z-index: 120; }
+.editor-sheet { z-index: 121; }
+.editor-sheet .sheet-body { overscroll-behavior: contain; }
+.editor-notice { display: block; color: var(--pk-attention-ink); font-size: 14px; margin-bottom: 20rpx; }
+.tl-name, .tl-sub, .suggestion-row .grow { overflow-wrap: anywhere; word-break: break-all; }
+.schedule-suggestions { border-top: var(--pk-border-line); padding-top: 20rpx; }
+.suggestion-name, .suggestion-message { display: block; }
+.suggestion-message { color: var(--pk-text-muted); font-size: 13px; line-height: 1.55; }

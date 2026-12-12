@@ -28,10 +28,15 @@ from push_kids.knowledge.identity import (
     canonical_identity_key,
     definition_signature,
     family_catalog_scope,
+    is_grammar_task,
     resolve_targets,
 )
 from push_kids.knowledge.identity_models import ExamPointDefinition, KnowledgeConceptDefinition
 from push_kids.knowledge.math_concepts import DECOMPOSITION_EXCLUDED_CATEGORIES
+from push_kids.knowledge.private_observations import (
+    private_observations,
+    verify_private_observations,
+)
 from push_kids.persistence.models import Child, KnowledgeItem, Subject
 from push_kids.platform.errors import ConflictError, ConsentRequiredError, NotFoundError
 
@@ -157,8 +162,15 @@ def verify_resolution(db: Session, scope: KnowledgeScope, resolved: ResolvedTarg
     )
     if registered is None:
         raise ConflictError("私有知识尚未确认")
-    if resolved.points:
-        raise ConflictError("私有考点须经已登记的考点合同处理")
+    if (
+        registered.structured_identity_json
+        != _serialized_identity(resolved.definition.structured_identity)
+        or registered.concept_code != resolved.definition.code
+        or registered.target_kind != resolved.definition.kind
+        or registered.subject_name != scope.subject_name
+    ):
+        raise ConflictError("私有知识归属已变化")
+    verify_private_observations(resolved)
 
 
 def bind_identity(
@@ -299,17 +311,21 @@ def register_private_definition(
     definition = provisional.model_copy(
         update={"code": "private-" + definition_signature(provisional)[:64]}
     )
+    points, support = private_observations(target.evidence)
     row = _ensure_definition(db, definition)
     if row.name != definition.name:
         definition = definition.model_copy(update={"name": str(row.name)})
-    return ResolvedTarget(
+    resolved = ResolvedTarget(
         source_index=target.source_index,
         target_slot=canonical_identity_key(definition),
         identity_key=canonical_identity_key(definition),
         definition=definition,
-        points=(),
+        points=points,
         evidence=target.evidence,
+        point_evidence=support,
     )
+    _register_definition(db, resolved)
+    return resolved
 
 
 def _fragments(point: ProposalPoint, input_text: str) -> tuple[EvidenceFragment, ...]:
@@ -438,6 +454,7 @@ def resolve_proposal_points(
     *,
     offset: int = 0,
     selected_identity: str | None = None,
+    teaching_goals: Sequence[str] = (),
 ) -> ResolutionBatch:
     """Adapt verified extraction hints; names select a type, never establish equivalence."""
     validate_scope(db, scope)
@@ -474,6 +491,12 @@ def resolve_proposal_points(
             unresolved.append(UnresolvedTarget(source_index=index, reason="missing_evidence"))
             continue
         evidence = "\n".join(e.detail for e in fragments)
+        grammar = scope.subject_name == "英语" and is_grammar_task(
+            point.name,
+            point.category,
+            evidence,
+            teaching_goals[index] if index < len(teaching_goals) else "",
+        )
         hints: list[tuple[str, dict[str, str]]] = []
         if scope.subject_name == "语文" and any(
             v in point.category for v in ("汉字", "生字", "识字")
@@ -495,7 +518,7 @@ def resolve_proposal_points(
             hints = [
                 ("word", {"lemma": lemma, "sense": sense})
                 for lemma, sense in (("apple", "fruit"), ("animal", "living-creature"))
-                if re.search(r"(?<![A-Za-z])" + lemma + r"(?![A-Za-z])", point.name)
+                if re.search(r"(?<![A-Za-z])" + lemma + r"(?![A-Za-z])", point.name) and not grammar
             ]
             hints.extend(
                 ("sentence", {"frame_code": code})
@@ -526,7 +549,17 @@ def resolve_proposal_points(
             continue
         if len(private_rows) <= 400:
             for row in private_rows:
+                if grammar and row.target_kind == "word":
+                    continue
                 if row.name != point.name or not any(str(row.name) in e.detail for e in fragments):
+                    continue
+                stored_identity = json.loads(str(row.structured_identity_json))
+                if (
+                    "goal" in stored_identity
+                    or "boundary" in stored_identity
+                    and "sense" in stored_identity
+                ):
+                    # Textbook suggestions require structural goal/boundary matching.
                     continue
                 private = CanonicalDefinition(
                     scope_key=str(row.scope_key),
@@ -535,7 +568,7 @@ def resolve_proposal_points(
                     kind=row.target_kind,
                     code=str(row.concept_code),
                     name=str(row.name),
-                    structured_identity=json.loads(str(row.structured_identity_json)),
+                    structured_identity=stored_identity,
                     source_kind="parent_private",
                     source_reference=str(row.source_reference),
                     revision=str(row.catalog_revision),

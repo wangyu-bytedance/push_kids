@@ -25,8 +25,10 @@ from push_kids.agent_processing.curriculum_search import CurriculumSearch
 from push_kids.agent_processing.failures import StageFailure, schema_diagnostics
 from push_kids.agent_processing.request_limits import REQUEST_SLOTS as _REQUEST_SLOTS
 from push_kids.agent_processing.review_material_provider import skill_instructions, skill_version
+from push_kids.agent_processing.stage_contracts import TeachingScope
 from push_kids.agent_processing.system_one_provider import SystemOneDecisionProvider
 from push_kids.agent_processing.telemetry import AnalysisTrace
+from push_kids.agent_processing.textbook_chapter import REVISION, TextbookResearch
 from push_kids.platform.config import Settings
 
 _REVIEW_MATERIAL_SKILLS = {
@@ -45,7 +47,8 @@ class StagedArkProvider:
         self.acceptance_provider = (
             SystemOneDecisionProvider(settings) if settings.system_one_enabled else None
         )
-        self.curriculum_research: CurriculumResearch | None = None
+        self.ai_knowledge_supplement_enabled = settings.ai_knowledge_supplement_enabled
+        self.curriculum_research: CurriculumResearch | TextbookResearch | None = None
         if settings.curriculum_enabled:
             if settings.mcp_config is not None:
                 self.curriculum_research = CurriculumResearch(KebiaoSearch())
@@ -53,11 +56,22 @@ class StagedArkProvider:
                 search_key = settings.curriculum_search_api_key.get_secret_value().strip()
                 if search_key:
                     self.curriculum_research = CurriculumResearch(CurriculumSearch(search_key))
+        if settings.textbook_chapter_enabled or settings.ai_knowledge_supplement_enabled:
+            self.curriculum_research = TextbookResearch(
+                chapters_enabled=settings.textbook_chapter_enabled
+                and settings.mcp_config is not None,
+                supplement_enabled=settings.ai_knowledge_supplement_enabled,
+            )
         self.concurrency = settings.analysis_concurrency
         self.parameter_revision = (
             f"{self.model}:disabled:4096:8192:"
             "review8192:match2048:reuse2048:queue-deadline:execute45-30"
         )
+        if isinstance(self.curriculum_research, TextbookResearch):
+            self.parameter_revision += (
+                f":{REVISION}:chapter-{self.curriculum_research.chapters_enabled}"
+                f":supplement-{self.ai_knowledge_supplement_enabled}"
+            )
         self._review_material_instructions: dict[str, str] = {}
         if settings.review_materials_enabled:
             self._review_material_instructions = {
@@ -105,6 +119,18 @@ class StagedArkProvider:
         skill = self._review_material_instructions.get(stage)
         if skill:
             instructions = f"{instructions}\n\n{skill}"
+        output_schema = schema.model_json_schema()
+        merged_schema = output_schema.get("$defs", {}).get("MergedPoint")
+        if isinstance(merged_schema, dict) and isinstance(
+            self.curriculum_research, TextbookResearch
+        ):
+            # Keep the rollback provider contract unchanged. Only the new, flagged
+            # stage admits an explicitly nullable teaching scope from the model.
+            output_schema["$defs"]["TeachingScope"] = TeachingScope.model_json_schema()
+            merged_schema["properties"]["teaching_scope"] = {
+                "anyOf": [{"$ref": "#/$defs/TeachingScope"}, {"type": "null"}]
+            }
+            merged_schema["required"].append("teaching_scope")
         acquired = False
         try:
             # Queueing consumes the absolute budget; the network limit starts at acquisition.
@@ -178,7 +204,7 @@ class StagedArkProvider:
                                     "type": "json_schema",
                                     "name": stage,
                                     "strict": True,
-                                    "schema": schema.model_json_schema(),
+                                    "schema": output_schema,
                                 }
                             },
                         )

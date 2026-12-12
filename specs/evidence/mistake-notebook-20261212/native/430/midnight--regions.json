@@ -1,0 +1,249 @@
+{
+  "route": "pages/records/index",
+  "theme": "midnight",
+  "viewport": [
+    430,
+    932,
+    430,
+    932
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.5859375,
+      "width": 430,
+      "height": 167.5859375
+    },
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 261.5859375,
+      "bottom": 1724.2265625,
+      "width": 430,
+      "height": 1462.640625
+    },
+    {
+      "selector": ".pg-title",
+      "left": 20,
+      "right": 116,
+      "top": 122.640625,
+      "bottom": 153.359375,
+      "width": 96,
+      "height": 30.71875
+    },
+    {
+      "selector": ".m-switch",
+      "left": 20,
+      "right": 410,
+      "top": 284.5859375,
+      "bottom": 334.5859375,
+      "width": 390,
+      "height": 50
+    },
+    {
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 350.5859375,
+      "bottom": 1697.2265625,
+      "width": 390,
+      "height": 1346.640625
+    },
+    {
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 350.5859375,
+      "bottom": 1631.2265625,
+      "width": 390,
+      "height": 1280.640625
+    },
+    {
+      "selector": ".pk-card",
+      "left": 20,
+      "right": 410,
+      "top": 350.5859375,
+      "bottom": 1631.2265625,
+      "width": 390,
+      "height": 1280.640625
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 439.1796875,
+      "bottom": 494.1796875,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 505.1796875,
+      "bottom": 560.1796875,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 193,
+      "right": 237,
+      "top": 697.1796875,
+      "bottom": 741.1796875,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 1148.578125,
+      "bottom": 1203.578125,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 1250.2265625,
+      "bottom": 1305.2265625,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 39,
+      "right": 209.5,
+      "top": 1316.2265625,
+      "bottom": 1371.2265625,
+      "width": 170.5,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 220.5,
+      "right": 391,
+      "top": 1316.2265625,
+      "bottom": 1371.2265625,
+      "width": 170.5,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 1382.2265625,
+      "bottom": 1437.2265625,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 1448.2265625,
+      "bottom": 1503.2265625,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 1557.2265625,
+      "bottom": 1612.2265625,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 1642.2265625,
+      "bottom": 1697.2265625,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".pk-picker",
+      "left": 39,
+      "right": 391,
+      "top": 571.1796875,
+      "bottom": 623.1796875,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".pk-picker",
+      "left": 39,
+      "right": 391,
+      "top": 634.1796875,
+      "bottom": 686.1796875,
+      "width": 352,
+      "height": 52
+    },
+    {
+      "selector": ".m-frame",
+      "left": 56.59375,
+      "right": 355.7890625,
+      "top": 820.7734375,
+      "bottom": 926.3671875,
+      "width": 299.1953125,
+      "height": 105.59375
+    },
+    {
+      "selector": ".m-frame",
+      "left": 74.1953125,
+      "right": 302.9921875,
+      "top": 979.171875,
+      "bottom": 1084.765625,
+      "width": 228.796875,
+      "height": 105.59375
+    },
+    {
+      "selector": ".m-paper",
+      "left": 39,
+      "right": 391,
+      "top": 785.578125,
+      "bottom": 1137.578125,
+      "width": 352,
+      "height": 352
+    },
+    {
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "selector": ".m-pages",
+      "left": 39,
+      "right": 391,
+      "top": 697.1796875,
+      "bottom": 741.1796875,
+      "width": 352,
+      "height": 44
+    }
+  ],
+  "sha256": "c3d6b986c2dfeacc6d6f1e8a261394fb4fac46eab0c7b86e744d6e6548cde546",
+  "px": 724,
+  "py": 1566,
+  "overflow": [],
+  "small": []
+}

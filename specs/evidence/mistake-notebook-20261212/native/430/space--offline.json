@@ -1,0 +1,78 @@
+{
+  "route": "pages/mistakes/index",
+  "theme": "space",
+  "viewport": [
+    430,
+    932,
+    430,
+    932
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 272,
+      "width": 430,
+      "height": 272
+    },
+    {
+      "selector": ".pg-title",
+      "left": 20,
+      "right": 343,
+      "top": 27.640625,
+      "bottom": 58.359375,
+      "width": 323,
+      "height": 30.71875
+    },
+    {
+      "selector": ".notebook",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 272,
+      "width": 430,
+      "height": 272
+    },
+    {
+      "selector": ".pk-notice",
+      "left": 20,
+      "right": 410,
+      "top": 77,
+      "bottom": 129,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "selector": ".btn",
+      "left": 123,
+      "right": 307,
+      "top": 142,
+      "bottom": 197,
+      "width": 184,
+      "height": 55
+    },
+    {
+      "selector": ".child-chip",
+      "left": 352,
+      "right": 410,
+      "top": 20,
+      "bottom": 64,
+      "width": 58,
+      "height": 44
+    }
+  ],
+  "sha256": "2ac278c30fc2d7e870116c3fc0971a686d6410ccf03b39b8ceffcade58e07e85",
+  "px": 724,
+  "py": 1566,
+  "overflow": [],
+  "small": []
+}

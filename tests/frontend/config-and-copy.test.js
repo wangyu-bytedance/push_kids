@@ -53,7 +53,7 @@ test("parent-facing actions guide an unconfigured family without pretending the 
   assert.match(source("pages/settings/index.wxml"), /新建学习档案/);
   assert.match(source("pages/today/index.wxml"), /记下今天学到的/);
   assert.match(source("pages/today/index.wxml"), /记录学习/);
-  assert.match(source("pages/today/index.wxml"), /添加日程/);
+  assert.match(source("pages/today/index.wxml"), /<schedule-panel /);
   assert.doesNotMatch(source("pages/settings/index.wxml"), /新建档案|保存资料|保存设置/);
 });
 
@@ -61,7 +61,7 @@ test("today review section starts collapsed even when there are no due reviews",
   const script = source("pages/today/index.js");
   const template = source("pages/today/index.wxml");
 
-  assert.match(script, /const DEFAULT_SECTIONS = \{ review: false, daily: false, learning: false, activity: false \}/);
+  assert.match(script, /const DEFAULT_SECTIONS = \{ review: false, daily: false, learning: false \}/);
   assert.doesNotMatch(script, /if \(!counts\[section\]/);
   assert.doesNotMatch(script, /readPreference\("todaySections"|writePreference\("todaySections"/);
   assert.match(template, /<view class="sec-body" wx:if="\{\{sections\.review\}\}">/);
@@ -80,14 +80,13 @@ test("today removes the future preview without truncating current knowledge name
   assert.doesNotMatch(todoStyles, /\.pt-n\s*\{[^}]*white-space:\s*nowrap/s);
 });
 
-test("today activity empty state does not repeat the schedule action", () => {
+test("Today provides one shared schedule panel between review and daily tasks with no duplicate add action", () => {
   const template = source("pages/today/index.wxml");
-
-  assert.match(template, /<text class="et">今天没有活动安排<\/text>/);
-  assert.doesNotMatch(template, /今天没有活动安排<\/text>\s*<view class="ea">/);
-  assert.equal((template.match(/bindtap="addSchedule"/g) || []).length, 2);
-  assert.match(template, /aria-label="添加日程" bindtap="addSchedule"/);
-  assert.match(template, /aria-label="也可以先添加日程" bindtap="addSchedule"/);
+  assert.equal((template.match(/<schedule-panel /g) || []).length, 1);
+  assert.doesNotMatch(template, /bindtap="addSchedule"|data-section="activity"|dashboard\.schedule_items/);
+  assert.ok(template.indexOf('data-section="review"') < template.indexOf("<schedule-panel "));
+  assert.ok(template.indexOf("<schedule-panel ") < template.indexOf('data-section="daily"'));
+  assert.match(source("pages/today/index.json"), /components\/schedule-panel\/index/);
 });
 
 test("mini program JavaScript parses before static copy assertions run", () => {
@@ -110,7 +109,7 @@ test("settings separates defaults from explicitly added subjects and activities"
 
 test("key native controls fit their own grid cells without page-level horizontal scrolling", () => {
   const globalStyles = source("app.wxss");
-  const calendar = source("pages/calendar/index.wxss");
+  const calendar = source("components/schedule-panel/index.wxss");
   const reports = `${source("pages/reports/index.wxml")}\n${source("pages/reports/index.wxss")}`;
   const records = source("pages/records/index.wxml");
   const settings = source("pages/settings/index.wxss");
@@ -153,7 +152,7 @@ test("custom tab bar keeps icon geometry and restores the active tab after direc
   assert.equal(app.tabBar.custom, true);
   assert.match(tabMarkup, /<theme-icon name="\{\{item.glyph\}\}"/);
   assert.match(source("custom-tab-bar/index.wxss"), /width:40rpx;height:40rpx/);
-  ["today", "calendar", "records", "reports", "settings"].forEach((page, selected) => {
-    assert.match(source(`pages/${page}/index.js`), new RegExp(`setData\\(\\{ selected: ${selected} \\}\\)`));
+  ["today", "mistakes", "records", "reports", "settings"].forEach(page => {
+    assert.match(source(`pages/${page}/index.js`), /\.syncSelected\(\)/);
   });
 });

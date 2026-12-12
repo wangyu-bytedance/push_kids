@@ -60,6 +60,7 @@ class ResolvedTarget(CatalogueValue):
     definition: CanonicalDefinition
     points: tuple[PointDefinition, ...] = Field(max_length=20)
     evidence: tuple[EvidenceFragment, ...] = Field(min_length=1, max_length=20)
+    point_evidence: dict[str, tuple[str, ...]] = Field(default_factory=dict, max_length=20)
 
 
 class UnresolvedTarget(CatalogueValue):

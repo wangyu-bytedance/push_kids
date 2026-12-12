@@ -1,5 +1,7 @@
 # UI-017 — 出行安排
 
+2026-12-12 · `UI-STATE-20261212-NAVIGATION-6B` · [DREV-20261212-TODAY-SCHEDULES-01](../snapshots/UI-001/DREV-20261212-TODAY-SCHEDULES-01/APPROVAL.md) 已批准。今日日程标明“出行”，选择后回到设置，接送没有练习入口。[第 5 项 Spec](../../../../specs/active/FEAT-001-TODAY-SCHEDULES.md) · [本地验证，未上传](../../../../specs/evidence/EVD-20261212-TODAY-SCHEDULES-01.md)
+
 视觉增量 `UI-STATE-20261107-THEMES-02`：出行卡片继承DREV09装饰边框角色；时间、冲突与保存状态保持。[本轮EVD](../../../../specs/evidence/design003-20261107/README.md)记录原实现和自动检查。该修订随 0.1.19 开发上传，真机与完整原生状态矩阵待验。
 
 当前呈现revision `UI-STATE-20261106-THEMES-01`：[DESIGN-002 Spec08 / Architecture01](../../../../specs/completed/DESIGN-002-GLOBAL-UI-CONSISTENCY.md)与DREV08已获用户“好的 按照以上方案落地”批准并实施，DREV06视觉方向保持。设置出行卡、日程及出行编辑弹层消费六主题角色；原始保留书包/台历装饰，新主题用已批准页头场景，旅行时段、冲突与只读规则不变。 六主题随 0.1.19 开发上传。真机与独立 Review 待验。[版本证据](../../../../specs/evidence/client-release-20261108/README.md)
@@ -30,7 +32,7 @@
    ├─ 放学 · 周一至周五 · 16:30–17:10 ›
    └─ 添加出行安排
 
-日程（当前孩子、所选日期）
+今日内的日程安排（当前孩子、所选日期，兼容旧日程链接）
 └─ 当天时间线
    ├─ 正常出行：名称 + “出行” + 时间
    └─ 冲突出行/日程：红色边界 + “时间冲突” + 冲突对象及重叠分钟数
@@ -47,7 +49,7 @@
 | `G8 form/validation` | 名称为空、星期为空、结束≤开始时字段旁报错；失败保留输入 |
 | `C4 calendar/normal` | 时间线显示“出行”，不出现“记录练习”链接 |
 | `C5 calendar/conflict` | 顶部摘要冲突数量；冲突双方红色轻底/左边界/圆点并显示文字原因 |
-| `calendar/loading-empty-error` | 复用 UI-001 现有 skeleton、空态和保留旧内容的可重试错误条 |
+| `calendar/loading-empty-error` | 共享面板独立加载、空态和错误重试。覆盖未知时保留已知项，隐藏假空态 |
 
 ## Conflict presentation
 

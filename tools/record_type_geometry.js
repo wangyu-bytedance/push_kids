@@ -84,7 +84,7 @@ async function main() {
     if (current.path !== "pages/records/index") throw Error("Open records tab first");
     let failures = 0;
     // Actual production switching methods exercise component mount + parent event bridge.
-    await call("function(){const p=getCurrentPages().slice(-1)[0];p.applyGeometryFixture(JSON.stringify({recordType:'learning',recordTypeOpen:false,childId:'synthetic',text:'保留未提交内容',hasText:true,photos:['/assets/illustrations/record-camera.png']}));return true;}");
+    await call("function(){const p=getCurrentPages().slice(-1)[0];p.applyGeometryFixture(JSON.stringify({recordType:'learning',recordTypeOpen:false,childId:'synthetic',text:'保留未提交内容',hasText:true,photos:['/assets/illustrations/record-camera.webp']}));return true;}");
     await delay(); failures += await capture("learning");
     await call("function(){getCurrentPages().slice(-1)[0].openRecordTypes();return true;}");
     await delay(); failures += await capture("learning-picker");

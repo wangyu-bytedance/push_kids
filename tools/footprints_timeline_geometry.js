@@ -19,7 +19,7 @@ async function fixture(state, standalone = false) {
   const baseState = ({ overview: "timeline", preview_failed: "timeline", long: "long-content", settings: "ai-settings", saving: "ai-settings", older_window: "timeline", standalone: "timeline", edit: "photo-edit" })[state] || state;
   await call(standalone ? FIXTURE : FIXTURE.replace("const p=getCurrentPages().slice(-1)[0];", "const p=getCurrentPages().slice(-1)[0].selectComponent('#travel-diary');"), [baseState]);
   await call(`function(state,standalone){const page=getCurrentPages().slice(-1)[0],c=standalone?page:page.selectComponent('#travel-diary');
-    const image='/assets/illustrations/record-camera.png',photo={id:'synthetic-a',is_manual:false,local_time:'14:30:59',has_display:false,previewUrl:state==='preview_failed'?'':image};
+    const image='/assets/illustrations/record-camera.webp',photo={id:'synthetic-a',is_manual:false,local_time:'14:30:59',has_display:false,previewUrl:state==='preview_failed'?'':image};
     const visits=[{id:'synthetic-recent',local_date:'2026-10-24',place_name:state==='long'?'合成地点的较长名称用于验证窄屏完整换行':'合成地点一',photo_count:2,photos:[photo,{...photo,id:'synthetic-b',local_time:null}]},
       {id:'synthetic-older',local_date:'2026-10-03',place_name:'合成地点二',photo_count:1,photos:[{...photo,id:'synthetic-c',local_time:'10:20:00'}]},
       {id:'synthetic-manual',local_date:'2026-09-18',place_name:'合成手动地点',photo_count:0,photos:[{id:'synthetic-d',is_manual:true,has_display:false,local_time:null}]}];

@@ -19,6 +19,7 @@ from push_kids.knowledge import learning_context as knowledge_context_models  # 
 from push_kids.knowledge import review_models as review_material_models  # noqa: F401
 from push_kids.learning import intake_models  # noqa: F401
 from push_kids.learning_suggestions import models as suggestion_models  # noqa: F401
+from push_kids.mistakes import models as mistake_models  # noqa: F401
 from push_kids.persistence import early_review_slots_v1
 from push_kids.persistence.canonical_schema_v1 import replace_legacy_name_constraint
 from push_kids.persistence.models import Base
@@ -35,7 +36,7 @@ def begin_sqlite_write(db: Session) -> None:
 
 
 class Database:
-    expected_cloud_revision = "20261212_0032"
+    expected_cloud_revision = "20261212_0035"
 
     _local_read_indexes = {
         "ix_learning_submissions_family_child_state_created_id",
@@ -43,6 +44,7 @@ class Database:
         "ix_learning_records_family_child_occurred_submission",
         "ix_knowledge_items_family_child_created_id",
         "ix_knowledge_occurrences_family_occurred_knowledge",
+        "ix_knowledge_occurrences_family_record_knowledge",
         "ix_review_items_family_child_active_due_last_id",
         "ix_review_feedback_family_review_occurred",
         "ix_knowledge_search_terms_scope_term_item",
@@ -98,6 +100,10 @@ class Database:
         self._upgrade_local_sqlite()
         if self.engine.dialect.name == "sqlite":
             additions = {
+                "learning_submissions": {
+                    "intake_kind": "VARCHAR(16) NOT NULL DEFAULT 'learning'",
+                    "intake_actor": "VARCHAR(36)",
+                },
                 "knowledge_items": {
                     "identity_key": "VARCHAR(120) NOT NULL DEFAULT ''",
                     "observed_scope_revision": "INTEGER NOT NULL DEFAULT 0",
@@ -224,7 +230,32 @@ class Database:
                 "knowledge_observed_points": {"family_id", "child_id", "knowledge_id", "point_id"},
                 "knowledge_observed_evidence": {"occurrence_id", "point_id", "fragment_key"},
                 "knowledge_legacy_exam_point_links": {"legacy_material_id", "point_id"},
+                "learning_submissions": {"intake_kind", "intake_actor"},
+                "mistake_inventories": {"family_id", "child_id", "version"},
+                "mistake_questions": {"question_key", "latest_id", "occurred_at", "revision"},
+                "mistake_attempts": {
+                    "question_id",
+                    "input_id",
+                    "input_revision",
+                    "source_item_key",
+                },
+                "mistake_sources": {"attempt_id", "media_id", "fragment_key", "region_json"},
+                "mistake_inputs": {"subject_id", "actor_id", "phase", "revision", "result_json"},
+                "mistake_knowledge_links": {"question_id", "concept_id", "point_id", "target_json"},
+                "mistake_save_receipts": {"commit_key", "input_id", "payload_digest"},
+                "mistake_learning_links": {"attempt_id", "learning_commit_id", "event_key"},
                 "learning_intents": {"save_mode", "input_revision", "material_key"},
+                "learning_edited_drafts": {
+                    "family_id",
+                    "child_id",
+                    "submission_id",
+                    "actor_id",
+                    "source_version",
+                    "revision",
+                    "content_json",
+                    "created_at",
+                    "updated_at",
+                },
                 "learning_intake_requests": {"request_key", "fingerprint"},
                 "learning_resolution_slots": {"input_revision", "slot_key", "state"},
                 "learning_commit_receipts": {"payload_digest", "result_json"},
@@ -313,7 +344,31 @@ class Database:
                 "knowledge_exam_point_definitions": {"ix_kpoint_concept"},
                 "knowledge_observed_points": {"ix_kobserved_scope"},
                 "knowledge_observed_evidence": {"ix_kevidence_scope"},
+                "mistake_inventories": {"uq_mistake_inventory"},
+                "mistake_questions": {
+                    "uq_mistake_key",
+                    "ix_mistake_day",
+                    "ix_mistake_subject",
+                    "ix_mistake_state",
+                    "ix_mistake_similar",
+                },
+                "mistake_attempts": {"uq_mistake_occurrence", "ix_mistake_attempt_page"},
+                "mistake_inputs": {"ix_mistake_input_scope"},
+                "mistake_sources": {
+                    "uq_mistake_fragment",
+                    "ix_mistake_source",
+                    "ix_mistake_references",
+                },
+                "mistake_knowledge_links": {"uq_mistake_point", "ix_mistake_concept"},
+                "mistake_save_receipts": {
+                    "uq_mistake_commit",
+                    "ix_mistake_receipt_input",
+                    "ix_mistake_receipt_question",
+                },
+                "mistake_learning_links": {"uq_mistake_learning", "uq_mistake_learning_event"},
                 "learning_intents": {"uq_intake_material", "ix_intake_child_created"},
+                "knowledge_occurrences": {"ix_knowledge_occurrences_family_record_knowledge"},
+                "learning_edited_drafts": {"uq_edited_draft_scope"},
                 "learning_intake_requests": {"uq_intake_request"},
                 "learning_resolution_slots": {"uq_intake_slot", "ix_intake_slot_page"},
                 "learning_commit_receipts": {"uq_learning_segment", "ix_learning_receipt_page"},

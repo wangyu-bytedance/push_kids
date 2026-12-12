@@ -1,0 +1,638 @@
+[
+  {
+    "before": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "original",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    },
+    "opened": {
+      "route": "pages/footprints/index",
+      "depth": 2,
+      "theme": "original",
+      "width": 430,
+      "height": 932,
+      "child": "synthetic",
+      "requests": 1
+    },
+    "sheetReturns": [
+      {
+        "step": "review",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "busy",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "busy-again",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "edit-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "edit",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": true,
+        "saving": false
+      },
+      {
+        "step": "edit-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "upload-error",
+        "locked": false,
+        "pending": true,
+        "hasPendingUpload": true,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      }
+    ],
+    "back": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "original",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    }
+  },
+  {
+    "before": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "garden",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    },
+    "opened": {
+      "route": "pages/footprints/index",
+      "depth": 2,
+      "theme": "garden",
+      "width": 430,
+      "height": 932,
+      "child": "synthetic",
+      "requests": 1
+    },
+    "sheetReturns": [
+      {
+        "step": "review",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "busy",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "busy-again",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "edit-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "edit",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": true,
+        "saving": false
+      },
+      {
+        "step": "edit-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "upload-error",
+        "locked": false,
+        "pending": true,
+        "hasPendingUpload": true,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      }
+    ],
+    "back": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "garden",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    }
+  },
+  {
+    "before": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "space",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    },
+    "opened": {
+      "route": "pages/footprints/index",
+      "depth": 2,
+      "theme": "space",
+      "width": 430,
+      "height": 932,
+      "child": "synthetic",
+      "requests": 1
+    },
+    "sheetReturns": [
+      {
+        "step": "review",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "busy",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "busy-again",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "edit-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "edit",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": true,
+        "saving": false
+      },
+      {
+        "step": "edit-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "upload-error",
+        "locked": false,
+        "pending": true,
+        "hasPendingUpload": true,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      }
+    ],
+    "back": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "space",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    }
+  },
+  {
+    "before": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "midnight",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    },
+    "opened": {
+      "route": "pages/footprints/index",
+      "depth": 2,
+      "theme": "midnight",
+      "width": 430,
+      "height": 932,
+      "child": "synthetic",
+      "requests": 1
+    },
+    "sheetReturns": [
+      {
+        "step": "review",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "busy",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "busy-again",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "edit-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "edit",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": true,
+        "saving": false
+      },
+      {
+        "step": "edit-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "upload-error",
+        "locked": false,
+        "pending": true,
+        "hasPendingUpload": true,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      }
+    ],
+    "back": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "midnight",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    }
+  },
+  {
+    "before": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "ocean",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    },
+    "opened": {
+      "route": "pages/footprints/index",
+      "depth": 2,
+      "theme": "ocean",
+      "width": 430,
+      "height": 932,
+      "child": "synthetic",
+      "requests": 1
+    },
+    "sheetReturns": [
+      {
+        "step": "review",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "busy",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "busy-again",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "edit-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "edit",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": true,
+        "saving": false
+      },
+      {
+        "step": "edit-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "upload-error",
+        "locked": false,
+        "pending": true,
+        "hasPendingUpload": true,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      }
+    ],
+    "back": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "ocean",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    }
+  },
+  {
+    "before": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "tech",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    },
+    "opened": {
+      "route": "pages/footprints/index",
+      "depth": 2,
+      "theme": "tech",
+      "width": 430,
+      "height": 932,
+      "child": "synthetic",
+      "requests": 1
+    },
+    "sheetReturns": [
+      {
+        "step": "review",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "busy",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "busy-again",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "uploading",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": true
+      },
+      {
+        "step": "edit-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "edit",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": true,
+        "saving": false
+      },
+      {
+        "step": "edit-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-cancel",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "upload-error",
+        "locked": false,
+        "pending": true,
+        "hasPendingUpload": true,
+        "edited": false,
+        "saving": false
+      },
+      {
+        "step": "upload-error-discard",
+        "route": "pages/footprints/index",
+        "depth": 2,
+        "sheet": "",
+        "locked": false,
+        "pending": false,
+        "hasPendingUpload": false,
+        "edited": false,
+        "saving": false
+      }
+    ],
+    "back": {
+      "route": "pages/settings/index",
+      "depth": 1,
+      "theme": "tech",
+      "width": 430,
+      "height": 932,
+      "requests": 1
+    }
+  }
+]

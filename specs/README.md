@@ -1,6 +1,14 @@
 # Specs Directory
 
-2026-12-12 [知识识别与去重](active/FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)、[自动保存](active/FEAT-001-AUTOMATIC-INTAKE-SAVE.md)、[复习知识点与考点](active/FEAT-001-FEAT-014-FOCUSED-REVIEW.md) 已在本地实现，状态为 VERIFYING。见[规范身份与提交 ADR](../docs/architecture/decisions/ADR-20261212-LEARNING-IDENTITY-AND-INTAKE.md) 和[联调记录](evidence/EVD-20261212-INTAKE-01.md)。
+2026-12-12 决策 ⑥ 已明确。[保留草稿](active/FEAT-001-KEEP-EDITED-DRAFT.md)须包含家长修改，重新打开可继续编辑，保留不产生学习或复习。[两入口回放](evidence/EVD-20261212-KEEP-EDITED-DRAFT-01.md)已复现当前修改丢失。Spec01 为 IMPLEMENTING，[架构方案](../docs/architecture/decisions/ADR-20261212-KEEP-EDITED-DRAFT.md)已批准，服务端已接入，两个入口待设计批准。
+
+2026-12-12 决策 ④、⑤ 已明确。按孩子的教材版本和年级经 MCP 匹配，无需预录全册。未命中或外部服务不可用时允许 AI 按可复习的粒度补充。首次新增由家长编辑确认，之后直接复用。[联合修订](active/FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md) IMPLEMENTING · [架构提案](../docs/architecture/decisions/ADR-20261212-TEXTBOOK-MCP-KNOWLEDGE.md) · [公开样例](evidence/EVD-20261212-TEXTBOOK-MCP-KNOWLEDGE-01.md)。服务端已接入默认关闭的章节检索和首次补充确认，见[执行证据](evidence/EVD-20261212-LEARNING-3456-01.md)。界面待设计批准。
+
+2026-12-12 决策清单更新。用户选定 1A 后明确[竞赛入口](active/FEAT-015-COMPETITION-LEARNING.md)本轮暂缓，保留设置 Tab，今日二级入口留作未来方案。用户选定 2A 并明确允许无错标、无指定时由 AI 判题，确定错误直接入集，存疑交家长。[错题判题增量](active/FEAT-017-AI-MISTAKE-CHECK.md)及[架构](../docs/architecture/decisions/ADR-20261212-AI-MISTAKE-CHECK.md)及设计已批准，[本地验证中](evidence/EVD-20261212-AI-MISTAKE-AND-NAV-01.md)。以下六项的错题集原版仍按已有批准范围验证。
+
+2026-12-12 用户选择 [3B · 错题录入与待复习](active/FEAT-017-MISTAKE-REVIEW.md)。结果页可确认加入正常学习和复习，默认不勾选。只有「录入、待复习」两个状态，完成一次后有下次安排仍为待复习。新增修订 IMPLEMENTING，后端已实现两态查询和精确作答回执，界面待设计批准。
+
+2026-12-12 [产品重构的六份 Spec](PRODUCT-REFACTOR-20261212.md) 中，用户已批准第 6 项[导航收敛](active/FEAT-001-NAVIGATION-SIMPLIFICATION.md)、[DREV-20261212-NAVIGATION-01](../docs/design/frontend/prototypes/DREV-20261212-NAVIGATION-01/index.html) 和菜单条款，先实施 6A。旅行日记已在本地移入设置，6B 已在本地切换第二项，日程由今日承接。[6A 执行记录](evidence/EVD-20261212-NAVIGATION-01.md) · [初稿检查](evidence/EVD-20261212-PRODUCT-REFACTOR-SPECS-01.md)。第 1、2、4 项已经另行批准，第 5 项及其设计已批准，[日程面板本地验证中](evidence/EVD-20261212-TODAY-SCHEDULES-01.md)。第 3 项 Spec 已批准，[设计稿](../docs/design/frontend/prototypes/DREV-20261212-MISTAKE-NOTEBOOK-01/index.html)已获批准，[错题集本地验证中](evidence/EVD-20261212-MISTAKE-NOTEBOOK-01.md)。其余五项分别为[知识识别与去重](active/FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)、[自动保存](active/FEAT-001-AUTOMATIC-INTAKE-SAVE.md)、[错题集](active/FEAT-017-MISTAKE-NOTEBOOK.md)、[复习知识点与考点](active/FEAT-001-FEAT-014-FOCUSED-REVIEW.md)、[日程并入今日](active/FEAT-001-TODAY-SCHEDULES.md)。[规范身份与提交 ADR](../docs/architecture/decisions/ADR-20261212-LEARNING-IDENTITY-AND-INTAKE.md) 第 1、2、3、4 项均已获批。
 
 [FEAT-001 学习分析通过 MCP 查询课程标准](active/FEAT-001-MCP-CURRICULUM.md) · `SPEC-20261212-MCP-01` / [架构决策](../docs/architecture/decisions/ADR-20261212-MCP-CURRICULUM.md) 已批准，VERIFYING。[kebiao 实网探针](evidence/EVD-20261212-MCP-KEBIAO-01.md)与[本地接入和实网验证](evidence/EVD-20261212-MCP-IMPLEMENTATION-01.md)已完成，默认关闭，未交付云端。
 

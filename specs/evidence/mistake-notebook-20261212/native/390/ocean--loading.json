@@ -1,0 +1,60 @@
+{
+  "route": "pages/mistakes/index",
+  "theme": "ocean",
+  "viewport": [
+    390,
+    844,
+    390,
+    844
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 170.59375,
+      "width": 390,
+      "height": 170.59375
+    },
+    {
+      "selector": ".pg-title",
+      "left": 18,
+      "right": 308,
+      "top": 25.640625,
+      "bottom": 56.359375,
+      "width": 290,
+      "height": 30.71875
+    },
+    {
+      "selector": ".notebook",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 170.59375,
+      "width": 390,
+      "height": 170.59375
+    },
+    {
+      "selector": ".child-chip",
+      "left": 316,
+      "right": 372,
+      "top": 18,
+      "bottom": 62,
+      "width": 56,
+      "height": 44
+    }
+  ],
+  "sha256": "f60c4a1808bfc5188275145597aa79b9da8f027c7235d88663bf0ebb6b1d58e5",
+  "px": 726,
+  "py": 1570,
+  "overflow": [],
+  "small": []
+}

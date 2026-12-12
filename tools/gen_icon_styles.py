@@ -10,6 +10,10 @@ TARGET = ROOT / "apps" / "miniprogram" / "styles" / "icons.wxss"
 
 # name -> svg body (paths only, drawn on a 24x24 board)
 ICONS: dict[str, str] = {
+    "mistakes": (
+        "<rect x='5' y='3.5' width='14' height='17' rx='2'/><path d='M8 3.5v17'/>"
+        "<path d='m11 12 2 2 3.5-4'/>"
+    ),
     "sprout": (
         "<path d='M12 21v-7'/><path d='M12 14C12 9 8 6 4 6c0 5 3 8 8 8Z'/>"
         "<path d='M12 14c0-4 3-7 8-7 0 4-3 7-8 7Z'/>"

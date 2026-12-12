@@ -58,7 +58,8 @@ frontend and release gates. Maintenance follows `docs/ai/MAINTENANCE-PLAYBOOK.md
 ## Non-negotiable product rules
 
 - AI output is an editable proposal. Only a parent confirmation creates formal learning records and review items.
-- AI never grades answers or declares mastery. Extraction only describes learned facts. Approved FEAT-004 permits one editable incremental suggestion based on existing grade and confirmed learning; it never prescribes a required next lesson. Parent approval creates only a StudyTask; actual learning confirmation alone creates formal records and deterministic reviews.
+- AI never declares mastery or assigns scores. AI must not judge answers except under the user-approved 2026-12-12 [FEAT-017 AI-MISTAKE-CHECK-SPEC-01](specs/active/FEAT-017-AI-MISTAKE-CHECK.md). Only a parent-initiated assisted mistake submission may check unmarked, undesignated answers. Verified errors may enter the correctable mistake notebook directly. Uncertain results require parent review. This never creates formal learning, review feedback, or a schedule.
+- Learning extraction only describes learned facts. Approved FEAT-004 permits one editable incremental suggestion based on existing grade and confirmed learning; it never prescribes a required next lesson. Parent approval creates only a StudyTask; actual learning confirmation alone creates formal records and deterministic reviews.
 - Review dates are produced by deterministic planning policy, never by the model.
 - Every query and write is family-scoped at the server boundary. MVP uses `X-Family-ID`; public release must replace it with verified WeChat identity.
 - Never store secrets, tokens, raw model payloads, or child images in logs or the repository.

@@ -176,7 +176,7 @@ def _sse(body: str, number: int) -> dict[str, Any]:
     return results[0]
 
 
-def _tool_schema(result: dict[str, Any]) -> dict[str, Any]:
+def _tool_schema(result: dict[str, Any], name: str = "search_standards") -> dict[str, Any]:
     tools = result.get("tools")
     if (
         "nextCursor" in result
@@ -188,9 +188,9 @@ def _tool_schema(result: dict[str, Any]) -> dict[str, Any]:
     ):
         raise McpError("invalid_response")
     names = [tool["name"] for tool in tools]
-    if len(set(names)) != len(names) or names.count("search_standards") != 1:
+    if len(set(names)) != len(names) or names.count(name) != 1:
         raise McpError("invalid_response")
-    schema = tools[names.index("search_standards")].get("inputSchema")
+    schema = tools[names.index(name)].get("inputSchema")
     if not isinstance(schema, dict) or schema.get("type") != "object":
         raise McpError("invalid_response")
     if schema.keys() - {
@@ -204,7 +204,11 @@ def _tool_schema(result: dict[str, Any]) -> dict[str, Any]:
     }:
         raise McpError("invalid_response")
     properties, required = schema.get("properties"), schema.get("required")
-    expected = {"query", "subject", "stage", "limit"}
+    expected = (
+        {"query", "subject", "grade", "edition", "volume"}
+        if name == "find_textbook_chapter"
+        else {"query", "subject", "stage", "limit"}
+    )
     if (
         not isinstance(properties, dict)
         or properties.keys() != expected
@@ -275,6 +279,7 @@ class McpClient:
         trace: AnalysisTrace,
         *,
         transport: httpx.AsyncBaseTransport | None = None,
+        enable_chapters: bool = False,
     ):
         self._deadline = deadline
         self._trace = trace
@@ -288,6 +293,31 @@ class McpClient:
         self._number = 0
         self._calls = 0
         self._schema: dict[str, Any] = {}
+        self._chapter_schema: dict[str, Any] = {}
+        self._enable_chapters = enable_chapters
+
+    async def chapter(self, arguments: dict[str, str | int]) -> dict[str, Any]:
+        if not self._enable_chapters:
+            raise McpError("invalid_arguments")
+        if not self._ready or self._failed:
+            raise McpError("invalid_response")
+        if self._calls >= 6:
+            raise McpError("capacity")
+        if (
+            arguments.keys() != {"query", "subject", "grade", "edition", "volume"}
+            or any(
+                type(value) is not str or not 1 <= len(str(value)) <= 80
+                for value in arguments.values()
+            )
+            or any(
+                not _matches(value, self._chapter_schema[key]) for key, value in arguments.items()
+            )
+        ):
+            raise McpError("invalid_arguments")
+        self._calls += 1
+        return await self._rpc(
+            "tools/call", {"name": "find_textbook_chapter", "arguments": arguments}
+        )
 
     async def __aenter__(self) -> McpClient:
         if self._number:
@@ -314,7 +344,10 @@ class McpClient:
                 raise McpError("invalid_response")
             self._initialized = True
             await self._exchange("POST", {"jsonrpc": "2.0", "method": "notifications/initialized"})
-            self._schema = _tool_schema(await self._rpc("tools/list", {}))
+            discovery = await self._rpc("tools/list", {})
+            self._schema = _tool_schema(discovery)
+            if self._enable_chapters:
+                self._chapter_schema = _tool_schema(discovery, "find_textbook_chapter")
             self._ready = True
             return self
         except BaseException as error:

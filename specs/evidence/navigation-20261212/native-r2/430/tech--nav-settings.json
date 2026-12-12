@@ -1,0 +1,103 @@
+{
+  "route": "pages/settings/index",
+  "theme": "tech",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": -1101,
+      "bottom": 931.984375,
+      "width": 430,
+      "height": 2032.984375
+    },
+    {
+      "host": "page",
+      "selector": ".theme-header-art",
+      "left": 0,
+      "right": 430,
+      "top": -1101,
+      "bottom": -933.96875,
+      "width": 430,
+      "height": 167.03125
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry",
+      "left": 21,
+      "right": 409,
+      "top": 681.09375,
+      "bottom": 754.984375,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry .r-s",
+      "left": 90,
+      "right": 372,
+      "top": 720.2890625,
+      "bottom": 741.984375,
+      "width": 282,
+      "height": 21.6953125,
+      "fontSize": "14px"
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 325,
+      "right": 410,
+      "top": -1079,
+      "bottom": -1035,
+      "width": 85,
+      "height": 44
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "styles": {
+    ".diary-entry .r-s": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21.7px",
+      "color": "rgb(80, 109, 121)"
+    },
+    ".diary-heading": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "17px",
+      "line-height": "27.2px",
+      "color": "rgb(25, 59, 73)"
+    }
+  },
+  "screenshot": "tech--nav-settings.png",
+  "screenshot_sha256": "745544c08f13df209573c548bd9f62ac70ad2fe48f0b4775da3a9fc4f75cdb4d",
+  "fixture": "nav-settings",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

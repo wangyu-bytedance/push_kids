@@ -10,6 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import cairosvg
+from gen_icon_styles import ICONS as GLYPHS
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET_DIR = ROOT / "apps" / "miniprogram" / "assets"
@@ -24,10 +25,7 @@ ICONS: dict[str, str] = {
         "<path d='M12 21v-7'/><path d='M12 14C12 9 8 6 4 6c0 5 3 8 8 8Z'/>"
         "<path d='M12 14c0-4 3-7 8-7 0 4-3 7-8 7Z'/>"
     ),
-    "calendar": (
-        "<rect x='3.6' y='5.4' width='16.8' height='15' rx='2.4'/><path d='M3.6 10h16.8'/>"
-        "<path d='M8.4 3.6v3.4'/><path d='M15.6 3.6v3.4'/>"
-    ),
+    "mistakes": GLYPHS["mistakes"],
     "records": (
         "<path d='M3 8.5A2 2 0 0 1 5 6.5h1.6l1.2-2h8.4l1.2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5"
         "a2 2 0 0 1-2-2Z'/><circle cx='12' cy='12.5' r='3.4'/>"

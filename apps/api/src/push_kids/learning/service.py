@@ -42,7 +42,7 @@ from push_kids.knowledge.math_concepts import (
 )
 from push_kids.knowledge.normalization import normalize_knowledge_name
 from push_kids.knowledge.review_materials import enabled as review_materials_enabled
-from push_kids.learning import intake
+from push_kids.learning import edit_drafts, intake
 from push_kids.learning.commit import create_learning_record
 from push_kids.learning.compatibility import confirm_remaining
 from push_kids.learning.coverage import apply_confirmed_coverage
@@ -51,6 +51,7 @@ from push_kids.learning.curriculum import (
     bind_confirmed_curriculum,
     stored_curriculum,
 )
+from push_kids.learning.draft_contracts import DiscardDraft, DraftView, SaveDraft
 from push_kids.learning.intake_models import LearningCommitReceipt, LearningIntent, ResolutionSlot
 from push_kids.learning.resolutions import choose, make_plan, subject_for
 from push_kids.learning.save_results import save_segment
@@ -148,6 +149,7 @@ class LearningService:
         actor = context.member_id or "local"
         begin_sqlite_write(db)
         payload = intake.digest([actor, sid, body.model_dump(mode="json")])
+        draft = None
         if isinstance(body, ManualLearning):
             candidate = LearningSubmission(
                 family_id=family,
@@ -180,6 +182,7 @@ class LearningService:
             intent = intake.get_intent(db, family, sid, lock=True)
             if intake.replay(db, family, "manual", key, payload):
                 return cls.get_view(db, family, sid)
+            draft = edit_drafts.check_revision(db, sub, intent, body.draft_revision)
             if (
                 intent is None
                 or intent.resolution_id != body.resolution_id
@@ -216,6 +219,7 @@ class LearningService:
         sub.proposal_json = proposal.model_dump_json()
         make_plan(db, sub, intent, proposal, parent_evidence=body.input_text)
         save_segment(db, sub, intent, actor=actor, automatic=False)
+        edit_drafts.after_segment(db, sub, intent, draft, replaced=True)
         db.commit()
         return cls.get_view(db, family, sid)
 
@@ -363,6 +367,7 @@ class LearningService:
         submission_id: str,
         *,
         for_update: bool = False,
+        media_context: RequestContext | None = None,
     ) -> LearningSubmission:
         query = select(LearningSubmission).where(
             LearningSubmission.id == submission_id, LearningSubmission.family_id == family_id
@@ -370,6 +375,10 @@ class LearningService:
         if for_update:
             query = query.with_for_update().execution_options(populate_existing=True)
         item = db.scalar(query)
+        if item is not None and item.intake_kind != "learning":
+            if media_context is None or item.intake_actor != (media_context.member_id or "local"):
+                raise NotFoundError("没有找到这条学习记录")
+            ChildrenService.require_active_child(db, family_id, str(item.child_id))
         if item is None:
             raise NotFoundError("没有找到这条学习记录")
         return item
@@ -523,7 +532,9 @@ class LearningService:
     ) -> MediaUploadTicket:
         if not context.subject_hmac or not context.openid:
             raise ConflictError("云存储上传只能在微信云环境使用")
-        submission = cls._submission(db, context.family_id, data.submission_id, for_update=True)
+        submission = cls._submission(
+            db, context.family_id, data.submission_id, for_update=True, media_context=context
+        )
         intent = intake.get_intent(db, context.family_id, data.submission_id, lock=True)
         intake.check_uploader(intent, context)
         if submission.source != "photo" or submission.state != SubmissionState.queued.value:
@@ -624,7 +635,9 @@ class LearningService:
         if ticket.state == MediaState.claimed.value:
             if ticket.storage_ref != data.file_id:
                 raise ConflictError("上传凭据已经用于其他文件")
-            return cls._submission(db, context.family_id, ticket.submission_id)
+            return cls._submission(
+                db, context.family_id, ticket.submission_id, media_context=context
+            )
         initial_expiry = ticket.expires_at
         if initial_expiry.tzinfo is None:
             initial_expiry = initial_expiry.replace(tzinfo=UTC)
@@ -632,7 +645,9 @@ class LearningService:
             raise ConflictError("上传凭据已失效，请重新上传")
         claimed = store.claim(data.file_id, ticket.storage_path, context.openid)
 
-        submission = cls._submission(db, context.family_id, ticket.submission_id, for_update=True)
+        submission = cls._submission(
+            db, context.family_id, ticket.submission_id, for_update=True, media_context=context
+        )
         intent = intake.get_intent(db, context.family_id, str(submission.id), lock=True)
         intake.check_uploader(intent, context)
         ticket = db.scalar(
@@ -819,7 +834,9 @@ class LearningService:
         # Locking the submission row serializes concurrent appends so positions stay unique.
         intent = intake.get_intent(db, family_id, submission_id)
         intake.check_uploader(intent, context)
-        submission = cls._submission(db, family_id, submission_id, for_update=True)
+        submission = cls._submission(
+            db, family_id, submission_id, for_update=True, media_context=context
+        )
         if submission.state != SubmissionState.queued.value:
             raise ConflictError("当前记录已经开始分析，不能继续添加照片")
         job = db.scalar(select(AgentJob).where(AgentJob.submission_id == submission.id))
@@ -950,6 +967,35 @@ class LearningService:
         return views[:6], routing.needs_review
 
     @classmethod
+    def edit_draft(
+        cls,
+        db: Session,
+        context: RequestContext,
+        sid: str,
+        command: SaveDraft | None = None,
+        key: str | None = None,
+    ) -> DraftView:
+        if context.role not in {"manager", "editor"}:
+            raise ForbiddenError("只读成员不能读取或编辑家长草稿")
+        writing = command is not None
+        if writing:
+            begin_sqlite_write(db)
+        family, actor = context.family_id, context.member_id or "local"
+        sub = cls._submission(db, family, sid)
+        if writing:
+            _, _, job, sub = cls._lock_confirmation(db, family, sid, sub)
+            intake.require_author(db, family, actor)
+            if job and job.state in {"queued", "running"}:
+                raise ConflictError("仍在分析材料，请稍后再试")
+        elif ChildrenService.get_child(db, family, str(sub.child_id)).deleting:
+            raise ConflictError("孩子资料正在清理")
+        intent = intake.get_intent(db, family, sid, lock=writing)
+        result = edit_drafts.view_or_save(db, sub, intent, actor, command, key)
+        if writing:
+            db.commit()
+        return result
+
+    @classmethod
     def get_view(cls, db: Session, family_id: str, submission_id: str) -> SubmissionDetailView:
         submission = cls._submission(db, family_id, submission_id)
         media_count = (
@@ -987,6 +1033,11 @@ class LearningService:
         state = intake.read_state(db, submission)
         return SubmissionDetailView(
             **state,
+            edit_draft_source=edit_drafts.source(
+                submission, state.get("input_revision"), state.get("resolution_id")
+            )
+            if submission.state == "pending_confirmation" and submission.proposal_json
+            else None,
             id=submission.id,
             child_id=submission.child_id,
             occurred_at=submission.occurred_at,
@@ -1053,6 +1104,7 @@ class LearningService:
         query = select(LearningSubmission).where(
             LearningSubmission.family_id == family_id,
             LearningSubmission.child_id == child_id,
+            LearningSubmission.intake_kind == "learning",
         )
         if state:
             query = query.where(LearningSubmission.state == state)
@@ -1199,11 +1251,25 @@ class LearningService:
         media_store: MediaStore,
         family_id: str,
         submission_id: str,
+        command: DiscardDraft | None = None,
     ) -> SubmissionView:
         begin_sqlite_write(db)
         scope = cls._submission(db, family_id, submission_id)
         _, _, job, submission = cls._lock_confirmation(db, family_id, submission_id, scope)
         intent = intake.get_intent(db, family_id, submission_id, lock=True)
+        if (
+            command
+            and intent
+            and (
+                command.expected_input_revision not in {None, intent.input_revision}
+                or command.resolution_id not in {None, intent.resolution_id}
+            )
+        ):
+            raise ConflictError("当前计划已变化，请刷新")
+        draft = edit_drafts.check_revision(
+            db, submission, intent, command.draft_revision if command else None
+        )
+        edit_drafts.discard(db, draft)
         if intent:
             if submission.state in {"confirmed", "cancelled"}:
                 return cls.get_view(db, family_id, submission_id)
@@ -1332,7 +1398,8 @@ class LearningService:
             }
 
         query = select(LearningSubmission).where(
-            LearningSubmission.state == SubmissionState.pending_confirmation.value
+            LearningSubmission.intake_kind == "learning",
+            LearningSubmission.state == SubmissionState.pending_confirmation.value,
         )
         if family_id is not None:
             query = query.where(LearningSubmission.family_id == family_id)
@@ -1386,7 +1453,7 @@ class LearningService:
         db: Session,
         job: AgentJob,
         submission: LearningSubmission,
-        proposal: AnalysisProposal,
+        proposal: AnalysisProposal | None,
         attempt: int,
         lease: datetime,
         *,
@@ -1398,9 +1465,6 @@ class LearningService:
             return False
         if intent.phase != "analyzing" or intent.child_id != submission.child_id:
             raise ConflictError("输入已变更，请重新确认")
-        submission.state = "pending_confirmation"
-        submission.error_code = None
-        submission.error_message = None
         try:
             intake.require_author(db, str(submission.family_id), str(intent.actor_id))
         except ForbiddenError:
@@ -1411,6 +1475,13 @@ class LearningService:
             purge_stages(db, str(submission.family_id), submission_id=str(submission.id))
             db.commit()
             return True
+        if proposal is None:
+            # Permission was restored between preflight and the locked recheck.
+            # Nothing was sent to the provider. Requeue instead of inventing a result.
+            return False
+        submission.state = "pending_confirmation"
+        submission.error_code = None
+        submission.error_message = None
         make_plan(db, submission, intent, proposal)
         intent.phase = "needs_input"
         if intent.save_mode == "auto" and automatic_enabled:
@@ -1443,6 +1514,7 @@ class LearningService:
         payload = intake.digest([actor, sid, body.model_dump()])
         if intake.replay(db, family, command, key, payload):
             return cls.get_view(db, family, sid)
+        draft = edit_drafts.check_revision(db, sub, intent, body.draft_revision)
         if (
             intent.input_revision != body.expected_input_revision
             or intent.resolution_id != body.resolution_id
@@ -1465,6 +1537,7 @@ class LearningService:
             save_segment(db, sub, intent, actor=actor, automatic=False, selected=selected)
         intake.remember(db, family, sid, command, key, payload)
         intent.resolution_id = str(uuid.uuid4())
+        edit_drafts.after_segment(db, sub, intent, draft, str(selected.id) if selected else None)
         db.commit()
         return cls.get_view(db, family, sid)
 
@@ -1517,8 +1590,10 @@ class LearningService:
         family, child, job, submission = cls._lock_confirmation(db, family_id, submission_id, scope)
         intent = intake.get_intent(db, family_id, submission_id, lock=True)
         intake.require_author(db, family_id, actor)
+        draft = edit_drafts.check_revision(db, submission, intent, data.draft_revision)
         if intent:
             result = confirm_remaining(db, submission, job, intent, data, actor)
+            edit_drafts.after_segment(db, submission, intent, draft)
             db.commit()
             return result
         # A flag rollback may stop automatic writes, but cannot revert a migrated
@@ -1755,6 +1830,7 @@ class LearningService:
                 observed,
             )
         submission.proposal_json = curriculum_snapshot_json(stored, confirmed)
+        edit_drafts.discard(db, draft)
         submission.state = SubmissionState.confirmed.value
         submission.error_code = None
         submission.error_message = None

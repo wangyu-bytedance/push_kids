@@ -18,7 +18,7 @@ class AnalysisCompletionSink(Protocol):
         db: Session,
         job: AgentJob,
         submission: LearningSubmission,
-        proposal: AnalysisProposal,
+        proposal: AnalysisProposal | None,
         attempt: int,
         lease: datetime,
     ) -> bool: ...

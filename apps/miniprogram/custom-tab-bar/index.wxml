@@ -1,6 +1,6 @@
 <view class="{{theme.classes}}" style="{{theme.style}}">
-<view class="tabbar" wx:if="{{!renewalGuideVisible && !recordOverlayVisible && !gradeConfirmationVisible && !themePickerVisible}}">
-  <view class="tab {{selected === index ? 'active' : ''}} {{item.center ? 'is-center' : ''}}" wx:for="{{tabs}}" wx:key="pagePath" data-index="{{index}}" bindtap="switchTab">
+<view class="tabbar" wx:if="{{!renewalGuideVisible && !recordOverlayVisible && !scheduleOverlayVisible && !gradeConfirmationVisible && !themePickerVisible}}">
+  <view class="tab {{selected === index ? 'active' : ''}} {{item.center ? 'is-center' : ''}}" wx:for="{{tabs}}" wx:key="pagePath" data-index="{{index}}" bindtap="switchTab" aria-role="button" aria-label="{{item.text}}{{selected === index ? '，当前页面' : ''}}{{badges[item.icon] ? '，' + badges[item.icon] + '项待处理' : ''}}">
     <view class="key" wx:if="{{item.center}}">
       <theme-icon name="camera" tone="inverse" size="lg"></theme-icon>
       <text class="tab-badge on-key" wx:if="{{badges[item.icon]}}">{{badges[item.icon] > 99 ? '99+' : badges[item.icon]}}</text>

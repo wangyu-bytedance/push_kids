@@ -1,5 +1,13 @@
 # Regression and Reviewer Evaluation Cases
 
+[TK-R1-01 复数练习误归水果词义](REG-20261212-TEXTBOOK-GRAMMAR.md)、[KD-R3-01 部分确认后复用旧草稿版本](REG-20261212-EDITED-DRAFT-VERSION.md)、[TK-BATCH-01 单科上传未使用本批教材覆盖](REG-20261212-TEXTBOOK-BATCH-EDITION.md)。
+
+[NAV-R1](REG-20261212-NAV-LEARNING-ENTRY.md) 学习入口与草稿保护、[AI-R3-01](REG-20261212-MISTAKE-RETRY-DECISIONS.md) 重试失败后的家长决定、[AI-R3-02](REG-20261212-MISTAKE-HISTORY-BASIS.md) 历次作答的判错来源。
+
+[单题删除与剩余页](REG-20261212-MISTAKE-PARTIAL-DELETE.md)核对同批未决题的可操作性。
+
+[错题依据回放](REG-20261212-MISTAKE-EVIDENCE.md)核对单页、跨页和家长手动摘录的来源。
+
 [规范身份和学习保存回放](REG-20261212-INTAKE-IDENTITY.md)覆盖新旧客户端、歧义、分段保存及事务中断。
 
 Owner：项目维护者。用[REG模板](REGRESSION-TEMPLATE.md)关联[ISS](../issues/README.md)，
@@ -7,6 +15,8 @@ Owner：项目维护者。用[REG模板](REGRESSION-TEMPLATE.md)关联[ISS](../i
 `specs/evidence/`；历史证据保留原路径，不新建第二套测试/事故/发布事实源。
 
 ## Verification targets
+
+[独立旅行页系统返回](REG-20261212-DIARY-SYSTEM-BACK.md)覆盖普通面板、编辑与待上传、忙时重复返回和档案切换后的迟到确认。
 
 [MCP HTTP 日志](REG-20261212-MCP-HTTP-LOGS.md)用模拟 HTTP 和 TCP 验证动态状态、会话头与连接错误详情不会写入日志。
 

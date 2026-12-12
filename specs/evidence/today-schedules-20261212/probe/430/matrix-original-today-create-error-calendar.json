@@ -1,0 +1,64 @@
+{
+  "width": 430,
+  "height": 932,
+  "themes": [
+    "original"
+  ],
+  "spec_revision": "TODAY-SCHEDULES-SPEC-01",
+  "design_revision": "DREV-20261212-TODAY-SCHEDULES-01",
+  "expected_groups": 4,
+  "groups": 4,
+  "results": [
+    {
+      "name": "original--today",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "919db564dde20a7a882a26a011fd51e6a9f4c99d714ba9e2c033f4eba996fd80",
+      "unverified": []
+    },
+    {
+      "name": "original--create",
+      "route": "pages/today/index",
+      "nodes": 62,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "23af749c34ddbf5fc328fd42ad425dd88978da32ac5a6c2ba6088fde6e02f235",
+      "unverified": []
+    },
+    {
+      "name": "original--error",
+      "route": "pages/today/index",
+      "nodes": 30,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "2a67a3aae8f75b154652462014ea17e342224ea47e842b01d08a41b901ec44e0",
+      "unverified": []
+    },
+    {
+      "name": "original--calendar",
+      "route": "pages/calendar/index",
+      "nodes": 39,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "51a3ba5a5453215e66d827efc1622e2ad3f534aff645137365e887c166e1e3b0",
+      "unverified": []
+    }
+  ],
+  "failures": [],
+  "not_run": [],
+  "elapsed_ms": 6582,
+  "source_manifest_sha256": "7a960af31d28b06f5fc79e8b84a732332aed42deb988d419df896e51a0f37971",
+  "native_actions_status": "NOT_RUN",
+  "physical_device_status": "NOT_RUN",
+  "acceptance_scope": "synthetic native presentation; real keyboard/delete dialog/clock transitions, business E2E and physical devices require separate evidence"
+}

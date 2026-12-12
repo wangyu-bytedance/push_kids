@@ -3,12 +3,14 @@
 - Status: VERIFYING
 - Risk: R2；替代正式学习的确认边界，涉及任务、事务、API和客户端兼容；外部内容安全沿前置R3门禁。
 - Spec revision: AUTO-INTAKE-SPEC-01
+- 后续产品决定（2026-12-12）见[教材按需匹配与 AI 补充](FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md)。首次由 AI 补出的新知识点须家长确认，可编辑后保存。后续唯一等价时复用，按本批原授权保存。增量已在后端独立接入，原 A06 证据不覆盖新交互。
+- 后续产品决定（2026-12-12）见[保留家长已编辑的草稿](FEAT-001-KEEP-EDITED-DRAFT.md)。重进应恢复家长修改，保留不产生正式学习、知识定义或复习。[两入口基线](../evidence/EVD-20261212-KEEP-EDITED-DRAFT-01.md)已复现丢失，增量后端已接入，前端待设计批准，不改变本版验收结果。
 - Architecture revision: LEARNING-IDENTITY-ARCH-01；[ADR](../../docs/architecture/decisions/ADR-20261212-LEARNING-IDENTITY-AND-INTAKE.md)。
 - Created / Last updated: 2026-12-12。
 - Owner / Implementer / Feature merge owner: 主会话；Reviewer: 独立 reviewer；Verifier: 工程验证者和家长。
 - User confirmation / Additional R2 approval: APPROVED。用户于 2026-12-12 指示“落地另外一个session中的1，2，4”，对应 AUTO-INTAKE-SPEC-01 及 LEARNING-IDENTITY-ARCH-01 的学习部分。不含第 3 项错题集、未批视觉稿或发布。
 - Features / baselines: [FEAT-001](../../docs/domain/features/FEAT-001-push-kids-mvp.md) FEAT-ENG-20261211-UNUSED-CODE-01及FEAT-STATE-20261207-REUSE-DETAILS-02；[FEAT-016](../../docs/domain/features/FEAT-016-learning-photo-crop.md) FEAT-STATE-20261130-LEARNING-PHOTO-CROP-03；清理消费FEAT-006。
-- Dependencies: [规范知识身份 Spec 1](FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)；错题模式（`FEAT-017-MISTAKE-NOTEBOOK.md`）拥有错题业务写入。
+- Dependencies: [规范知识身份 Spec 1](FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md)；[错题模式](FEAT-017-MISTAKE-NOTEBOOK.md)拥有错题业务写入。
 - Target release: 前置验证后分批交付，本轮不发布。
 
 ## Frontend Design Impact and Repository-native Approval

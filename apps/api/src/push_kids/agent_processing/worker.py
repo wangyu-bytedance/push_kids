@@ -10,6 +10,7 @@ from time import monotonic
 
 from sqlalchemy import or_, select
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from push_kids.agent_processing.checkpoints import (
     StageCheckpoints,
@@ -31,6 +32,8 @@ from push_kids.agent_processing.contracts import (
 )
 from push_kids.agent_processing.curriculum_contracts import curriculum_snapshot_json
 from push_kids.agent_processing.failures import StageFailure
+from push_kids.agent_processing.mistake_extraction import MistakeExtractor
+from push_kids.agent_processing.mistake_jobs import MistakeSink, run_mistake
 from push_kids.agent_processing.proposal_acceptance import ACCEPTANCE_KEY, accept_proposal
 from push_kids.agent_processing.review_material_input import prepare_review_materials
 from push_kids.agent_processing.runner import AnalysisAgentRunner
@@ -49,6 +52,7 @@ from push_kids.persistence.models import (
     SubmissionState,
 )
 from push_kids.platform.database import Database
+from push_kids.platform.errors import ForbiddenError
 from push_kids.platform.time import utcnow
 
 logger = logging.getLogger("push_kids.worker")
@@ -115,6 +119,10 @@ class AnalysisWorker:
         *,
         review_step: Callable[[], Awaitable[bool]] | None = None,
         completion_sink: AnalysisCompletionSink | None = None,
+        mistake_sink: MistakeSink | None = None,
+        mistake_extractor: MistakeExtractor | None = None,
+        curriculum_context_reader: Callable[[Session, LearningSubmission], tuple[dict, bool]]
+        | None = None,
     ) -> None:
         self.database = database
         self.provider = provider
@@ -122,6 +130,9 @@ class AnalysisWorker:
         self.poll_seconds = poll_seconds
         self._review_step = review_step
         self._completion_sink = completion_sink
+        self.mistake_extractor = mistake_extractor
+        self._mistake_sink = mistake_sink
+        self._curriculum_context_reader = curriculum_context_reader
         self._review_task: asyncio.Task[tuple[float, int]] | None = None
         self._stop = asyncio.Event()
         self._last_cleanup = 0.0
@@ -305,6 +316,7 @@ class AnalysisWorker:
                             SubmissionMedia.created_at,
                             SubmissionMedia.id,
                         )
+                        .limit(9)
                     )
                 )
                 logger.info(
@@ -338,6 +350,18 @@ class AnalysisWorker:
                         int((monotonic() - stage_started) * 1000),
                     )
 
+                    if submission.intake_kind == "mistake":
+                        stage = "provider"
+                        run_mistake(
+                            db,
+                            submission,
+                            job,
+                            image_paths,
+                            self.mistake_extractor,
+                            self._mistake_sink,
+                            _lock_active_scope,
+                        )
+                        return True
                     stage = "context_build"
                     stage_started = monotonic()
                     logger.info(
@@ -345,7 +369,18 @@ class AnalysisWorker:
                         job_id,
                         attempt,
                     )
-                    data = build_analysis_input(db, submission, image_paths)
+                    frozen_context, authorized = (
+                        self._curriculum_context_reader(db, submission)
+                        if self._curriculum_context_reader is not None
+                        else ({}, False)
+                    )
+                    data = build_analysis_input(
+                        db,
+                        submission,
+                        image_paths,
+                        frozen_curriculum=frozen_context,
+                        intake_authorized=authorized,
+                    )
                     fingerprint = material_fingerprint(data.text, image_paths)
                     repeated = repeated_material(db, submission, fingerprint)
                     logger.info(
@@ -541,6 +576,14 @@ class AnalysisWorker:
                         stage,
                     )
                     return True
+                if (
+                    stage == "context_build"
+                    and isinstance(exc, ForbiddenError)
+                    and self._completion_sink
+                    and self._completion_sink(db, job, submission, None, attempt, lease)
+                ):
+                    # The learning owner rechecked the author under the active lease.
+                    return True
                 logger.warning(
                     "analysis_job_failed "
                     "job_id=%s attempt=%s max_attempts=%s stage=%s error_type=%s",
@@ -620,6 +663,7 @@ class AnalysisWorker:
                     .join(LearningSubmission, MediaObject.submission_id == LearningSubmission.id)
                     .where(
                         or_(
+                            MediaObject.state == "retiring",
                             (
                                 (MediaObject.state == MediaState.ticketed.value)
                                 & (MediaObject.expires_at <= utcnow())

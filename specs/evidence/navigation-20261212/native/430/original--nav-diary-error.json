@@ -1,0 +1,93 @@
+{
+  "route": "pages/settings/index",
+  "theme": "original",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": -1257,
+      "bottom": 932.359375,
+      "width": 430,
+      "height": 2189.359375
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry",
+      "left": 21,
+      "right": 409,
+      "top": 619.46875,
+      "bottom": 693.359375,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry .r-s",
+      "left": 90,
+      "right": 372,
+      "top": 658.6640625,
+      "bottom": 680.359375,
+      "width": 282,
+      "height": 21.6953125,
+      "fontSize": "14px"
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 325,
+      "right": 410,
+      "top": -1235,
+      "bottom": -1191,
+      "width": 85,
+      "height": 44
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "styles": {
+    ".diary-entry .r-s": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21.7px",
+      "color": "rgb(70, 78, 67)"
+    },
+    ".diary-heading": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "17px",
+      "line-height": "27.2px",
+      "color": "rgb(34, 38, 31)"
+    }
+  },
+  "screenshot": "original--nav-diary-error.png",
+  "screenshot_sha256": "690e7f912e9894f7876544a2b4f4a8d6b620e009a405f1b24f5220e4d563388a",
+  "fixture": "nav-diary-error",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

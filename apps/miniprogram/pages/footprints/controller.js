@@ -4,6 +4,7 @@ const { photoView, timelineVisit, query } = require("./presentation");
 const imports = require("./imports");
 const photos = require("./photos");
 const maps = require("./maps");
+const diary = require("./navigation");
 
 module.exports = function createController() { return {
   data: {
@@ -22,9 +23,19 @@ module.exports = function createController() { return {
   ...imports,
   ...photos,
   ...maps,
-  onLoad(options) { this.requestedChild = options && options.child_id; },
+  onLoad(options = {}) {
+    this.requestedChild = options.child_id;
+    if (typeof getCurrentPages === "function" && getCurrentPages().length === 1) {
+      this.directLink = { child_id: options.child_id, family_id: options.family_id };
+    }
+  },
   async onShow() {
     this.hidden = false;
+    if (this.directLink) {
+      const link = this.directLink;
+      this.directLink = null;
+      return diary.viaSettings(this, link);
+    }
     this.viewerFile = null;
     if (this.loadedContext !== undefined && this.loadedContext !== this.contextKey()) {
       this.invalidateContext();
@@ -77,7 +88,11 @@ module.exports = function createController() { return {
       const member = getApp().globalData.currentMember;
       const all = profiles.map((child) => ({ ...decorate(child), label: child.name + (child.active === false ? "（已归档）" : "") }));
       const selected = this.requestedChild || this.data.childId || getApp().globalData.selectedChildId;
-      const chosen = all.find((child) => child.id === selected) || all.find((child) => child.active !== false) || all[0];
+      const matched = all.find((child) => child.id === selected);
+      if (this.requestedChild && !matched) {
+        return this.handleError({ statusCode: 404, message: "已无法访问这份旅行日记，请确认家庭和孩子。" });
+      }
+      const chosen = matched || all.find((child) => child.active !== false) || all[0];
       const archivedVisible = this.data.archivedVisible || Boolean(chosen && chosen.active === false);
       const children = archivedVisible ? all : all.filter((child) => child.active !== false);
       this.setData({ allChildren: all, children, child: chosen || null, childId: chosen ? chosen.id : "",
@@ -85,18 +100,12 @@ module.exports = function createController() { return {
         archivedVisible, hasArchivedChildren: all.some((child) => child.active === false),
         canWrite: !member || member.role !== "viewer",
         ...(!this.data.sheet ? { aiEnabled: preferences.ai_enabled, consented: preferences.consented } : {}) });
-      this.notifyContext();
       if (chosen) await this.refresh(seq);
       if (!this.stale(seq)) this.setData({ loading: false });
     } catch (error) { if (!this.stale(seq)) this.handleError(error); }
   },
   stale(seq) { return this.hidden || this.disposed || seq !== this.sequence
     || (this.loadedContext !== undefined && this.loadedContext !== this.contextKey()); },
-  notifyContext() {
-    if (this.data.embedded && this.triggerEvent) this.triggerEvent("contextchange", {
-      children: this.data.children, childIndex: this.data.childIndex, child: this.data.child
-    });
-  },
   params(extra = {}) { return query({ child_id: this.data.childId, ...extra }); },
   async refresh(seq = this.sequence) {
     const [summary, visits] = await Promise.all([
@@ -114,7 +123,7 @@ module.exports = function createController() { return {
     this.setData({ loading: false, saving: false, loadingMore: false, error: error.message,
       ...(denied ? { visits: [], markers: [], drafts: [], childId: "", child: null, sheet: "" } : {}) });
     if (denied) { this.invalidateContext(); this.pausePlayback(); this.releasePreviews(); }
-    if (denied) { this.setData({ children: [], allChildren: [], hasArchivedChildren: false }); this.notifyContext(); }
+    if (denied) this.setData({ children: [], allChildren: [], hasArchivedChildren: false });
   },
   async moreVisits() {
     if (!this.data.nextCursor || this.data.loading || this.data.loadingMore || this.data.sheet || this.data.mode !== "timeline") return;
@@ -203,19 +212,34 @@ module.exports = function createController() { return {
     this.setData({ mode: event.currentTarget.dataset.mode, mapError: false });
     if (this.data.mode !== "timeline") await this.loadMap();
   },
+  onSheetBack() {
+    if (this.disposed || this.hidden || this.data.resetBack) return;
+    // Native back consumed this container. Re-arm it for a cancelled or busy operation.
+    this.setData({ resetBack: true });
+    wx.nextTick(() => { if (!this.disposed) this.setData({ resetBack: false }); });
+    return this.closeSheet();
+  },
   async closeSheet() {
-    if (this.data.saving || this.data.selecting) return;
-    if (!(await this.allowDiscard())) return;
-    this.setData({ sheet: "", sheetError: "", editing: null, placeResults: [], keyboardHeight: 0 });
-    if (this.pollTimer) clearTimeout(this.pollTimer);
-    await this.load();
+    if (this.data.saving || this.data.selecting || this.uploading || this.closingSheet) return;
+    if (!this.data.sheet && !this.data.hasPendingUpload) return;
+    const current = this.operationContext(), sheet = this.data.sheet;
+    this.closingSheet = true;
+    try {
+      if (!(await this.allowDiscard()) || !this.operationCurrent(current) || this.data.sheet !== sheet ||
+          this.hidden || this.data.saving || this.uploading) return;
+      this.setData({ sheet: "", sheetError: "", editing: null, placeResults: [], keyboardHeight: 0 });
+      if (this.pollTimer) clearTimeout(this.pollTimer);
+      await this.load();
+    } finally { this.closingSheet = false; }
   },
   async allowDiscard() {
     if (this.pendingFiles && this.pendingFiles.length && this.data.sheet !== "edit") {
+      const current = this.operationContext(), pending = this.pendingFiles;
       const discard = await new Promise((resolve) => wx.showModal({ title: "放弃未完成的上传？",
         content: "未上传的照片需要重新选择，已上传的草稿保留。", confirmText: "放弃上传",
         success: (result) => resolve(result.confirm), fail: () => resolve(false) }));
-      if (discard) { this.pendingFiles = null; this.setData({ hasPendingUpload: false }); }
+      if (!this.operationCurrent(current) || pending !== this.pendingFiles || this.hidden || this.uploading) return false;
+      if (discard) { this.pendingFiles = null; this.pendingImportId = null; this.setData({ hasPendingUpload: false }); }
       return discard;
     }
     if (this.data.sheet !== "edit") return true;

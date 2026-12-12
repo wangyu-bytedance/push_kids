@@ -1,6 +1,8 @@
 <view class="{{theme.classes}} theme-page" style="{{theme.style}}">
-<view class="footprints-page {{embedded ? 'fp-embedded' : ''}}" aria-hidden="{{!!sheet}}">
-  <view class="theme-heading-row" wx:if="{{!embedded}}">
+<!-- Let native back dismiss the current layer through the same guard as its close button. -->
+<page-container wx:if="{{!resetBack && (sheet || saving || selecting || hasPendingUpload)}}" show="{{true}}" overlay="{{false}}" duration="{{0}}" bind:afterleave="onSheetBack" />
+<view class="footprints-page" aria-hidden="{{!!sheet}}">
+  <view class="theme-heading-row">
     <view class="theme-heading-title"><text class="pg-title">孩子足迹</text></view>
     <picker class="theme-heading-picker {{saving ? 'is-disabled' : ''}}" wx:if="{{children.length}}" range="{{children}}" range-key="label" value="{{childIndex}}" bindchange="changeChild" disabled="{{saving}}" aria-label="切换孩子，当前{{child.label}}">
       <view class="child-chip">
@@ -28,7 +30,7 @@
     <view class="fp-notice" wx:if="{{summary.unlocated_photos}}">{{summary.unlocated_photos}} 张待补地点</view>
     <view class="fp-timeline" wx:if="{{mode === 'timeline'}}">
       <view class="fp-empty" wx:if="{{!loading && !visits.length}}">
-        <image class="fp-empty-image" src="{{theme.assets.upload}}" mode="aspectFit" aria-hidden="{{true}}"></image>
+        <image class="fp-empty-image" webp="{{true}}" src="{{theme.assets.upload}}" mode="aspectFit" aria-hidden="{{true}}"></image>
         <text class="fp-title">还没有足迹</text>
       </view>
       <view class="fp-visit" wx:for="{{visits}}" wx:key="id">
@@ -54,7 +56,7 @@
         <view class="fp-world-point" wx:for="{{mapData.items}}" wx:key="id" style="left: {{item.worldX}}%; top: {{item.worldY}}%;" aria-hidden="{{true}}">{{index + 1}}</view>
         
       </view>
-      <map wx:elif="{{!sheet && !mapError && !menuOpen}}" id="footprint-map" class="fp-map" latitude="{{mapLatitude}}" longitude="{{mapLongitude}}" scale="{{mapScale}}" markers="{{markers}}" polyline="{{polyline}}" show-location="{{false}}" bindmarkertap="mapTap" bindcallouttap="mapTap" bindregionchange="mapRegionChange" binderror="mapFailed" aria-label="已确认的照片足迹地图"></map>
+      <map wx:elif="{{!sheet && !mapError}}" id="footprint-map" class="fp-map" latitude="{{mapLatitude}}" longitude="{{mapLongitude}}" scale="{{mapScale}}" markers="{{markers}}" polyline="{{polyline}}" show-location="{{false}}" bindmarkertap="mapTap" bindcallouttap="mapTap" bindregionchange="mapRegionChange" binderror="mapFailed" aria-label="已确认的照片足迹地图"></map>
       <view class="fp-empty" wx:if="{{mapError}}"><text>地图暂不可用</text><button class="fp-text-button" data-mode="timeline" bindtap="changeMode">查看时间线</button></view>
       <view class="fp-notice" wx:if="{{mode === 'lit' && mapData.outside_visit_days}}">还有 {{mapData.outside_visit_days}} 个到访日<button class="fp-text-button" data-scope="world" bindtap="mapScope">查看全部</button></view>
       <block wx:if="{{mode === 'lit' && mapMode === 'world'}}"><button class="fp-world-row" wx:for="{{mapData.items}}" wx:key="id" data-id="{{item.id}}" bindtap="worldPointTap">{{index + 1}} · {{item.label || '照片拍摄位置'}} · {{item.visit_days}} 个到访日 ›</button></block>
@@ -69,7 +71,7 @@
     <view class="fp-error" wx:if="{{importError}}">{{importError}}</view>
     <button class="btn fp-button fp-import {{selecting ? 'is-selecting' : ''}}" wx:if="{{canWrite && child.active !== false}}" bindtap="beginImport" disabled="{{saving || selecting}}"><theme-icon class="ico" aria-hidden="{{true}}" name="camera" tone="inverse" size=""></theme-icon><text>{{selecting ? '正在选择照片…' : '导入照片'}}</text></button>
   </block>
-  <view class="fp-empty" wx:elif="{{!loading}}"><text>还没有可查看的孩子档案。</text></view>
+  <view class="fp-empty" wx:elif="{{!loading && !error}}"><text>还没有可查看的孩子档案。</text></view>
 </view>
 
 <view class="fp-overlay" wx:if="{{sheet}}" style="bottom: {{keyboardHeight}}px;" catchtap="closeSheet">

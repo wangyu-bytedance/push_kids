@@ -25,11 +25,11 @@ function measurePrimaryNavigation(wxMock) {
   return data;
 }
 
-const TAB_PAGES = ["today", "calendar", "records", "reports", "settings"];
+const TAB_PAGES = ["today", "mistakes", "records", "reports", "settings"];
 const TAB_TITLES = {
   today: "今天，也慢慢来",
-  calendar: "这一周，心里有数",
-  records: "一笔一画，都算数",
+  mistakes: "错题集",
+  records: "记录",
   reports: "一点一滴，看得见",
   settings: "按你们的节奏来"
 };
@@ -53,14 +53,9 @@ test("primary tabs use one custom brand navigation and do not repeat the brand i
     assert.equal((template.match(/<primary-nav><\/primary-nav>/g) || []).length, 1, page);
     assert.doesNotMatch(template, /<brand-head/, page);
     assert.doesNotMatch(template, /under-brand/, page);
-    if (page === "records") {
-      assert.match(template, /bindtap="openRecordTypes"/);
-      assert.doesNotMatch(template, /一笔一画，都算数/);
-    } else {
-      assert.match(template, /<view class="pg-head(?: [^"]+)?"(?: [^>]+)?>/, page);
-      assert.match(template, new RegExp(`<text class="pg-title">${TAB_TITLES[page]}</text>`), page);
-    }
-    for (const label of tabLabels) {
+    if (page !== "records") assert.match(template, /<view class="pg-head(?: [^"]+)?"(?: [^>]+)?>/, page);
+    assert.match(template, new RegExp(`<text class="pg-title">${TAB_TITLES[page]}</text>`), page);
+    for (const label of tabLabels.filter(label => !["记录","错题集"].includes(label))) {
       assert.doesNotMatch(template, new RegExp(`<text class="pg-title">${label}</text>`), `${page}/${label}`);
     }
   }
@@ -125,7 +120,7 @@ test("deep pages keep native navigation and primary-page context survives brand-
   }
 
   assert.match(read("pages/today/index.wxml"), /<text class="pg-context">\{\{dayLabel\}\}<\/text>/);
-  assert.match(read("pages/calendar/index.wxml"), /<text class="pg-context">\{\{weekKicker\}\}<\/text>/);
+  assert.doesNotMatch(read("pages/calendar/index.wxml"), /schedule-panel/);
   assert.match(read("pages/reports/index.wxml"), /<text class="pg-context">只统计已确认的学习<\/text>/);
 });
 

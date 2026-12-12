@@ -1,8 +1,8 @@
 <view class="{{theme.classes}} theme-page" style="{{theme.style}}">
 <view aria-hidden="{{gradeConfirmationVisible}}">
-<view aria-hidden="{{showLearningSheet}}"><primary-nav></primary-nav></view>
+<view aria-hidden="{{showLearningSheet || scheduleOverlay}}"><primary-nav></primary-nav></view>
 <view class="page today-page" aria-hidden="{{showRenewalGuide}}">
-  <view class="theme-header theme-header--overlay" aria-hidden="{{showLearningSheet}}">
+  <view class="theme-header theme-header--overlay" aria-hidden="{{showLearningSheet || scheduleOverlay}}">
     <include src="../../presentation/theme/header-art.wxml" />
     <view class="pg-head theme-header-content">
       <view class="theme-heading-row">
@@ -17,7 +17,7 @@
     </view>
   </view>
 
-  <view class="pk-notice err mt2" wx:if="{{error}}">
+  <view class="pk-notice err mt2" aria-hidden="{{scheduleOverlay}}" wx:if="{{error}}">
     <theme-icon class="ico  sm" name="cloud-off" tone="danger" size="sm"></theme-icon>
     <text class="n-txt">{{error}}。已经加载到的内容还能继续看。</text>
     <view class="theme-icon-action" aria-role="button" aria-label="重试" bindtap="load"><theme-icon name="refresh" tone="danger" size="sm"></theme-icon></view>
@@ -29,7 +29,7 @@
     <view class="sk card-sk"></view>
   </block>
 
-  <view class="pk-empty" wx:elif="{{!children.length}}">
+  <view class="pk-empty" wx:elif="{{!children.length && !error}}">
     <view class="em"><theme-icon class="ico  lg" name="sprout" tone="primary" size="lg"></theme-icon></view>
     <text class="et">还没有学习档案</text>
     <text class="ec">先在设置里建好孩子的学习档案，之后每天的复习安排和课外活动都会出现在这一页。</text>
@@ -53,7 +53,7 @@
       <view class="back-link" aria-role="button" aria-label="返回这条学习记录" bindtap="returnToRecord"><text>返回记录</text><view class="chev right"></view></view>
     </view>
 
-    <view class="pk-hero mt3" wx:if="{{!dashboard.show_guide}}" aria-hidden="{{showLearningSheet}}">
+    <view class="pk-hero mt3" wx:if="{{!dashboard.show_guide}}" aria-hidden="{{showLearningSheet || scheduleOverlay}}">
       <view class="hero-main">
         <view class="grow">
           <text class="hero-eyebrow">今天的复习安排</text>
@@ -79,11 +79,10 @@
       <text class="hero-note" wx:if="{{hero.note}}">{{hero.note}}</text>
       <view class="btn-row mt4">
         <view class="btn md" aria-role="button" aria-label="记录学习" bindtap="recordLearning"><theme-icon class="ico  sm" name="camera" tone="inverse" size="sm"></theme-icon><text>记录学习</text></view>
-        <view class="btn md neutral" aria-role="button" aria-label="添加日程" bindtap="addSchedule"><theme-icon class="ico  sm" name="plus" tone="ink" size="sm"></theme-icon><text>添加日程</text></view>
       </view>
     </view>
 
-    <view class="pk-hero guide mt3" wx:else aria-hidden="{{showLearningSheet}}">
+    <view class="pk-hero guide mt3" wx:else aria-hidden="{{showLearningSheet || scheduleOverlay}}">
       <text class="hero-eyebrow">陪伴，从一条记录开始</text>
       <text class="hero-line">记下今天学到的</text>
       <text class="hero-note">拍照或写几句都可以，AI 只出草稿。</text>
@@ -93,12 +92,11 @@
         <view class="step"><text class="sn">3</text><text class="sc">确认之后复习日期自动排好，出现在这一页</text></view>
       </view>
       <view class="mt4"><view class="btn" aria-role="button" aria-label="记录学习" bindtap="recordLearning"><theme-icon class="ico  sm" name="camera" tone="inverse" size="sm"></theme-icon><text>记录学习</text></view></view>
-      <view class="guide-link"><view class="link-btn" aria-role="button" aria-label="也可以先添加日程" bindtap="addSchedule"><text>也可以先添加日程</text><view class="chev right pri"></view></view></view>
     </view>
 
-    <today-learning id="today-learning" child-id="{{childId}}" can-write="{{canWrite}}" blocked="{{loading || gradeConfirmationVisible || showChildSheet || showSourceSheet || showRenewalGuide || deleteTarget || deleting}}" bindmodal="learningModal" bindrecorded="learningRecorded"></today-learning>
+    <today-learning id="today-learning" child-id="{{childId}}" can-write="{{canWrite}}" blocked="{{loading || scheduleOverlay || gradeConfirmationVisible || showChildSheet || showSourceSheet || showRenewalGuide || deleteTarget || deleting}}" bindmodal="learningModal" bindrecorded="learningRecorded"></today-learning>
 
-    <view class="sec" aria-hidden="{{showLearningSheet}}">
+    <view class="sec" aria-hidden="{{showLearningSheet || scheduleOverlay}}">
       <view class="sec-bar" aria-role="button" aria-label="展开或收起复习安排" data-section="review" bindtap="toggleSection">
         <text class="s-t">复习安排</text><text class="s-m">{{sectionMeta.review}}</text>
         <view class="chev {{sections.review ? 'up' : ''}}"></view>
@@ -126,7 +124,14 @@
       </view>
     </view>
 
-    <view class="sec daily-task-section" aria-hidden="{{showLearningSheet}}">
+  </block>
+
+  <schedule-panel wx:if="{{childId}}" id="schedule" context="{{scheduleContext}}"
+    aria-hidden="{{showLearningSheet || showChildSheet || showSourceSheet || !!deleteTarget}}"
+    bind:overlay="scheduleVisibility" bind:changed="scheduleChanged" />
+
+  <block wx:if="{{dashboard && children.length}}">
+    <view class="sec daily-task-section" aria-hidden="{{showLearningSheet || scheduleOverlay}}">
       <view class="sec-bar" aria-role="button" aria-label="展开或收起每日任务" aria-expanded="{{sections.daily}}" data-section="daily" bindtap="toggleSection">
         <text class="s-t">每日任务</text><text class="s-m">{{sectionMeta.daily}}</text>
         <view class="chev {{sections.daily ? 'up' : ''}}"></view>
@@ -152,7 +157,7 @@
       </view>
     </view>
 
-    <view class="sec" aria-hidden="{{showLearningSheet}}">
+    <view class="sec" aria-hidden="{{showLearningSheet || scheduleOverlay}}">
       <view class="sec-bar" aria-role="button" aria-label="展开或收起今天记录的学习" data-section="learning" bindtap="toggleSection">
         <text class="s-t">今天记录的学习</text><text class="s-m">{{sectionMeta.learning}}</text>
         <view class="chev {{sections.learning ? 'up' : ''}}"></view>
@@ -173,46 +178,6 @@
       </view>
     </view>
 
-    <view class="sec" aria-hidden="{{showLearningSheet}}">
-      <view class="sec-bar" aria-role="button" aria-label="展开或收起课外活动" data-section="activity" bindtap="toggleSection">
-        <text class="s-t">课外活动</text><text class="s-m {{dashboard.workday_calendar_warning ? 'workday-status' : ''}}" aria-live="polite">{{sectionMeta.activity}}</text>
-        <view class="chev {{sections.activity ? 'up' : ''}}"></view>
-      </view>
-      <view class="sec-rule"></view>
-      <view class="sec-body" wx:if="{{sections.activity && (dashboard.activity_count || !dashboard.workday_calendar_warning)}}">
-        <view class="tl" wx:if="{{dashboard.activity_count}}">
-          <view class="tl-item {{item.past ? 'past' : ''}}" wx:for="{{dashboard.schedule_items}}" wx:key="id">
-            <text class="tl-time tnum">{{item.start_time}}</text>
-            <view class="tl-node"></view>
-            <view class="tl-card {{item.kind === 'class' ? 'accent' : ''}}">
-              <view class="flex between">
-                <text class="tl-name">{{item.name}}</text>
-                <view class="pill neutral">{{item.completed ? '已记录' : item.past ? '已结束' : item.kind_label}}</view>
-              </view>
-              <text class="tl-sub">{{item.time_text}} · {{item.kind_label}}</text>
-              <view class="link-btn" wx:if="{{item.subject_id}}" aria-role="button" aria-label="{{item.action_text}}" data-subject-id="{{item.subject_id}}" bindtap="openActivity">
-                <text>{{item.action_text}}</text><view class="chev right pri"></view>
-              </view>
-            </view>
-          </view>
-          <view class="tl-item hint" wx:for="{{dashboard.optional_activity_suggestions}}" wx:key="schedule_id">
-            <text class="tl-time">建议</text>
-            <view class="tl-node"></view>
-            <view class="tl-card">
-              <view class="flex between">
-                <text class="tl-name">{{item.subject_name}}</text>
-                <view class="pill att">可以考虑</view>
-              </view>
-              <text class="tl-sub">{{item.message}}</text>
-              <view class="btn sm secondary mt2" aria-role="button" aria-label="记录这次练习" data-subject-id="{{item.subject_id}}" bindtap="openActivity">记录这次练习</view>
-            </view>
-          </view>
-        </view>
-        <view class="pk-empty inline" wx:else>
-          <text class="et">今天没有活动安排</text>
-        </view>
-      </view>
-    </view>
   </block>
 </view>
 
@@ -273,6 +238,6 @@
   </view>
 </view>
 </view>
-<grade-confirmation id="grade-confirmation" view="{{gradeConfirmation}}" blocked="{{loading || showChildSheet || showSourceSheet || showRenewalGuide || showLearningSheet || deleteTarget || deleting || dailyTaskPendingId}}" bindaction="onGradeConfirmation"></grade-confirmation>
+<grade-confirmation id="grade-confirmation" view="{{gradeConfirmation}}" blocked="{{loading || scheduleOverlay || showChildSheet || showSourceSheet || showRenewalGuide || showLearningSheet || deleteTarget || deleting || dailyTaskPendingId}}" bindaction="onGradeConfirmation"></grade-confirmation>
 
 </view>

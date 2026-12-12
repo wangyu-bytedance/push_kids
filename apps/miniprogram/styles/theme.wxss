@@ -22,8 +22,7 @@
 .theme-header .pg-title, .theme-header .screen-heading { overflow-wrap: anywhere; }
 .theme-header--overlay .pg-title { margin-top: 0; }
 .theme-header .pg-kicker, .theme-header .screen-kicker { color: var(--pk-text-muted); }
-.theme-header--overlay .theme-header-art + .theme-header-content .pg-title,
-.theme-header--overlay .theme-header-art + .theme-header-content .record-type-title { color: var(--pk-header-ink); }
+.theme-header--overlay .theme-header-art + .theme-header-content .pg-title { color: var(--pk-header-ink); }
 .theme-header--overlay .theme-header-art + .theme-header-content .pg-context { color: var(--pk-header-muted); }
 .theme-header-spot { position: absolute; right: 0; bottom: 5px; width: 112px; height: 76px; opacity: .32; pointer-events: none; }
 .theme-heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }

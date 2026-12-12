@@ -1,0 +1,83 @@
+{
+  "route": "pages/settings/index",
+  "theme": "original",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": -106,
+      "bottom": 932.265625,
+      "width": 430,
+      "height": 1038.265625
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry",
+      "left": 21,
+      "right": 409,
+      "top": 681.375,
+      "bottom": 755.265625,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry .r-s",
+      "left": 90,
+      "right": 372,
+      "top": 720.5703125,
+      "bottom": 742.265625,
+      "width": 282,
+      "height": 21.6953125,
+      "fontSize": "14px"
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "styles": {
+    ".diary-entry .r-s": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21.7px",
+      "color": "rgb(70, 78, 67)"
+    },
+    ".diary-heading": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "17px",
+      "line-height": "27.2px",
+      "color": "rgb(34, 38, 31)"
+    }
+  },
+  "screenshot": "original--nav-archive-only.png",
+  "screenshot_sha256": "958161f4baeb04ade023cf3a9877055606bab9fbc6b3f8e80393f65bb7a415f5",
+  "fixture": "nav-archive-only",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

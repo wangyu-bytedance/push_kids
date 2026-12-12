@@ -1,0 +1,154 @@
+{
+  "width": 430,
+  "height": 932,
+  "themes": [
+    "original"
+  ],
+  "spec_revision": "TODAY-SCHEDULES-SPEC-01",
+  "design_revision": "DREV-20261212-TODAY-SCHEDULES-01",
+  "expected_groups": 8,
+  "groups": 7,
+  "results": [
+    {
+      "name": "original--clash",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [
+        "Native touch target below 44px"
+      ],
+      "horizontal_overflow": [],
+      "touch_errors": [
+        {
+          "host": "schedule",
+          "selector": ".practice-link",
+          "left": 123,
+          "right": 214,
+          "top": 524.78125,
+          "bottom": 565.78125,
+          "width": 91,
+          "height": 41
+        }
+      ],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b78e509bad049094d70f24a60ead6bc45cf423c9117b127f79dd6d6b3f0a1ad4",
+      "unverified": []
+    },
+    {
+      "name": "original--create",
+      "route": "pages/today/index",
+      "nodes": 62,
+      "validation_errors": [
+        "Native touch target below 44px"
+      ],
+      "horizontal_overflow": [],
+      "touch_errors": [
+        {
+          "host": "schedule",
+          "selector": ".practice-link",
+          "left": 122,
+          "right": 213,
+          "top": 960.28125,
+          "bottom": 1001.28125,
+          "width": 91,
+          "height": 41
+        }
+      ],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4c6a45a0c003a0875a7b79b703cb872529a674f0c158425920021e8ccf2d8d55",
+      "unverified": []
+    },
+    {
+      "name": "original--edit",
+      "route": "pages/today/index",
+      "nodes": 63,
+      "validation_errors": [
+        "Native touch target below 44px"
+      ],
+      "horizontal_overflow": [],
+      "touch_errors": [
+        {
+          "host": "schedule",
+          "selector": ".practice-link",
+          "left": 122,
+          "right": 213,
+          "top": 960.28125,
+          "bottom": 1001.28125,
+          "width": 91,
+          "height": 41
+        }
+      ],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b22eb79665312a623fc152fdd442db1e3a8086755f9d1f7283e98d643803cda4",
+      "unverified": []
+    },
+    {
+      "name": "original--viewer",
+      "route": "pages/today/index",
+      "nodes": 43,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "dda6bbb6243da884e98d572f55d8e205a02c66004fea58427f9d8e9b5c02af11",
+      "unverified": []
+    },
+    {
+      "name": "original--error",
+      "route": "pages/today/index",
+      "nodes": 30,
+      "validation_errors": [
+        "Native touch target below 44px"
+      ],
+      "horizontal_overflow": [],
+      "touch_errors": [
+        {
+          "host": "schedule",
+          "selector": ".schedule-retry",
+          "left": 350,
+          "right": 376,
+          "top": 381.4453125,
+          "bottom": 425.4453125,
+          "width": 26,
+          "height": 44
+        }
+      ],
+      "screenshot_errors": [],
+      "screenshot_sha256": "2e279a87893f2af0831371fb4b8db2dc50bbbd016f14841894294b22af6fa00a",
+      "unverified": []
+    },
+    {
+      "name": "original--empty",
+      "route": "pages/today/index",
+      "nodes": 29,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "3a8c407801890484ad376d2d111b65cf40ab380c1ab330274270991124c0ea91",
+      "unverified": []
+    },
+    {
+      "name": "original--future",
+      "route": "pages/today/index",
+      "nodes": 40,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "d906cdbdd864574903fa40683ebe41b85106bace9677f49e0cffff7325a12063",
+      "unverified": []
+    }
+  ],
+  "failures": [
+    {
+      "name": "original--calendar",
+      "error": "{\"message\":\"Uncaught Error: Offline schedule fixture adapter is absent\"}"
+    }
+  ],
+  "not_run": [],
+  "elapsed_ms": 6059,
+  "source_manifest_sha256": "b2181be260b341fca48fc5cebd141abe3802e1c8ce30e23dc2412c4433507e2c",
+  "native_actions_status": "NOT_RUN",
+  "physical_device_status": "NOT_RUN",
+  "acceptance_scope": "synthetic native presentation; real keyboard/delete dialog/clock transitions, business E2E and physical devices require separate evidence"
+}

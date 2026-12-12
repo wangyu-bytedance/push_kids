@@ -1,0 +1,112 @@
+{
+  "route": "pages/footprints/index",
+  "theme": "ocean",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".fp-more",
+      "left": 370,
+      "right": 414,
+      "top": 56,
+      "bottom": 100,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 19,
+      "right": 149.6640625,
+      "top": 119,
+      "bottom": 163,
+      "width": 130.6640625,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 149.6640625,
+      "right": 280.328125,
+      "top": 119,
+      "bottom": 163,
+      "width": 130.6640625,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-tab",
+      "left": 280.328125,
+      "right": 411,
+      "top": 119,
+      "bottom": 163,
+      "width": 130.671875,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".fp-drafts",
+      "left": 16,
+      "right": 414,
+      "top": 166,
+      "bottom": 214,
+      "width": 398,
+      "height": 48
+    },
+    {
+      "host": "page",
+      "selector": ".fp-import",
+      "left": 16,
+      "right": 414,
+      "top": 486.796875,
+      "bottom": 534.796875,
+      "width": 398,
+      "height": 48
+    },
+    {
+      "host": "page",
+      "selector": ".fp-sheet",
+      "left": 0,
+      "right": 430,
+      "top": 384.203125,
+      "bottom": 834,
+      "width": 430,
+      "height": 449.796875
+    },
+    {
+      "host": "page",
+      "selector": ".footprints-page",
+      "left": 0,
+      "right": 430,
+      "top": 0,
+      "bottom": 600.796875,
+      "width": 430,
+      "height": 600.796875
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 329,
+      "right": 414,
+      "top": 12,
+      "bottom": 56,
+      "width": 85,
+      "height": 44
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "screenshot": "ocean--nav-drafts.png",
+  "screenshot_sha256": "6cb473b01d4dcd5a5191a50556d5c34974ea671a6dff1de932b34e65a7fc138b",
+  "fixture": "nav-drafts",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

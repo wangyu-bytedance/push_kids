@@ -1,6 +1,16 @@
 # Issue Learning Records
 
+[TK-R1-01 复数练习误归水果词义](ISS-20261212-TEXTBOOK-GRAMMAR.md)、[KD-R3-01 部分确认后复用旧草稿版本](ISS-20261212-EDITED-DRAFT-VERSION.md)、[TK-BATCH-01 单科上传未使用本批教材覆盖](ISS-20261212-TEXTBOOK-BATCH-EDITION.md)。
+
+[NAV-R1](ISS-20261212-NAV-LEARNING-ENTRY.md) 学习入口与草稿保护、[AI-R3-01](ISS-20261212-MISTAKE-RETRY-DECISIONS.md) 重试失败后的家长决定、[AI-R3-02](ISS-20261212-MISTAKE-HISTORY-BASIS.md) 历次作答的判错来源。
+
+[删除同批单题](ISS-20261212-MISTAKE-PARTIAL-DELETE.md)覆盖待核项、排除项和专用图片边界。
+
+[错题知识依据来源](ISS-20261212-MISTAKE-EVIDENCE.md)记录照片被误记为家长文字的问题和跨页证据修复。
+
 [跨端学习身份与分段保存](ISS-20261212-INTAKE-IDENTITY.md)追踪 R124-01 至 04 的规范知识、同名异义、单字证据及旧客户端重放。
+
+[独立足迹页系统返回](ISS-20261212-DIARY-SYSTEM-BACK.md)记录 6A 首轮评审发现的面板退出保护缺失，已本地修复并增加原生返回回归。
 
 [MCP HTTP 日志](ISS-20261212-MCP-HTTP-LOGS.md)记录发布前发现的状态短语与会话头日志问题，已在本地修复并加入 INFO/DEBUG 回归。
 

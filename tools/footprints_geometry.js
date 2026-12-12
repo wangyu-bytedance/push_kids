@@ -22,7 +22,7 @@ const FIXTURE = `function(state) {
   const child={id:'synthetic',name:'合成测试孩子',label:'合成测试孩子',active:true};
   const photo={id:'synthetic-photo',import_id:'synthetic-import',version:2,state:'ready',
     job_state:'succeeded',local_date:'2024-02-03',local_time:'12:30:00',has_display:false,
-    previewUrl:'/assets/illustrations/record-camera.png',
+    previewUrl:'/assets/illustrations/record-camera.webp',
     is_manual:false,dateLabel:'2024-02-03',placeLabel:'合成地点 · 较长名称用于验证窄屏换行',
     sourceLabel:'照片元数据 · 家长填写',statusLabel:'待核对',expiryLabel:'2026-10-25 12:00 UTC'};
   const visit={id:'synthetic-visit',local_date:'2024-02-03',place_name:'合成地点 · 较长名称用于验证窄屏换行',

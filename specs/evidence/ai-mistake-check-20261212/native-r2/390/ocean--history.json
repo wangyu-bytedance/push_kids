@@ -1,0 +1,106 @@
+{
+  "route": "pages/mistakes/detail",
+  "theme": "ocean",
+  "viewport": [
+    390,
+    844,
+    390,
+    844
+  ],
+  "sdk": "3.17.4",
+  "guard": {
+    "marker": "notebook-offline-v1",
+    "useCloud": false,
+    "requests": 1,
+    "transport": 0
+  },
+  "nodes": [
+    {
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 637.8984375,
+      "width": 390,
+      "height": 637.8984375
+    },
+    {
+      "selector": ".pg-title",
+      "left": 18,
+      "right": 372,
+      "top": 20,
+      "bottom": 50.71875,
+      "width": 354,
+      "height": 30.71875
+    },
+    {
+      "selector": ".notebook",
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 637.8984375,
+      "width": 390,
+      "height": 637.8984375
+    },
+    {
+      "selector": ".pk-card",
+      "left": 18,
+      "right": 372,
+      "top": 97.1171875,
+      "bottom": 449.8984375,
+      "width": 354,
+      "height": 352.78125
+    },
+    {
+      "selector": ".pk-notice",
+      "left": 35,
+      "right": 355,
+      "top": 181.3046875,
+      "bottom": 228.3046875,
+      "width": 320,
+      "height": 47
+    },
+    {
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 236.3046875,
+      "bottom": 285.3046875,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 326.8984375,
+      "bottom": 375.8984375,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 383.8984375,
+      "bottom": 432.8984375,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 461.8984375,
+      "bottom": 510.8984375,
+      "width": 354,
+      "height": 49
+    }
+  ],
+  "tabs": null,
+  "sha256": "619475d170dd66c1321e862590335164ef1284859e2cc8426a0378931d4216ca",
+  "px": 726,
+  "py": 1570,
+  "overflow": [],
+  "small": []
+}

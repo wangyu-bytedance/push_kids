@@ -50,9 +50,15 @@ async function submitCloudPhotoBatch(photos, fields, onProgress, batchKey) {
 }
 
 async function uploadDraftPhotos(draft, photos, onProgress, batchKey, startIndex = 0) {
+  await claimDraftPhotos(draft, photos, onProgress, batchKey, startIndex);
+  return api.request(`/submissions/${draft.id}/finalize`, { method: "POST" });
+}
+
+async function claimDraftPhotos(draft, photos, onProgress, batchKey, startIndex, current = () => true) {
   const total = photos.length;
   for (let index = startIndex; index < total; index += 1) {
     const metadata = await imageMetadata(photos[index]);
+    if (!current()) throw new Error("档案已切换");
     const ticket = await api.request("/media/upload-tickets", {
       method: "POST",
       idempotencyKey: `${batchKey}-media-${draft.media_count - startIndex + index}`,
@@ -62,16 +68,17 @@ async function uploadDraftPhotos(draft, photos, onProgress, batchKey, startIndex
         byte_size: metadata.byteSize
       }
     });
+    if (!current()) throw new Error("档案已切换");
     const fileID = await uploadObject(photos[index], ticket.cloud_path, (progress) => {
       if (onProgress) onProgress(Math.round((index + progress / 100) / total * 100));
     });
+    if (!current()) throw new Error("档案已切换");
     await api.request("/media/claims", {
       method: "POST",
       data: { ticket_id: ticket.ticket_id, file_id: fileID }
     });
     if (onProgress) onProgress(Math.round((index + 1) / total * 100));
   }
-  return api.request(`/submissions/${draft.id}/finalize`, { method: "POST" });
 }
 
-module.exports = { imageMetadata, uploadObject, submitCloudPhotoBatch, uploadDraftPhotos };
+module.exports = { claimDraftPhotos, imageMetadata, uploadObject, submitCloudPhotoBatch, uploadDraftPhotos };

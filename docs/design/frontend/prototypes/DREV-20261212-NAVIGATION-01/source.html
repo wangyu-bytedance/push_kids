@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>知芽 · 导航调整</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#203f34;background:#f4f4ef;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;min-height:44px;min-width:44px;display:flex;gap:8px;align-items:center;justify-content:center}
+button:disabled{cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+button:not(:disabled):active{opacity:.77}
+svg,img{display:block;flex-shrink:0}
+h1,h2,h3,p{margin:0}
+svg{width:21px;height:21px}
+[hidden]{display:none!important}
+#layout{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:center;gap:clamp(48px,9vw,134px);padding:32px;min-height:100vh}
+aside{width:346px;flex-shrink:0}
+.stamp{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:.12em;color:#38634e}
+.stamp svg{width:28px;height:28px}
+aside h1{font:700 32px/1.32 "Songti SC",serif;margin:26px 0 12px}
+aside p{color:#52685d;min-height:48px}
+aside .pair{display:flex;background:#e4e9e1;border-radius:13px;padding:3px;margin:24px 0 12px;gap:3px}
+aside button{font-size:14px;flex:1;border-radius:10px}
+aside button[aria-pressed=true]{background:#fff;color:#144936;box-shadow:0 1px 6px #203f3412;font-weight:650}
+aside label,.label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
+aside select{width:100%;min-height:46px;border:1px solid #d6dfd5;background:white;padding:0 12px;border-radius:10px;font-size:15px}
+#themes{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#themes button{justify-content:flex-start;padding:0 11px;border:1px solid transparent}
+#themes button[aria-pressed=true]{border-color:#b8c9bc}
+#themes i{width:18px;height:18px;border-radius:50%;border:1px solid #1a403724}
+#sizes{display:flex;gap:8px}
+#sizes button{border:1px solid #d2dcd3;font-variant-numeric:tabular-nums}
+#steps{margin:20px 0 0;padding-top:15px;border-top:1px solid #d3dbd4;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#steps button{color:#185539;font-weight:600;background:#e3ebe1}
+#steps span{font-variant-numeric:tabular-nums;font-size:14px;padding:0 5px}
+aside footer{font-size:13px;color:#52685d;margin-top:16px}
+#frame{position:relative;flex-shrink:0}
+#phone{position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;transform-origin:0 0;
+  font:15px/1.5 var(--pk-sans);background:var(--pk-canvas);color:var(--pk-ink);border-radius:38px;
+  box-shadow:0 0 0 7px #fff,0 20px 65px -15px #234b3642;--p:var(--pk-primary-strong);--sub:var(--pk-ink-2);
+  --fill:var(--pk-surface);--tint:var(--pk-primary-tint);--gap:var(--pk-line);--rad:var(--pk-r-md);--wide:var(--pk-r-xl)}
+.export #layout{padding:0;display:block;min-height:0}
+.export aside{display:none}
+.export #phone{border-radius:0;box-shadow:none}
+@media(max-width:880px){
+  #layout{padding:18px 12px;flex-direction:column;gap:24px}aside{width:min(100%,430px)}
+  aside h1,aside p,.stamp,#steps,aside footer,aside label,.label{display:none}
+  aside .pair{margin:0 0 6px}#themes{grid-template-columns:repeat(6,1fr);margin-top:4px}
+  #themes button{justify-content:center;padding:0;font-size:0;gap:0}#themes i{width:23px;height:23px}
+  #sizes{display:none}
+}
+.brand{position:relative;display:flex;align-items:center;justify-content:center;color:var(--p);font-size:17px;font-weight:650;
+  padding-top:22px;height:68px;flex-shrink:0;background:var(--pk-canvas)}
+.brand button{position:absolute;left:10px}
+.brand svg{margin-right:5px;width:18px;height:18px}
+.chev{width:8px;height:8px;flex:none;display:inline-block;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 4px}
+.chev.left{transform:rotate(-135deg);width:12px;height:12px}
+.chev.down{transform:rotate(135deg);margin-top:-4px}
+main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:34px}
+main::-webkit-scrollbar{display:none}
+header{isolation:isolate;position:relative;padding:17px 18px 19px;min-height:86px}
+header.art{min-height:148px}
+.cover{display:block;position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:center;
+  mask-image:linear-gradient(transparent,#000 15%,#000 74%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect;pointer-events:none}
+header.art:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,var(--pk-canvas),transparent 78%);opacity:.85;pointer-events:none}
+.spot{height:78px;width:125px;position:absolute;bottom:0;right:45px;object-fit:contain;opacity:.28;z-index:-1}
+.heading,.flex,.row,.between,.panel-title,.child,.cap,.chips{display:flex;align-items:center;gap:10px}
+.heading{position:relative;align-items:flex-start;justify-content:space-between}
+.heading h1{font:700 24px/1.34 var(--pk-serif);margin:6px 0;text-wrap:balance}
+.large .heading h1{font-size:28px}
+.child{flex-shrink:0;color:var(--pk-ink);border:1px solid var(--gap);background:var(--fill);border-radius:30px;
+  gap:6px;padding:5px 9px 5px 5px;font-weight:650;font-size:14px;max-width:42%}
+.avatar,.symbol,.bubble,.mark{display:grid;place-items:center;background:var(--tint);color:var(--p);flex-shrink:0}
+.avatar{height:27px;width:27px;border-radius:50%}
+.truncate{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub,.muted,.date,.caption,small{color:var(--sub);font-weight:400;font-size:14px;line-height:1.5}
+.sub{position:relative;margin-top:4px;max-width:65%}
+.stack{padding:0 17px;display:flex;flex-direction:column;gap:14px}
+.panel{border-radius:var(--wide);background:var(--fill);padding:16px;box-shadow:var(--pk-e1)}
+.rows{padding:1px 16px}
+.row{width:100%;text-align:left;min-height:64px;padding:11px 0;justify-content:flex-start}
+.row + .row,.line{border-top:1px solid var(--pk-line-soft)}
+.row b,.row small{display:block}
+.row b{font-size:16px;font-weight:600}
+.row small{margin-top:2px}
+.symbol{width:36px;height:36px;border-radius:var(--rad)}
+.row .chev,.muted svg{color:var(--sub)}
+.grow{flex:1;min-width:0}
+h2{font-size:17px;line-height:1.4;font-weight:650}
+h3,.label-inline{font-size:15px;font-weight:600}
+.panel-title,.between{justify-content:space-between}
+.group{padding:6px 3px 0}
+.group + .panel{margin-top:-5px}
+.link{color:var(--p);font-size:15px;font-weight:650}
+.btn{background:var(--p);color:var(--pk-ink-inv);border-radius:var(--rad);min-height:48px;padding:0 17px;font-weight:600;font-size:16px}
+.btn svg{width:20px;height:20px}
+.btn.small{min-height:44px;font-size:15px;padding:0 13px}
+.btn.light{background:var(--tint);color:var(--p)}
+.btn:disabled{background:var(--pk-surface-sunken);color:var(--sub)}
+.btn.full{width:100%}
+.segment{display:flex;gap:4px;padding:4px;background:var(--pk-surface-sunken);border-radius:var(--pk-r-lg)}
+.segment button{flex:1;font-weight:550;border-radius:var(--rad);color:var(--sub)}
+.segment [aria-pressed=true]{background:var(--fill);color:var(--p);box-shadow:var(--pk-e1);font-weight:650}
+.note{background:var(--tint);padding:11px 13px;font-size:14px;border-radius:var(--rad);display:flex;align-items:center;gap:8px;line-height:1.6;color:var(--p)}
+.note.alert{background:var(--pk-danger-bg);color:var(--pk-ink)}
+.pill{font-size:14px;color:var(--p);padding:4px 9px;display:inline-flex;align-items:center;gap:5px;border-radius:30px;background:var(--tint)}
+.pill.att{background:var(--pk-attention-bg);color:var(--pk-ink)}
+.chips{gap:7px;flex-wrap:wrap}
+.chip{font-size:14px;padding:0 11px;background:var(--fill);border-radius:var(--rad);border:1px solid var(--gap)}
+.chip[aria-pressed=true]{background:var(--tint);border-color:var(--p);color:var(--p);font-weight:600}
+.chip .chev{margin-right:0}
+.uploader,.empty{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:18px;width:100%;text-align:center}
+.uploader{min-height:133px;background:var(--pk-primary-wash);border:1px dashed var(--pk-primary-hairline);border-radius:var(--pk-r-lg);color:var(--p);font-size:16px;font-weight:600}
+.uploader img{width:82px;height:62px;object-fit:contain}
+.uploader svg,.bubble svg{width:29px;height:29px}
+.bubble{width:62px;height:62px;border-radius:50%;margin-bottom:12px}
+.empty{padding:38px 22px;gap:8px}
+.empty .btn{margin-top:14px}
+textarea{background:var(--fill);border:1px solid var(--gap);border-radius:var(--rad);resize:none;padding:12px;width:100%;min-height:82px;display:block;font-size:16px}
+textarea::placeholder{color:var(--sub)}
+.actions{flex-shrink:0;padding:9px 17px 30px;display:flex;flex-direction:column;gap:6px;background:var(--pk-canvas);box-shadow:0 -7px 16px var(--pk-canvas)}
+.actions .btn{flex:auto}
+.actions .caption{text-align:center}
+.mini{height:44px;width:44px;object-fit:contain}
+.entries{display:grid;gap:12px}
+.entry{width:100%;text-align:left;align-items:stretch;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.entry h3{font-size:17px}
+.entry .line{padding-top:11px}
+.entry .symbol{height:44px;width:44px}
+.numbers{font-size:26px;color:var(--p);font-weight:650;line-height:1.3}
+.stat{padding:12px 0;display:flex;text-align:center}
+.stat > div{flex:1}
+.stat > div + div{border-left:1px solid var(--gap)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin:8px -9px 12px}
+.week button{display:grid;gap:1px;padding:5px 0;min-height:54px;border-radius:var(--rad);font-variant-numeric:tabular-nums}
+.week [aria-pressed=true]{color:var(--pk-ink-inv);background:var(--p)}
+.week span{font-size:14px}
+.week b{font-size:16px}
+.gallery{display:flex;gap:10px;margin-top:14px}
+.thumb{background:var(--pk-primary-wash);border-radius:var(--rad);flex:1;height:94px;flex-direction:column;gap:5px;color:var(--p);font-size:14px}
+.thumb img{width:85%;height:52px;object-fit:contain}
+.dates{font-size:14px;font-variant-numeric:tabular-nums;color:var(--sub)}
+.tabs{flex-shrink:0;display:flex;background:var(--fill);padding:7px 2px 24px;border-top:1px solid var(--gap);box-shadow:0 -3px 18px -11px var(--pk-overlay);z-index:1}
+.tabs button{position:relative;display:flex;flex:1;flex-direction:column;justify-content:flex-start;gap:2px;
+  color:var(--sub);font-size:14px;font-weight:500;line-height:20px}
+.tabs .mark{position:relative;display:grid;place-items:center;background:transparent;border-radius:50%;width:29px;height:29px;color:inherit}
+.tabs button[aria-current=page]{font-weight:650;color:var(--p)}
+.tabs [aria-current=page] .mark{background:var(--tint)}
+.tabs .camera .mark,.tabs .camera[aria-current=page] .mark{width:54px;height:54px;margin-top:-25px;border:3px solid var(--fill);
+  box-shadow:0 7px 14px -6px var(--pk-primary-hairline);background:var(--p);color:var(--pk-ink-inv)}
+.tabs .camera svg{width:25px;height:25px}
+.badge{position:absolute;top:-6px;right:-17px;border-radius:15px;padding:0 5px;font:650 14px/19px var(--pk-sans);color:var(--pk-ink-inv);background:var(--pk-primary-strong);outline:2px solid var(--fill)}
+#overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;background:#06191670}
+.sheet{background:var(--fill);border-radius:var(--wide) var(--wide) 0 0;width:100%;padding:12px 20px 32px;max-height:83%;overflow:auto}
+.sheet .panel-title{margin-bottom:10px}
+.sheet p{line-height:1.7;margin-bottom:16px}
+.sheet .btn{margin-top:10px}
+#toast{position:absolute;bottom:125px;left:50%;width:max-content;transform:translateX(-50%);text-align:center;background:var(--pk-ink);color:var(--fill);
+  font-size:14px;max-width:85%;border-radius:var(--rad);padding:12px 18px;z-index:5}
+</style>
+<div id="layout">
+  <aside aria-label="设计预览控制">
+    <div class="stamp" id="stamp"></div>
+    <h1>知芽 · 导航调整</h1>
+    <p id="intro"></p>
+    <div class="pair" id="phases"></div>
+    <label for="scenes">起始场景</label><select id="scenes" aria-label="起始场景"></select>
+    <span class="label">界面风格</span><div id="themes"></div>
+    <span class="label">预览尺寸</span><div id="sizes"></div>
+    <div id="steps"><button data-step="-1">上一个</button><span id="count"></span><button data-step="1">下一个</button></div>
+    <footer>设置页展示末尾分组。可试点导航、切换孩子和返回。示例数据仅用于预览，不调用相册、网络或数据库。</footer>
+  </aside>
+  <div id="frame"><div id="phone" aria-label="知芽交互预览"></div></div>
+</div>
+<script>
+'use strict';
+const themes=__THEMES__, media=__MEDIA__, sizes=__SIZES__, glyphs=__GLYPHS__;
+
+(()=>{
+
+const $ = s=>document.querySelector(s);
+const params=new URLSearchParams(location.search), exporting=params.has('export');
+document.body.classList.toggle('export',exporting);
+const scenes=[
+  ['settings-a','6A','设置 · 更多记录','settings'],
+  ['learning-a','6A','记录 · 仅学习记录','records'],
+  ['calendar-a','6A','原日程入口','calendar'],
+  ['travel','6A','旅行日记 · 独立页','footprints'],
+  ['drafts','6A','旅行日记 · 待核对照片','footprints'],
+  ['archive','6A','已归档孩子 · 原草稿','footprints'],
+  ['viewer','6A','只读成员 · 查看足迹','footprints'],
+  ['no-active','6A','设置 · 仅有已归档孩子','settings'],
+  ['preview','6A','照片预览 · 原位返回','footprints'],
+  ['travel-link','6A','旧旅行链接 · 无权访问','settings'],
+  ['today','6B','今日 · 日程安排','today'],
+  ['notebook','6B','错题集 · 已有错题','mistakes'],
+  ['records','6B','记录 · 学习内容','records'],
+  ['reports','6B','报表 · 保留知识点统计','reports'],
+  ['settings','6B','设置 · 更多记录','settings'],
+  ['mistake','6B','记录 · 预选错题','records'],
+  ['empty','6B','错题集 · 首次使用','mistakes'],
+  ['loading','6B','错题集 · 正在加载','mistakes'],
+  ['error','6B','错题集 · 读取失败','mistakes'],
+  ['readonly','6B','错题集 · 只读成员','mistakes'],
+  ['guard','6B','切换类型 · 保留原输入','records'],
+  ['picker','6B','孩子选择 · 关闭后恢复焦点','records'],
+  ['long','6B','长名字 · 大标题与 99+','settings'],
+  ['legacy','6B','旧日程链接 · 定位 12 月 13 日','today'],
+  ['invalid','6B','旧日程链接 · 参数失效','today'],
+  ['legacy-travel','6B','旧旅行链接 · 返回设置','footprints']
+];
+const byId=id=>scenes.find(row=>row[0]===id);
+const themeBy=id=>themes.find(t=>t.id===id)||themes[0];
+let theme=themeBy(params.get('theme')), width=Number(params.get('width'))||390;
+let active, phase, page, child, noActive, archived, viewer, mode, section, day, modal, pending, fields, notice, banner, history, filter, settingsScroll, badge, selecting, range, toast;
+const idNames=['小满','小禾','小树（已归档）'];
+const tabs={
+  today:['今日','sprout'], calendar:['日程','calendar'], mistakes:['错题集','mistakes'],
+  records:['记录','camera'], reports:['报表','chart'], settings:['设置','sliders']
+};
+glyphs.mistakes='<rect x="5" y="3" width="15" height="18" rx="2.5"/><path d="M3 7h4m-4 5h4m-4 5h4m4-9 5 5m0-5-5 5m0 4h5"/>';
+function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name].replaceAll('CURRENT','currentColor')}</svg>`}
+function asset(role,cls=''){const url=media[theme.assets[role]];return url?`<img class="${cls}" src="${url}" alt="">`:''}
+const chev='<i aria-hidden="true" class="chev"></i>',down='<i aria-hidden="true" class="chev down"></i>';
+const btn=(act,txt,cls='btn',attrs='')=>`<button class="${cls}" data-act="${act}" ${attrs}>${txt}</button>`;
+const row=(act,key,title,subtitle='',trailing=chev)=>btn(act,`<span class="symbol">${icon(key)}</span><span class="grow"><b>${title}</b>${subtitle?`<small>${subtitle}</small>`:''}</span>${trailing}`,'row');
+const note=(t,level='')=>`<div role="${level?'alert':'status'}" class="note ${level}">${icon(level?'warn':'info')}<span class="grow">${t}</span></div>`;
+const group=(items,cur,type)=>`<div class="segment">${items.map((v,i)=>btn(type+i,v,'',`aria-pressed="${cur===i}"`)).join('')}</div>`;
+const safe=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const current=()=>page==='footprints'&&archived ? 2 : child;
+const who=()=>current()===0&&active==='long'?'欧阳小满和她很长的名字':idNames[current()];
+const fieldKey=()=>`${child}-${mode}`;
+const dirty=()=>Boolean(fields[fieldKey()]?.trim());
+function selectScene(id){
+  const s=byId(id)||scenes[0];
+  [active,phase,,page]=s;
+  noActive=active==='no-active';
+  viewer=['viewer','readonly'].includes(active);
+  archived=active==='archive'||noActive;
+  child=0; fields={};mode=active==='mistake'?1:0;section=0;day=active==='legacy'?13:12;
+  banner={invalid:'日程链接已失效，已显示今天的安排。','travel-link':'已无法访问这份旅行日记，请确认家庭和孩子。'}[active]||'';
+  notice=['empty','loading','error'].includes(active)?active:'';
+  history=false;range=0;filter={};badge=active==='long'?120:0;
+  modal=['picker','preview','drafts','guard'].includes(active)?active:'';
+  selecting=0;settingsScroll=0;pending=null;
+  if(modal==='guard'){fields[fieldKey()]='今天学习了两位数乘一位数。';pending={type:'mode',value:1}}
+  render();
+}
+function header(){
+  const title={settings:'按你们的节奏来',reports:'一点一滴，看得见',records:phase==='6A'?'学习记录':'记录',
+    calendar:'这一周，心里有数',today:'今天，也慢慢来',mistakes:'错题集',footprints:'孩子足迹'}[page];
+  const subtitle={reports:'只统计已确认的学习',today:'12 月 12 日  星期六',calendar:'12 月 7 日 – 13 日'}[page];
+  const bg=page==='footprints'?'':theme.assets.hero?asset('hero','cover'):['reports','calendar'].includes(page)?asset(page==='reports'?'report':'calendar','spot'):'';
+  const picker=noActive&&page!=='footprints'?'':btn('picker',`<span class="avatar" aria-hidden="true">${who()[0]}</span><span class="truncate">${who()}</span>${down}`,'child',`aria-label="切换孩子，当前${who()}"`);
+  return `<header class="${bg&&theme.assets.hero?'art':''}">${bg}<div class="heading"><div class="grow"><h1>${title}</h1>${subtitle?`<p class="sub">${subtitle}</p>`:''}</div>${picker}</div></header>`;
+}
+function settings(){
+  const top=noActive?`<div class="panel"><h2>还没有学习档案</h2><p class="muted">已归档孩子的记录仍可查看。</p></div>`:
+    `<div class="panel rows">${row('host','family','家庭与成员','邀请家人，一起记录与陪伴')}${!viewer?row('host','trash','删除配置','清理孩子资料或当前家庭'):''}${row('host','clock','提醒设置','课前一小时、每晚复习、家人申请')}${row('theme','palette','界面风格',theme.name)}${row('host','info','关于知芽')}</div>`;
+  return `${viewer?note('你是只读成员，可以查看家庭记录。'):''}${top}
+    <h2 class="group">更多记录</h2><div class="panel rows">${row('travel','compass','旅行日记','查看孩子足迹与旅行照片')}</div>
+    ${noActive?`<div class="panel rows">${row('theme','palette','界面风格',theme.name)}</div>`:''}`;
+}
+function footprints(){
+  const label=archived?'已归档':viewer?'只读成员':'';
+  const status=label?note(archived?'已归档，可查看原有足迹'+(viewer?'。':'和核对旧照片。'):'只读成员，可以查看足迹与照片。'):'';
+  const photo=(time,i)=>btn('preview',`${theme.assets.hero?icon(i?'image':'camera'):asset(i?'activity':'travel')}${time}`,'thumb',`aria-label="查看示例照片 ${time}"`);
+  return `${status}<div class="between"><span class="muted">2 个地点　1 座城市　1 个国家　3 张照片</span>${btn('more',icon('more'),'link','aria-label="更多足迹操作"')}</div>
+    ${group(['时间线','轨迹回放','地图点亮'],section,'section')}
+    ${!viewer?btn('drafts',icon('image')+'2 张待核对','btn light full'):''}
+    ${section===0?`<div class="dates">2026 年 12 月 6 日</div><div class="panel">
+        <div class="between"><h2>湖畔公园</h2><small>2 张</small></div>
+        <div class="gallery">${photo('10:32',0)}${photo('11:20',1)}</div>
+        ${btn('preview','查看照片','link full')}</div>`:
+      `<div class="panel empty"><div class="bubble">${icon('compass')}</div><h2>${section===1?'轨迹回放':'地图点亮'}</h2><p class="muted">湖畔公园 · 观景台</p>${btn('section0','回到时间线','link')}</div>`}
+    ${!viewer&&!archived?btn('photo',icon('plus')+'导入照片','btn full'):''}`;
+}
+function records(){
+  if(viewer) return note('你是只读成员，无法添加记录。')+btn('tab-reports','到报表查看历史记录','btn light');
+  const target=phase==='6B';
+  const photoTitle=mode?'错题照片':'学习照片';
+  return `${target?group(['学习内容','错题'],mode,'mode'):''}
+    <div class="panel rows">${row('host','clock',mode?'错题发生时间':'实际学习时间','2026-12-12  17:30','<span class="link">修改</span>')}</div>
+    <div class="between"><h3>${photoTitle}</h3><span class="muted">0 / 9</span></div>
+    ${btn('photo',`${asset('upload')||icon('camera')}添加${photoTitle}<small>拍摄或从相册选择</small>`,'uploader')}
+    ${mode?`<h3>错题范围</h3><div class="chips">${['已有批改标记','圈选或题号','本张都是错题'].map((t,i)=>btn('scope'+i,t,'chip',`aria-pressed="${selecting===i}"`)).join('')}</div>`:''}
+    <div><div class="between"><label for="input" class="label-inline">${mode?'题干和作答':'文字记录'}</label>${mode?'':btn('host',icon('mic')+'语音输入','link')}</div>
+    <textarea id="input" maxlength="300" placeholder="${mode?'输入题目和孩子的作答…':'写下今天学了什么…'}">${safe(fields[fieldKey()]||'')}</textarea></div>
+    ${target?`<div class="panel rows">${row('host','book','本批教材','数学 · 三年级上册')}</div>`:''}`;
+}
+function actions(){
+  if(page!=='records'||viewer||noActive)return '';
+  const target=phase==='6B';
+  return `<div class="actions"><div class="flex">${target?btn('host','手动录入','link'):''}${btn('submit',target?(mode?'识别并保存错题':'识别并保存'):(dirty()?'提交整理':'添加照片或文字后继续'),'btn',dirty()?'':'disabled')}</div>
+    <div class="caption">${target?(mode?'错题只保存到错题集。':'识别完成后自动保存并加入复习。'):'提交后会先生成待确认的草稿，确认后才进入学习档案。'}</div></div>`;
+}
+const examples=[
+  ['数学','已整理','24 × 3 的积是多少？','两位数乘一位数 · 进位','12 月 12 日','pen'],
+  ['英语','待归类','Choose the right word: She ___ a kite.','一般现在时 · 第三人称单数','12 月 10 日','book'],
+  ['语文','已整理','选字填空　公（园／圆）','形近字辨析 · 园与圆','12 月 8 日','brush']
+];
+const types=[['全部科目','数学','英语','语文'],['知识点',...examples.map(e=>e[3].split(' · ')[0])],['全部状态','待归类','已整理']];
+function mistakes(){
+  const add=viewer?'':btn('add',icon('plus')+'添加错题','btn small');
+  if(notice) {
+    const info={empty:['mistakes','还没有错题','可以拍照添加，也可以手动录入。',add],
+      loading:['clock','正在读取错题…','', ''],error:['cloud-off','暂时无法读取错题','请检查网络后重试。',btn('retry',icon('refresh')+'重新读取','btn light')]}[notice];
+    return `<div class="panel empty" role="status"><span class="bubble">${icon(info[0])}</span><h2>${info[1]}</h2><p class="muted">${info[2]}</p>${info[3]}</div>`;
+  }
+  const picked=examples.filter((e,i)=>(!filter[0]||filter[0]===i+1)&&(!filter[1]||filter[1]===i+1)&&(!filter[2]||types[2][filter[2]]===e[1]));
+  return `${viewer?note('你是只读成员，可以查看错题。'):''}<div class="between"><h2>全部错题 <span class="muted">· ${picked.length} 道</span></h2>${add}</div>
+    <div class="chips">${types.map((list,i)=>btn('filter'+i,list[filter[i]||0]+down,'chip',`aria-pressed="${!!filter[i]}"`)).join('')}</div>
+    <div class="entries">${picked.map(e=>btn('item'+examples.indexOf(e),`<span class="between"><span class="flex"><span class="pill">${e[0]}</span><small>${e[4]}</small></span><span class="${e[1]==='待归类'?'pill att':'muted'}">${e[1]}</span></span>
+      <span class="flex"><span class="symbol">${icon(e[5])}</span><b class="grow">${e[2]}</b>${chev}</span>
+      <span class="line muted">${e[3]}</span>`,'panel entry')).join('')||`<div class="panel empty"><h2>没有符合条件的错题</h2>${btn('clear','清除筛选','link')}</div>`}</div>`;
+}
+function agenda(){
+  return `<div class="panel">
+    <div class="panel-title"><h2>日程安排</h2>${viewer?'':btn('schedule',icon('plus')+'添加','link')}</div>
+    <div class="week">${Array.from('一二三四五六日',(d,i)=>btn('day'+(7+i),`<span>${d}</span><b>${7+i}</b>`,'',`aria-pressed="${day===7+i}" aria-label="12 月 ${7+i} 日 周${d}"`)).join('')}</div>
+    <div class="between"><h3>12 月 ${day} 日的安排</h3>${day!==12?btn('day12','回到今天','link'):''}</div>
+    ${day>=12?row('event','piano',day===12?'钢琴课':'钢琴练习',day===12?'15:00 – 16:00 · 课外活动':'10:00 – 10:30 · 自主安排'):row('event','clock','上学接送','07:30 – 08:00 · 出行安排')}
+    </div>`;
+}
+function today(){
+  return `<div class="panel"><div class="between"><small>今天的复习安排</small>${icon('sprout')}</div>
+    <h2 style="margin:9px 0 18px">建议复习 3 项，约 15 分钟</h2>
+    <div class="flex">${btn('host','查看复习','btn grow')}${viewer?'':btn('learning','记录学习','btn light grow')}</div></div>
+    ${phase==='6B'?agenda():btn('tab-calendar',icon('calendar')+'查看日程','btn light')}
+    <div class="panel rows">${row('host','check','每日任务','阅读 · 20 分钟')}</div>`;
+}
+function reports(){
+  return `${group(['近 7 天','近 30 天','近 100 天'],range,'range')}
+    <div class="panel"><h2>学习概览</h2><div class="stat">${['学习记录','知识点','复习次数'].map((t,i)=>`<div><div class="numbers">${[[8,12,9],[32,46,29],[85,106,90]][range][i]}</div><small>${t}</small></div>`).join('')}</div></div>
+    <div class="panel"><h2>知识点</h2>${row('host','pen','两位数乘一位数','数学 · 进位')}${row('host','book','一般现在时','英语 · 第三人称单数')}</div>
+    <div class="panel rows">${row('history','clock','历史记录','',history?'−':down)}${history?row('host','note','12 月 12 日 · 数学','已确认'):''}${row('host','calendar','编辑计划')}</div>`;
+}
+function bar(){
+  if(page==='footprints'||modal)return '';
+  const ids=['today',phase==='6A'?'calendar':'mistakes','records','reports','settings'];
+  return `<nav class="tabs" aria-label="主导航">${ids.map(id=>{
+    const [label,g]=tabs[id],camera=id==='records';
+    const qty=camera&&badge?`<span class="badge">${badge>99?'99+':badge}</span>`:'';
+    return btn('tab-'+id,`<span class="mark">${icon(g)}${qty}</span><span>${label}</span>`,camera?'camera':'',`${id===page?'aria-current="page"':''} aria-label="${label}${qty?'，'+badge+' 条待处理':''}"`);
+  }).join('')}</nav>`;
+}
+
+function sheet(){
+  if(!modal)return '';
+  let title='',html='';
+  const choices=(items,action,selected)=>items.map((t,i)=>btn(action+i,`<span class="grow">${t}</span>${i===selected?icon('check'):''}`,'row',`aria-pressed="${i===selected}"`)).join('');
+  if(modal==='guard'){
+    const switching=pending.type==='child';
+    title=switching?'切换孩子？':'切换记录类型？';
+    html=`<p>${who()}的${mode?'错题':'学习内容'}还没有提交。切换后会保留原输入，返回时可继续填写。</p>${btn('continue',switching?'切换到'+idNames[pending.value]:'切换到'+(pending.value?'错题':'学习内容'),'btn full')}${btn('close',page==='records'?'继续填写':'取消切换','btn full light')}`;
+  }else if(modal==='picker'){
+    title='切换孩子';html=choices(noActive?[idNames[2]]:idNames.slice(0,archived&&page==='footprints'?3:2),'child',noActive?0:current());
+  }else if(modal==='theme'){
+    title='界面风格';html=choices(themes.map(t=>t.name),'theme',themes.indexOf(theme));
+  }else if(modal==='more'){
+    title='更多足迹操作';html=`${!viewer?row('host','sliders','足迹设置'):''}${row('archived','family','已归档孩子')}`;
+  }else if(modal==='archived'){
+    title='已归档孩子';html=row('child2','user',idNames[2]);
+  }else if(modal==='drafts'){
+    title='2 张待核对';html=`<p class="muted">${who()} · 未确认的照片</p>${row('preview','image','12 月 6 日 10:35','湖畔公园')}${row('preview','image','12 月 6 日 11:18','待补地点')}`;
+  }else if(modal==='preview'){
+    title='湖畔公园';html=`<div class="empty"><div class="bubble">${icon('image')}</div><h3>照片预览</h3><p class="muted">12 月 6 日 10:32</p></div>${btn('close','返回','btn light full')}`;
+  }else if(modal==='photo'){
+    title='添加照片';html=`${row('simulation','camera','拍照')}${row('simulation','image','从相册选择')}${btn('close','取消','btn light full')}`;
+  }else if(modal.startsWith('filter')){
+    const i=+modal.slice(-1);
+    title=['筛选科目','筛选知识点','筛选状态'][i];html=choices(types[i],'pick',filter[i]||0);
+  }else if(modal.startsWith('item')){
+    const e=examples[+modal.slice(-1)];title='原题详情';html=`<p>${e[0]} · ${e[4]}</p><p><b>${e[2]}</b></p><p>${e[3]}</p>${btn('close','返回错题集','btn light full')}`;
+  }else if(modal==='schedule'||modal==='event'){
+    title=modal==='schedule'?'添加日程':'日程详情';
+    html=`<p>12 月 ${day} 日${modal==='event'?' · '+(day===12?'钢琴课':day===13?'钢琴练习':'上学接送'):''}</p>${btn('close','返回安排','btn light full')}`;
+  }
+  return `<div id="overlay"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="panel-title"><h2 id="dialog-title">${title}</h2>${btn('close',icon('close'),'link','aria-label="关闭"')}</div>${html}</section></div>`;
+}
+let focusAfter='',previousSheet='',oldScroll=0;
+function render(restore='',scroll=0){
+  if(modal&&$('#phone main'))oldScroll=$('#phone main').scrollTop;
+  if(!byId(active))return;
+  const info=byId(active);
+  $('#stamp').innerHTML=icon('sprout')+'交互预览　/　06';
+  $('#intro').textContent=phase==='6A'?'在设置里打开「旅行日记」，再返回设置。记录页只保留学习内容，日程仍在原位。':'试试从「错题集」添加错题，或到「今日」切换日程日期。其余页面保留原有入口。';
+  $('#phases').innerHTML=['6A · 移动旅行入口','6B · 切换主导航'].map((t,i)=>`<button data-scene="${i?'notebook':'settings-a'}" aria-pressed="${phase===(i?'6B':'6A')}">${t}</button>`).join('');
+  $('#scenes').innerHTML=scenes.map(([id,st,name])=>`<option value="${id}" ${active===id?'selected':''}>${st}　${name}</option>`).join('');
+  $('#themes').innerHTML=themes.map(t=>`<button title="${t.name}" aria-label="${t.name}" data-theme="${t.id}" aria-pressed="${theme.id===t.id}"><i style="background:linear-gradient(135deg,${t.tokens['pk-primary']} 50%,${t.tokens['pk-canvas']} 50%)"></i>${t.name}</button>`).join('');
+  $('#sizes').innerHTML=Object.entries(sizes).map(([w,h])=>`<button data-size="${w}" aria-pressed="${+w===width}">${w} × ${h}</button>`).join('');
+  $('#count').textContent=`${scenes.indexOf(info)+1} / ${scenes.length}`;
+  const phone=$('#phone');
+  phone.style.cssText=theme.style.replace(/([\d.]+)rpx/g,(_,n)=>Number(n)*width/750+'px')+`;width:${width}px;height:${sizes[width]}px;`;
+  phone.className=active==='long'?'large':'';
+  const back=page==='footprints';
+  const brand=back?btn('back','<i class="chev left" aria-hidden="true"></i>','','aria-label="返回设置"')+'孩子足迹':icon('sprout')+'知芽';
+  const content=noActive&&page!=='settings'&&!back?`<div class="panel empty"><h2>还没有学习档案</h2>${btn('tab-settings','前往设置','btn light')}</div>`:
+    ({today,calendar:agenda,records,mistakes,reports,settings,footprints})[page]();
+  const inert=modal?'inert aria-hidden="true"':'';
+  phone.innerHTML=`<div class="brand" ${inert}>${brand}</div><main ${inert}>${header()}<div class="stack">${banner?note(banner,'alert'):''}${content}</div></main>${modal?'':actions()}${bar()}${sheet()}<div id="toast" role="status" hidden></div>`;
+  resize();
+  const focus=modal?$('#overlay [data-act=close]'):restore?phone.querySelector(`[data-act="${restore}"]`):null;
+  if(focus)focus.focus({preventScroll:true});
+  $('main').scrollTop=scroll;
+}
+function resize(){
+  const fit=exporting?1:Math.min(1,(innerWidth<=880?innerWidth-38:innerWidth-520)/width,
+    innerWidth<=880?1:Math.max(.67,(innerHeight-75)/sizes[width]));
+  $('#frame').style.cssText=`width:${width*fit}px;height:${sizes[width]*fit}px`;
+  $('#phone').style.transform=`scale(${fit})`;
+}
+function tell(message){
+  const el=$('#toast');el.textContent=message;el.hidden=false;
+  clearTimeout(toast);toast=setTimeout(()=>el.hidden=true,2200);
+}
+function applyPending(){
+  if(pending.type==='child'){
+    if(pending.value!==2)child=pending.value;
+    archived=pending.value===2;
+    filter={};notice='';day=12;section=0;
+  }else{mode=pending.value;page='records'}
+  pending=null;modal='';render();
+}
+function guard(type,value){
+  pending={type,value};
+  if(dirty()&&(type==='child'||mode!==value)){
+    modal='guard';render();
+  }else applyPending();
+}
+function act(action){
+  const scroll=$('main').scrollTop,idx=+action.slice(-1);
+  if(!modal){focusAfter=action;oldScroll=scroll;previousSheet=''}
+  if(action==='close'){
+    modal=previousSheet;previousSheet='';pending=null;return render(focusAfter,oldScroll);
+  }
+  if(action==='continue')return applyPending();
+  if(action==='host'||action==='submit')return tell('此处仅展示入口，预览不会提交数据。');
+  if(action==='simulation'){modal='';render('photo',oldScroll);return tell('预览不会访问相机或相册。')}
+  if(action==='travel'){settingsScroll=scroll;page='footprints';section=0;banner='';archived=noActive;return render()}
+  if(action==='photo'&&page==='footprints')return tell('此处直接打开系统相册。预览不读取照片。');
+  if(action==='more'&&viewer)action='archived';
+  if(action==='back'){page='settings';return render('travel',settingsScroll)}
+  if(action.startsWith('tab-')){
+    const dest=action.slice(4);if(dest===page)return;
+    page=dest;banner='';return render();
+  }
+  if(action==='add'||action==='learning')return guard('mode',action==='add'?1:0);
+  if(action.startsWith('mode'))return guard('mode',idx);
+  if(action.startsWith('child'))return guard('child',noActive?2:idx);
+  if(action.startsWith('day'))day=Number(action.slice(3));
+  else if(action.startsWith('scope'))selecting=idx;
+  else if(action.startsWith('section'))section=idx;
+  else if(action.startsWith('range'))range=idx;
+  else if(/^pick\d$/.test(action)){filter[+modal.slice(-1)]=idx;modal=''}
+  else if(action==='clear')filter={};
+  else if(action==='history')history=!history;
+  else if(action==='retry')notice='';
+  else if(/^theme\d/.test(action)){theme=themes[idx];modal=''}
+  else{
+    if(modal==='drafts'&&action==='preview')previousSheet=modal;
+    modal=action;
+  }
+  render(focusAfter,scroll);
+}
+document.addEventListener('click',event=>{
+  if(event.target.id==='overlay')return act('close');
+  const b=event.target.closest('button');if(!b||b.disabled)return;
+  const {scene,act:action,step,theme:chosen,size}=b.dataset;
+  if(action)return act(action);
+  if(scene)return selectScene(scene);
+  if(step)return selectScene(scenes[(scenes.indexOf(byId(active))+Number(step)+scenes.length)%scenes.length][0]);
+  if(chosen)theme=themeBy(chosen);
+  if(size)width=+size;
+  render('', $('main').scrollTop);
+  if(chosen||size)$(chosen?`[data-theme="${chosen}"]`:`[data-size="${size}"]`).focus({preventScroll:true});
+});
+document.addEventListener('keydown',e=>{
+  if(!modal)return;
+  if(e.key==='Escape'){e.preventDefault();act('close')}
+  if(e.key==='Tab'&&$('#overlay').contains(document.activeElement)){
+    const buttons=[...document.querySelectorAll('#overlay button')],i=buttons.indexOf(document.activeElement);
+    e.preventDefault();buttons[(i+buttons.length+(e.shiftKey?-1:1))%buttons.length].focus();
+  }
+});
+$('#scenes').addEventListener('change',e=>selectScene(e.target.value));
+$('#phone').addEventListener('input',e=>{
+  if(e.target.id!=='input')return;
+  fields[fieldKey()]=e.target.value;
+  const submit=$('[data-act=submit]');submit.disabled=!dirty();
+  if(phase==='6A')submit.textContent=dirty()?'提交整理':'添加照片或文字后继续';
+});
+window.addEventListener('resize',resize);
+window.preview={scenes,show:(id,t)=>{theme=themeBy(t);selectScene(id)},view:()=>({page,phase,modal,mode,child,day,archived,viewer})};
+selectScene(params.get('scene'));
+
+})();
+</script>
+</html>

@@ -19,13 +19,13 @@ def main() -> None:
     primary_tabs = app_json.get("tabBar", {}).get("list", [])
     expected_tabs = [
         "pages/today/index",
-        "pages/calendar/index",
+        "pages/mistakes/index",
         "pages/records/index",
         "pages/reports/index",
         "pages/settings/index",
     ]
     if [item.get("pagePath") for item in primary_tabs] != expected_tabs:
-        fail("expected today/calendar/records/reports/settings primary tabs")
+        fail("expected today/mistakes/records/reports/settings primary tabs")
     for page in pages:
         for suffix in (".js", ".json", ".wxml", ".wxss"):
             path = APP_ROOT / f"{page}{suffix}"

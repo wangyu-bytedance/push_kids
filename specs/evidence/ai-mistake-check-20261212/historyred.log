@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: assisted capability, bounded scope and manual fallback on old service
+ok 1 - assisted capability, bounded scope and manual fallback on old service
+  ---
+  duration_ms: 23.166417
+  type: 'test'
+  ...
+# Subtest: only a versioned parent decision is sent, repeated taps cannot save twice
+ok 2 - only a versioned parent decision is sent, repeated taps cannot save twice
+  ---
+  duration_ms: 5.485708
+  type: 'test'
+  ...
+# Subtest: conflict retains evidence until refresh, viewer and switched child cannot decide
+ok 3 - conflict retains evidence until refresh, viewer and switched child cannot decide
+  ---
+  duration_ms: 7.343334
+  type: 'test'
+  ...
+# Subtest: history labels match the source of each attempt
+not ok 4 - history labels match the source of each attempt
+  ---
+  duration_ms: 4.485834
+  type: 'test'
+  location: 'tests/frontend/ai-mistake-check.test.js:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   undefined,
+    +   undefined,
+    +   undefined,
+    +   undefined
+    -   '老师错标',
+    -   '家长确认',
+    -   'AI 判错',
+    -   '家长指定'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '老师错标'
+    1: '家长确认'
+    2: 'AI 判错'
+    3: '家长指定'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/ai-mistake-check.test.js:82:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: correction has a confirmation and targets just the selected attempt
+ok 5 - correction has a confirmation and targets just the selected attempt
+  ---
+  duration_ms: 2.224917
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.47725

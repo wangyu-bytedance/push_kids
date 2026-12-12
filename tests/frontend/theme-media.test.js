@@ -9,7 +9,7 @@ test("upload decoration has its own local media role rather than reusing the pag
   for (const theme of registry.listThemes()) {
     const presentation = registry.presentation(theme.id);
     if (theme.id === "original") {
-      assert.equal(presentation.assets.upload, "/assets/illustrations/record-camera.png");
+      assert.equal(presentation.assets.upload, "/assets/illustrations/record-camera.webp");
     } else {
       assert.equal(presentation.assets.upload, "", theme.id + " uses the semantic camera glyph");
       assert.match(presentation.assets.hero, /^\/assets\/themes\/[a-z]+\.jpg$/);

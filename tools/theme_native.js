@@ -19,6 +19,7 @@ const out = path.resolve(outputRoot, String(width));
 const only = process.argv.find((v) => v.startsWith("--only="))?.slice(7);
 const caseFilter = process.argv.find((v) => v.startsWith("--case="))?.slice(7);
 const headerBlend = process.argv.includes("--header-blend");
+const navigation = process.argv.includes("--navigation");
 const childHeading = process.argv.includes("--child-heading");
 const headerCapture = headerBlend || childHeading;
 const themes = only ? registry.listThemes().filter((t) => t.id === only) : registry.listThemes();
@@ -43,7 +44,7 @@ const fixtures = {
     weeks: [], weekDays: [], weekdays: [], weekEmpty: false, itemCount: 1, conflictCount: 0,
     items: [{ id: "calendar-event", source: "calendar", name: "阅读时间", kind: "other", kind_label: "自主安排",
       start_time: "18:00", end_time: "18:30", time_text: "18:00–18:30", conflict_lines: [] }] },
-  "pages/records/index": { recordType: "learning", inputText: "今天阅读了《小蝌蚪找妈妈》，认识了新的词语。", photos: [],
+  "pages/records/index": { inputText: "今天阅读了《小蝌蚪找妈妈》，认识了新的词语。", photos: [],
     selectedChildId: child.id, occurredDate: "2026-11-06", occurredTime: "18:30", saving: false, voiceState: "idle" },
   "pages/reports/index": { report: {}, days: 7, metrics: [
     { label: "学习记录", text: "12", ariaLabel: "学习记录 12 条", trend: { available: false } },
@@ -94,13 +95,11 @@ const recordScene = (name, data) => ({ name: "refine-" + name, category: "refine
   route: "pages/records/index", data: { ...common, ...fixtures["pages/records/index"],
     date: "2026-11-07", time: "18:30", text: "保留的学习草稿", hasText: true, ...data } });
 const refinement = [
-  recordScene("menu", { recordTypeOpen: true }),
-  recordScene("long-name", { children: [{ ...child, name: "用于三视口检查的较长孩子昵称" }], recordTypeOpen: true }),
+  recordScene("long-name", { children: [{ ...child, name: "用于三视口检查的较长孩子昵称" }] }),
   recordScene("media-failure", { themeArtFailed: true, uploadArtFailed: true }),
-  recordScene("travel", { recordType: "travel", travelChildren: [child], travelChildIndex: 0, travelChildId: child.id }),
-  recordScene("photos", { photos: ["/assets/illustrations/record-books.png"] }),
-  recordScene("uploading", { photos: ["/assets/illustrations/record-books.png"], saving: true, uploadProgress: 45 }),
-  recordScene("upload-error", { photos: ["/assets/illustrations/record-books.png"], error: "上传暂未完成，照片与文字仍保留。" })
+  recordScene("photos", { photos: ["/assets/illustrations/record-books.webp"] }),
+  recordScene("uploading", { photos: ["/assets/illustrations/record-books.webp"], saving: true, uploadProgress: 45 }),
+  recordScene("upload-error", { photos: ["/assets/illustrations/record-books.webp"], error: "上传暂未完成，照片与文字仍保留。" })
 ];
 const headerScenarios = [
   ["today", "today/index"], ["reports", "reports/index"], ["records", "records/index"],
@@ -113,7 +112,6 @@ const headerScenarios = [
   ["cleanup-confirm", "delete-settings/index", { mode: "child", targetName: "小满" }],
   ["image-failure", "reports/index", { themeArtFailed: true }],
   ["long-title", "delete-settings/index", { mode: "child", targetName: "用于检查长标题换行的孩子昵称需要完整显示" }],
-  ["record-menu", "records/index", { recordTypeOpen: true }]
 ].map(([name, suffix, extra]) => {
   const route = "pages/" + suffix;
   return { name, route, category: "header-blend", data: { ...common, ...fixtures[route], ...extra } };
@@ -122,12 +120,10 @@ const anotherChild = { ...child, id: "another", name: "小秋", label: "小秋",
 const childChoices = [child, anotherChild];
 const childHeadingScenarios = [
   ["today", "today"], ["calendar", "calendar"], ["records", "records"],
-  ["travel", "records", { recordType: "travel", travelChildren: childChoices, travelChildIndex: 0 }],
   ["reports", "reports"], ["settings", "settings"], ["footprints", "footprints"],
   ["empty", "today", { children: [], dashboard: null }],
   ["single", "calendar", { children: [child], multiChild: false }],
   ["long-name", "reports", { children: [{ ...child, name: "一个用于窄屏检查的很长的孩子昵称" }, anotherChild] }],
-  ["record-menu", "records", { recordTypeOpen: true }],
   ["record-saving", "records", { saving: true }],
   ["missing-art", "reports", { themeArtFailed: true, introArtFailed: true }],
   ["calendar-no-spot", "calendar", { introArtFailed: true }],
@@ -137,6 +133,53 @@ const childHeadingScenarios = [
   const data = { ...common, ...fixtures[route], children: childChoices, multiChild: true, ...extra };
   return { name, route, category: "child-heading", data };
 });
+
+const archived = { ...child, active: false, label: "小满（已归档）" };
+const navigationScenarios = [
+  ["learning", "records", { date: "2026-12-12", time: "17:30" }],
+  ["long-name", "records", { children: [{ ...child, name: "用于检查长昵称换行和提交保护的孩子" }, anotherChild], saving: true }],
+  ["settings", "settings"], ["viewer", "settings", { canWrite: false, isManager: false }],
+  ["archive-only", "settings", { children: [], childId: "", archivedChildren: [archived] }],
+  ["diary-error", "settings", { diaryError: "已无法访问这份旅行日记，请确认家庭和孩子。" }],
+  ["diary", "footprints"], ["readonly", "footprints", { canWrite: false, hasArchivedChildren: true }],
+  ["archived", "footprints", { child: archived, children: [archived], archivedVisible: true }],
+  ["drafts", "footprints", { sheet: "review", drafts: [{ id: "draft", place_name: "湖畔公园" }] }],
+  ["preview", "footprints", { sheet: "photo", photoList: [{ id: "photo", previewUrl: "/assets/illustrations/settings-travel.png" }] }]
+].map(([name, suffix, extra]) => {
+  const route = "pages/" + suffix + "/index";
+  return { name: "nav-" + name, route, category: "navigation", action: suffix === "settings" ? "diary" : "",
+    data: { ...common, ...fixtures[route], children: childChoices, multiChild: true,
+      ...(suffix === "footprints" ? { summary: { drafts: 2, photos: 1, places: 1, cities: 1, countries: 1 } } : {}), ...extra } };
+});
+function validateNavigation(measured, item) {
+  const errors = measured.validation_errors;
+  const nodes = (selector) => measured.nodes.filter((n) => n.host === "page" && n.selector === selector);
+  const requireCount = (selector, count) => {
+    if (nodes(selector).length !== count) errors.push("Unexpected node count for " + selector);
+  };
+  if (item.route === "pages/settings/index") {
+    requireCount(".diary-entry", 1);
+    const [row] = nodes(".diary-entry"), [label] = nodes(".diary-entry .r-s");
+    const tab = measured.nodes.find(n => n.host === "tab-bar" && n.selector === ".tabbar");
+    if (!row || !label || row.top < 0 || row.bottom > (tab?.top || measured.viewport.height) + 1 ||
+        parseFloat(label.fontSize) < 14 || label.right > row.right + 1) errors.push("Diary row is clipped or too small");
+  } else if (item.route === "pages/records/index") {
+    requireCount(".record-heading .pg-title", 1);
+    requireCount(".record-type-title", 0);
+    requireCount(".record-heading .child-chip", 1);
+  } else {
+    requireCount(".fp-import", Number(item.data.canWrite && item.data.child.active));
+    requireCount(".fp-drafts", Number(item.data.canWrite));
+    requireCount(".fp-tab", 3);
+    requireCount(".fp-sheet", Number(Boolean(item.data.sheet)));
+  }
+  for (const selector of [".diary-entry", ".record-heading .child-chip", ".fp-tab", ".fp-more", ".fp-drafts", ".fp-import"]) {
+    for (const n of nodes(selector)) {
+      if (n.left < -1 || n.right > measured.viewport.width + 1 || n.height < 43.5 || n.width < 43.5)
+        errors.push("Control out of bounds or below 44px: " + selector);
+    }
+  }
+}
 const socket = new WebSocket("ws://127.0.0.1:" + port), pending = new Map(); let seq = 0;
 socket.onmessage = (event) => { const m = JSON.parse(event.data); const handler = pending.get(m.id);
   if (handler) { pending.delete(m.id); handler(m); } };
@@ -155,15 +198,15 @@ const geometry = `function(){return new Promise(resolve=>{
   const p=getCurrentPages().slice(-1)[0], info=wx.getWindowInfo();
   const selectors=['.theme-page','.page','.theme-header','.pk-card','.btn','.theme-entry','.pk-sheet','.pk-cta-bar',
     '.pk-notice','.sk','.pk-empty','.grade-sheet','.grade-primary','.grade-secondary','.theme-picker-sheet',
-    '.theme-picker-head','.theme-picker-foot','.theme-picker-close','.theme-choice','.record-type-title',
+    '.theme-picker-head','.theme-picker-foot','.theme-picker-close','.theme-choice',
     '.hero-note','.manager-panel','.icon-btn','.add-entry','.report-intro .pg-title',
-    '.theme-header-art','.record-heading-content','.record-type-menu','.record-upload-glyph','.record-upload-art'];
+    '.theme-header-art','.record-heading-content','.record-upload-glyph','.record-upload-art'];
   function collect(host,label){return new Promise(done=>{const q=wx.createSelectorQuery().in(host);
     selectors.forEach(s=>q.selectAll(s).fields({rect:true,size:true,computedStyle:['backgroundColor','color','fontSize','fontFamily','lineHeight']}));
     q.exec(result=>done(selectors.flatMap((selector,i)=>(result[i]||[]).map(n=>({host:label,selector,...n})))));});}
   const hosts=[[p,'page']];
   const picker=getApp().getThemeFixturePicker();if(picker&&picker.data.visible)hosts.push([picker,'theme-picker']);
-  ['theme-picker','#grade-confirmation','primary-nav','#today-learning','review-inventory','footprints-embedded'].forEach(s=>{
+  ['theme-picker','#grade-confirmation','primary-nav','#today-learning','review-inventory'].forEach(s=>{
     const c=p.selectComponent(s);if(c)hosts.push([c,s]);});
   const bar=p.getTabBar&&p.getTabBar();if(bar)hosts.push([bar,'tab-bar']);
   Promise.all(hosts.map(h=>collect(h[0],h[1]))).then(rows=>resolve({route:p.route,theme:p.data.theme.id,
@@ -172,11 +215,29 @@ const geometry = `function(){return new Promise(resolve=>{
     source:'native wx.createSelectorQuery; synthetic fixtures; production WXML/WXSS exact; page loading lifecycles suppressed'}));
 })}`;
 // Keep style reads separate from bounds. DevTools can reject computedStyle on the selector bridge.
+const navigationGeometry = `function(){return new Promise(resolve=>{
+  const p=getCurrentPages().slice(-1)[0], info=wx.getWindowInfo();
+  const selectors=['.page','.theme-header-art','.record-heading .pg-title','.record-heading .child-chip',
+    '.record-type-title','.diary-entry','.diary-entry .r-s','.fp-more','.fp-tab','.fp-drafts',
+    '.fp-import','.fp-sheet','.footprints-page','.child-chip','.pk-cta-bar','.tabbar'];
+  function collect(host,label){return new Promise(done=>{
+    const q=wx.createSelectorQuery().in(host);
+    selectors.forEach(s=>q.selectAll(s).boundingClientRect());
+    q.exec(groups=>done(selectors.flatMap((selector,i)=>(groups[i]||[]).map(
+      ({left,right,top,bottom,width,height})=>({host:label,selector,left,right,top,bottom,width,height})))));
+  });}
+  const bar=p.getTabBar&&p.getTabBar(), jobs=[collect(p,'page')];
+  if(bar)jobs.push(collect(bar,'tab-bar'));
+  Promise.all(jobs).then(groups=>resolve({route:p.route,theme:p.data.theme.id,
+    viewport:{width:info.windowWidth,height:info.windowHeight,screenWidth:info.screenWidth,screenHeight:info.screenHeight},
+    base_library:wx.getAppBaseInfo().SDKVersion,nodes:[].concat(...groups),
+    source:'native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed'}));
+})}`;
 const headerGeometry = `function(){return new Promise(resolve=>{
   const p=getCurrentPages().slice(-1)[0], info=wx.getWindowInfo();
   const selectors=['.theme-header','.theme-header-art','.theme-header-content','.theme-header .pg-title',
     '.theme-header .screen-heading','.theme-header .rec-title','.theme-header .child-chip',
-    '.record-type-title','.record-type-menu','.record-type-choice','.theme-heading-row',
+    '.theme-heading-row',
     '.theme-heading-title','.theme-heading-row .child-chip','.theme-heading-row .chip-nm',
     '.theme-heading-row .chev','.theme-heading-title .pg-title','.theme-header-spot','.pg-context'];
   const query=wx.createSelectorQuery();
@@ -188,13 +249,13 @@ const headerGeometry = `function(){return new Promise(resolve=>{
     source:'native selector bounds and DevTools Element.getStyles; isolated fixture, production WXML/WXSS exact'}));
 })}`;
 const headingSelectors = [".theme-header .pg-title", ".theme-header .screen-heading",
-  ".theme-header .rec-title", ".record-type-title"];
-async function readHeaderStyles() {
+  ".theme-header .rec-title"];
+async function readHeaderStyles(selectors = [".theme-header", ...headingSelectors]) {
   const { pageId } = await send("App.getCurrentPage");
   const styles = {};
   const names = ["background-color", "border-top-left-radius", "border-top-width", "box-shadow",
     "font-size", "line-height", "color"];
-  for (const selector of [".theme-header", ...headingSelectors]) {
+  for (const selector of selectors) {
     const { elements } = await send("Page.getElements", { pageId, selector });
     if (!elements.length) continue;
     const { elementId } = elements[0];
@@ -231,11 +292,7 @@ function validateHeader(measured, theme, item) {
   }
   if (item.name === "long-title" && title.height <= parseFloat(measured.styles[title.selector]["line-height"]) + 1)
     errors.push("Long heading must wrap");
-  if (item.name === "record-menu") {
-    const menu = node(".record-type-menu");
-    if (!menu || !inViewport(menu) || menu.top < title.bottom - 1) errors.push("Record menu must fit below its trigger");
-  }
-  for (const entry of measured.nodes.filter((n) => [".theme-header .child-chip", ".record-type-title", ".record-type-choice"].includes(n.selector))) {
+  for (const entry of measured.nodes.filter((n) => [".theme-header .child-chip"].includes(n.selector))) {
     if (entry.height < 43.5 || entry.width < 43.5 || !inViewport(entry)) errors.push("Header control is too small or out of bounds");
   }
   return errors;
@@ -293,12 +350,17 @@ async function capture(theme, item) {
   await navigate(item.route);
   await call("function(id,data,action){getApp().theme.setTheme(id);getApp().themeFixture(data);" +
     "const p=getCurrentPages().slice(-1)[0],bar=p.getTabBar&&p.getTabBar();" +
-    "if(bar){const tabs=['pages/today/index','pages/calendar/index','pages/records/index','pages/reports/index','pages/settings/index'];" +
+    "if(bar){const tabs=['pages/today/index','pages/mistakes/index','pages/records/index','pages/reports/index','pages/settings/index'];" +
     "bar.setData({selected:tabs.indexOf(p.route)});}" +
-    "if(action==='picker')p.openThemePicker();if(action!=='header')wx.pageScrollTo({scrollTop:0,duration:0});return true;}",
+    "if(action==='picker')p.openThemePicker();if(action!=='header')wx.pageScrollTo({scrollTop:action==='diary'?100000:0,duration:0});return true;}",
   [theme.id, item.data, headerCapture ? "header" : item.action || ""]);
   await pause(140);
-  const measured = await call(headerCapture ? headerGeometry : geometry);
+  const measured = await call(navigation ? navigationGeometry : headerCapture ? headerGeometry : geometry);
+  if (navigation && item.route === "pages/settings/index") {
+    measured.styles = await readHeaderStyles([".diary-entry .r-s", ".diary-heading"]);
+    const subtitle = measured.nodes.find(n => n.selector === ".diary-entry .r-s");
+    if (subtitle) subtitle.fontSize = measured.styles[".diary-entry .r-s"]?.["font-size"] || "0px";
+  }
   if (!measured || measured.viewport.screenWidth !== width || measured.viewport.screenHeight !== captureViewports[width]
       || measured.route !== item.route || measured.theme !== theme.id)
     throw Error("Unexpected native viewport, route or theme: " + JSON.stringify(measured && { viewport: measured.viewport, route: measured.route, theme: measured.theme }));
@@ -328,10 +390,7 @@ async function capture(theme, item) {
     measured.validation_errors.push("Expected record banner is absent");
   if (banner && (Math.abs(banner.height - banner.width * 304 / 780) > 1 || banner.left < -1 || banner.right > width + 1))
     measured.validation_errors.push("Record banner must retain its natural ratio inside the viewport");
-  if (item.name === "refine-menu" || item.name === "refine-long-name") {
-    const menu = measured.nodes.find((n) => n.host === "page" && n.selector === ".record-type-menu");
-    if (!menu || menu.left < -1 || menu.right > width + 1) measured.validation_errors.push("Record menu must be visible inside the viewport");
-  }
+  if (item.category === "navigation") validateNavigation(measured, item);
   measured.touch_errors = measured.nodes.filter((n) => [".btn", ".theme-picker-close", ".theme-choice", ".icon-btn", ".add-entry"].includes(n.selector)
     && (n.height < 43.5 || n.width < 43.5)).map((n) => ({ selector: n.selector, width: n.width, height: n.height }));
   if (measured.touch_errors.length) measured.validation_errors.push("Native control touch target below44px");
@@ -391,52 +450,102 @@ async function childSheetActions() {
   }
   console.log("NATIVE_CHILD_SHEET_ACTIONS_PASS " + rows.length);
 }
-async function recordMenuActions() {
-  await navigate("pages/records/index");
-  async function tap(selector, index) {
-    await tapElement(selector, index);
-    return call("function(){const p=getCurrentPages().slice(-1)[0],w=wx.getWindowInfo();" +
-      "return {type:p.data.recordType,open:p.data.recordTypeOpen,theme:p.data.theme.id,width:w.screenWidth,height:w.screenHeight};}");
+
+async function diaryBackActions() {
+  // This runner operates on the offline theme copy. Only dialog answers and data reloads are stubbed.
+  await call(`function(){
+    const p=getCurrentPages().slice(-1)[0];
+    if(!getApp().themeFixture || !p.onSheetBack) throw Error("Expected an offline diary");
+    p.load=async function(){};
+    return true;
+  }`);
+  const results = [];
+  const open = async (sheet) => {
+    await call(`function(sheet){
+      const p=getCurrentPages().slice(-1)[0];
+      p.pendingFiles=sheet==="upload-error"?["synthetic"]:null;
+      p.setData({sheet,saving:sheet==="uploading",hasPendingUpload:!!p.pendingFiles,
+        form:{city:"合成"},editing:sheet==="edit"?{id:"synthetic"}:null});
+      return true;
+    }`, [sheet]);
+    await pause(220);
+  };
+  const back = async (step, expected, answer) => {
+    if (answer !== undefined) {
+      await send("App.mockWxMethod", { method: "showModal", result: { confirm: answer, cancel: !answer } });
+    }
+    await call("function(){wx.navigateBack({delta:1});return true;}");
+    await pause(440);
+    const result = await call(`function(){
+      const stack=getCurrentPages(),p=stack.slice(-1)[0];
+      return {route:p.route,depth:stack.length,sheet:p.data.sheet,locked:!!(p.closingSheet||p.data.resetBack),
+        pending:!!(p.pendingFiles&&p.pendingFiles.length),hasPendingUpload:!!p.data.hasPendingUpload,
+        edited:!!p.data.editing&&p.data.form.city==="合成",saving:!!p.data.saving};
+    }`);
+    if (result.route !== "pages/footprints/index" || result.depth !== 2 || result.sheet !== expected ||
+        result.locked || result.pending !== (expected === "upload-error") ||
+        result.hasPendingUpload !== result.pending || result.saving !== (expected === "uploading") ||
+        result.edited !== (expected === "edit")) {
+      throw Error("Unexpected diary return " + step + " " + JSON.stringify(result));
+    }
+    results.push({ step, ...result });
+  };
+  try {
+    await open("review");
+    await back("review", "");
+    await open("uploading");
+    await back("busy", "uploading");
+    await back("busy-again", "uploading");
+    for (const sheet of ["edit", "upload-error"]) {
+      await open(sheet);
+      await back(sheet + "-cancel", sheet, false);
+      await back(sheet + "-discard", "", true);
+    }
+  } finally {
+    await send("App.mockWxMethod", { method: "showModal" });
   }
+  return results;
+}
+
+async function diaryEntryActions() {
   const rows = [];
   for (const theme of themes) {
-    await call("function(id,data){const p=getCurrentPages().slice(-1)[0];p.pageVisible=true;" +
-      "getApp().theme.setTheme(id);getApp().themeFixture(data);return true;}",
-    [theme.id, { ...common, ...fixtures["pages/records/index"], recordTypeOpen: false }]);
-    await pause(180);
-    const open = await tap(".record-type-title");
-    const dismiss = await tap(".record-type-dismiss");
-    const reopen = await tap(".record-type-title");
-    const travel = await tap(".record-type-choice", 1);
-    const embedded = childHeading ? await call(`function(){
-      const page=getCurrentPages().slice(-1)[0],view=page.selectComponent('#travel-diary');
-      if(!view)return {present:false,extraChildHeading:false};
-      return new Promise(resolve=>{
-        const query=wx.createSelectorQuery().in(view);
-        query.select('.fp-embedded').boundingClientRect();
-        query.select('.theme-heading-row').boundingClientRect();
-        query.exec(([host,heading])=>resolve({present:!!host,extraChildHeading:!!heading}));
-      });
-    }`) : undefined;
-    const reopenTravel = await tap(".record-type-title");
-    const learning = await tap(".record-type-choice");
-    const result = { theme: theme.id, open, dismiss, reopen, travel, embedded, reopenTravel, learning };
-    const steps = [open, dismiss, reopen, travel, reopenTravel, learning];
-    if (steps.some((step) => step.theme !== theme.id || step.width !== width || step.height !== captureViewports[width]) ||
-      !open.open || dismiss.open || !reopen.open || travel.open || travel.type !== "travel" ||
-      (childHeading && (!embedded.present || embedded.extraChildHeading)) ||
-      !reopenTravel.open || learning.open || learning.type !== "learning")
-      throw Error("Native record menu flow failed: " + JSON.stringify(result));
-    rows.push(result);
-    fs.writeFileSync(path.join(out, "header-record-actions.json"), JSON.stringify(rows, null, 2) + "\n");
+    // Re-launch between themes because the offline copy suppresses page onShow.
+    await send("App.callWxMethod", { method: "reLaunch", args: [{ url: "/pages/settings/index" }] });
+    await pause(700);
+    await call(`function(id,data){
+      getApp().theme.setTheme(id);getApp().themeFixture(data);
+      wx.pageScrollTo({scrollTop:100000,duration:0});return true;
+    }`, [theme.id, { ...common, ...fixtures["pages/settings/index"] }]);
+    await pause(240);
+    const state = () => call(`function(){
+      const stack=getCurrentPages(),p=stack.slice(-1)[0],w=wx.getWindowInfo();
+      return {route:p.route,depth:stack.length,theme:p.data.theme.id,width:w.screenWidth,height:w.screenHeight,
+        child:p.options&&p.options.child_id,requests:getApp().themeFixtureRequestCount()};
+    }`);
+    const before = await state();
+    await tapElement(".diary-entry");
+    await pause(450);
+    const opened = await state();
+    if (opened.route !== "pages/footprints/index" || opened.depth !== 2 || opened.child !== child.id ||
+        opened.width !== width || opened.height !== captureViewports[width] || opened.theme !== theme.id)
+      throw Error("Independent diary navigation failed " + JSON.stringify(opened));
+    const sheetReturns = await diaryBackActions();
+    await send("App.callWxMethod", { method: "navigateBack", args: [{ delta: 1 }] });
+    await pause(480);
+    const back = await state();
+    if (back.route !== "pages/settings/index" || back.depth !== 1 || before.requests !== back.requests)
+      throw Error("Unexpected navigation side effect " + JSON.stringify(back));
+    rows.push({ before, opened, sheetReturns, back });
+    fs.writeFileSync(path.join(out, "diary-actions.json"), JSON.stringify(rows, null, 2) + "\n");
   }
-  console.log("NATIVE_RECORD_MENU_ACTIONS_PASS " + rows.length);
+  console.log("NATIVE_DIARY_ACTIONS_PASS " + rows.length);
 }
 async function run() {
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   fs.mkdirSync(out, { recursive: true });
   const start = Date.now(), results = [], failures = [];
-  const matrixKind = childHeading ? "-child-heading" : headerBlend ? "-headers" : "";
+  const matrixKind = navigation ? "-navigation" : childHeading ? "-child-heading" : headerBlend ? "-headers" : "";
   const reportFile = path.join(out, "matrix" + matrixKind + (only ? "-" + only : "") + (caseFilter ? "-" + caseFilter : "") +
     ".json");
   const saveReport = () => fs.writeFileSync(reportFile, JSON.stringify({ width, themes: themes.map((t) => t.id),
@@ -448,7 +557,7 @@ async function run() {
     return;
   }
   if (process.argv.includes("--header-actions")) {
-    await recordMenuActions();
+    await diaryEntryActions();
     return;
   }
   if (process.argv.includes("--actions")) {
@@ -484,7 +593,7 @@ async function run() {
     fs.writeFileSync(path.join(out, "actions.json"), JSON.stringify(actions, null, 2) + "\n");
     console.log("NATIVE_THEME_ACTIONS_PASS " + actions.length);return;
   }
-  const allItems = childHeading ? childHeadingScenarios : headerBlend ? headerScenarios : [...appConfig.pages.map((route) => ({ name: route.replace(/^pages\//, "").replace(/\//g, "-"),
+  const allItems = navigation ? navigationScenarios : childHeading ? childHeadingScenarios : headerBlend ? headerScenarios : [...appConfig.pages.map((route) => ({ name: route.replace(/^pages\//, "").replace(/\//g, "-"),
     category: "route", route, data: { ...common, ...fixtures[route] } })), ...shared.map((s) => ({ ...s, name: "state-" + s.name, category: "state" })),
     ...(process.argv.includes("--refinement") ? refinement : [])];
   const items = caseFilter ? allItems.filter((item) => caseFilter.split(",").includes(item.name)) : allItems;

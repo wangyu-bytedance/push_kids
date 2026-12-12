@@ -1,0 +1,99 @@
+<view class="m-form mt3">
+  <view wx:if="{{m.error}}" class="pk-notice err" aria-live="polite">{{m.error}}</view>
+  <block wx:if="{{canWrite}}">
+    <view class="pk-card m-form" wx:if="{{m.busy}}">
+      <view class="t-h2" aria-live="polite">{{m.receipt.phase==='processing' ? (m.mode==='assisted'?'正在识别并核对作答':'正在识别指定的题目') : (m.focus?'正在保存核对结果':'正在提交错题')}}</view>
+      <button wx:if="{{m.receipt.phase==='processing'}}" class="btn neutral" bindtap="cancelMistake">取消识别</button>
+    </view>
+    <block wx:else>
+      <button class="btn neutral" wx:if="{{m.supplement}}" bindtap="mReturn">返回原核对结果</button>
+      <block wx:if="{{m.receipt.entries.length && m.receipt.phase!=='processing'}}">
+        <view wx:if="{{m.focus}}" class="pk-card m-form">
+          <view class="t-h2">第 {{m.focus.number}} 题 · {{m.focus.label}}</view>
+          <text selectable>{{m.focus.stem || '题图不完整，请补充题干和图示。'}}</text>
+          <text>孩子作答　{{m.focus.answer || '未识别到作答'}}</text>
+          <text wx:if="{{m.focus.reason==='unavailable'}}">AI 核对暂不可用，可手动确认。</text>
+          <button class="btn neutral" bindtap="mPhoto">查看原图</button>
+          <button wx:if="{{m.conflict}}" class="btn" bindtap="pollMistake">刷新结果</button>
+          <block wx:elif="{{m.focus.can_decide}}">
+            <button wx:if="{{m.focus.state==='incomplete'}}" class="btn" bindtap="mSupplement">补充照片</button>
+            <button wx:else class="btn" bindtap="mDecide" data-choice="wrong">{{m.focus.state==='excluded'?'补选为错题':'收为错题'}}</button>
+            <button wx:if="{{m.focus.state!=='excluded'}}" class="btn neutral" bindtap="mDecide" data-choice="correct">不是错题</button>
+          </block>
+          <button class="btn neutral" bindtap="mInspect">返回核对结果</button>
+        </view>
+        <block wx:else>
+          <view class="pk-card m-form" aria-live="polite">
+            <view class="t-h2">{{m.receipt.saved_count?'已收录 '+m.receipt.saved_count+' 道错题':'没有收录错题'}}</view>
+            <text class="t-sub">{{m.receipt.pending_count}} 道待核对 · {{m.receipt.incomplete_count}} 道待补图 · {{m.receipt.excluded_count}} 道未收录</text>
+            <text wx:if="{{m.receipt.more}}">还有题目未处理，请分批录入。</text>
+          </view>
+          <view class="pk-card">
+            <button class="m-check" wx:for="{{m.receipt.entries}}" wx:key="item_id" data-i="{{index}}" bindtap="mInspect">
+              <view class="grow"><view class="t-h3">第 {{item.number}} 题　{{item.label}}</view><view class="t-sub">{{item.preview || '请补充题干和图示'}}</view></view><view class="chev" />
+            </button>
+          </view>
+          <button class="btn" wx:if="{{m.receipt.pending_count || m.receipt.incomplete_count}}" bindtap="submitMistake">重试未决题目</button>
+          <button class="btn neutral" bindtap="newMistake">再记错题</button>
+        </block>
+      </block>
+      <view class="pk-card m-form" wx:elif="{{m.receipt}}">
+        <view class="t-h2" wx:if="{{m.receipt.phase==='failed'}}">识别失败</view>
+        <view class="t-h2" wx:elif="{{m.receipt.phase!=='processing'}}" aria-live="polite">保存 {{m.receipt.saved_ids.length}} 道，{{m.receipt.pending.length}} 道待补充</view>
+        <view wx:if="{{m.receipt.phase==='needs_selection'}}">没有找到清楚的批改标记。请圈选错题或填写题号。</view>
+        <view wx:if="{{m.receipt.pending.length || m.receipt.phase==='needs_material'}}">请补充完整题干和图示。待补题号 {{m.receipt.pending}}</view>
+        <view wx:if="{{m.receipt.more}}">请按题号分批提交其余题目。</view>
+        <button wx:for="{{m.receipt.saved_ids}}" wx:key="*this" class="btn secondary" data-id="{{item}}" bindtap="openSaved">查看第 {{index+1}} 道错题</button>
+        <button wx:if="{{m.receipt.phase==='processing'}}" class="btn" bindtap="pollMistake">重新查询进度</button>
+        <button wx:if="{{m.receipt.phase==='saved' || m.receipt.phase==='cancelled'}}" class="btn" bindtap="newMistake">再记错题</button>
+        <button wx:else class="btn neutral" bindtap="cancelMistake">结束本次录入</button>
+      </view>
+      <view class="pk-card m-form" wx:if="{{!m.receipt || (!m.receipt.entries.length && m.receipt.phase!=='saved' && m.receipt.phase!=='cancelled' && m.receipt.phase!=='processing')}}">
+        <view class="t-h2">{{m.mode==='manual' ? '手动录入' : '记录错题'}}</view>
+        <text class="t-sub c-ink-2">保存到错题集，学习记录和复习计划保持不变。</text>
+        <button class="btn" bindtap="mChoose" wx:if="{{m.photos.length < 9}}"><theme-icon name="camera" tone="inverse" size="sm" />{{m.photos.length ? '补充照片' : '添加照片'}}</button>
+        <button class="btn neutral" bindtap="mField" data-field="mode" data-value="{{m.mode==='manual'?(m.assisted?'assisted':'marked'):'manual'}}">{{m.mode==='manual'?'返回照片识别':'手动录入'}}</button>
+        <block wx:if="{{m.mode==='manual' || m.photos.length}}">
+          <picker range="{{m.subjects}}" range-key="name" value="{{m.index}}" disabled="{{!!m.receipt}}" data-field="index" bindchange="mField">
+            <view class="pk-picker">{{m.subjects[m.index].name || '选择科目'}} {{m.subjects[m.index].book}}<view class="chev" /></view>
+          </picker>
+          <picker mode="date" value="{{m.date}}" end="{{today}}" disabled="{{!!m.receipt}}" data-field="date" bindchange="mField"><view class="pk-picker">错题日期 {{m.date}}<view class="chev" /></view></picker>
+          <block wx:if="{{m.photos.length}}">
+            <view class="m-pages"><button class="btn sm {{m.page==index?'':'neutral'}}" wx:for="{{m.photos}}" wx:key="index" bindtap="mField" data-field="page" data-value="{{index}}" aria-label="切换到第{{index+1}}张题图">{{index+1}}</button></view>
+            <view wx:if="{{m.mode==='regions'}}" class="t-sub">在题图上拖出矩形，可圈选多道题。也可以指定题号。</view>
+            <view wx:if="{{m.mode==='regions'}}" class="m-paper" bindtouchstart="regionStart" catchtouchmove="regionMove" bindtouchend="regionEnd">
+              <image mode="widthFix" src="{{m.photos[m.page]}}" aria-label="圈选错题范围" />
+              <view wx:for="{{m.regions}}" wx:key="item" wx:if="{{item.page==m.page}}" class="m-frame" style="{{item.style}}"><text>{{item.item}}</text></view>
+            </view>
+            <image wx:else mode="widthFix" src="{{m.photos[m.page]}}" style="width:100%" aria-label="题图预览" />
+            <button wx:if="{{!m.receipt}}" class="btn neutral" data-i="{{m.page}}" bindtap="mRemove">移除这张照片</button>
+          </block>
+          <block wx:if="{{m.mode==='manual'}}">
+            <textarea class="pk-textarea" auto-height maxlength="8000" placeholder="原题（有题图时选填）" aria-label="原题" value="{{m.question}}" data-field="question" bindinput="mField" />
+            <textarea class="pk-textarea" auto-height maxlength="4000" placeholder="孩子作答（选填）" aria-label="孩子作答" value="{{m.answer}}" data-field="answer" bindinput="mField" />
+            <textarea class="pk-textarea" auto-height maxlength="2000" placeholder="家长备注（选填）" aria-label="家长备注" value="{{m.note}}" data-field="note" bindinput="mField" />
+          </block>
+          <block wx:else>
+            <view class="t-h3">哪些题是错题？</view>
+            <block wx:if="{{m.assisted}}">
+              <button class="btn {{m.mode==='assisted'?'secondary':'neutral'}}" data-field="mode" data-value="assisted" bindtap="mField" aria-pressed="{{m.mode==='assisted'}}">识别错标，未标记的题由 AI 核对</button>
+              <text class="t-sub">确定错误直接收录，存疑的请你核对。</text>
+            </block>
+            <button class="btn {{m.mode==='marked'?'secondary':'neutral'}}" bindtap="mField" data-field="mode" data-value="marked" aria-pressed="{{m.mode==='marked'}}">仅按已有批改标记</button>
+            <view class="btn-row">
+              <button class="btn {{m.mode==='regions'?'secondary':'neutral'}}" data-field="mode" data-value="regions" bindtap="mField">圈选区域</button>
+              <button class="btn {{m.mode==='numbers'?'secondary':'neutral'}}" data-field="mode" data-value="numbers" bindtap="mField">指定题号</button>
+            </view>
+            <button wx:if="{{m.mode==='regions'}}" class="btn neutral" bindtap="undoRegion">已圈 {{m.regions.length}} 道 · 撤销上一个</button>
+            <input wx:if="{{m.mode==='numbers'}}" class="pk-input" value="{{m.numbers}}" data-field="numbers" placeholder="多个题号用逗号分隔" aria-label="指定题号" maxlength="340" bindinput="mField" />
+            <button class="btn {{m.mode==='all'?'secondary':'neutral'}}" bindtap="mField" data-field="mode" data-value="all" aria-pressed="{{m.mode==='all'}}">整张都是错题</button>
+          </block>
+          <label class="flex t-sub">同日再次作答，单独保存<switch checked="{{m.again}}" data-field="again" bindchange="mField" /></label>
+          <button class="btn" bindtap="submitMistake">{{m.mode==='manual'?'保存到错题集':'识别并保存错题'}}</button>
+        </block>
+        <button class="btn neutral" wx:if="{{m.error && !m.subjects.length}}" bindtap="newMistake">重试</button>
+      </view>
+    </block>
+  </block>
+  <button class="btn neutral" bindtap="openNotebook"><theme-icon name="book" size="sm" />查看错题集</button>
+</view>

@@ -373,6 +373,8 @@ class Subject(Base):
 
 class LearningSubmission(Base):
     __tablename__ = "learning_submissions"
+    intake_kind = Column(String(16), nullable=False, default="learning", server_default="learning")
+    intake_actor = Column(String(36))
     __table_args__ = (
         Index(
             "ix_learning_submissions_family_child_state_created_id",
@@ -635,6 +637,12 @@ class KnowledgeSearchTerm(Base):
 class KnowledgeOccurrence(Base):
     __tablename__ = "knowledge_occurrences"
     __table_args__ = (
+        Index(
+            "ix_knowledge_occurrences_family_record_knowledge",
+            "family_id",
+            "learning_record_id",
+            "knowledge_item_id",
+        ),
         Index(
             "ix_knowledge_occurrences_family_occurred_knowledge",
             "family_id",

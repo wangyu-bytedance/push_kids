@@ -1,0 +1,102 @@
+{
+  "route": "pages/records/index",
+  "theme": "ocean",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.03125,
+      "width": 430,
+      "height": 167.03125
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 261.03125,
+      "bottom": 1006.8203125,
+      "width": 430,
+      "height": 745.7890625
+    },
+    {
+      "host": "page",
+      "selector": ".theme-header-art",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.03125,
+      "width": 430,
+      "height": 167.03125
+    },
+    {
+      "host": "page",
+      "selector": ".record-heading .pg-title",
+      "left": 20,
+      "right": 116,
+      "top": 122.640625,
+      "bottom": 153.359375,
+      "width": 96,
+      "height": 30.71875
+    },
+    {
+      "host": "page",
+      "selector": ".record-heading .child-chip",
+      "left": 304,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 106,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 304,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 106,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".pk-cta-bar",
+      "left": 0,
+      "right": 430,
+      "top": 709.8046875,
+      "bottom": 819,
+      "width": 430,
+      "height": 109.1953125
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "source": "native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed",
+  "screenshot": "ocean--nav-long-name.png",
+  "screenshot_sha256": "e56bb3e78c1182433692e20687ff35fe65b3a3c9b3bfa9a9f154abe5b6b3a0fe",
+  "fixture": "nav-long-name",
+  "category": "navigation",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

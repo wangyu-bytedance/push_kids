@@ -1,0 +1,44 @@
+{
+  "width": 430,
+  "height": 932,
+  "themes": [
+    "original"
+  ],
+  "spec_revision": "TODAY-SCHEDULES-SPEC-01",
+  "design_revision": "DREV-20261212-TODAY-SCHEDULES-01",
+  "expected_groups": 1,
+  "groups": 1,
+  "results": [
+    {
+      "name": "original--today",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [
+        "Native touch target below 44px"
+      ],
+      "horizontal_overflow": [],
+      "touch_errors": [
+        {
+          "host": "schedule",
+          "selector": ".practice-link",
+          "left": 122,
+          "right": 213,
+          "top": 480.28125,
+          "bottom": 521.28125,
+          "width": 91,
+          "height": 41
+        }
+      ],
+      "screenshot_errors": [],
+      "screenshot_sha256": "780eeb6033c2b9b3c65e52aae719a88ee4a2735e8062ba90b363a7e8a3040f88",
+      "unverified": []
+    }
+  ],
+  "failures": [],
+  "not_run": [],
+  "elapsed_ms": 1687,
+  "source_manifest_sha256": "b2181be260b341fca48fc5cebd141abe3802e1c8ce30e23dc2412c4433507e2c",
+  "native_actions_status": "NOT_RUN",
+  "physical_device_status": "NOT_RUN",
+  "acceptance_scope": "synthetic native presentation; real keyboard/delete dialog/clock transitions, business E2E and physical devices require separate evidence"
+}

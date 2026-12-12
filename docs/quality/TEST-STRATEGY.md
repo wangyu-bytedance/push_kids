@@ -1,6 +1,14 @@
 # Test strategy — FEAT-001
 
+2026-12-12 · [TEST-3456-01](../../specs/evidence/EVD-20261212-LEARNING-3456-01.md)。TK01–06 分开验证真实教材元数据、错版、故障回退、首次确认和等价复用。MR01–06 按原作答和本题已确认关联回放状态、计数与游标，SQLite 和 MySQL 5.7 至少五万题、十万作答并含真实学习关联。KD01–07 覆盖来源与草稿版本、幂等、冲突、权限、清理和回退。两个入口交叉重开、六主题原生截图和真机结果须单独记录。设计导出和模拟模型均不得代替相应验收。
+
+2026-12-12 · `TEST-STRATEGY-20261212-MISTAKES-02` · 本地验证中，未上传。[错题验证](../../specs/evidence/EVD-20261212-MISTAKE-NOTEBOOK-01.md)区分来源转录与家长指定、独立学习、回放及共享图片删除。用隔离 MySQL 5.7 和 SQLite 覆盖 5 万题与 10 万次作答。原生合成页面证据不覆盖外部模型准确性和真实设备。[判题及 6B](../../specs/evidence/EVD-20261212-AI-MISTAKE-AND-NAV-01.md)分开验证混合批次、无错、核验矛盾、模型异常、跨家庭、并发决定与按次纠正。合成答题结果只验证策略。
+
 2026-12-12 · `TEST-20261212-INTAKE-01` · [学习与复习验证索引](../../specs/evidence/EVD-20261212-INTAKE-01.md)。本地验证须区分缺模式的旧客户端、明确授权的自动提交和无模型人工输入。分别断言发生数、规范身份数、复习进度和反馈数。文件 SQLite 及隔离 MySQL 5.7 用同步屏障在模型执行期提交人工接管或取消。原生节点和截图按主题、机型、宿主与状态记录，单测与离线设计导出不能替代真机或内容验收。 迁移从空的隔离库升至历史版本后放入测试数据，单独检验 0032 的升级和无新事实时的回退，再向前验证现行版本。复跑[混合客户端与同名异义](regressions/REG-20261212-INTAKE-IDENTITY.md)时保留家长授权、原进度和考点的逐片段来源。
+
+2026-12-12 · `TEST-20261212-TODAY-SCHEDULES-01` · 日程回归使用 `today-schedules.test.js`、`schedule-panel.test.js` 与 `test_today_schedule_projection.py`。覆盖换日、切孩子、归档、后台回执、零点、跨来源冲突和报告隔离。`tools/prepare_schedule_native.py` 生成离线副本，`tools/schedule_native.js` 在两档六主题采集节点和截图。呈现夹具、控制器联动、平台确认框及真机键盘分别计证。[第 5 项 Spec](../../specs/active/FEAT-001-TODAY-SCHEDULES.md) · [本地验证，未上传](../../specs/evidence/EVD-20261212-TODAY-SCHEDULES-01.md)
+
+2026-12-12 · `TEST-20261212-NAVIGATION-6B` · 本地实现，未上传。[导航 Spec](../../specs/active/FEAT-001-NAVIGATION-SIMPLIFICATION.md) · [执行记录](../../specs/evidence/EVD-20261212-AI-MISTAKE-AND-NAV-01.md)。6B 使用 `tools/prepare_mistake_native.py` 和 `tools/mistake_native.js <width> <port> --assisted --project=<copy> --output=<out>` 验证五项选中、题目详情与核对状态。6A 使用 `tools/prepare_theme_native.py` 在全新临时目录建立禁云合成副本。按视口分别运行 `node tools/theme_native.js <width> <port> --project=<copy> --output=<out> --navigation`。用同一项目分别执行 `--header-actions` 检查设置整行进入独立旅行、面板优先返回、连续忙时拦截、编辑和待上传的取消与放弃（模拟弹窗答案）及返回设置，`--actions` 检查主题和输入状态。下列旧记录菜单、内嵌组件及其专项脚本只适用于当时的冻结版本。
 
 Spec02今日追加已生产交付、DONE/completed：最终默认全量1492PASS/146条件SKIP/254.51s，最终真实MySQL5.7.44的15PASS/43.48s，Ruff/format1312、mypy204、DAG204/5通过；独立R2首轮两MAJOR经真实日期及题单竞争Red/Green修复，第二轮APPROVE/0未解决。生产apply、新连接verify、幂等及READ ONLY原服务6项/30分钟、3pending、3卡/14题通过；HTTP/原生/真机NOT_RUN。旧测试首败及旧404根因PARTIAL保留，不用新PASS覆盖历史。[交付EVD](../../specs/evidence/EVD-20261208-ADD-THREE-TODAY.md) · [评审](../../specs/evidence/REVIEW-20261208-ADD-THREE-TODAY.md)。下方Spec01为旧版本历史。
 
@@ -32,9 +40,9 @@ Spec02今日追加已生产交付、DONE/completed：最终默认全量1492PASS/
 
 发布入口回归覆盖候选包、默认预检、确认边界、未知回执的只读核对、版本恢复和日志脱敏。测试用假平台命令，无生产写入。[CLOUD-002 验证记录](../../specs/evidence/EVD-20261108-CLOUD002-RELEASE.md)
 
-孩子切换标题行按 [DESIGN-005 Spec01](../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) 用 `node tools/theme_native.js <width> <port> --child-heading` 检查六主题，每档 90 组。常用两档之外，本 Spec 加验 320×568。用 `--child-sheet-actions` 检查今日、日程、报表及设置的切换弹层，用 `--header-actions` 验证记录类型菜单。原生节点、截图、哈希、操作及未运行项分列。[本地验证](../../specs/evidence/design005-20261108/README.md)
+孩子切换标题行按 [DESIGN-005 Spec01](../../specs/completed/DESIGN-005-CHILD-SWITCH-HEADER.md) 用 `node tools/theme_native.js <width> <port> --child-heading` 检查六主题，每档 90 组。常用两档之外，本 Spec 加验 320×568。用 `--child-sheet-actions` 检查今日、日程、报表及设置的切换弹层，旧版曾用 `--header-actions` 验证记录类型菜单，当前检查设置中的旅行入口。原生节点、截图、哈希、操作及未运行项分列。[本地验证](../../specs/evidence/design005-20261108/README.md)
 
-获批的六主题统一页头运行 `node tools/theme_native.js <width> <port> --header-blend`，按当前两档各执行 108 组。单次用例保留原生节点、截图和哈希，覆盖 13 路由、缺图、长标题、子页分支与菜单；另用 `--header-actions` 执行记录菜单真实点击。0.1.19 候选的两档各 108 组通过，每档六组记录菜单和主题切换通过，430×932 另有 30 组照片入口与异常状态通过。370 项前端测试通过，真机与系统辅助功能待验。设计 HTML 的 216 张批准导出单独归档。[版本证据](../../specs/evidence/client-release-20261108/README.md)
+获批的六主题统一页头运行 `node tools/theme_native.js <width> <port> --header-blend`，按当前两档各执行 108 组。单次用例保留原生节点、截图和哈希，覆盖 13 路由、缺图、长标题、子页分支与菜单；该历史版的 `--header-actions` 用于点击当时的记录菜单。0.1.19 候选的两档各 108 组通过，每档六组记录菜单和主题切换通过，430×932 另有 30 组照片入口与异常状态通过。370 项前端测试通过，真机与系统辅助功能待验。设计 HTML 的 216 张批准导出单独归档。[版本证据](../../specs/evidence/client-release-20261108/README.md)
 
 按[GOV-004](../../specs/completed/GOV-004-AGENT-DEVICE-CHECK-MATRIX.md)，当前两档检查矩阵下，17路由与8共享态覆盖六主题共300组；DESIGN-003增加的7种媒体/菜单运行态共84组。`node tools/theme_native.js --list-viewports` 可列出当前档位，取证时按档位选择模拟器并启用 `--refinement` 枚举新增状态。默认输出到 `dist/theme-native/`；归档时用 `--output=` 指向本轮独立目录。原三档450组计划、批准设计导出和已有原生结果按各自版本保留。局部调优的媒体角色Red→Green及未验范围见[2026-11-07 EVD](../../specs/evidence/design003-20261107/README.md)。
 
