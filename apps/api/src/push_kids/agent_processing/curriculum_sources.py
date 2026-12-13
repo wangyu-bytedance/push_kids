@@ -22,6 +22,7 @@ class SearchSource:
     quoted_body: bool
     # Only the adapter can bind a standards check. Never derive trust from remote metadata.
     standard: Callable[[str, str, str], bool] | None = None
+    point_code: str | None = None
 
 
 @dataclass(frozen=True)

@@ -1,5 +1,13 @@
 # Regression and Reviewer Evaluation Cases
 
+[学习目标复核纠正](REG-20261213-IDENTIFY-TARGETS.md)验证错分技能、作品和句式修订及无关项保护。
+
+[学习照片三科校准](REG-20261213-IDENTIFY-CALIBRATION.md)覆盖算式存疑、教材隔离和出站图预算。
+
+[知识点 ID 直达与历史回退](REG-20261213-IDENTIFY-ID-FIRST.md)核对题号、具体考点、跨路径去重及草稿确认。
+
+[学习照片逐题归组](REG-20261213-QUESTION-FIRST.md)核对独立考点、课标证据和跨页服务失败时的草稿保护。
+
 [Education 核心边界回放](REG-20261212-EDUCATION-CORE-BOUNDARIES.md)为 DRAFT，跟踪题源、目标完整性、正式确认、错题与补录的复评用例。独立金标及最终验收待核。
 
 [TK-R1-01 复数练习误归水果词义](REG-20261212-TEXTBOOK-GRAMMAR.md)、[KD-R3-01 部分确认后复用旧草稿版本](REG-20261212-EDITED-DRAFT-VERSION.md)、[TK-BATCH-01 单科上传未使用本批教材覆盖](REG-20261212-TEXTBOOK-BATCH-EDITION.md)。

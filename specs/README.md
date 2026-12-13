@@ -1,5 +1,13 @@
 # Specs Directory
 
+2026-12-13 [按知识目标去重并保留考点](active/FEAT-001-IDENTIFY-TARGETS.md) · IDENTIFY-TARGETS-04 · VERIFYING，未发布。
+
+2026-12-13 [学习照片三科校准](active/FEAT-001-IDENTIFY-CALIBRATION.md) · IDENTIFY-CALIBRATION-03 · VERIFYING
+
+2026-12-13 [知识点 ID 优先与历史回退](active/FEAT-001-IDENTIFY-ID-FIRST.md) · IDENTIFY-ID-FIRST-02 · VERIFYING
+
+2026-12-13 [学习照片按题识别和知识点归并](active/FEAT-001-QUESTION-FIRST-IDENTIFY.md) · QUESTION-FIRST-01 · VERIFYING
+
 2026-12-13 [今日提示与日程操作顺序](active/UI-20261212-FUTURE-REVIEW-NOTICE.md) · `UI-INTERACTION-SPEC-06` / [设计06](../docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/FRONTEND-SPEC.md) APPROVED / LOCAL_IMPLEMENTED / DELIVERY_PENDING。日程原组件已改为添加在前、箭头最右，当前无未来日期条；96组原生、12组handler桥接与21项定向通过。[当前证据](evidence/EVD-20261213-UI06-SETTINGS-EMPTY.md)。预算FAIL、真机/云交付NOT_RUN，留active。
 
 2026-12-13 [设置空态布局](active/UI-20261213-SETTINGS-EMPTY.md) · `SETTINGS-EMPTY-SPEC-01` / [具体设计01](../docs/design/frontend/prototypes/DREV-20261213-SETTINGS-EMPTY-01/FRONTEND-SPEC.md) APPROVED / LOCAL_IMPLEMENTED / DELIVERY_PENDING。紧凑建档卡、单主按钮、左对齐设置列表，保留归档/权限/更多记录；715项全前端通过，原生及预算明细见同份当前证据。无上传/部署，留active。

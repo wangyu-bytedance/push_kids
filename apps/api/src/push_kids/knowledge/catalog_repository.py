@@ -38,6 +38,7 @@ from push_kids.knowledge.identity_models import (
     KnowledgeConceptDefinition,
 )
 from push_kids.knowledge.math_concepts import DECOMPOSITION_EXCLUDED_CATEGORIES
+from push_kids.knowledge.math_identity import MATH_STANDARD_POINT, resolve_standard_math
 from push_kids.knowledge.private_observations import (
     private_observations,
     verify_private_observations,
@@ -460,6 +461,7 @@ def resolve_proposal_points(
     offset: int = 0,
     selected_identity: str | None = None,
     teaching_goals: Sequence[str] = (),
+    photo_identity_key: str | None = None,
 ) -> ResolutionBatch:
     """Adapt verified extraction hints; names select a type, never establish equivalence."""
     validate_scope(db, scope)
@@ -467,6 +469,8 @@ def resolve_proposal_points(
         raise ValueError("一次最多解析20个提取目标")
     if offset < 0 or offset > 400:
         raise ValueError("无效的目标起点")
+    if photo_identity_key is not None and len(points) != 1:
+        raise ValueError("照片身份须逐项核对")
     # Parent-confirmed names are an exact lookup surface, never a semantic alias.
     # A name must also occur verbatim in this source before it can become a candidate.
     private_rows = (
@@ -484,7 +488,7 @@ def resolve_proposal_points(
                 .limit(401)
             )
         )
-        if points
+        if points and photo_identity_key is None
         else []
     )
     ready: list[ResolvedTarget] = []
@@ -496,6 +500,41 @@ def resolve_proposal_points(
             unresolved.append(UnresolvedTarget(source_index=index, reason="missing_evidence"))
             continue
         evidence = "\n".join(e.detail for e in fragments)
+        if photo_identity_key is not None:
+            definitions = [
+                resolve_standard_math(
+                    point_code=MATH_STANDARD_POINT,
+                    subject=scope.subject_name,
+                    name=point.name,
+                    focus="",
+                    evidence=fragment.detail,
+                )
+                for fragment in fragments
+                if fragment.source == "image"
+            ]
+            if len(definitions) != len(fragments) or any(
+                definition is None
+                or point.name != definition.name
+                or canonical_identity_key(definition) != photo_identity_key
+                for definition in definitions
+            ):
+                unresolved.append(
+                    UnresolvedTarget(source_index=index, reason="unregistered_identity")
+                )
+                continue
+            definition = definitions[0]
+            assert definition is not None
+            if selected_identity is not None and selected_identity != photo_identity_key:
+                raise ConflictError("所选知识不属于本批有效候选")
+            selected_found = selected_identity is not None
+            target = IdentityTarget(
+                kind="math",
+                structured_identity=definition.structured_identity,
+                evidence=fragments,
+                source_index=index,
+            )
+            ready.extend(resolve_targets(scope, (target,)).ready)
+            continue
         grammar = scope.subject_name == "英语" and is_grammar_task(
             point.name,
             point.category,

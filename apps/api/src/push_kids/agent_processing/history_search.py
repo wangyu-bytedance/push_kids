@@ -8,6 +8,7 @@ from sqlalchemy import and_, case, func, select
 from sqlalchemy.orm import Session
 
 from push_kids.agent_processing.contracts import ExistingKnowledgeContext
+from push_kids.agent_processing.photo_identity import PhotoIdentity
 from push_kids.knowledge.normalization import normalize_knowledge_name
 from push_kids.persistence.models import (
     KnowledgeItem,
@@ -20,6 +21,73 @@ MAX_KEYWORDS = 8
 MAX_KEYWORD_CHARS = 40
 MAX_RESULTS_PER_CALL = 20
 MAX_TERMS_PER_ITEM = 32
+
+
+def load_photo_bindings(
+    db: Session, family_id: str, child_id: str, identities: frozenset[PhotoIdentity]
+) -> dict[str, ExistingKnowledgeContext]:
+    """One scoped identity lookup. Never select history text or enumerate title candidates."""
+    if not identities:
+        return {}
+    if len(identities) > 20:
+        raise ValueError("too many photo identities")
+    keys = {item.key: item.subject for item in identities}
+    rows = db.execute(
+        select(
+            KnowledgeItem.identity_key,
+            KnowledgeItem.id,
+            Subject.name.label("subject"),
+            KnowledgeItem.name,
+            KnowledgeItem.category,
+            ReviewItem.id.label("review_id"),
+            ReviewItem.step,
+            ReviewItem.due_date,
+            ReviewItem.active,
+            ReviewItem.state_version,
+            ReviewItem.last_reviewed_on,
+            ReviewItem.review_count,
+        )
+        .join(Subject, KnowledgeItem.subject_id == Subject.id)
+        .outerjoin(
+            ReviewItem,
+            and_(
+                ReviewItem.family_id == family_id,
+                ReviewItem.child_id == child_id,
+                ReviewItem.knowledge_item_id == KnowledgeItem.id,
+            ),
+        )
+        .where(
+            Subject.family_id == family_id,
+            Subject.child_id == child_id,
+            Subject.kind == "learning",
+            Subject.active.is_(True),
+            Subject.name.in_(set(keys.values())),
+            KnowledgeItem.family_id == family_id,
+            KnowledgeItem.child_id == child_id,
+            KnowledgeItem.identity_key.in_(keys.keys()),
+        )
+        .limit(len(keys) + 1)
+    ).all()
+    result = {}
+    for row in rows:
+        if keys.get(row.identity_key) != row.subject or row.identity_key in result:
+            raise ValueError("invalid scoped identity binding")
+        result[row.identity_key] = ExistingKnowledgeContext(
+            knowledge_id=row.id,
+            subject_name=row.subject,
+            name=row.name,
+            category=row.category,
+            review_id=row.review_id,
+            review_step=row.step,
+            review_active=row.active,
+            review_due_date=row.due_date.isoformat() if row.due_date else None,
+            state_version=row.state_version,
+            review_count=row.review_count,
+            last_reviewed_on=row.last_reviewed_on.isoformat() if row.last_reviewed_on else None,
+            coverage_evidence_complete=False,
+            match_signals=["scoped_identity"],
+        )
+    return result
 
 
 @dataclass(frozen=True)

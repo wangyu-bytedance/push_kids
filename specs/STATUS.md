@@ -1,5 +1,13 @@
 # Spec 开发状态与独立验收清单 — 2026-12-12
 
+2026-12-13 [学习照片知识目标归并](active/FEAT-001-IDENTIFY-TARGETS.md) · IDENTIFY-TARGETS-04 / IDENTIFY-ARCH-04 · VERIFYING，识别分支验证，家长验收与云交付待完成。
+
+2026-12-13 [学习照片三科校准](active/FEAT-001-IDENTIFY-CALIBRATION.md) · IDENTIFY-CALIBRATION-03 / IDENTIFY-ARCH-03 · VERIFYING
+
+2026-12-13 [知识点 ID 优先与历史回退](active/FEAT-001-IDENTIFY-ID-FIRST.md) · IDENTIFY-ID-FIRST-02 / IDENTIFY-ARCH-02 · VERIFYING
+
+2026-12-13 [学习照片按题识别和知识点归并](active/FEAT-001-QUESTION-FIRST-IDENTIFY.md) · QUESTION-FIRST-01 / IDENTIFY-ARCH-01 · VERIFYING
+
 Education 迁移的[首轮交接](evidence/education-20261212/EDU-10/HANDOFF.md)和[审阅包](evidence/education-20261212/EDU-10/REVIEW-PACKAGE-01.md)保留当时状态。五项方案及合同 03 对应接线已批。双库 HTTP 通过了部分合成用例，评审发现的误收和不完整自动保存仍阻断启用，见[集成记录](evidence/education-20261212/EDU-10/INTEGRATION-04.md)。
 
 2026-12-12 [Education 迁移总方案](EDUCATION-MINIPROGRAM-20261212.md) · [11 个并行会话](education/EDU-SESSION-REGISTRY-01.json) · [研发授权和落点](education/EDU-SESSION-EXECUTION-20261212.md)。EDU-MP-PLAN-02 / ARCH-01，00/10-SPEC-03、01…08-SPEC-02 主范围获批，09-SPEC-01 仅延期。合同 02 与 [03 增量](evidence/education-20261212/EDU-00/FROZEN-03.sha256)已冻结，07/08 两份原始风格设计与共享提案已批准。[UI05 已交接](evidence/UI05-EDUCATION-HANDOFF-20261212.md)，客户端沿用现有宿主，分域接线和联验进行中。[设计核对 R1](evidence/education-20261212/REVIEW-CONTRACTS-02-R1.md) 仍待闭环。66 图人工金标、实际评测、原生及独立实现评审尚未完成。未云交付，均留 active。

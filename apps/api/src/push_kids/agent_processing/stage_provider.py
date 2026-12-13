@@ -23,6 +23,7 @@ from push_kids.agent_processing.curriculum import CurriculumResearch
 from push_kids.agent_processing.curriculum_kebiao import KebiaoSearch
 from push_kids.agent_processing.curriculum_search import CurriculumSearch
 from push_kids.agent_processing.failures import StageFailure, schema_diagnostics
+from push_kids.agent_processing.learning_photo_encoding import encode_learning_photo
 from push_kids.agent_processing.request_limits import REQUEST_SLOTS as _REQUEST_SLOTS
 from push_kids.agent_processing.review_material_provider import skill_instructions, skill_version
 from push_kids.agent_processing.stage_contracts import TeachingScope
@@ -40,6 +41,8 @@ _REVIEW_MATERIAL_SKILLS = {
 class StagedArkProvider:
     """No DB ownership; every request is stateless and returns a validated DTO."""
 
+    question_first = True
+
     def __init__(self, settings: Settings):
         self.settings = settings
         self.coverage_enabled = settings.coverage_enabled
@@ -49,14 +52,17 @@ class StagedArkProvider:
         )
         self.ai_knowledge_supplement_enabled = settings.ai_knowledge_supplement_enabled
         self.curriculum_research: CurriculumResearch | TextbookResearch | None = None
+        self.question_standards: KebiaoSearch | None = None
         if settings.curriculum_enabled:
             if settings.mcp_config is not None:
-                self.curriculum_research = CurriculumResearch(KebiaoSearch())
+                self.question_standards = KebiaoSearch()
+                self.curriculum_research = CurriculumResearch(self.question_standards)
             elif settings.curriculum_search_api_key is not None:
                 search_key = settings.curriculum_search_api_key.get_secret_value().strip()
                 if search_key:
                     self.curriculum_research = CurriculumResearch(CurriculumSearch(search_key))
         if settings.textbook_chapter_enabled or settings.ai_knowledge_supplement_enabled:
+            self.question_standards = None  # Existing mutually exclusive textbook policy.
             self.curriculum_research = TextbookResearch(
                 chapters_enabled=settings.textbook_chapter_enabled
                 and settings.mcp_config is not None,
@@ -114,8 +120,6 @@ class StagedArkProvider:
         payload_bytes = len(payload_text.encode("utf-8"))
         if payload_bytes > 512 * 1024 or len(images) > 9:
             raise StageFailure("capacity", retryable=False)
-        if any(path.stat().st_size > self.settings.upload_max_bytes for _, path in images):
-            raise StageFailure("capacity", retryable=False)
         skill = self._review_material_instructions.get(stage)
         if skill:
             instructions = f"{instructions}\n\n{skill}"
@@ -146,22 +150,30 @@ class StagedArkProvider:
                     content: list[dict[str, Any]] = [{"type": "input_text", "text": payload_text}]
                     image_bytes = 0
                     for alias, path in images:
-                        mime = {
-                            ".jpg": "image/jpeg",
-                            ".jpeg": "image/jpeg",
-                            ".webp": "image/webp",
-                        }.get(path.suffix.lower(), "image/png")
-                        with path.open("rb") as source:
-                            raw = source.read(self.settings.upload_max_bytes + 1)
-                        if len(raw) > self.settings.upload_max_bytes:
-                            raise StageFailure("capacity", retryable=False)
+                        encoding = asyncio.create_task(
+                            asyncio.to_thread(
+                                encode_learning_photo, path, self.settings.upload_max_bytes
+                            )
+                        )
+                        try:
+                            raw = await asyncio.shield(encoding)
+                        except asyncio.CancelledError:
+                            # Retain the shared request slot until the bounded decode finishes.
+                            while not encoding.done():
+                                try:
+                                    await asyncio.shield(encoding)
+                                except asyncio.CancelledError:
+                                    continue
+                                except Exception:
+                                    break
+                            raise
                         image_bytes += len(raw)
                         content.extend(
                             [
                                 {"type": "input_text", "text": f"材料短编号 {alias}"},
                                 {
                                     "type": "input_image",
-                                    "image_url": f"data:{mime};base64,"
+                                    "image_url": "data:image/jpeg;base64,"
                                     + base64.b64encode(raw).decode(),
                                 },
                             ]

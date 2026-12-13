@@ -1,5 +1,15 @@
 # Push Kids current architecture
 
+## Learning photos · IDENTIFY-ARCH-04 · 2026-12-13
+
+The [local revision](../../specs/active/FEAT-001-IDENTIFY-TARGETS.md) uses `staged-20261213-targets-04`. Ark photo extraction binds `QuestionPage` to source aliases. The host validates the partition and controls evidence IDs, page checks, omissions and compact knowledge plans. One transient grouping stage shares the existing 33-call ceiling. Exact duplicate bytes are read once by the model and retain positions in the bounded knowledge evidence. Verified public standards are general references. No raw question leaves through MCP. A failed page or item-specific review can yield an explicitly incomplete draft. The learning completion service checks a server-only incompleteness bit before automatic saving. No schema or client changes.
+
+Within a batch, learning_groups binds verified identities first. For unbound questions, it consolidates explicit subject-local targets before assigning evidence IDs. These targets include named poems, spelling, stroke order, English vocabulary themes and sentence patterns, and addition/subtraction inequality blanks within a given range. Focus and form stay in the bounded teaching scope. Low-confidence readings can identify conflicts but cannot establish equivalence. Uncorrected items retain target conflict checks. Scoped corrections can replace misread labels and combine related tasks for a second source review. A corrected poem cannot cite conflicting work titles. Subject, ownership and verified identity checks still apply. A local target never creates a new registry key or skips history lookup.
+
+The staged Ark provider encodes each image in memory within a bounded request slot. It validates source size and pixel count, applies EXIF orientation and sends an RGB JPEG (long edge up to 1056, quality 56, at most 2 MiB) without original metadata. Original files and evidence digests stay unchanged. Current authorized subject snapshots supply only recognized book labels and volumes as model hints. The photo prompts distinguish exercise variants from independent skills. A suspected repeated result surrounding a simple fill-in equation keeps its evidence and triggers the incomplete-draft guard.
+
+A validated kebiao point can cover several objectives. The math catalogue maps a reviewed clause plus specific image evidence to a canonical identity. The server joins matching IDs before audit. Corrections invalidate affected shortcuts. Runner verifies each new name against an identity or the search ledger. Exact bindings use one family/child/subject-scoped query for up to 20 keys without historical evidence. Unresolved targets retain the bounded history path. The draft stores only internal identity proofs bound to subject, name, category, existing ID and evidence. Confirmation rechecks the definition, and edits invalidate the proof. No new columns or public fields.
+
 ## Local presentation revision UI06 / SETTINGS-EMPTY-01 · 2026-12-13
 
 The approved [UI06 and Settings empty-state revisions](../../specs/evidence/EVD-20261213-UI06-SETTINGS-EMPTY.md) change only the existing schedule component and Settings WXML/WXSS. The trailing schedule disclosure and title use the same existing state owner; Add remains independent. The compact no-profile Settings branch reuses existing child, family, notification, theme and archive handlers. No new component, abstraction, dependency edge, API, permission or transaction boundary was introduced. Architecture checks pass; the existing source-package budget remains exceeded. Native synthetic presentation is distinct from device, business and cloud delivery acceptance.
@@ -273,6 +283,8 @@ The provider factory selects `StagedArkProvider`. The retained recovery-policy b
 on top of the approved Spec01 generation design. Content architecture03 owns source-grounded DTOs;
 approved success architecture04 runs pipeline `staged-20261101-13` with legacy parity `child-aware-history-agent-20261101-16`.
 The frozen cloud040 package contains that implementation and advisory acceptance. The 2026-11-06 release evidence binds its source hashes and actual deployment. Cloud039 was the prior staged06 package and cannot run against schema0027. Cloud045 delivers staged-20 at 0% traffic with Schema `20261115_0030`. The grouped correction and confirmation boundaries above apply to 045. Cloud044 serves 100% of regular traffic.
+The following sequence describes the prior staged baseline and the retained text path. Local photo requests add question grouping and optional standards research before consolidation. They keep the independent audit and scoped history boundary.
+
 `pipeline.py` owns extraction → consolidation and omission accounting → independent quality review
 (at most one semantic correction) → optional curriculum research in the local textbook revision → scoped history search → alias matching → one final selected-history
 name/scope/skill review → canonical assembly. Each original image is extracted independently with at most two concurrent requests per job
@@ -284,7 +296,8 @@ automatically retried. Explicit core skills do not require invented practice ins
 still requires actual objects or a closed scope. Every
 extracted candidate belongs exactly once to a knowledge item or a bounded, quality-reviewed omission.
 Only lack of learning evidence, missing media or an indeterminate object permits omission. All-omitted
-or unreadable material cannot publish an empty/partial draft; the final output is capped at20 items.
+or fully unreadable batches cannot publish an empty draft. The local learning photo path retains
+independently reviewed items with a parent-facing warning. The final output is capped at 20 items.
 Merge, correction and both reviews receive the same original images/text, subjects and bounded excerpts.
 Extraction is a hint; readable empty candidates can proceed to source verification. Consolidation owns
 up to40 unique e0..e39 evidence entries with actual materials and160-character details; each item has
@@ -296,7 +309,7 @@ the selected goals. Item material ownership uses audited evidence alone; omissio
 lineage because they have no formal evidence. Protected items and evidence identities/content remain
 unchanged. Revision11's obsolete-provenance scope defect is fixed and regression-tested in revision12.
 The server resolves model aliases to canonical identities and assembles only the audited evidence. Models never copy
-database IDs or select tenant scope. Uncertain matching and missing material cannot publish partial drafts.
+database IDs or select tenant scope. Uncertain history matching cannot publish a draft. The local photo path isolates incomplete sources as described above.
 
 `stage_contracts.py` owns bounded strict DTOs and instructions; `stage_provider.py` owns stateless
 `store=false`, explicit disabled thinking, stage output budgets, safe errors and whole-request async
@@ -304,7 +317,7 @@ deadlines. The Provider queues within the absolute deadline, then starts the45-s
 30-second other-stage execution cap after acquiring capacity. Extraction including context groups
 remains within180 seconds and the five-minute lease minus the30-second writeback reserve.
 Extract/group/merge/match permit one bounded structure/reference correction; quality review and final
-reuse review have one request per position. The maximum normal/core calls are18/33, with optional
+reuse review have one request per position. The 18-call baseline adds one transient photo grouping stage within the 33-call ceiling, with optional
 coverage at most one additional call. Review output is8192 tokens; match/reuse2048; extract/group4096
 and merge8192. Successful independent extraction stages survive
 another stage's failure. `runner.py` retains the20-query/100-result scope and completion ledger.
@@ -318,7 +331,7 @@ estimate. Match/reuse input is capped at512KiB; the shared alias directory dedup
 same-day/today/history identities, with the prior320 limit per candidate. Only history evidence can
 be reduced and is marked incomplete; current learned targets are never truncated to fit.
 Shared general knowledge rules are owned once by `stage_contracts.py`; examples come last. Legacy
-keeps its trusted-ID transport while stages emit only aliases. Final history accept alone permits
+keeps its trusted-ID transport while stages emit only aliases. On the unresolved path, only final history acceptance permits
 copying an identity/name; explicit reject or null keeps the reviewed current target, including name
 collisions through an internal `verified_new_keys` projection argument. Uncertain reuse fails safely.
 Formal parent-confirmation identity and deterministic planning remain in `learning` and `planning`.

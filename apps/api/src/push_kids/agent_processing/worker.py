@@ -26,6 +26,7 @@ from push_kids.agent_processing.context import (
 )
 from push_kids.agent_processing.contracts import (
     MATERIAL_FINGERPRINT_KEY,
+    PHOTO_BINDINGS_KEY,
     AnalysisInputError,
     AnalysisProvider,
     analysis_failure_disposition,
@@ -544,6 +545,12 @@ class AnalysisWorker:
                 curriculum_notes = proposal.curriculum_notes()
                 stored[ACCEPTANCE_KEY] = acceptance.model_dump(mode="json")
                 stored[MATERIAL_FINGERPRINT_KEY] = fingerprint
+                if proposal._photo_identities:
+                    stored[PHOTO_BINDINGS_KEY] = {
+                        point.photo_binding_fingerprint(): proposal._photo_identities[i]
+                        for i, point in enumerate(proposal.knowledge_points)
+                        if i in proposal._photo_identities
+                    }
                 submission.proposal_json = curriculum_snapshot_json(stored, curriculum_notes)
                 if self._completion_sink and self._completion_sink(
                     db, job, submission, proposal, attempt, lease

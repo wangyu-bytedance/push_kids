@@ -34,6 +34,41 @@ URL = "https://www.kebiao.org/standards/MA-S3-NA-01#MA-S3-NA-01.3"
 
 class FractionStages(StageFake):
     async def generate_stage(self, stage, instructions, payload, schema, images, deadline, trace):
+        if schema.__name__ == "QuestionPage":
+            return schema(
+                status="content",
+                needs_context=False,
+                incomplete=False,
+                excerpt="五年级数学",
+                items=[
+                    dict(
+                        subject="数学",
+                        locator="1",
+                        stem="五年级数学练习用图形表示分数和比较分数大小",
+                        target="分数的大小比较",
+                        focus="比较分数大小",
+                        form="看图比较",
+                        confidence="high",
+                    )
+                ],
+            )
+        if schema.__name__ == "KnowledgePlan":
+            assert payload["standards"] == {"c1": [EXCERPT]}
+            return schema(
+                summary="练习比较分数大小",
+                omitted=[],
+                items=[
+                    dict(
+                        groups=["c1"],
+                        name="分数的大小比较",
+                        category="计算",
+                        display_kind="concept",
+                        review_method="变式练习",
+                        estimated_minutes=2,
+                    )
+                ],
+                references=[dict(group="c1", choice=1)],
+            )
         if stage == "curriculum_select":
             assert self.review_calls == 1
             return schema(selections=[{"target": 0, "concept": "math-fraction"}])

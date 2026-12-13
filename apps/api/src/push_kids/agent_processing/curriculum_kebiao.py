@@ -11,12 +11,16 @@ from typing import Any
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from push_kids.agent_processing.curriculum_catalog import GRADES, PublicQuery
+from push_kids.agent_processing.curriculum_catalog import CONCEPTS, GRADES, PublicQuery, mentions
 from push_kids.agent_processing.curriculum_sources import (
     MAX_QUERIES,
     MAX_SOURCE_CHARACTERS,
     SearchResult,
     SearchSource,
+)
+from push_kids.agent_processing.curriculum_standard_concepts import (
+    STANDARD_KEYWORDS,
+    supports_extended_standard,
 )
 from push_kids.agent_processing.mcp_client import McpClient, McpError
 from push_kids.agent_processing.telemetry import AnalysisTrace
@@ -28,13 +32,8 @@ from push_kids.knowledge.curriculum_directory_contracts import (
     DirectoryRequest,
     DirectoryScope,
 )
+from push_kids.knowledge.math_identity import math_objective
 
-_QUERIES = {
-    "math-fraction": ("数学", "分数"),
-    "pinyin-tone": ("语文", "汉语拼音 声调"),
-    "english-alphabet": ("英语", "字母"),
-    "english-present-simple": ("英语", "一般现在时"),
-}
 _PREFIXES = {"语文": "CN", "数学": "MA", "英语": "EN"}
 _STAGES = {
     "语文": (("第一学段（1–2 年级）", 1), ("第二学段（3–4 年级）", 2), ("第三学段（5–6 年级）", 3)),
@@ -73,6 +72,57 @@ def unsafe_public_text(text: str) -> bool:
     return bool(_UNSAFE_PUBLIC_TEXT.search(text))
 
 
+def public_standard_query(
+    subject: str, grade: str | None, target: str, focus: str = ""
+) -> PublicQuery | None:
+    """Project a local learning objective onto the closed public standards vocabulary."""
+    public_grade = (grade or "").removeprefix("小学")
+    if (
+        subject not in _STAGES
+        or public_grade not in GRADES
+        or _STAGES[subject][GRADES.index(public_grade) // 2] is None
+        or len(target) > MAX_SOURCE_CHARACTERS
+        or len(focus) > MAX_SOURCE_CHARACTERS
+        or unsafe_public_text(target)
+        or unsafe_public_text(focus)
+    ):
+        return None
+    objective = f"{target} {focus}"
+    if subject == "数学":
+        objective = math_objective(objective)
+    matches = {
+        key
+        for key in STANDARD_KEYWORDS
+        if CONCEPTS[key].subject == subject and mentions(objective, CONCEPTS[key].aliases)
+    }
+    if "math-number-ordinal" in matches and not mentions(
+        objective.replace("数位置", "数的位置"), CONCEPTS["math-number-place"].aliases
+    ):
+        matches.discard("math-number-place")
+    if subject == "数学" and re.search(r"(?:求|计算|确定).{0,6}(?:剩余|剩下|还剩)", objective):
+        matches.add("math-add-subtract-application")
+    if "math-add-subtract" in matches and (
+        "math-add-subtract-application" in matches or re.search(r"应用|解决.{0,8}问题", objective)
+    ):
+        matches.remove("math-add-subtract")
+        matches.add("math-add-subtract-application")
+    # A substring such as 分数的大小 must not turn into an integer comparison.
+    if re.search(r"分数|分子|分母|小数|百分数", objective):
+        matches.difference_update(
+            {
+                "math-number-comparison",
+                "math-number-place",
+                "math-number-sequence",
+                "math-number-ordinal",
+            }
+        )
+    if re.search(r"小数|百分数", objective):
+        matches.discard("math-fraction")
+    if len(matches) != 1:
+        return None
+    return PublicQuery(matches.pop(), public_grade)
+
+
 class _Point(BaseModel):
     model_config = ConfigDict(strict=True, extra="ignore")
 
@@ -93,7 +143,12 @@ class _Row(BaseModel):
 
 def supports_standard(concept: str, excerpt: str, target: str = "") -> bool:
     """Validate the narrow concept on both the full point and the final quotation."""
-    if not excerpt.strip() or unsafe_public_text(excerpt) or not _TEACHING.search(excerpt):
+    if (
+        not excerpt.strip()
+        or unsafe_public_text(excerpt)
+        or not _TEACHING.search(excerpt)
+        or re.match(r"\s*(?:课程|课标|教材)?(?:目录|标题)\s*[:：]", excerpt)
+    ):
         return False
     if any(not char.isprintable() and not char.isspace() for char in excerpt):
         return False
@@ -109,6 +164,17 @@ def supports_standard(concept: str, excerpt: str, target: str = "") -> bool:
             return False
         return bool(re.search(r"分数|分子|分母|通分|约分", text))
     if concept == "pinyin-tone":
+        conditions = re.findall(
+            r"第[一二三四1234]声|轻声|变调|标调规则|标调位置|复韵母|单韵母|"
+            r"有a不放过|没a找o|阴平|阳平|上声|去声",
+            target.casefold(),
+        )
+        if any(term not in text for term in conditions):
+            return False
+        if re.search(r"标调|标注|标出|标上", target) and not re.search(
+            r"标调|标注|标出|标上", text
+        ):
+            return False
         return bool(re.search(r"声调|标调|四声", text))
     if concept == "english-alphabet":
         return bool(
@@ -119,14 +185,14 @@ def supports_standard(concept: str, excerpt: str, target: str = "") -> bool:
         return not re.search(other_tenses, text) and bool(
             re.search(r"一般现在时|\b(?:present simple|simple present)\b", text)
         )
-    return False
+    return supports_extended_standard(concept, text, target)
 
 
 def _arguments(query: PublicQuery) -> dict[str, Any] | None:
-    mapping = _QUERIES.get(query.concept)
-    if mapping is None or query.grade not in GRADES:
+    keyword = STANDARD_KEYWORDS.get(query.concept)
+    if keyword is None or query.grade not in GRADES:
         return None
-    subject, keyword = mapping
+    subject = CONCEPTS[query.concept].subject
     if _STAGES[subject][GRADES.index(query.grade) // 2] is None:
         return None
     return {"query": keyword, "subject": subject, "stage": query.grade, "limit": 2}
@@ -161,6 +227,7 @@ def _source(row: object, query: PublicQuery, arguments: dict[str, Any]) -> Searc
         text=point.text,
         quoted_body=True,
         standard=supports_standard,
+        point_code=point.code,
     )
 
 

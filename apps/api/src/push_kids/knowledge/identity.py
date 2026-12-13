@@ -17,6 +17,7 @@ from push_kids.knowledge.catalog_contracts import (
     ResolvedTarget,
     UnresolvedTarget,
 )
+from push_kids.knowledge.math_identity import resolve_math_method
 
 CATALOG_REVISION = "CANONICAL-CATALOG-20261212-01"
 _GRAMMAR = re.compile(
@@ -151,6 +152,15 @@ def _definition(
         points.append(_point("use-frame", "句式运用", frame[2]))
     elif kind == "math" and scope.subject_name == "数学":
         code = identity.get("method_code", "")
+        if code in {"integer-comparison", "decimal-place", "directional-ordinal"}:
+            registered = resolve_math_method(code, evidence)
+            if (
+                registered is None
+                or identity != registered[0].structured_identity
+                or any(resolve_math_method(code, part.detail) is None for part in target.evidence)
+            ):
+                return None
+            return registered[0], (registered[1],)
         if code == "number-parts":
             if any(w in evidence for w in _MATH_EXCLUSIONS) or not _NUMBER_PARTS.search(evidence):
                 return None

@@ -1,5 +1,13 @@
 # Issue Learning Records
 
+- [学习目标复核纠正](ISS-20261213-IDENTIFY-TARGETS.md)记录初读误分类阻塞改名及恢复。
+
+- [三科识别校准](ISS-20261213-IDENTIFY-CALIBRATION.md)跟踪算式划改、主题拆分、图片预算与实际回放。
+
+- [学习照片知识身份与提取耗时](ISS-20261213-IDENTIFY-ID-FIRST.md)记录题号干扰修复和仍未通过的实卷时限验收。
+
+- [学习照片按题归组与局部失败](ISS-20261213-QUESTION-FIRST.md)已本地复验，覆盖考点隔离、课标细粒度核对与跨页补全故障。
+
 - [共享小程序源码预算](ISS-20261213-UI-SOURCE-BUDGET.md) OPEN / MAJOR；UI06/设置空态测试快照及后续共享树均超1500000 B，发布前需固定合并版本收敛并复验，不提高上限。
 
 - [小程序恢复与历史包大小](ISS-20261213-EDUCATION-RELEASE-RECEIPT.md) 仍开放。历史版本恢复与账本不能仅凭源码摘要确认实际包大小。

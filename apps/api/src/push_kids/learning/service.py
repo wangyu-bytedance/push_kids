@@ -16,6 +16,7 @@ from push_kids.agent_processing.checkpoints import purge_decision_stages, purge_
 from push_kids.agent_processing.completion_contracts import complete_attempt
 from push_kids.agent_processing.contracts import (
     MATERIAL_FINGERPRINT_KEY,
+    PHOTO_BINDINGS_KEY,
     AnalysisOutputExhaustedError,
     AnalysisProposal,
     EvidenceReference,
@@ -1503,7 +1504,7 @@ class LearningService:
         submission.error_message = None
         make_plan(db, submission, intent, proposal)
         intent.phase = "needs_input"
-        if intent.save_mode == "auto" and automatic_enabled:
+        if intent.save_mode == "auto" and automatic_enabled and not proposal._incomplete_sources:
             # Persist validated decisions even when a retryable save fails. A failed
             # transaction or ambiguous commit is still recovered by the worker lease.
             try:
@@ -1760,6 +1761,9 @@ class LearningService:
                 points=points,
                 source="人工录入" if data.manual_entry else data.proposal.source,
                 require_canonical=canonical_required,
+                photo_bindings=None
+                if data.manual_entry
+                else stored_proposal.get(PHOTO_BINDINGS_KEY),
             )
             records.append(
                 ConfirmedRecord(

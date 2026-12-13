@@ -44,9 +44,18 @@ from push_kids.platform.time import local_date, utcnow
 
 
 def _confirmed_target(
-    db: Session, scope: KnowledgeScope, point: KnowledgeProposal, index: int
+    db: Session,
+    scope: KnowledgeScope,
+    point: KnowledgeProposal,
+    index: int,
+    photo_key: str | None = None,
 ) -> ResolvedTarget | None:
     """Adapt an older client's explicitly approved object, never its proposed foreign IDs."""
+    if photo_key is not None:
+        verified = resolve_proposal_points(db, scope, [point], "", photo_identity_key=photo_key)
+        if len(verified.ready) != 1 or verified.ready[0].identity_key != photo_key:
+            raise ConflictError("原照片的知识点依据已变化，请重新核对")
+        return verified.ready[0].model_copy(update={"source_index": index})
     name = point.name.strip()
     category = point.category
     if scope.subject_name == "语文" and len(name) == 1 and "\u3400" <= name <= "\u9fff":
@@ -78,6 +87,7 @@ def create_learning_record(
     targets: list[ResolvedTarget] | None = None,
     commit_id: str | None = None,
     require_canonical: bool = False,
+    photo_bindings: dict[str, str] | None = None,
 ) -> tuple[LearningRecord, list[str], list[str]]:
     record = LearningRecord(
         family_id=family_id,
@@ -100,7 +110,12 @@ def create_learning_record(
     )
     seen: set[str] = set()
     for index, point in enumerate(points):
-        target = targets[index] if targets else _confirmed_target(db, scope, point, index)
+        photo_key = (
+            photo_bindings.get(point.photo_binding_fingerprint()) if photo_bindings else None
+        )
+        target = (
+            targets[index] if targets else _confirmed_target(db, scope, point, index, photo_key)
+        )
         if not targets and require_canonical:
             if not target:
                 raise ConflictError("该知识尚未登记，请先在新版核对归属")

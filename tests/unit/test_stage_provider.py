@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import json
 from time import monotonic
 from types import SimpleNamespace
@@ -6,6 +7,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 from openai import APIConnectionError, APIStatusError, APITimeoutError
+from PIL import Image
 from push_kids.agent_processing.failures import StageFailure
 from push_kids.agent_processing.review_material_provider import skill_instructions, skill_version
 from push_kids.agent_processing.stage_contracts import (
@@ -390,9 +392,9 @@ def test_provider_rejects_source_capacity_before_sdk(monkeypatch, tmp_path, over
 
 
 def test_source_request_records_byte_counts_without_content(monkeypatch, tmp_path):
-    install_client(monkeypatch)
+    state = install_client(monkeypatch)
     path = tmp_path / "page.png"
-    path.write_bytes(b"synthetic-image")
+    Image.new("RGB", (20, 30), "white").save(path)
 
     class Trace:
         def __init__(self):
@@ -416,7 +418,9 @@ def test_source_request_records_byte_counts_without_content(monkeypatch, tmp_pat
     )
     completed = dict(trace.events)["analysis_stage_completed"]
     assert completed["payload_bytes"] == len(json.dumps(payload, ensure_ascii=False).encode())
-    assert completed["image_bytes"] == len(b"synthetic-image")
+    image_url = state.requests[0]["input"][0]["content"][2]["image_url"]
+    assert image_url.startswith("data:image/jpeg;base64,")
+    assert completed["image_bytes"] == len(base64.b64decode(image_url.split(",", 1)[1]))
     assert "private-child" not in str(trace.events)
 
 
@@ -424,9 +428,14 @@ def test_request_bytes_match_real_sdk_transport_body(monkeypatch, tmp_path):
     from openai import DefaultAsyncHttpxClient
 
     sent = []
+    image_sizes = []
 
     def transport(request):
         sent.append(len(request.content))
+        content = json.loads(request.content)["input"][0]["content"]
+        image_url = content[2]["image_url"]
+        assert image_url.startswith("data:image/jpeg;base64,")
+        image_sizes.append(len(base64.b64decode(image_url.split(",", 1)[1])))
         return httpx.Response(
             200,
             json={
@@ -474,7 +483,7 @@ def test_request_bytes_match_real_sdk_transport_body(monkeypatch, tmp_path):
         ),
     )
     path = tmp_path / "synthetic.png"
-    path.write_bytes(b"synthetic-image")
+    Image.new("RGB", (20, 30), "white").save(path)
 
     class Trace:
         events = []
@@ -498,5 +507,5 @@ def test_request_bytes_match_real_sdk_transport_body(monkeypatch, tmp_path):
     )
     completed = dict(trace.events)["analysis_stage_completed"]
     assert completed["request_bytes"] == sent[0] > 0
-    assert completed["image_bytes"] == len(b"synthetic-image")
+    assert completed["image_bytes"] == image_sizes[0]
     assert len(sent) == 1

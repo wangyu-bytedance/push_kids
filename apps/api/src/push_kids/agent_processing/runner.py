@@ -11,11 +11,14 @@ from push_kids.agent_processing.contracts import (
     AnalysisInput,
     AnalysisOutputValidationError,
     AnalysisProposal,
+    ExistingKnowledgeContext,
 )
 from push_kids.agent_processing.history_search import (
     HistorySearchRequest,
+    load_photo_bindings,
     search_history_items,
 )
+from push_kids.agent_processing.photo_identity import PhotoIdentity
 from push_kids.agent_processing.pipeline import StagedPipeline
 from push_kids.agent_processing.telemetry import AnalysisTrace
 from push_kids.knowledge.normalization import normalize_knowledge_name
@@ -60,6 +63,15 @@ class AnalysisAgentRunner:
             return data.validate_proposal(self.provider.analyze(data))
 
         ledger = AgentToolLedger()
+        verified: dict[str, PhotoIdentity] = {}
+
+        def lookup(
+            identities: frozenset[PhotoIdentity],
+        ) -> dict[str, ExistingKnowledgeContext]:
+            with self.database.session_factory() as db:
+                bindings = load_photo_bindings(db, family_id, child_id, identities)
+            verified.update({identity.key: identity for identity in identities})
+            return bindings
 
         def execute(request: HistorySearchRequest) -> list[dict[str, object]]:
             if ledger.tool_calls >= MAX_TOOL_CALLS:
@@ -90,16 +102,14 @@ class AnalysisAgentRunner:
 
         def validate_final(proposal: AnalysisProposal) -> AnalysisProposal:
             proposal = data.validate_proposal(proposal)
-            missing = [
-                point
-                for point in proposal.knowledge_points
-                if (
-                    point.subject_name or proposal.subject_name,
-                    normalize_knowledge_name(point.name),
-                )
-                not in ledger.searched_candidates
-            ]
-            if missing:
+            for index, point in enumerate(proposal.knowledge_points):
+                subject = point.subject_name or proposal.subject_name
+                key = proposal._photo_identities.get(index)
+                if key is not None:
+                    if verified.get(key) == PhotoIdentity(key, subject, point.name):
+                        continue
+                elif (subject, normalize_knowledge_name(point.name)) in ledger.searched_candidates:
+                    continue
                 raise AnalysisOutputValidationError(["history_search.incomplete"])
             return proposal
 
@@ -111,7 +121,7 @@ class AnalysisAgentRunner:
             async def run_stages():
                 async with asyncio.timeout(max(0.001, deadline - monotonic())):
                     return await StagedPipeline(self.provider, trace, checkpoints).run(
-                        data, execute, deadline
+                        data, execute, deadline, lookup=lookup
                     )
 
             try:

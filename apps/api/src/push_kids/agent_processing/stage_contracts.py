@@ -10,7 +10,7 @@ from pydantic.json_schema import SkipJsonSchema
 from push_kids.agent_processing.contracts import DisplayKind, ReviewMethod
 from push_kids.knowledge.math_concepts import DECOMPOSITION_RULES
 
-PIPELINE_REVISION = "staged-20261130-20"
+PIPELINE_REVISION = "staged-20261213-targets-04"
 CONSOLIDATED_MAX_BYTES = 64 * 1024
 
 

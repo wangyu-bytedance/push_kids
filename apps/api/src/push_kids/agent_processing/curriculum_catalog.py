@@ -6,7 +6,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-CATALOG_REVISION = "primary-cn-20261114-01"
+CATALOG_REVISION = "primary-cn-20261213-01"
 VOLUMES = ("上册", "下册")
 GRADES = tuple(f"{number}年级" for number in "一二三四五六")
 SUBJECTS = frozenset({"语文", "数学", "英语"})
@@ -35,7 +35,9 @@ CONCEPTS = {
         "语文", "汉语拼音 韵母表", ("韵母表", "韵母分类", "韵母分组")
     ),
     "pinyin-nasal": PublicConcept("语文", "前鼻韵母 后鼻韵母", ("前鼻韵母", "后鼻韵母", "鼻韵母")),
-    "pinyin-tone": PublicConcept("语文", "汉语拼音 声调", ("声调", "标调", "四声")),
+    "pinyin-tone": PublicConcept(
+        "语文", "汉语拼音 声调", ("声调", "标调", "四声", "第一声", "第二声", "第三声", "第四声")
+    ),
     "chinese-small-boat": PublicConcept(
         "语文", "小小的船 识字 课后词语", ("小小的船",), character_scope=True
     ),
@@ -57,8 +59,25 @@ CONCEPTS = {
     "math-number-place": PublicConcept(
         "数学", "位值 数位", ("数位", "位值", "个位和十位", "计数单位")
     ),
+    "math-number-sequence": PublicConcept(
+        "数学", "数的顺序", ("数序", "数的顺序", "按顺序填数", "顺序排列整数")
+    ),
+    "math-number-ordinal": PublicConcept(
+        "数学", "事物的顺序", ("序数", "第几个", "几和第几", "数的位置和序号")
+    ),
+    "math-number-comparison": PublicConcept(
+        "数学",
+        "数的大小",
+        ("数的比较", "数的大小", "整数大小", "比较整数", "比较大小", "整数符号比较"),
+    ),
     "math-add-subtract": PublicConcept(
-        "数学", "加减法", ("加减法", "进位加法", "退位减法", "加法", "减法")
+        "数学", "加减法", ("加减法", "加减运算", "加减混合", "进位加法", "退位减法", "加法", "减法")
+    ),
+    "math-add-subtract-application": PublicConcept(
+        "数学", "加减法解决问题", ("加减应用", "加减法解决问题", "加减法应用题")
+    ),
+    "math-triangle-counting": PublicConcept(
+        "数学", "数三角形", ("数三角形", "三角形个数", "三角形的个数", "三角形计数")
     ),
     "math-multiplication": PublicConcept("数学", "乘法", ("乘法", "乘法口诀")),
     "math-division": PublicConcept("数学", "除法", ("除法", "平均分")),

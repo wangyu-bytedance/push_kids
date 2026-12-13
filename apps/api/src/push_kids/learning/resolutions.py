@@ -205,6 +205,7 @@ def make_plan(
                 original,
                 offset=offset,
                 teaching_goals=(hint["goal"],) if hint else (),
+                photo_identity_key=proposal._photo_identities.get(idx),
             )
             origin = {}
             if (

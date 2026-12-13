@@ -49,8 +49,8 @@ async def propose_coverage(
         return True
     pairs: list[dict] = []
     snapshots: dict[str, CoverageMatch] = {}
-    for point in proposal.knowledge_points:
-        if point.confidence == "low":
+    for index, point in enumerate(proposal.knowledge_points):
+        if point.confidence == "low" or index in proposal._photo_identities:
             continue
         candidates = [
             k

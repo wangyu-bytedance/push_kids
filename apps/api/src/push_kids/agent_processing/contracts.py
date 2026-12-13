@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 from typing import Literal, Protocol
 
@@ -13,6 +14,7 @@ from push_kids.knowledge.math_concepts import knowledge_identity
 from push_kids.knowledge.normalization import normalize_knowledge_name
 
 MATERIAL_FINGERPRINT_KEY = "_analysis_material_fingerprint"
+PHOTO_BINDINGS_KEY = "_analysis_photo_bindings"
 MODEL_SUMMARY_MAX_LENGTH = 60
 MODEL_SUMMARY_FALLBACK = "请确认识别出的学习与复习条目"
 _SUMMARY_EXCLUSION_PATTERNS = (
@@ -75,6 +77,13 @@ class KnowledgeProposal(BaseModel):
     direct_evidence: list[EvidenceReference] = Field(default_factory=list, max_length=20)
     context_used: list[str] = Field(default_factory=list, max_length=20)
     confidence: str = Field(default="medium", pattern="^(high|medium|low)$")
+
+    def photo_binding_fingerprint(self) -> str:
+        """An edit to identity, subject or source invalidates the draft's server-only proof."""
+        content = self.model_dump_json(
+            include={"subject_name", "name", "category", "existing_knowledge_id", "direct_evidence"}
+        )
+        return sha256(content.encode()).hexdigest()
 
 
 class EvidenceReference(BaseModel):
@@ -303,6 +312,8 @@ class AnalysisProposal(BaseModel):
     _curriculum_notes: list[CurriculumNote] = PrivateAttr(default_factory=list)
     _textbook_hints: dict[int, dict] = PrivateAttr(default_factory=dict)
     _ai_supplement_enabled: bool = PrivateAttr(default=False)
+    _incomplete_sources: bool = PrivateAttr(default=False)
+    _photo_identities: dict[int, str] = PrivateAttr(default_factory=dict)
 
     def curriculum_notes(self) -> list[CurriculumNote]:
         """Server-generated notes for surviving proposal entries, outside the public proposal."""
