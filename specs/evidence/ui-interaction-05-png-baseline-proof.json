@@ -1,0 +1,30 @@
+{
+  "method": "independent CRC/chunk parser against git baseline; no image modification",
+  "results": [
+    {
+      "path": "apps/miniprogram/assets/illustrations/settings-activity.png",
+      "scanlines_and_non_idat_identical": true,
+      "before_bytes": 38216,
+      "after_bytes": 35129,
+      "saved_bytes": 3087,
+      "scanline_sha256": "a6023fcc7243e73331e2e214f793a9c72b470400b24ff2dea9367c634484cc75"
+    },
+    {
+      "path": "apps/miniprogram/assets/illustrations/settings-travel.png",
+      "scanlines_and_non_idat_identical": true,
+      "before_bytes": 37538,
+      "after_bytes": 33859,
+      "saved_bytes": 3679,
+      "scanline_sha256": "2a351c72e07f85083d460431405092b607fe1664a46753d1206577ac45e0d845"
+    },
+    {
+      "path": "apps/miniprogram/assets/illustrations/report-growth.png",
+      "scanlines_and_non_idat_identical": true,
+      "before_bytes": 57861,
+      "after_bytes": 51314,
+      "saved_bytes": 6547,
+      "scanline_sha256": "e3849e7a63c6a43e7e2b7704786858cdb05a73513112fbe608a9340d38b1a8bc"
+    }
+  ],
+  "saved_total": 13313
+}

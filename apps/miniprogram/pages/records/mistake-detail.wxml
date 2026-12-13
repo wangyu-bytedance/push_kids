@@ -1,0 +1,40 @@
+<import src="../mistakes/detail.facts.wxml" />
+<view class="pk-mask" wx:if="{{m.focus && !m.learnOpen}}" bindtap="mInspect" />
+<view class="pk-sheet m-detail-sheet" wx:if="{{m.focus && !m.learnOpen}}" aria-role="dialog" aria-modal="{{true}}" aria-label="本批题目详情">
+  <view class="handle" />
+  <view class="sheet-head"><text class="sheet-title grow">{{m.detail ? '本批题目详情' : '第 '+m.focus.number+' 题 · '+m.focus.label}}</text><button class="icon-btn m-detail-close" aria-label="关闭题目详情，返回本批回执" disabled="{{m.busy}}" bindtap="mInspect"><theme-icon name="close" size="sm" /></button></view>
+  <scroll-view class="sheet-body m-form" scroll-y>
+    <view wx:if="{{m.error}}" class="pk-notice err" aria-live="polite">{{m.error}}</view>
+    <view wx:if="{{m.notice}}" class="pk-notice suc" aria-live="polite">{{m.notice}}</view>
+    <text wx:if="{{m.detailLoading}}" aria-live="polite">正在读取这次作答…</text>
+    <block wx:elif="{{m.detail}}">
+      <view><view class="t-sub c-ink-3">原题</view><text selectable>{{m.detail.question}}</text><view wx:if="{{m.detail.diagram}}">图示 · {{m.detail.diagram}}</view></view>
+      <template wx:if="{{m.detail.observed}}" is="attemptFacts" data="{{facts:m.detail.observed}}" />
+      <block wx:else>
+      <view><view class="t-sub c-ink-3">孩子作答</view><text selectable>{{m.detail.answer || '未提供'}}</text></view>
+      <view><view class="t-sub c-ink-3">家长记录的错因</view><text>{{m.detail.reason || '未提供'}}</text></view>
+      <view><view class="t-sub c-ink-3">参考答案</view><text selectable>{{m.detail.reference_answer || '未记录参考答案'}}</text></view>
+      <view wx:if="{{m.detail.expected}}" class="pk-notice">AI 参考结果　{{m.detail.expected}}<view>{{m.detail.explanation}}</view></view>
+      <view class="t-sub c-ink-2">判定来源　{{m.detail.evidence}} {{m.detail.mark || ''}}</view>
+      </block>
+      <button wx:for="{{m.detail.sources}}" wx:key="id" class="btn neutral" data-id="{{item.id}}" bindtap="mDetailPhoto">查看原图和批注 {{index+1}}</button>
+      <view wx:if="{{m.detail.links.length}}"><view class="t-h3">知识点与考点</view><view wx:for="{{m.detail.links}}" wx:key="index">{{item.name}} {{item.point || ''}}</view></view>
+      <button wx:if="{{m.detail.can_decide && !m.conflict}}" class="btn neutral" disabled="{{m.busy}}" bindtap="mCorrect">纠正误收 · 这次答对了</button>
+      <button wx:if="{{m.detail.links.length && (!m.detail.observed || m.detail.eligible)}}" class="btn neutral" disabled="{{m.busy}}" bindtap="mLearnOpen">另行确认学习</button>
+    </block>
+    <button wx:elif="{{m.focus.question_id}}" class="btn neutral" bindtap="mRetryDetail">重试读取题目</button>
+    <block wx:else>
+      <text selectable>{{m.focus.stem || '题图不完整，请补充题干和图示。'}}</text>
+      <view>孩子作答　{{m.focus.answer || '未提供'}}</view>
+      <view wx:if="{{m.focus.reason==='unavailable'}}">AI 核对暂不可用，可由家长确认。</view>
+      <button class="btn neutral" bindtap="mPhoto">查看原图</button>
+      <block wx:if="{{m.focus.can_decide && !m.conflict}}">
+        <button wx:if="{{m.focus.state==='incomplete'}}" class="btn" disabled="{{m.busy}}" bindtap="mSupplement">补充照片</button>
+        <button wx:else class="btn" disabled="{{m.busy}}" bindtap="mDecide" data-choice="wrong">{{m.focus.state==='excluded'?'补选为错题':'收为错题'}}</button>
+        <button wx:if="{{m.focus.state!=='excluded'}}" class="btn neutral" disabled="{{m.busy}}" bindtap="mDecide" data-choice="correct">不是错题</button>
+      </block>
+    </block>
+    <button wx:if="{{m.conflict}}" class="btn" bindtap="pollMistake">刷新本批结果</button>
+  </scroll-view>
+  <view class="sheet-foot"><button class="btn neutral" disabled="{{m.busy}}" bindtap="mInspect">返回本批回执</button></view>
+</view>

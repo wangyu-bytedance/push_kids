@@ -1,0 +1,177 @@
+TAP version 13
+# Subtest: API errors preserve stable backend message
+ok 1 - API errors preserve stable backend message
+  ---
+  duration_ms: 0.547375
+  type: 'test'
+  ...
+# Subtest: validation errors are understandable
+ok 2 - validation errors are understandable
+  ---
+  duration_ms: 0.164458
+  type: 'test'
+  ...
+# Subtest: photo upload preserves the typed rejection code and HTTP status
+not ok 3 - photo upload preserves the typed rejection code and HTTP status
+  ---
+  duration_ms: 3.973792
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/api-error.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    Error: 请使用手动确认
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/api-error.test.js:23:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: only the explicit enabled CTA authorizes the batch and success requires evidence
+ok 4 - only the explicit enabled CTA authorizes the batch and success requires evidence
+  ---
+  duration_ms: 31.431458
+  type: 'test'
+  ...
+# Subtest: old servers still require confirmation and viewers cannot post
+ok 5 - old servers still require confirmation and viewers cannot post
+  ---
+  duration_ms: 11.081833
+  type: 'test'
+  ...
+# Subtest: restores scoped partial receipts and discards obsolete child responses
+ok 6 - restores scoped partial receipts and discards obsolete child responses
+  ---
+  duration_ms: 24.12725
+  type: 'test'
+  ...
+# Subtest: timeout keeps the form and its idempotency key
+ok 7 - timeout keeps the form and its idempotency key
+  ---
+  duration_ms: 8.245084
+  type: 'test'
+  ...
+# Subtest: a typed zero-acceptance rejection allows manual input without resubmitting
+not ok 8 - a typed zero-acceptance rejection allows manual input without resubmitting
+  ---
+  duration_ms: 9.277334
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:91:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a definitively rejected automatic batch retries as confirmation-required with its original instant
+not ok 9 - a definitively rejected automatic batch retries as confirmation-required with its original instant
+  ---
+  duration_ms: 7.779083
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:99:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + true
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:111:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a generic conflict cannot unlock an unknown submitted batch
+ok 10 - a generic conflict cannot unlock an unknown submitted batch
+  ---
+  duration_ms: 23.6605
+  type: 'test'
+  ...
+# Subtest: a newly entered batch takes its actual submission instant after a Shanghai midnight
+ok 11 - a newly entered batch takes its actual submission instant after a Shanghai midnight
+  ---
+  duration_ms: 14.158
+  type: 'test'
+  ...
+# Subtest: an ambiguous failed submission keeps its original instant and key across midnight
+ok 12 - an ambiguous failed submission keeps its original instant and key across midnight
+  ---
+  duration_ms: 7.977375
+  type: 'test'
+  ...
+# Subtest: a local failure exposes standalone manual input before any submission request
+ok 13 - a local failure exposes standalone manual input before any submission request
+  ---
+  duration_ms: 16.560958
+  type: 'test'
+  ...
+# Subtest: lost accepted text response recovers the original key before manual takeover
+ok 14 - lost accepted text response recovers the original key before manual takeover
+  ---
+  duration_ms: 13.322375
+  type: 'test'
+  ...
+# Subtest: lost accepted photo response replays the same photo key without a second batch
+ok 15 - lost accepted photo response replays the same photo key without a second batch
+  ---
+  duration_ms: 7.594666
+  type: 'test'
+  ...
+# Subtest: unknown original submission blocks new batches and standalone manual writes
+ok 16 - unknown original submission blocks new batches and standalone manual writes
+  ---
+  duration_ms: 9.082833
+  type: 'test'
+  ...
+# Subtest: scope change during original recovery prevents takeover and stale navigation
+ok 17 - scope change during original recovery prevents takeover and stale navigation
+  ---
+  duration_ms: 15.756333
+  type: 'test'
+  ...
+# Subtest: capability latest and a changed permission cannot replace an unknown original batch
+ok 18 - capability latest and a changed permission cannot replace an unknown original batch
+  ---
+  duration_ms: 11.161833
+  type: 'test'
+  ...
+# Subtest: retry freezes the original authorization even if capabilities refresh
+ok 19 - retry freezes the original authorization even if capabilities refresh
+  ---
+  duration_ms: 8.811792
+  type: 'test'
+  ...
+# Subtest: unavailable material does not freeze a batch or issue a learning request
+ok 20 - unavailable material does not freeze a batch or issue a learning request
+  ---
+  duration_ms: 14.372083
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 17
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 313.217584

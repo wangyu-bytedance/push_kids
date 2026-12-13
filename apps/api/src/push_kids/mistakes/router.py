@@ -1,19 +1,32 @@
 """HTTP surface for the family-scoped notebook."""
 
+import json
+from collections.abc import Callable
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from push_kids.children.service import ChildrenService
+from push_kids.material_analysis.contracts import FieldRole, Id, Instant
+from push_kids.material_analysis.queries import NeedsSplit
 from push_kids.media.store import LocalMediaStore, WeChatCloudMediaStore
 from push_kids.mistakes import intake, queries, service, sources
+from push_kids.mistakes.education_contracts import (
+    AttemptAction,
+    Decide,
+    MistakeStart,
+    Outcome,
+    Recognize,
+    ReviewState,
+)
 from push_kids.mistakes.learning_link import learn
 from push_kids.mistakes.ownership import question
 from push_kids.mistakes.schemas import Decision, Draft, Edit, Learn, ParentEntry, Selection
 from push_kids.platform.context import RequestContext, request_context
 from push_kids.platform.dependencies import get_db
-from push_kids.platform.errors import GoneError
+from push_kids.platform.errors import AppError, GoneError
 
 router = APIRouter(tags=["mistakes"])
 DB = Annotated[Session, Depends(get_db)]
@@ -160,3 +173,231 @@ def content(source_id: str, child_id: str, c: Actor, db: DB, request: Request):
 @router.get("/children/{child_id}/mistake-concepts")
 def concepts(child_id: str, c: Actor, db: DB, after: Filter = None):
     return queries.concepts(db, c.family_id, child_id, after)
+
+
+Revision = Annotated[int, Query(ge=1, le=2147483647)]
+
+
+class InvalidRequest(AppError):
+    code = "invalid_input"
+    status_code = 422
+
+
+def _unique(pairs: list[tuple[str, object]]) -> dict:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise InvalidRequest("请求字段重复")
+    return result
+
+
+def _envelope(value: BaseModel) -> dict:
+    body = {"schema_version": "edu.2", "data": value.model_dump(mode="json")}
+    if len(json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode()) > 65536:
+        raise NeedsSplit("请缩小查询范围")
+    return body
+
+
+def build_router(
+    *,
+    enabled: Callable[[Request], bool],
+    registry: service.Registry,
+    snapshots: intake.Snapshots | None = None,
+    assisted_enabled: bool = False,
+) -> APIRouter:
+    """Mount only under the coordinator's negotiated prefix and database readiness gate."""
+    result = "/batches/{batch_id}/mistake-results"
+    attempts_path = "/mistakes/{mistake_id}/attempts"
+    exact = attempts_path + "/{attempt_id}"
+    page_args = {"limit", "cursor"}
+    permitted = {
+        "mistakeReceipt": page_args | {"revision", "decision_revision", "outcome", "subject_id"},
+        "readObservation": {"revision"},
+        "listMistakes": page_args
+        | {"subject_id", "concept_id", "unmatched", "review_state", "from", "to", "group_by"},
+        "listAttempts": page_args,
+        "readAttemptLinks": page_args,
+        "readAttemptSources": page_args,
+    }
+
+    async def guard(request: Request, db: DB):
+        if not enabled(request):
+            raise service.Unavailable("新版错题服务尚未启用")
+        service.require_schema(db)
+        op = request.scope["route"].operation_id
+        params = request.query_params
+        if (
+            set(params) - permitted.get(op, set())
+            or len(params.multi_items()) != len(params)
+            or any(not v.strip() for v in params.values())
+        ):
+            raise InvalidRequest("查询参数无效")
+        if request.method == "POST":
+            if len(request.headers.getlist("Idempotency-Key")) != 1:
+                raise InvalidRequest("请提供唯一的操作标识")
+            body = await request.body()
+            if len(body) > 65536:
+                raise NeedsSplit("请求已超出上限")
+            try:
+                json.loads(body.decode("utf-8"), object_pairs_hook=_unique)
+            except (ValueError, RecursionError):
+                raise InvalidRequest("请求正文无效") from None
+
+    api = APIRouter(prefix="/children/{child_id}/education", dependencies=[Depends(guard)])
+
+    @api.post("/mistake-batches", operation_id="startMistake", status_code=201)
+    def start(child_id: Id, c: Actor, db: DB, key: Key, body: MistakeStart):
+        if snapshots is None:
+            raise service.Unavailable("当前无法核验题图")
+        return _envelope(intake.start_education(db, c, child_id, key, body, registry))
+
+    @api.post("/batches/{batch_id}/recognize", operation_id="recognizeMistakes", status_code=202)
+    def recognize_batch(child_id: Id, batch_id: Id, c: Actor, db: DB, key: Key, body: Recognize):
+        return _envelope(
+            intake.recognize_education(
+                db,
+                c,
+                child_id,
+                batch_id,
+                key,
+                body,
+                registry,
+                snapshots=snapshots,
+                assisted_enabled=assisted_enabled,
+            )
+        )
+
+    @api.get(result, operation_id="mistakeReceipt")
+    def receipt(
+        child_id: Id,
+        batch_id: Id,
+        c: Actor,
+        db: DB,
+        revision: Revision,
+        decision_revision: Revision,
+        limit: Size = 20,
+        cursor: Cursor = None,
+        subject_id: Id | None = None,
+        outcome: Outcome | None = None,
+    ):
+        return _envelope(
+            queries.result_page(
+                db,
+                c,
+                child_id,
+                batch_id,
+                revision,
+                decision_revision,
+                limit=limit,
+                cursor=cursor,
+                subject_id=subject_id,
+                outcome=outcome,
+            )
+        )
+
+    @api.get(result + "/{item_id}", operation_id="readObservation")
+    def observation(child_id: Id, batch_id: Id, item_id: Id, c: Actor, db: DB, revision: Revision):
+        return _envelope(queries.result_observation(db, c, child_id, batch_id, revision, item_id))
+
+    @api.post(result + "/{item_id}/decisions", operation_id="decideMistake")
+    def decide_item(
+        child_id: Id, batch_id: Id, item_id: Id, c: Actor, db: DB, key: Key, body: Decide
+    ):
+        return _envelope(
+            intake.decide_education(db, c, child_id, batch_id, item_id, key, body, registry)
+        )
+
+    @api.get("/mistakes", operation_id="listMistakes")
+    def list_cards(
+        child_id: Id,
+        c: Actor,
+        db: DB,
+        limit: Size = 20,
+        cursor: Cursor = None,
+        subject_id: Id | None = None,
+        concept_id: Id | None = None,
+        unmatched: Literal["true", "false"] | None = None,
+        review_state: ReviewState | None = None,
+        start: Annotated[Instant | None, Query(alias="from")] = None,
+        end: Annotated[Instant | None, Query(alias="to")] = None,
+        group_by: Literal["time", "knowledge"] = "time",
+    ):
+        if (unmatched == "true" and concept_id) or (start and end and start >= end):
+            raise InvalidRequest("筛选条件无效")
+        return _envelope(
+            queries.cards(
+                db,
+                c,
+                child_id,
+                limit=limit,
+                cursor=cursor,
+                subject_id=subject_id,
+                concept_id=concept_id,
+                unmatched=unmatched == "true",
+                review_state=review_state,
+                start=start,
+                end=end,
+                group_by=group_by,
+            )
+        )
+
+    @api.get(attempts_path, operation_id="listAttempts")
+    def attempt_list(
+        child_id: Id, mistake_id: Id, c: Actor, db: DB, limit: Size = 20, cursor: Cursor = None
+    ):
+        return _envelope(queries.attempt_page(db, c, child_id, mistake_id, limit, cursor))
+
+    @api.get(exact, operation_id="readAttempt")
+    def read_attempt(child_id: Id, mistake_id: Id, attempt_id: Id, c: Actor, db: DB):
+        return _envelope(queries.attempt_observation(db, c, child_id, mistake_id, attempt_id))
+
+    @api.get(exact + "/fields/{role}", operation_id="readAttemptField")
+    def field(child_id: Id, mistake_id: Id, attempt_id: Id, role: FieldRole, c: Actor, db: DB):
+        return _envelope(queries.attempt_field(db, c, child_id, mistake_id, attempt_id, role))
+
+    @api.get(exact + "/sources", operation_id="readAttemptSources")
+    def refs(
+        child_id: Id,
+        mistake_id: Id,
+        attempt_id: Id,
+        c: Actor,
+        db: DB,
+        limit: Size = 20,
+        cursor: Cursor = None,
+    ):
+        return _envelope(
+            queries.attempt_sources(db, c, child_id, mistake_id, attempt_id, limit, cursor)
+        )
+
+    @api.get(exact + "/links", operation_id="readAttemptLinks")
+    def links(
+        child_id: Id,
+        mistake_id: Id,
+        attempt_id: Id,
+        c: Actor,
+        db: DB,
+        limit: Size = 20,
+        cursor: Cursor = None,
+    ):
+        return _envelope(
+            queries.attempt_links(db, c, child_id, mistake_id, attempt_id, limit, cursor)
+        )
+
+    @api.get(exact + "/eligibility", operation_id="readEligibility")
+    def eligibility(child_id: Id, mistake_id: Id, attempt_id: Id, c: Actor, db: DB):
+        return _envelope(queries.eligibility(db, c, child_id, mistake_id, attempt_id))
+
+    @api.post(exact + "/actions", operation_id="actOnAttempt")
+    def action(
+        child_id: Id,
+        mistake_id: Id,
+        attempt_id: Id,
+        c: Actor,
+        db: DB,
+        key: Key,
+        body: AttemptAction,
+    ):
+        return _envelope(
+            service.act_on_attempt(db, c, child_id, mistake_id, attempt_id, key, body, registry)
+        )
+
+    return api

@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: only the explicit enabled CTA authorizes the batch and success requires evidence
+ok 1 - only the explicit enabled CTA authorizes the batch and success requires evidence
+  ---
+  duration_ms: 15.362
+  type: 'test'
+  ...
+# Subtest: old servers still require confirmation and viewers cannot post
+ok 2 - old servers still require confirmation and viewers cannot post
+  ---
+  duration_ms: 5.927208
+  type: 'test'
+  ...
+# Subtest: restores scoped partial receipts and discards obsolete child responses
+ok 3 - restores scoped partial receipts and discards obsolete child responses
+  ---
+  duration_ms: 14.347292
+  type: 'test'
+  ...
+# Subtest: timeout keeps the form and its idempotency key
+ok 4 - timeout keeps the form and its idempotency key
+  ---
+  duration_ms: 5.480375
+  type: 'test'
+  ...
+# Subtest: a newly entered batch takes its actual submission instant after a Shanghai midnight
+ok 5 - a newly entered batch takes its actual submission instant after a Shanghai midnight
+  ---
+  duration_ms: 9.213708
+  type: 'test'
+  ...
+# Subtest: an ambiguous failed submission keeps its original instant and key across midnight
+ok 6 - an ambiguous failed submission keeps its original instant and key across midnight
+  ---
+  duration_ms: 6.963583
+  type: 'test'
+  ...
+# Subtest: a local failure exposes standalone manual input before any submission request
+ok 7 - a local failure exposes standalone manual input before any submission request
+  ---
+  duration_ms: 17.132583
+  type: 'test'
+  ...
+# Subtest: lost accepted text response recovers the original key before manual takeover
+not ok 8 - lost accepted text response recovers the original key before manual takeover
+  ---
+  duration_ms: 5.58725
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:142:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:155:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: lost accepted photo response replays the same photo key without a second batch
+not ok 9 - lost accepted photo response replays the same photo key without a second batch
+  ---
+  duration_ms: 4.901459
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:162:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:175:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unknown original submission blocks new batches and standalone manual writes
+not ok 10 - unknown original submission blocks new batches and standalone manual writes
+  ---
+  duration_ms: 5.509458
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:181:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:191:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scope change during original recovery prevents takeover and stale navigation
+not ok 11 - scope change during original recovery prevents takeover and stale navigation
+  ---
+  duration_ms: 8.419375
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:201:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:213:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retry freezes the original authorization even if capabilities refresh
+ok 12 - retry freezes the original authorization even if capabilities refresh
+  ---
+  duration_ms: 6.413125
+  type: 'test'
+  ...
+# Subtest: unavailable material does not freeze a batch or issue a learning request
+ok 13 - unavailable material does not freeze a batch or issue a learning request
+  ---
+  duration_ms: 5.66525
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 9
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 166.691042

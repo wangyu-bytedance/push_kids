@@ -24,7 +24,7 @@ function scheduleFixtureDefinition(definition) {
     methods:{...definition.methods,
       async load(){},async fillWeek(){},
       applySchedulePresentationFixture(serialized){
-        this.visible=true;this.cache={};this.marks={};this.warningCache={};
+        this.visible=true;this.active=true;this.cache={};this.marks={};this.warningCache={};
         this.setData({...JSON.parse(initial),...JSON.parse(serialized)});
       }
     }
@@ -60,7 +60,11 @@ def hashes(directory: Path) -> dict[str, str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="new empty directory outside the repository")
-    out = parser.parse_args().destination.expanduser().resolve()
+    parser.add_argument(
+        "--interaction", action="store_true", help="bind to approved interaction Spec05"
+    )
+    args = parser.parse_args()
+    out = args.destination.expanduser().resolve()
     if out == ROOT or ROOT in out.parents or out in ROOT.parents:
         parser.error("destination must be outside the repository and its ancestors")
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
@@ -105,8 +109,12 @@ def main() -> None:
     # production state despite the deliberately replaced copy-only transport.
     manifest = {
         "marker": MARKER,
-        "spec_revision": "TODAY-SCHEDULES-SPEC-01",
-        "design_revision": "DREV-20261212-TODAY-SCHEDULES-01",
+        "spec_revision": "UI-INTERACTION-SPEC-05"
+        if args.interaction
+        else "TODAY-SCHEDULES-SPEC-01",
+        "design_revision": "DREV-20261212-UI-INTERACTION-05"
+        if args.interaction
+        else "DREV-20261212-TODAY-SCHEDULES-01",
         "production_source_sha256": production_hashes,
         "prepared_sha256": hashes(out),
         "scope": "synthetic presentation only; business, device and release acceptance excluded",

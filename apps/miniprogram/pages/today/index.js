@@ -1,6 +1,5 @@
 const { withThemePage } = require("../../presentation/theme/adapters");
 const api = require("../../utils/api");
-const ui = require("../../utils/ui");
 const childContext = require("../../utils/child-context");
 const renewal = require("../../utils/notification-renewal");
 const { dayLabel } = require("../../utils/date");
@@ -8,7 +7,7 @@ const { watchMidnight, validDay } = require("../../utils/schedule-date");
 const reviewMaterials = require("../../utils/review-materials");
 const focusedReview = require("./focused-review");
 
-const DEFAULT_SECTIONS = { review: false, daily: false, learning: false };
+const DEFAULT_SECTIONS = { review: false, daily: false };
 const TODO_PREVIEW = 3;
 const RING_TICKS = 12;
 const WORKSHEET_POLL_LIMIT = 10;
@@ -51,8 +50,7 @@ function ringTicks(required, total) {
 function defaultSections(dashboard) {
   return {
     review: Number(dashboard.todo_count) > 0,
-    daily: !!(dashboard.daily_tasks && dashboard.daily_tasks.remaining_count > 0),
-    learning: Number(dashboard.daily_summary.record_count) > 0
+    daily: !!(dashboard.daily_tasks && dashboard.daily_tasks.remaining_count > 0)
   };
 }
 
@@ -136,7 +134,7 @@ Page(withThemePage({
     worksheetEntryVisible: false, worksheetEntryStatus: "", worksheetDay: "", worksheetPlanId: "",
     showRenewalGuide: false, renewalGuideSaving: false, showLearningSheet: false,
     scheduleContext: null, scheduleOverlay: false,
-    sectionMeta: { review: "", daily: "", learning: "" }
+    sectionMeta: { review: "", daily: "" }
   },
   onLoad(options = {}) {
     if (options.day) this.scheduleLink = { day: options.day, childId: options.child_id,
@@ -301,8 +299,6 @@ Page(withThemePage({
       const dashboard = await api.request(`/children/${childId}/dashboard`, { capabilities: "empty-day-v1" });
       if (generation !== this.loadGeneration || identity !== this.familyKey()) return;
       dashboard.daily_tasks = dashboard.daily_tasks || { day: dashboard.day, items: [], total_count: 0, remaining_count: 0 };
-      dashboard.daily_summary.subjects = dashboard.daily_summary.subjects.map((item) => ({ ...item, summary_text: item.summaries.join("；"),
-        subject_class: ui.subjectClass(item.subject_name), subject_mark: ui.subjectMark(item.subject_name) }));
       const plan = stableReviewPlan(dashboard);
       if (plan) {
         dashboard.todo_groups = plan.groups;
@@ -357,8 +353,7 @@ Page(withThemePage({
           review: reviewMeta,
           daily: dashboard.daily_tasks.total_count
             ? `${dashboard.daily_tasks.total_count - dashboard.daily_tasks.remaining_count} / ${dashboard.daily_tasks.total_count} 已完成`
-            : "还未设置",
-          learning: `已确认 ${dashboard.daily_summary.record_count} 条`
+            : "还未设置"
         },
         todoCards: view.cards, hiddenTodoCount: view.hidden + remoteTodoCount,
         loadingMoreTodos: false });
@@ -622,13 +617,6 @@ Page(withThemePage({
   },
   recordLearning() { getApp().globalData.recordIntent = { childId: this.data.childId, view: "new" }; wx.switchTab({ url: "/pages/records/index" }); },
   openPending() { getApp().globalData.historyIntent = { childId: this.data.childId, view: "history", status: "pending" }; wx.switchTab({ url: "/pages/reports/index" }); },
-  openLearningHistory(event) {
-    const filters = { from: this.data.dashboard.day, to: this.data.dashboard.day };
-    if (event.currentTarget.dataset.id) filters.subject_id = event.currentTarget.dataset.id;
-    getApp().globalData.historyIntent = { childId: this.data.childId, view: "history", status: "confirmed",
-      filters };
-    wx.switchTab({ url: "/pages/reports/index" });
-  },
   returnToRecord() {
     if (!this.data.reviewReturn || this.data.reviewReturn.childId !== this.data.childId) return;
     wx.navigateTo({ url: `/pages/submission/confirm?id=${this.data.reviewReturn.submissionId}` });

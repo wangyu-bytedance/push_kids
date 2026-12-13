@@ -8,7 +8,7 @@ from contextlib import ExitStack, suppress
 from datetime import timedelta
 from time import monotonic
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, true
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -39,6 +39,8 @@ from push_kids.agent_processing.review_material_input import prepare_review_mate
 from push_kids.agent_processing.runner import AnalysisAgentRunner
 from push_kids.agent_processing.stage_contracts import PIPELINE_REVISION
 from push_kids.agent_processing.telemetry import AnalysisTrace, safe_validation_codes
+from push_kids.material_analysis.contracts import ActorScope
+from push_kids.material_analysis.service import has_education_input
 from push_kids.media.store import MediaStore, WeChatCloudMediaStore
 from push_kids.persistence.models import (
     AgentJob,
@@ -60,6 +62,36 @@ logger = logging.getLogger("push_kids.worker")
 JOB_LEASE_DURATION = timedelta(minutes=5)
 JOB_LEASE_WRITEBACK_RESERVE_SECONDS = 30
 REVIEW_IDLE_POLL_SECONDS = 5.0
+
+
+def stop_education_job(db: Session, scope: ActorScope, batch_id: str) -> None:
+    """Called after the input owner has locked and checked the submission and current job."""
+    job = db.scalar(
+        select(AgentJob)
+        .where(AgentJob.family_id == scope.family_id, AgentJob.submission_id == batch_id)
+        .with_for_update()
+    )
+    submission = db.scalar(
+        select(LearningSubmission)
+        .where(
+            LearningSubmission.id == batch_id,
+            LearningSubmission.family_id == scope.family_id,
+            LearningSubmission.child_id == scope.child_id,
+        )
+        .with_for_update()
+    )
+    if (
+        not submission
+        or (submission.family_id, submission.child_id, submission.id, submission.intake_actor)
+        != (scope.family_id, scope.child_id, batch_id, scope.actor_id)
+        or submission.state in (SubmissionState.cancelled.value, SubmissionState.confirmed.value)
+        or (job and (job.family_id, job.submission_id) != (scope.family_id, batch_id))
+    ):
+        raise ForbiddenError("当前批次无法取消")
+    if job and job.state in (JobState.running.value, JobState.queued.value):
+        job.state = JobState.cancelled.value
+        job.lease_until = None
+    submission.state = SubmissionState.cancelled.value
 
 
 def _lock_active_scope(db, family_id: str, child_id: str) -> bool:
@@ -240,6 +272,9 @@ class AnalysisWorker:
                         (AgentJob.state == JobState.running.value) & (AgentJob.lease_until < now),
                     ),
                     AgentJob.available_at <= now,
+                    ~has_education_input(AgentJob.submission_id, AgentJob.family_id)
+                    if db.info.get("education_schema_ready") is True
+                    else true(),
                 )
                 .order_by(AgentJob.available_at, AgentJob.created_at, AgentJob.id)
                 .limit(1)
@@ -662,6 +697,15 @@ class AnalysisWorker:
                     select(MediaObject)
                     .join(LearningSubmission, MediaObject.submission_id == LearningSubmission.id)
                     .where(
+                        MediaObject.family_id == LearningSubmission.family_id,
+                        # A cancelled input can still own committed answers on a shared page.
+                        ~has_education_input(
+                            LearningSubmission.id,
+                            LearningSubmission.family_id,
+                            LearningSubmission.child_id,
+                        )
+                        if db.info.get("education_schema_ready") is True
+                        else true(),
                         or_(
                             MediaObject.state == "retiring",
                             (
@@ -672,7 +716,7 @@ class AnalysisWorker:
                                 (MediaObject.state == MediaState.claimed.value)
                                 & (LearningSubmission.state == SubmissionState.cancelled.value)
                             ),
-                        )
+                        ),
                     )
                     .order_by(MediaObject.expires_at)
                     .limit(20)
@@ -683,6 +727,7 @@ class AnalysisWorker:
                 storage_ref = item.storage_ref or item.storage_path
                 if not storage_ref:
                     continue
+                self.database.require_current_schema(db)
                 try:
                     self.media_store.delete(storage_ref)
                 except Exception:

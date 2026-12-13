@@ -1,0 +1,316 @@
+TAP version 13
+# Subtest: schedule defaults use actual arrangements including elapsed events, and empty days collapse
+not ok 1 - schedule defaults use actual arrangements including elapsed events, and empty days collapse
+  ---
+  duration_ms: 10.121375
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:21:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: manual schedule folding survives metadata and data reloads without extra fold requests
+not ok 2 - manual schedule folding survives metadata and data reloads without extra fold requests
+  ---
+  duration_ms: 3.517209
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:28:1'
+  failureType: 'testCodeFailure'
+  error: 'page.toggleExpanded is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:34:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an explicit empty day or create intent expands while an open editor rejects collapse
+not ok 3 - an explicit empty day or create intent expands while an open editor rejects collapse
+  ---
+  duration_ms: 3.789583
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:47:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unknown and failed schedule counts are never presented as a confirmed empty day
+not ok 4 - unknown and failed schedule counts are never presented as a confirmed empty day
+  ---
+  duration_ms: 2.639584
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/schedule-panel.test.js:63:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: schedule context metadata preserves selected day and draft without more requests
+ok 5 - schedule context metadata preserves selected day and draft without more requests
+  ---
+  duration_ms: 3.834584
+  type: 'test'
+  ...
+# Subtest: schedule practice links retain selected historical day and block future and readonly
+ok 6 - schedule practice links retain selected historical day and block future and readonly
+  ---
+  duration_ms: 3.4825
+  type: 'test'
+  ...
+# Subtest: server day corrects an untouched fallback date within the week without another read
+ok 7 - server day corrects an untouched fallback date within the week without another read
+  ---
+  duration_ms: 2.538208
+  type: 'test'
+  ...
+# Subtest: late server day never overrides an explicit link and the same link works on a later visit
+ok 8 - late server day never overrides an explicit link and the same link works on a later visit
+  ---
+  duration_ms: 3.5745
+  type: 'test'
+  ...
+# Subtest: rapid day changes discard old responses, bound week cache and global reads to three
+ok 9 - rapid day changes discard old responses, bound week cache and global reads to three
+  ---
+  duration_ms: 5.12625
+  type: 'test'
+  ...
+# Subtest: midnight retains editor input and revalidates its date before write
+ok 10 - midnight retains editor input and revalidates its date before write
+  ---
+  duration_ms: 3.662125
+  type: 'test'
+  ...
+# Subtest: stale delete confirmation cannot delete another child draft
+ok 11 - stale delete confirmation cannot delete another child draft
+  ---
+  duration_ms: 2.536458
+  type: 'test'
+  ...
+# Subtest: same IDs from different sources keep separate occurrences and completed state
+ok 12 - same IDs from different sources keep separate occurrences and completed state
+  ---
+  duration_ms: 9.709
+  type: 'test'
+  ...
+# Subtest: changing the selected day cancels a pending deep link editor
+ok 13 - changing the selected day cancels a pending deep link editor
+  ---
+  duration_ms: 4.183166
+  type: 'test'
+  ...
+# Subtest: save success cannot be submitted again when its refresh fails
+ok 14 - save success cannot be submitted again when its refresh fails
+  ---
+  duration_ms: 5.556834
+  type: 'test'
+  ...
+# Subtest: cancel leaves zero writes and changing family invalidates an in-flight write response
+ok 15 - cancel leaves zero writes and changing family invalidates an in-flight write response
+  ---
+  duration_ms: 2.72775
+  type: 'test'
+  ...
+# Subtest: calendar preserves an initial day link for Today to resolve the active child
+ok 16 - calendar preserves an initial day link for Today to resolve the active child
+  ---
+  duration_ms: 2.30775
+  type: 'test'
+  ...
+# Subtest: calendar compatibility consumes legacy create once without bypassing Today permissions
+ok 17 - calendar compatibility consumes legacy create once without bypassing Today permissions
+  ---
+  duration_ms: 1.4365
+  type: 'test'
+  ...
+# Subtest: empty snapshots hide the whole region without starting a request
+ok 18 - empty snapshots hide the whole region without starting a request
+  ---
+  duration_ms: 5.8955
+  type: 'test'
+  ...
+# Subtest: approved tasks stay visible while the unconfirmed suggestion card stays absent
+not ok 19 - approved tasks stay visible while the unconfirmed suggestion card stays absent
+  ---
+  duration_ms: 2.973917
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/today-learning.test.js:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'proposal' !== ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: 'proposal'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/today-learning.test.js:34:52)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: only actionable progress and recovery retain an entry and never write on projection
+ok 20 - only actionable progress and recovery retain an entry and never write on projection
+  ---
+  duration_ms: 3.55775
+  type: 'test'
+  ...
+# Subtest: hidden eligible card still claims automatic prompt, and failed reads retain content and retry
+not ok 21 - hidden eligible card still claims automatic prompt, and failed reads retain content and retry
+  ---
+  duration_ms: 2.307542
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/today-learning.test.js:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'proposal' !== ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: 'proposal'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/today-learning.test.js:75:35)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: viewer and claimed shared prompt cannot consume another automatic display
+ok 22 - viewer and claimed shared prompt cannot consume another automatic display
+  ---
+  duration_ms: 2.252792
+  type: 'test'
+  ...
+# Subtest: identity changes and hidden pages discard late results
+ok 23 - identity changes and hidden pages discard late results
+  ---
+  duration_ms: 2.374959
+  type: 'test'
+  ...
+# Subtest: generation polling is bounded and stops when hidden
+ok 24 - generation polling is bounded and stops when hidden
+  ---
+  duration_ms: 1.667166
+  type: 'test'
+  ...
+# Subtest: other parent dialogs defer the automatic prompt without consuming its claim
+ok 25 - other parent dialogs defer the automatic prompt without consuming its claim
+  ---
+  duration_ms: 1.746375
+  type: 'test'
+  ...
+# Subtest: losing edit permission keeps confirmed tasks readable
+ok 26 - losing edit permission keeps confirmed tasks readable
+  ---
+  duration_ms: 3.349708
+  type: 'test'
+  ...
+# Subtest: approval only calls approval endpoint and retains its idempotency key
+ok 27 - approval only calls approval endpoint and retains its idempotency key
+  ---
+  duration_ms: 2.452125
+  type: 'test'
+  ...
+# Subtest: invalid suggestion titles preserve input, focus the field and send zero requests
+ok 28 - invalid suggestion titles preserve input, focus the field and send zero requests
+  ---
+  duration_ms: 1.823416
+  type: 'test'
+  ...
+# Subtest: suggestion title counter counts code points and trims only edges before saving
+ok 29 - suggestion title counter counts code points and trims only edges before saving
+  ---
+  duration_ms: 2.613667
+  type: 'test'
+  ...
+# Subtest: legacy suggestion title is retained in edit and must be shortened by the parent
+ok 30 - legacy suggestion title is retained in edit and must be shortened by the parent
+  ---
+  duration_ms: 1.661708
+  type: 'test'
+  ...
+# Subtest: suggestion edit pending blocks close and duplicate save, failure retains draft and retry key
+ok 31 - suggestion edit pending blocks close and duplicate save, failure retains draft and retry key
+  ---
+  duration_ms: 2.350542
+  type: 'test'
+  ...
+# Subtest: queued title error focus cannot affect a reset or hidden child context
+ok 32 - queued title error focus cannot affect a reset or hidden child context
+  ---
+  duration_ms: 1.753125
+  type: 'test'
+  ...
+# Subtest: confirmed actual content retries the same intent and never reconfirms
+ok 33 - confirmed actual content retries the same intent and never reconfirms
+  ---
+  duration_ms: 3.134958
+  type: 'test'
+  ...
+# Subtest: pending approval prevents duplicate or close and a failed retry keeps proposal and key
+ok 34 - pending approval prevents duplicate or close and a failed retry keeps proposal and key
+  ---
+  duration_ms: 1.639458
+  type: 'test'
+  ...
+# Subtest: unknown review selection and viewer cannot emit feedback
+ok 35 - unknown review selection and viewer cannot emit feedback
+  ---
+  duration_ms: 4.073334
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 29
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131.132833

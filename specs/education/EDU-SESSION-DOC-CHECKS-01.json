@@ -1,0 +1,195 @@
+{
+  "revision": "EDU-SESSION-DOC-CHECKS-01",
+  "date": "2026-12-12",
+  "result": "PASS",
+  "session_configuration_verified": 11,
+  "document_count": 18,
+  "local_links_checked": 664,
+  "failures": [],
+  "whitespace_checks": [
+    {
+      "path": "specs/EDUCATION-MINIPROGRAM-20261212.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/education/EDU-CORE-SKILL-TEST-PLAN-01.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/education/EDU-SESSION-EXECUTION-20261212.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/education/EDU-SESSION-REGISTRY-01.json",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-EDUCATION-SESSIONS-01.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-00-CONTRACTS-AND-DATA.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-01-QUESTION-SEGMENTATION.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-03-CURRICULUM-RESOLUTION.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md",
+      "exit_code": 1,
+      "diagnostics": ""
+    },
+    {
+      "path": "shared-index-diff",
+      "exit_code": 0,
+      "diagnostics": ""
+    }
+  ],
+  "document_snapshot": [
+    {
+      "path": "specs/EDUCATION-MINIPROGRAM-20261212.md",
+      "bytes": 22573,
+      "sha256": "ec3ffa728e1e2bd10dc6242788736ebecf6b6b3166a7fe0f612ed953cd9aa5a5"
+    },
+    {
+      "path": "specs/README.md",
+      "bytes": 39859,
+      "sha256": "e9a8521c030063baf11b74b3a6dc31075af4a0aa9d0be9d2f123b288b677ae16"
+    },
+    {
+      "path": "specs/STATUS.md",
+      "bytes": 56385,
+      "sha256": "5823ed3207d036444de2dec591f52a9aefc1e06479aaefb19151f36ae334e451"
+    },
+    {
+      "path": "specs/education/EDU-CORE-SKILL-TEST-PLAN-01.md",
+      "bytes": 26211,
+      "sha256": "b9aab71760b8538ecfe5eb5cf91010e724a7ca9234fd1b4d34bf055434933a07"
+    },
+    {
+      "path": "specs/education/EDU-SESSION-EXECUTION-20261212.md",
+      "bytes": 6566,
+      "sha256": "aa8e73b9f1c41df277d802aa2745224287529608c301eccdfa02cb6df782e560"
+    },
+    {
+      "path": "specs/education/EDU-SESSION-REGISTRY-01.json",
+      "bytes": 8545,
+      "sha256": "21a8c661588f0340412086325d0fecb8f0c33b045c650b93b76c7d0086949fbe"
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-EDUCATION-SESSIONS-01.md",
+      "bytes": 4091,
+      "sha256": "c97b096be6d678ff5208d642989f487381127816e1663b090baa631f7305644a"
+    },
+    {
+      "path": "specs/active/EDU-00-CONTRACTS-AND-DATA.md",
+      "bytes": 20309,
+      "sha256": "0744a0cc262b07d85376fb0c783b41eb89ddb5490a6b67a1eb383387cc049e14"
+    },
+    {
+      "path": "specs/active/EDU-01-QUESTION-SEGMENTATION.md",
+      "bytes": 20835,
+      "sha256": "ac7bee52277177e43d79bb37a130361c7a87a25a12015657b669a3dfd198b3e5"
+    },
+    {
+      "path": "specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md",
+      "bytes": 21084,
+      "sha256": "3d771a8141a44b9ac194f7e16cdd4a9f5544e050b77239a0acb4e18a93b85b01"
+    },
+    {
+      "path": "specs/active/EDU-03-CURRICULUM-RESOLUTION.md",
+      "bytes": 21862,
+      "sha256": "f4ae0c9912c8415c199e7f79ca1b3550f43ad78c4b27eb56d3dd619970bdea4c"
+    },
+    {
+      "path": "specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md",
+      "bytes": 21610,
+      "sha256": "6b58bb4abfc007195a13a2b3754ae043b52f1520e522d17cfdb6657837076f92"
+    },
+    {
+      "path": "specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md",
+      "bytes": 21866,
+      "sha256": "2ae3fc0d35de5f24ccbb259664cce54cd90acf1f8f689790974344fc5699a8db"
+    },
+    {
+      "path": "specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md",
+      "bytes": 21409,
+      "sha256": "049433a5593b265aec9ddf794e8e14ed623e3a4c7272a41fae36545b12718e26"
+    },
+    {
+      "path": "specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md",
+      "bytes": 22227,
+      "sha256": "490fa01f324668cba7d3132838ec03282174327ba80853860c4b632deab3b7b3"
+    },
+    {
+      "path": "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md",
+      "bytes": 21832,
+      "sha256": "24237d4539ed4ddd8775f41e11266e66d01522df3745c3bf338ff9f8254f9bd9"
+    },
+    {
+      "path": "specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md",
+      "bytes": 18171,
+      "sha256": "8ed40db7b0f58a14bbf2fc997242532ebb4f335210f9495d6f51b7868ceaf78f"
+    },
+    {
+      "path": "specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md",
+      "bytes": 24435,
+      "sha256": "7deaea5b069661355d860101715d846f4d2dfbff5c545e92fc9c971234c93151"
+    }
+  ],
+  "not_run": [
+    "product_tests_by_main",
+    "live_skill_evaluation",
+    "native_acceptance",
+    "deployment"
+  ],
+  "notice": "Observed launch-document snapshot; independent sessions may subsequently revise their owned Specs. Not implementation evidence."
+}

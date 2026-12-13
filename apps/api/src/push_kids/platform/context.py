@@ -80,6 +80,78 @@ def trusted_actor_context(
     return _trusted_actor(request, x_wx_source, x_wx_openid, x_wx_appid, x_wx_env, x_debug_actor)
 
 
+def _active_membership(
+    db: Session,
+    actor: TrustedActorContext,
+    binding_id: str,
+    bound_family_id: str,
+    *,
+    writing: bool,
+    enforce_write_role: bool,
+    member_id: str | None = None,
+) -> tuple[str, str]:
+    """Identity owner validates and locks family, then membership/binding in one order."""
+    family_statement = select(Family.id).where(
+        Family.id == bound_family_id,
+        Family.status == FamilyStatus.active.value,
+    )
+    member_statement = (
+        select(FamilyMember.id, FamilyMember.role)
+        .join(WeChatActorBinding, WeChatActorBinding.id == FamilyMember.actor_binding_id)
+        .where(
+            FamilyMember.family_id == bound_family_id,
+            FamilyMember.status == MemberStatus.active.value,
+            WeChatActorBinding.id == binding_id,
+            WeChatActorBinding.family_id == bound_family_id,
+            WeChatActorBinding.app_id == actor.app_id,
+            WeChatActorBinding.subject_hmac == actor.subject_hmac,
+            WeChatActorBinding.status == "active",
+        )
+    )
+    if member_id is not None:
+        member_statement = member_statement.where(FamilyMember.id == member_id)
+    if writing:
+        family_statement = family_statement.with_for_update()
+        member_statement = member_statement.with_for_update()
+    if db.scalar(family_statement) is None:
+        raise ForbiddenError("当前微信用户尚未获得家庭权限")
+    member = db.execute(member_statement).one_or_none()
+    if member is None:
+        raise ForbiddenError("当前微信用户尚未获得家庭权限")
+    current_member_id, role = member
+    if (
+        enforce_write_role
+        and writing
+        and role
+        not in {
+            MemberRole.editor.value,
+            MemberRole.manager.value,
+        }
+    ):
+        raise ForbiddenError("当前家庭角色只有查看权限")
+    return str(current_member_id), str(role)
+
+
+def revalidate_write_context(db: Session, context: RequestContext) -> None:
+    """Reacquire authorization after an owned use case released locks for external I/O."""
+    if context.role not in {MemberRole.editor.value, MemberRole.manager.value}:
+        raise ForbiddenError("当前家庭角色只有查看权限")
+    if not any((context.actor_binding_id, context.member_id, context.subject_hmac, context.app_id)):
+        # Preserve the explicit local X-Family-ID contract; cloud never creates this context.
+        return
+    if not all((context.actor_binding_id, context.member_id, context.subject_hmac, context.app_id)):
+        raise ForbiddenError("当前微信用户尚未获得家庭权限")
+    _active_membership(
+        db,
+        TrustedActorContext(str(context.subject_hmac), str(context.app_id), context.openid),
+        str(context.actor_binding_id),
+        context.family_id,
+        writing=True,
+        enforce_write_role=True,
+        member_id=context.member_id,
+    )
+
+
 def _member_context(
     request: Request,
     db: Session,
@@ -121,38 +193,14 @@ def _member_context(
     if not bound_family_id:
         raise RuntimeError("微信用户绑定缺少家庭标识")
 
-    family_statement = select(Family.id).where(
-        Family.id == bound_family_id,
-        Family.status == FamilyStatus.active.value,
+    member_id, role = _active_membership(
+        db,
+        actor,
+        binding_id,
+        bound_family_id,
+        writing=writing,
+        enforce_write_role=enforce_write_role,
     )
-    member_statement = (
-        select(FamilyMember.id, FamilyMember.role)
-        .join(WeChatActorBinding, WeChatActorBinding.id == FamilyMember.actor_binding_id)
-        .where(
-            FamilyMember.family_id == bound_family_id,
-            FamilyMember.status == MemberStatus.active.value,
-            WeChatActorBinding.id == binding_id,
-            WeChatActorBinding.family_id == bound_family_id,
-            *actor_scope,
-        )
-    )
-    if writing:
-        # The first read locates the family. After the family lock, a locking read checks
-        # the binding and role outside MySQL's earlier repeatable-read snapshot.
-        family_statement = family_statement.with_for_update()
-        member_statement = member_statement.with_for_update()
-    if db.scalar(family_statement) is None:
-        raise ForbiddenError("当前微信用户尚未获得家庭权限")
-    member = db.execute(member_statement).one_or_none()
-    if member is None:
-        raise ForbiddenError("当前微信用户尚未获得家庭权限")
-    member_id, role = member
-    if (
-        enforce_write_role
-        and writing
-        and role not in {MemberRole.editor.value, MemberRole.manager.value}
-    ):
-        raise ForbiddenError("当前家庭角色只有查看权限")
     return RequestContext(
         bound_family_id,
         actor.subject_hmac,

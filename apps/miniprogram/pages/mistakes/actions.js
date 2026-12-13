@@ -1,11 +1,14 @@
 const api = require("../../utils/api");
-const { localParts, toIso } = require("../../utils/date");
+const { shanghaiClock } = require("../../utils/schedule-date");
 
 function confirm(title, content) {
   return new Promise(resolve => wx.showModal({ title, content, success:r => resolve(r.confirm), fail:() => resolve(false) }));
 }
-function day(value) { return localParts(new Date(value)).date; }
-function occurred(date) { return toIso(date, localParts().time); }
+function day(value) {
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? new Date(ms+28800000).toISOString().slice(0,10) : "";
+}
+function occurred(date) { return new Date(date+"T"+shanghaiClock().time+":00+08:00").toISOString(); }
 function owner() {
   const g = getApp().globalData;
   return [g.familyId, g.localActorId, g.currentMember?.id, g.currentMember?.role, g.selectedChildId].join("/");

@@ -1,0 +1,53 @@
+{
+  "width": 390,
+  "height": 844,
+  "themes": [
+    "original"
+  ],
+  "spec_revision": "UI-INTERACTION-SPEC-05",
+  "design_revision": "DREV-20261212-UI-INTERACTION-05",
+  "expected_groups": 3,
+  "groups": 3,
+  "results": [
+    {
+      "name": "original--today",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ed34a0c26dc696168d15c9648f2b0fe9b37af20c52a7dd3d6169b6febf62068d",
+      "unverified": []
+    },
+    {
+      "name": "original--daily-open",
+      "route": "pages/today/index",
+      "nodes": 22,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "140d81733d9ee225af36857fa62f7b209a21d2c84499ec8a84b37e60ed5861dc",
+      "unverified": []
+    },
+    {
+      "name": "original--unknown",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "6771afea48618eb7d66d1873741a63c2572310c5fc208c509effe06fbf986c5f",
+      "unverified": []
+    }
+  ],
+  "failures": [],
+  "not_run": [],
+  "elapsed_ms": 3445,
+  "source_manifest_sha256": "72d8b753785bfe5d2b6cce30b937da132ebbd64237609262167ee82ef0704cd7",
+  "native_actions_status": "NOT_RUN",
+  "physical_device_status": "NOT_RUN",
+  "acceptance_scope": "synthetic native presentation; real keyboard/delete dialog/clock transitions, business E2E and physical devices require separate evidence"
+}

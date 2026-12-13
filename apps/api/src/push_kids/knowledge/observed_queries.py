@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from sqlalchemy import and_, func, or_, select, union_all
 from sqlalchemy.orm import Session
 
+from push_kids.knowledge.identity import is_canonical_identity
 from push_kids.knowledge.identity_models import (
     ExamPointDefinition,
     KnowledgeObservedEvidence,
@@ -160,7 +161,7 @@ def observed_points_page(
     return {
         "knowledge_id": knowledge_id,
         "canonical_identity": item.identity_key
-        if str(item.identity_key).startswith("cn:")
+        if is_canonical_identity(str(item.identity_key))
         else None,
         "revision": revision,
         "items": [_point_view(row) for row in page],
@@ -179,7 +180,7 @@ def decorate_cards(
     """Three bounded statements; legacy-only pages make no extra queries."""
     if len(identities) > 170 or len(cards) > 340:
         raise ValueError("复习卡片超出单页范围")
-    canonical = {key: value for key, value in identities.items() if value[0].startswith("cn:")}
+    canonical = {key: value for key, value in identities.items() if is_canonical_identity(value[0])}
     for card in cards:
         identity = canonical.get(str(card["knowledge_id"]))
         card.update(

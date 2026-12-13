@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from time import monotonic
 from typing import Any, TypeGuard
@@ -28,10 +29,55 @@ from push_kids.agent_processing.curriculum_catalog import (
     normalized,
 )
 from push_kids.agent_processing.curriculum_contracts import CurriculumAlignment, CurriculumContent
-from push_kids.agent_processing.curriculum_kebiao import _UNSAFE_TEXT
+from push_kids.agent_processing.curriculum_kebiao import (
+    DirectoryGap,
+    directory_digest,
+    unsafe_public_text,
+    validate_public_entries,
+)
+from push_kids.agent_processing.curriculum_sources import MAX_QUERIES
 from push_kids.agent_processing.mcp_client import McpClient, McpError
 from push_kids.agent_processing.stage_contracts import ConsolidatedResult, MergedPoint, StageModel
 from push_kids.agent_processing.telemetry import AnalysisTrace
+from push_kids.knowledge.content_contracts import (
+    Content,
+    ContentView,
+    Math,
+    SummaryFallback,
+    TargetProposal,
+    Word,
+)
+from push_kids.knowledge.content_templates import (
+    content_parts,
+    same_observed_points,
+    semantic_key,
+    target_supported,
+)
+from push_kids.knowledge.curriculum_directory_contracts import (
+    BookSnapshot,
+    Citation,
+    DirectoryEntry,
+    DirectoryPage,
+    DirectoryRequest,
+    Origin,
+    PublicDirectory,
+    Resolution,
+    ResolveRequest,
+    ResolveResult,
+)
+from push_kids.material_analysis.contracts import (
+    ActorScope,
+    InputBinding,
+    SourceRef,
+    SourceSnapshot,
+)
+from push_kids.material_analysis.evidence import (
+    SHARED_ROLES,
+    QuestionEvidence,
+    validate_evidence,
+    validate_source,
+)
+from push_kids.platform.errors import ConflictError, DependencyError, NotFoundError
 
 REVISION = "textbook-chapter-20261212-01"
 MAX_ROWS = 12
@@ -68,19 +114,20 @@ class _ChapterVerification(StageModel):
     supported: list[_SupportedTarget] = Field(max_length=20)
 
 
-def _supporting_text(payload: dict[str, Any], reference: str) -> str:
-    for row in payload["structuredContent"]["lessons"]:
-        if reference.endswith(row.get("url", "")):
-            # Only this metadata-verified lesson can support this target; broader
-            # standards and directory recommendations cannot fill its missing scope.
-            return "\n".join(
-                entry[key]
-                for entries, keys in ((row["points"], ("quote",)), (row["objectives"], ("text",)))
-                for entry in entries
-                for key in keys
-                if isinstance(entry.get(key), str)
-            )[:6000]
-    return ""
+def _supporting_passages(payload: dict[str, Any], reference: str) -> tuple[str, ...]:
+    # Even a rejected edition can reuse another lesson's locator. Never pick the
+    # first row by URL, or treat the presentation separator as part of a quote.
+    url = reference.rsplit(" ", 1)[-1]
+    rows = [row for row in payload["structuredContent"]["lessons"] if row["url"] == url]
+    if len(rows) != 1:
+        return ()
+    row = rows[0]
+    return tuple(
+        entry[key]
+        for entries, key in ((row["points"], "quote"), (row["objectives"], "text"))
+        for entry in entries
+        if key in entry
+    )
 
 
 def _grade(value: object) -> str | None:
@@ -260,11 +307,47 @@ def _book_context(text: str, subject: str) -> MaterialContext:
     return material_context(subject, text, None)
 
 
+def _scope_conflict(book: BookSnapshot, quotes: list[str]) -> bool:
+    """Check only verified instructional evidence from this question, never the whole batch."""
+    scope = book.book
+    text = "\n".join(quotes)
+    if not text:
+        return False
+    start = _grade((scope.starting_grade or "").removesuffix("起点").removesuffix("起始"))
+    edition = _edition(scope.subject, scope.edition_name, start) or _edition(
+        scope.subject, scope.publisher, start
+    )
+    # An exact publisher label can be stronger than the legacy alias menu.
+    label = text.replace(scope.publisher, "") if scope.publisher.endswith("出版社") else text
+    material = _book_context(label, scope.subject)
+    if material.grade_conflict or material.edition_conflict:
+        return True
+    if material.grade and material.grade != GRADES[scope.grade - 1]:
+        return True
+    if material.volume and material.volume != scope.volume:
+        return True
+    if "全一册" in text and scope.volume != "全一册":
+        return True
+    if material.edition and material.edition != edition:
+        return True
+    if material.release and not re.fullmatch(
+        material.release[:4] + r"(?:年版|年?修订版?|版)?", scope.edition_revision or ""
+    ):
+        return True
+    for match in re.finditer(r"([一二三四五六1-6])年级\s*起[点始]", text):
+        grade = GRADES[int(match[1]) - 1] if match[1].isascii() else match[1] + "年级"
+        if not start or grade != start:
+            return True
+    if material.grade or material.volume or material.edition or "全一册" in text:
+        return any(subject in text for subject in SUBJECTS if subject != scope.subject)
+    return False
+
+
 def _clean(value: object, limit: int) -> TypeGuard[str]:
     return (
         isinstance(value, str)
         and 1 <= len(value) <= limit
-        and not _UNSAFE_TEXT.search(value)
+        and not unsafe_public_text(value)
         and all(c.isprintable() or c.isspace() for c in value)
     )
 
@@ -436,12 +519,17 @@ class TextbookResearch:
                                 reason if not reference else "textbook_unverified"
                             )
                             if reference:
+                                passages = _supporting_passages(payload, reference)
+                                if not passages:
+                                    hints[index]["reason"] = "textbook_invalid_response"
+                                    continue
                                 candidates[index] = {
                                     "target": index,
                                     "goal": hints[index]["goal"],
                                     "boundary": hints[index]["boundary"],
                                     "focus": hints[index]["focus"],
-                                    "textbook_text": _supporting_text(payload, reference),
+                                    "textbook_text": "\n".join(passages)[:6000],
+                                    "passages": passages,
                                     "reference": reference,
                                 }
                             if reason == "textbook_conflict":
@@ -466,7 +554,7 @@ class TextbookResearch:
                 {
                     "revision": REVISION,
                     "targets": [
-                        {key: value for key, value in entry.items() if key != "reference"}
+                        {k: v for k, v in entry.items() if k not in {"reference", "passages"}}
                         for entry in candidates.values()
                     ],
                 },
@@ -484,6 +572,7 @@ class TextbookResearch:
                         candidate is not None
                         and counts[answer.target] == 1
                         and answer.excerpt in candidate["textbook_text"]
+                        and any(answer.excerpt in part for part in candidate["passages"])
                         and _clean(answer.excerpt, 240)
                     ):
                         hints[answer.target].update(
@@ -505,3 +594,426 @@ class TextbookResearch:
             )
             trace.info("analysis_textbook_result", reason=hint["reason"], output_items=1)
         return outputs
+
+
+# edu.2 consumes only approved, public snapshots. No search text or model-chosen
+# candidate is ever an input to PublicDirectory.
+class TextbookResolver:
+    """One authorized input, one frozen subject, shared budget across its shards."""
+
+    def __init__(
+        self,
+        *,
+        binding: InputBinding,
+        subject_id: str,
+        subject_name: str,
+        book: BookSnapshot | None,
+        questions: Mapping[str, QuestionEvidence],
+        contents: Mapping[str, ContentView | tuple[ContentView, Content]],
+        pages: Mapping[str, SourceSnapshot],
+        text: str | None,
+        shared_sources: Mapping[str, Sequence[SourceRef]] | None = None,
+        directory: PublicDirectory | None = None,
+        supplement_enabled: bool = False,
+        parent_edits: bool = False,
+        remaining_queries: int = MAX_QUERIES,
+        deadline: float | None = None,
+    ) -> None:
+        if type(remaining_queries) is not int or not 0 <= remaining_queries <= MAX_QUERIES:
+            raise ValueError("invalid lookup allowance")
+        self._parent_edits = parent_edits is True
+        self.binding = binding
+        self.subject_id = subject_id
+        self.subject_name = subject_name
+        self.book = book
+        self._questions = questions
+        self._shared_sources = shared_sources or {}
+        self._pages = pages
+        self._text = text
+        self._contents = contents
+        self._directory = directory
+        self._supplement_enabled = supplement_enabled is True
+        self.remaining_queries = remaining_queries
+        self._deadline = (
+            min(monotonic() + 15, deadline) if deadline is not None else monotonic() + 15
+        )
+        self._rows: tuple[DirectoryEntry, ...] | None = None
+
+    def _read(self, book: BookSnapshot) -> tuple[tuple[DirectoryEntry, ...], str | None]:
+        if self._rows is not None:
+            return self._rows, None
+        if self._directory is None:
+            return (), "no_approved_source"
+        rows: list[DirectoryEntry] = []
+        cursor = None
+        seen: set[str] = set()
+        revision = total = None
+        while True:
+            if not self.remaining_queries:
+                return (), "budget"
+            if monotonic() >= self._deadline:
+                return (), "timeout"
+            self.remaining_queries -= 1
+            try:
+                page = self._directory.read(
+                    DirectoryRequest(scope=book.book, cursor=cursor, limit=50)
+                )
+                if not isinstance(page, DirectoryPage):
+                    return (), "invalid_evidence"
+                page = DirectoryPage.model_validate_json(page.model_dump_json())
+            except (TimeoutError, httpx.TimeoutException):
+                return (), "timeout"
+            except (DependencyError, httpx.HTTPError):
+                return (), "unavailable"
+            except ValueError:
+                return (), "invalid_evidence"
+            if monotonic() >= self._deadline:
+                return (), "timeout"
+            if page.scope != book.book:
+                return (), "wrong_edition"
+            if page.status not in ("ok", "no_reference_match"):
+                return (), {
+                    "partial": "incomplete_pages",
+                    "lookup_unavailable": "unavailable",
+                    "lookup_budget_exhausted": "budget",
+                    "source_changed": "source_changed",
+                    "unsupported_scope": "unsupported_scope",
+                    "invalid_evidence": "invalid_evidence",
+                }[page.status]
+            if revision is None:
+                revision, total = page.source_revision, page.total
+            if revision != page.source_revision or total != page.total:
+                return (), "source_changed"
+            if (
+                total is None
+                or (not page.items and page.status != "no_reference_match")
+                or len(page.model_dump_json().encode()) > 65536
+            ):
+                return (), "incomplete_pages"
+            rows.extend(page.items)
+            cursor = page.next_cursor
+            if len(rows) > total or (cursor is None) != (len(rows) == total):
+                return (), "incomplete_pages"
+            if cursor is None:
+                break
+            if cursor in seen:
+                return (), "invalid_evidence"
+            seen.add(cursor)
+        entries = tuple(rows)
+        if directory_digest(book.book, revision, entries) != book.directory_revision:
+            return (), "source_changed"
+        try:
+            validate_public_entries(entries)
+        except DirectoryGap:
+            return (), "chapter_missing"
+        except ValueError:
+            return (), "invalid_evidence"
+        self._rows = entries
+        return entries, None
+
+    def _parent_context(self, node: QuestionEvidence) -> tuple[list[str], str | None]:
+        """Follow only the direct, authorized 01 edge. Never inherit answers or target IDs."""
+        child, local, _ = node
+        supplied = self._shared_sources.get(child.question_id)
+        if child.parent_question_id is None:
+            return [], "invalid_evidence" if child.shared_source_ids or supplied else None
+        parent = self._questions.get(child.parent_question_id)
+        if parent is not None:
+            owner, refs, _ = parent
+            if (
+                owner.question_id != child.parent_question_id
+                or owner.parent_question_id is not None
+                or owner.shared_source_ids
+                or owner.reading_order >= child.reading_order
+                or owner.batch_id != child.batch_id
+                or owner.revision != child.revision
+                or owner.proposal_revision != child.proposal_revision
+            ):
+                return [], "invalid_evidence"
+            try:
+                validate_evidence(parent, self._pages, self._text, parent_edits=self._parent_edits)
+            except ValueError:
+                return [], "invalid_evidence"
+            inherited = [ref for ref in refs if ref.role in SHARED_ROLES]
+            if inherited and owner.subject_id is not None and owner.subject_id != child.subject_id:
+                return [], "scope_conflict"
+            if inherited and owner.transcription_status in ("missing_material", "unreadable"):
+                return [], "missing_material"
+            if supplied is not None and (
+                len(supplied) != len(inherited)
+                or {r.source_id: r for r in supplied} != {r.source_id: r for r in inherited}
+            ):
+                return [], "invalid_evidence"
+        elif supplied is not None:
+            # get_context already authenticated the direct parent in the same input.
+            # Recheck each original parent ref against this revision's text and pages.
+            if not supplied and child.shared_source_ids:
+                return [], "missing_material"
+            if len(supplied) > 20:
+                return [], "invalid_evidence"
+            inherited = list(supplied)
+            source_scope = child.model_copy(
+                update={"question_id": child.parent_question_id, "parent_question_id": None}
+            )
+            try:
+                for ref in inherited:
+                    if ref.role not in SHARED_ROLES:
+                        return [], "invalid_evidence"
+                    validate_source(ref, source_scope, self._pages, self._text)
+            except ValueError:
+                return [], "invalid_evidence"
+        else:
+            return [], "missing_material" if child.shared_source_ids else None
+        shared = {r.source_id for r in inherited}
+        if (
+            len(shared) != len(inherited)
+            or len(inherited) + len(local) > 20
+            or len(shared) != len(child.shared_source_ids)
+            or shared != set(child.shared_source_ids)
+            or not shared.isdisjoint(r.source_id for r in local)
+        ):
+            return [], "invalid_evidence"
+        quotes = [r.quote for r in inherited if r.quote]
+        if len(quotes) != len(shared):
+            return [], "missing_material"
+        return quotes, None
+
+    def _evidence(self, target: TargetProposal) -> tuple[str | None, str | None]:
+        # Only the trusted host can supply 02's digest-checked (first view, whole).
+        bound = self._contents.get(target.content_id)
+        if bound is None:
+            return None, "missing_material"
+        view, value = bound if isinstance(bound, tuple) else (bound, bound.content)
+        if (
+            view.content_id != target.content_id
+            or view.read_only
+            or view.issue
+            or view.part != 1
+            or (view.part_count != 1 and not isinstance(bound, tuple))
+            or isinstance(value, SummaryFallback)
+        ):
+            return None, "missing_material"
+        if value.kind != target.kind or not same_observed_points(
+            view.observed_points, target.focus
+        ):
+            return None, "invalid_evidence"
+        sources: dict[str, tuple[str, str]] = {}
+        task_roles = {"stem", "instruction", "parent_edit"}
+        if not isinstance(value, Word):
+            task_roles.add("diagram")
+        diagrams: set[str] = set()
+        for qid in target.question_ids:
+            node = self._questions.get(qid)
+            if node is None:
+                return None, "missing_material"
+            question, refs, _ = node
+            if (
+                question.question_id != qid
+                or question.batch_id != target.batch_id
+                or question.revision != target.revision
+                or question.proposal_revision != self.binding.proposal_revision
+            ):
+                return None, "invalid_evidence"
+            if question.subject_id != target.subject_id:
+                return None, "scope_conflict"
+            if question.transcription_status not in ("readable", "partial"):
+                return None, "missing_material"
+            try:
+                validate_evidence(node, self._pages, self._text, parent_edits=self._parent_edits)
+            except ValueError:
+                return None, "invalid_evidence"
+            inherited, issue = self._parent_context(node)
+            if issue:
+                return None, issue
+            # A proposed subset of source IDs must not hide an explicit book note.
+            if self.book and _scope_conflict(
+                self.book,
+                inherited
+                + [
+                    ref.quote
+                    for ref in refs
+                    if ref.quote and ref.role in ("stem", "instruction", "parent_edit", "diagram")
+                ],
+            ):
+                return None, "scope_conflict"
+            selected = [ref for ref in refs if ref.source_id in target.source_ids]
+            if not selected:
+                return None, "invalid_evidence"
+            # Never certify a positive excerpt with a second task or condition omitted.
+            if any(
+                ref.role in task_roles and ref.source_id not in target.source_ids for ref in refs
+            ):
+                return None, "ambiguous"
+            for ref in selected:
+                if ref.role not in ("stem", "instruction", "parent_edit", "diagram") or (
+                    ref.source_id in sources
+                ):
+                    return None, "invalid_evidence"
+                sources[ref.source_id] = (qid, ref.quote or "")
+                if ref.role == "diagram":
+                    if isinstance(value, Word):
+                        return None, "ambiguous"
+                    diagrams.add(ref.source_id)
+        if sources.keys() != set(target.source_ids):
+            return None, "invalid_evidence"
+        if isinstance(value, Math) and not diagrams.issuperset(value.diagram_source_ids):
+            return None, "invalid_evidence"
+        if not all(quote.strip() for _, quote in sources.values()):
+            return None, "missing_material"
+        try:
+            parts = content_parts(
+                value,
+                content_id=view.content_id,
+                revision=view.content_revision,
+                source_ids=target.source_ids,
+                points=view.observed_points,
+                unknown_fields=view.unknown_fields,
+                unasked_fields=view.unasked_fields,
+            )
+            if parts[0] != view:
+                return None, "invalid_evidence"
+            key = semantic_key(
+                self.subject_name, value, target=target, unknown_fields=view.unknown_fields
+            )
+        except ValueError:
+            return None, "invalid_evidence"
+        # Exact, same-passage support is the only deterministic alignment. Wording
+        # requiring a semantic judgment stays unresolved without an approved verifier.
+        if not key or not target_supported(value, target, sources):
+            return None, "ambiguous"
+        return key, None
+
+    def _unverified(self, target: TargetProposal, reason: str) -> Resolution:
+        lookup = {
+            "no_match": "no_reference_match",
+            "budget": "lookup_budget_exhausted",
+            "wrong_edition": "partial",
+            "chapter_missing": "partial",
+            "incomplete_pages": "partial",
+            "source_changed": "partial",
+            "unsupported_scope": "unsupported_scope",
+            "missing_material": "missing_material",
+            "scope_conflict": "ambiguous",
+            "parent_not_unique": "ambiguous",
+            "ambiguous": "ambiguous",
+            "invalid_evidence": "ambiguous",
+        }.get(reason, "lookup_unavailable")
+        blocked = lookup in ("ambiguous", "missing_material")
+        suggest = self._supplement_enabled and not blocked
+        summary = (
+            "needs_definition_confirmation"
+            if suggest
+            else ("lookup_unavailable" if lookup == "partial" else lookup)
+        )
+        return Resolution.model_validate(
+            {
+                "target_id": target.target_id,
+                "question_ids": target.question_ids,
+                "resolution": summary,
+                "identity_state": (
+                    "needs_confirmation"
+                    if suggest
+                    else "ambiguous"
+                    if lookup == "ambiguous"
+                    else "blocked"
+                ),
+                "canonical_id": None,
+                "candidates": [],
+                "coverage_eligible": False,
+                "stage": "local"
+                if reason in ("missing_material", "scope_conflict")
+                else "align"
+                if reason in ("invalid_evidence", "ambiguous")
+                else "directory",
+                "origin": {
+                    "kind": "ai_personal",
+                    "lookup": lookup,
+                    "citations": [],
+                    "reason_code": reason,
+                    "reason": "仅依据本题，需家长核对后确认" if suggest else None,
+                    "difference": target.boundary if suggest else None,
+                },
+            }
+        )
+
+    def _align(
+        self, target: TargetProposal, key: str, book: BookSnapshot, rows: tuple[DirectoryEntry, ...]
+    ) -> Resolution:
+        choices = [row for row in rows if row.semantic_key == key and row.kind == target.kind]
+        if not choices:
+            return self._unverified(target, "no_match")
+        if len(choices) > 20 or len({r.chapter_id for r in choices}) != 1:
+            return self._unverified(target, "parent_not_unique")
+        matches = [
+            r
+            for r in choices
+            if r.objective == target.goal
+            and r.quote == target.goal
+            and all(
+                word in r.objective for word in (target.object, target.action, *target.conditions)
+            )
+        ]
+        if not matches or len(matches) > 2:
+            return self._unverified(target, "ambiguous")
+        return Resolution(
+            target_id=target.target_id,
+            question_ids=target.question_ids,
+            resolution="verified_new",
+            identity_state="new",
+            canonical_id=matches[0].canonical_id,
+            candidates=[],
+            coverage_eligible=True,
+            stage="align",
+            origin=Origin(
+                kind="textbook_verified",
+                lookup="verified",
+                reason=None,
+                reason_code=None,
+                difference=None,
+                citations=[
+                    Citation(
+                        reference_id=r.reference_id,
+                        entry_id=r.entry_id,
+                        directory_revision=book.directory_revision,
+                        quote=r.quote,
+                        objective=r.objective,
+                    )
+                    for r in matches
+                ],
+            ),
+        )
+
+    def resolve(self, actor: ActorScope, request: ResolveRequest) -> ResolveResult:
+        if actor != self.binding.actor or any(
+            t.subject_id != self.subject_id for t in request.targets
+        ):
+            raise NotFoundError("未找到本次材料")
+        if (request.batch_id, request.revision, request.book) != (
+            self.binding.batch_id,
+            self.binding.revision,
+            self.book,
+        ):
+            raise ConflictError("材料或教材快照已更新")
+        items = []
+        evidence = [(t, *self._evidence(t)) for t in request.targets]
+        rows: tuple[DirectoryEntry, ...] = ()
+        reason = None
+        if self.book is None:
+            reason = "missing_grade" if self.subject_name in SUBJECTS else "unsupported_scope"
+        elif self.book.book.subject != self.subject_name:
+            reason = "scope_conflict"
+        elif any(key for _, key, _ in evidence):
+            rows, reason = self._read(self.book)
+        for target, key, issue in evidence:
+            if issue or reason or not key or not self.book:
+                items.append(self._unverified(target, issue or reason or "invalid_evidence"))
+            else:
+                items.append(self._align(target, key, self.book, rows))
+        result = ResolveResult(
+            batch_id=request.batch_id,
+            revision=request.revision,
+            items=sorted(items, key=lambda r: r.target_id),
+        )
+        if len(result.model_dump_json().encode()) > MAX_SNAPSHOT_BYTES:
+            raise ValueError("needs_split")
+        return result

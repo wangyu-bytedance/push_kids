@@ -1,3 +1,4 @@
+<import src="./detail.facts.wxml" />
 <view class="{{theme.classes}} theme-page" style="{{theme.style}}">
 <view class="page notebook">
   <view class="pg-title">{{panel==='edit'?'编辑错题':panel==='learn'?'加入复习':panel==='history'?'历次作答':panel==='again'?'再次作答':'错题详情'}}</view>
@@ -6,7 +7,7 @@
   <button wx:if="{{!q && !loading}}" class="btn" bindtap="load">重新加载</button>
   <view wx:if="{{notice}}" class="pk-notice" aria-live="polite">{{notice}}</view>
   <block wx:if="{{q}}">
-    <view class="t-sub c-ink-2">{{q.subject_name}} · {{q.date}} · {{q.status}} {{canWrite?'':'· 只读'}}</view>
+    <view class="t-sub c-ink-2" wx:if="{{panel!=='attempt'}}">{{q.subject_name}} · {{q.date}} · {{observed?observed.review:q.status}} {{canWrite?'':'· 只读'}}</view>
     <block wx:if="{{!panel}}">
       <view class="pk-card">
         <view class="t-h2">原题</view>
@@ -14,7 +15,8 @@
         <text wx:if="{{q.diagram}}" class="t-sub">图示 · {{q.diagram}}</text>
         <button class="btn neutral" wx:for="{{q.sources}}" wx:key="id" data-id="{{item.id}}" bindtap="showPhoto">查看原图和批注 {{index+1}}</button>
       </view>
-      <view class="pk-card">
+      <template wx:if="{{observed}}" is="attemptFacts" data="{{facts:observed,editable:canWrite && observed.writable,busy:busy}}" />
+      <view wx:else class="pk-card">
         <view class="t-h2">孩子作答</view>
         <text>{{q.answer || '未记录作答'}}</text>
         <view class="t-sub c-ink-2">批改依据　{{q.evidence}} {{q.mark || ''}}</view>
@@ -27,12 +29,12 @@
         <view class="t-h2">知识点与考点</view>
         <view wx:for="{{q.links}}" wx:key="index"><text class="c-pri">{{item.name}}</text>　{{item.point || ''}}</view>
         <text wx:if="{{!q.links.length}}">待归类 · 归类后可单独加入复习。</text>
-        <button wx:if="{{canWrite && !q.links.length}}" class="btn secondary" data-panel="edit" bindtap="panel">核对知识点</button>
+        <button wx:if="{{canWrite && !observed && !q.links.length}}" class="btn secondary" data-panel="edit" bindtap="panel">核对知识点</button>
       </view>
       <view class="pk-card"><view class="t-h2">家长备注</view><text>{{q.note || '未填写'}}</text></view>
       <button wx:for="{{q.similar_ids}}" wx:key="*this" class="btn neutral" bindtap="related" data-id="{{item}}">可能已有此题 · 查看相似题 {{index+1}}</button>
       <button class="btn neutral" bindtap="panel" data-panel="history">查看历次作答（{{q.attempt_count}}）</button>
-      <block wx:if="{{canWrite}}">
+      <block wx:if="{{canWrite && !observed}}">
         <button wx:if="{{q.links.length}}" class="btn" data-panel="learn" bindtap="panel">已学习，加入复习</button>
         <button class="btn neutral" data-panel="edit" bindtap="panel">编辑错题</button>
         <button class="btn neutral" wx:if="{{q.links.length}}" data-action="organize" bindtap="save">{{q.state==='organized'?'改为待整理':'标记已整理'}}</button>
@@ -48,11 +50,14 @@
       <button wx:if="{{canWrite}}" class="btn" data-panel="again" bindtap="panel">记录又一次作答</button>
     </block>
     <view wx:elif="{{panel==='attempt'}}" class="pk-card">
-      <text>{{previous.date}} · {{previous.evidence}}</text>
+      <text>{{previous.subject_name}} · {{previous.date}} {{previous.observed?'':previous.evidence}} {{canWrite?'':'· 只读'}}</text>
+      <template wx:if="{{previous.observed}}" is="attemptFacts" data="{{facts:previous.observed,editable:canWrite && previous.observed.writable,busy:busy}}" />
+      <block wx:else>
       <text>{{previous.answer || '未记录作答'}}</text>
       <view wx:if="{{previous.expected}}" class="pk-notice">AI 参考结果　{{previous.expected}}<view>{{previous.explanation}}</view></view>
       <button wx:if="{{canWrite && previous.can_decide}}" class="btn neutral" disabled="{{busy}}" bindtap="correctAttempt">这次答对了</button>
       <text>参考答案　{{previous.reference_answer || '未记录答案'}}</text>
+      </block>
       <button class="btn neutral" wx:for="{{previous.sources}}" wx:key="id" data-id="{{item.id}}" bindtap="showPhoto">查看原图 {{index+1}}</button>
       <button class="btn secondary" data-panel="history" bindtap="panel">返回历次作答</button>
     </view>

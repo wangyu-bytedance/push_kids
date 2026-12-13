@@ -1,0 +1,102 @@
+{
+  "route": "pages/records/index",
+  "theme": "original",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 177,
+      "width": 430,
+      "height": 83
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 177,
+      "bottom": 345,
+      "width": 430,
+      "height": 168
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 266,
+      "bottom": 318,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "host": "page",
+      "selector": ".pk-notice",
+      "left": 20,
+      "right": 410,
+      "top": 266,
+      "bottom": 318,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "host": "page",
+      "selector": ".m-switch",
+      "left": 20,
+      "right": 410,
+      "top": 200,
+      "bottom": 250,
+      "width": 390,
+      "height": 50
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "original--record-mistake-viewer.png",
+  "screenshot_sha256": "78c7bcd811e5eabb22ce09561965d3628709d3b7d4f11162fd4f7ecac5be1339",
+  "fixture": "record-mistake-viewer",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {},
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

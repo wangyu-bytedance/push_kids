@@ -11,7 +11,7 @@ function cardState(current, canWrite) {
   if (!current) return "";
   if (current.task) return "task";
   if (!canWrite || !(current.eligibility === "eligible" || current.can_regenerate)) return "";
-  if (current.proposal) return "proposal";
+  if (current.proposal) return "";
   if (current.stale) return "stale";
   if (current.job && ["queued", "running"].includes(current.job.state)) return "generating";
   if (current.job && current.job.state === "failed") return "generation-error";

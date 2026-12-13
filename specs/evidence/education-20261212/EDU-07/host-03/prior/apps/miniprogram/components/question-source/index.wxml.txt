@@ -1,0 +1,9 @@
+<view class="{{theme.classes}} t-body" style="{{theme.style}};word-break:break-all">
+  <view class="t-h3">{{label}}</view>
+  <view wx:if="{{box}}" style="position:relative">
+    <slot/>
+    <view style="position:absolute;box-sizing:border-box;border:2px solid var(--pk-primary);{{box}}"/>
+  </view>
+  <text>{{quote}}</text>
+  <button wx:for="{{actions}}" wx:key="0" class="btn neutral mt2" data-stamp="{{frame.stamp}}" data-action="{{item[0]}}" bindtap="intent">{{item[1]}}</button>
+</view>

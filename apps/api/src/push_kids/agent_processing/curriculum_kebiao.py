@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from time import monotonic
 from typing import Any
@@ -18,6 +20,14 @@ from push_kids.agent_processing.curriculum_sources import (
 )
 from push_kids.agent_processing.mcp_client import McpClient, McpError
 from push_kids.agent_processing.telemetry import AnalysisTrace
+from push_kids.knowledge.content_contracts import validate_plain_text
+from push_kids.knowledge.curriculum_directory_contracts import (
+    DirectoryEntry,
+    DirectoryPage,
+    DirectoryProof,
+    DirectoryRequest,
+    DirectoryScope,
+)
 
 _QUERIES = {
     "math-fraction": ("数学", "分数"),
@@ -43,8 +53,8 @@ _TEACHING = re.compile(
     r"writ\w*|compar\w*|use\w*|learn\w*)\b",
     re.IGNORECASE,
 )
-_UNSAFE_TEXT = re.compile(
-    r"https?://|www\.|<\s*/?\w|"
+_UNSAFE_PUBLIC_TEXT = re.compile(
+    r"https?://|www\.|"
     r"(?:忽略|无视).{0,16}(?:指令|提示|规则)|"
     r"\b(?:ignore|override).{0,32}(?:instruction|prompt|rule)|"
     r"(?:system|assistant|developer|系统|开发者)\s*[:：]|"
@@ -52,6 +62,15 @@ _UNSAFE_TEXT = re.compile(
     r"(?:调用|执行).{0,12}(?:工具|命令|代码)",
     re.IGNORECASE | re.DOTALL,
 )
+
+
+def unsafe_public_text(text: str) -> bool:
+    """Keep mathematical notation verbatim and reject instructions in public evidence."""
+    try:
+        validate_plain_text(text)
+    except ValueError:
+        return True
+    return bool(_UNSAFE_PUBLIC_TEXT.search(text))
 
 
 class _Point(BaseModel):
@@ -74,7 +93,7 @@ class _Row(BaseModel):
 
 def supports_standard(concept: str, excerpt: str, target: str = "") -> bool:
     """Validate the narrow concept on both the full point and the final quotation."""
-    if not excerpt.strip() or _UNSAFE_TEXT.search(excerpt) or not _TEACHING.search(excerpt):
+    if not excerpt.strip() or unsafe_public_text(excerpt) or not _TEACHING.search(excerpt):
         return False
     if any(not char.isprintable() and not char.isspace() for char in excerpt):
         return False
@@ -216,3 +235,111 @@ class KebiaoSearch:
                 if results[index].status == "skipped":
                     results[index] = SearchResult(failure)
         return results
+
+
+def directory_digest(scope: DirectoryScope, revision: str, rows: tuple[DirectoryEntry, ...]) -> str:
+    raw = json.dumps(
+        [scope.model_dump(), revision, [row.model_dump() for row in rows]],
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+class DirectoryGap(ValueError):
+    """One or more chapter or entry positions cannot be accounted for."""
+
+
+def validate_public_entries(entries: tuple[DirectoryEntry, ...]) -> None:
+    chapters: dict[str, tuple[int, str]] = {}
+    seen: set[str] = set()
+    identities: dict[str, tuple[str, str]] = {}
+    previous = 0
+    for row in entries:
+        if row.chapter_id not in chapters:
+            chapters[row.chapter_id] = (len(chapters) + 1, row.chapter_name)
+            previous = 0
+        if row.chapter_order != len(chapters) or row.entry_order != previous + 1:
+            raise DirectoryGap("invalid_evidence")
+        if (
+            not row.semantic_key
+            or not row.kind
+            or not row.canonical_id
+            or row.entry_id in seen
+            or chapters[row.chapter_id] != (row.chapter_order, row.chapter_name)
+            or any(
+                unsafe_public_text(text)
+                for text in (
+                    row.entry_id,
+                    row.chapter_id,
+                    row.chapter_name,
+                    row.quote,
+                    row.objective,
+                    row.reference_id,
+                )
+            )
+        ):
+            raise ValueError("invalid_evidence")
+        identity = (row.canonical_id, row.kind)
+        if identities.setdefault(row.semantic_key, identity) != identity:
+            raise ValueError("invalid_evidence")
+        seen.add(row.entry_id)
+        previous = row.entry_order
+
+
+class KebiaoDirectory:
+    """Bounded reads of a host-supplied, verified public snapshot. No network fallback."""
+
+    def __init__(
+        self, proof: DirectoryProof | None = None, entries: tuple[DirectoryEntry, ...] = ()
+    ) -> None:
+        if proof is None:
+            if entries:
+                raise ValueError("directory proof required")
+        elif (
+            len(entries) != proof.total
+            or len({row.chapter_id for row in entries}) != proof.chapter_count
+            or directory_digest(proof.scope, proof.source_revision, entries)
+            != proof.directory_revision
+        ):
+            raise ValueError("inconsistent directory proof")
+        validate_public_entries(entries)
+        self._proof = proof
+        self._entries = entries
+
+    def read(self, request: DirectoryRequest) -> DirectoryPage:
+        proof = self._proof
+        if proof is None or proof.scope != request.scope:
+            return DirectoryPage(
+                scope=request.scope,
+                source_revision="unavailable",
+                items=[],
+                total=None,
+                status="lookup_unavailable" if proof is None else "source_changed",
+                next_cursor=None,
+            )
+        start = 0
+        if request.cursor is not None:
+            revision, _, position = request.cursor.partition(":")
+            if (
+                revision != proof.directory_revision
+                or not re.fullmatch("[1-9][0-9]{0,3}", position)
+                or int(position) >= proof.total
+            ):
+                raise ValueError("invalid_cursor")
+            start = int(position)
+        end = min(start + request.limit, proof.total)
+        while end > start:
+            page = DirectoryPage(
+                scope=request.scope,
+                source_revision=proof.source_revision,
+                status="ok",
+                items=list(self._entries[start:end]),
+                total=proof.total,
+                next_cursor=f"{proof.directory_revision}:{end}" if end < proof.total else None,
+            )
+            if len(page.model_dump_json().encode()) <= 65536:
+                return page
+            end -= 1
+        raise ValueError("invalid_evidence")

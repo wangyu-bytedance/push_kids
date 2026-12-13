@@ -3,7 +3,8 @@
 <import src="draft.wxml" />
 <import src="review-material.wxml" />
 <import src="intake.wxml" />
-<view class="page confirm-page {{loading || error || readOnly ? '' : 'sticky-cta'}}" aria-hidden="{{!!materialEditor}}">
+<import src="intake.education.wxml" />
+<view class="page confirm-page {{edu || loading || error || readOnly ? '' : 'sticky-cta'}}" aria-hidden="{{!!materialEditor}}">
   <block wx:if="{{loading}}">
     <view class="sk h20 mt2"></view>
     <view class="sk card-sk"></view>
@@ -16,6 +17,7 @@
     <view class="theme-icon-action" aria-role="button" aria-label="重新读取" bindtap="load"><theme-icon name="refresh" tone="danger" size="sm"></theme-icon></view>
   </view>
 
+  <template wx:elif="{{edu}}" is="edu-learning" data="{{edu,readOnly}}"/>
   <template wx:elif="{{newIntake}}" is="intake-content" data="{{submission, canWrite, intakeView, intakeBusy, intakeError, intakeSubjects, intakeSubjectIndex, intakeSubjectName, intakeManual, intakeDate, intakeText, intakeTextKind, intakeSupplement, intakeKindNames, intakeCorrectionOpen, intakeCorrectionNote, intakeCommitIndex}}" />
   <block wx:else>
     <template is="review-material-state" data="{{loading: materialLoading, error: materialError}}" />
@@ -99,7 +101,7 @@
   </block>
 </view>
 
-<block wx:if="{{!newIntake && !loading && !error && !readOnly && !materialEditor}}">
+<block wx:if="{{!edu && !newIntake && !loading && !error && !readOnly && !materialEditor}}">
   <template is="draft-cta" data="{{saving, saveError}}" />
 </block>
 <template is="review-material-editor" data="{{editor: materialEditor}}" />

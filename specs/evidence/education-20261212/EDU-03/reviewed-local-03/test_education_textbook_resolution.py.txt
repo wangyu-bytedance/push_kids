@@ -1,0 +1,612 @@
+"""Scope, atomic support edges and first confirmation. In-memory synthetic data only."""
+
+import pytest
+from push_kids.knowledge import textbook_definitions as definitions
+from push_kids.knowledge.catalog_repository import reviewed_identities
+from push_kids.knowledge.content_contracts import Point, Word
+from push_kids.knowledge.education_targets import (
+    EducationSupport,
+    EducationTarget,
+    read_occurrence_support,
+    read_points_page,
+    read_support,
+    read_support_page,
+    read_targets,
+    stage_target,
+)
+from push_kids.knowledge.identity import education_identity_key, family_catalog_scope
+from push_kids.knowledge.identity_models import DefinitionMap, KnowledgeConceptDefinition
+from push_kids.knowledge.ordered_collections import read_content_part, store_content
+from push_kids.material_analysis.models import MaterialInput, MaterialQuestion, MaterialSource
+from push_kids.persistence.models import (
+    Child,
+    LearningRecord,
+    LearningSubmission,
+    ReviewFeedback,
+    ReviewItem,
+)
+from push_kids.platform.errors import ConflictError, ConsentRequiredError, NotFoundError
+from sqlalchemy import event, func, insert, select
+from sqlalchemy.dialects import mysql
+
+from tests.contract.test_education_curriculum_resolution import ACTOR, NOW, sample
+from tests.integration.test_textbook_definitions import hint, scope_for
+from tests.integration.test_textbook_definitions import point as old_point
+
+
+def count(db, model):
+    return db.scalar(select(func.count()).select_from(model))
+
+
+def assert_no_formal_writes(db):
+    for model in (LearningRecord, ReviewItem, ReviewFeedback):
+        assert count(db, model) == 0
+
+
+def seed(db, scope):
+    resolver, req, _, args = sample(mode="timeout", subject_id=scope.subject_id)
+    target = req.targets[0]
+    result = resolver.resolve(ACTOR, req).items[0]
+    tenant = dict(family_id=scope.family_id, child_id=scope.child_id)
+    db.execute(
+        insert(LearningSubmission),
+        [dict(tenant, id="batch", occurred_at=NOW, input_text=args["text"])],
+    )
+    db.execute(
+        insert(MaterialInput),
+        [
+            dict(
+                tenant,
+                id="input",
+                submission_id="batch",
+                revision=1,
+                proposal_revision=1,
+                decision_revision=0,
+                actor_id="local",
+                authorization="manual_confirm",
+                digest="a" * 64,
+                phase="ready",
+                text_snapshot=args["text"],
+                active=True,
+            )
+        ],
+    )
+    sources = {}
+    points = []
+    for n in (1, 2):
+        qid, physical, sid = f"q{n}", f"row{n}", f"s{n}"
+        db.execute(
+            insert(MaterialQuestion),
+            [
+                dict(
+                    tenant,
+                    id=physical,
+                    input_id="input",
+                    question_id=qid,
+                    reading_order=n,
+                    subject_id=scope.subject_id,
+                    subject_resolution="resolved",
+                    transcription_status="readable",
+                    statement=target.goal,
+                )
+            ],
+        )
+        ref = args["questions"]["q"][1][0].model_copy(update={"source_id": sid, "question_id": qid})
+        db.execute(
+            insert(MaterialSource),
+            [
+                dict(
+                    tenant,
+                    id=sid,
+                    question_row_id=physical,
+                    ordinal=1,
+                    source_ref=ref.model_dump_json(),
+                )
+            ],
+        )
+        sources[sid] = (qid, physical, n)
+        points.append(
+            Point(
+                code=f"p{n}", name="计数", rule="核对端点", source_ids=[sid], support_group=f"g{n}"
+            )
+        )
+    content = args["contents"]["content"].content.model_copy(update={"diagram_source_ids": ["s1"]})
+    cid = store_content(db, scope, content, source_ids=list(sources), points=points)
+    target = target.model_copy(
+        update={
+            "content_id": cid,
+            "question_ids": ["q1", "q2"],
+            "source_ids": list(sources),
+            "focus": points,
+        }
+    )
+    result = result.model_copy(update={"question_ids": target.question_ids})
+    return dict(
+        input_id="input",
+        proposal_revision=1,
+        ordinal=1,
+        target=target,
+        result=result,
+        semantic_key=None,
+        sources=sources,
+    )
+
+
+def test_scoped_target_round_trip_exact_edges_budget_and_rollback(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        args = seed(db, scope)
+        stage_target(db, scope, **args)
+        assert set(
+            db.execute(
+                select(
+                    EducationSupport.question_row_id,
+                    EducationSupport.source_id,
+                    EducationSupport.point_code,
+                    EducationSupport.support_group,
+                )
+            )
+        ) == {("row1", "s1", "p1", "g1"), ("row2", "s2", "p2", "g2")}
+        read = dict(input_id="input", proposal_revision=1, target_ids=["t"])
+        queries = []
+        event.listen(db.connection(), "before_cursor_execute", lambda *a: queries.append(a[2]))
+        assert read_targets(db, scope, **read) == {"t": (args["target"], args["result"], None)}
+        assert len(queries) == 2 and "LIMIT" in queries[-1]
+        queries.clear()
+        edges = read_support(db, scope, **read)["t"]
+        assert len(queries) == 3 and "LIMIT" in queries[-1]
+        assert {edge[0] for edge in edges} == set(db.scalars(select(EducationSupport.id)))
+        assert [edge[1:] for edge in edges] == [
+            ("row1", "s1", 1, "p1", "g1"),
+            ("row2", "s2", 2, "p2", "g2"),
+        ]
+        for change in ({"input_id": "other"}, {"proposal_revision": 2}, {"target_ids": ["T"]}):
+            with pytest.raises(NotFoundError):
+                read_targets(db, scope, **(read | change))
+        for change in ({"family_id": "other"}, {"child_id": "other"}):
+            with pytest.raises(NotFoundError):
+                read_targets(db, scope.model_copy(update=change), **read)
+        for ids in ([], ["t", "t"], [f"t{i}" for i in range(21)]):
+            with pytest.raises(ValueError):
+                read_targets(db, scope, **(read | {"target_ids": ids}))
+        edge = db.get(EducationSupport, edges[0][0])
+        edge.question_row_id = "row2"
+        db.flush()
+        with pytest.raises(ConflictError):
+            read_support(db, scope, **read)
+        db.delete(edge)
+        db.flush()
+        with pytest.raises(ConflictError):
+            read_support(db, scope, **read)
+        assert_no_formal_writes(db)
+        db.rollback()
+        assert count(db, EducationTarget) == count(db, EducationSupport) == 0
+
+
+@pytest.mark.parametrize("chinese,mode", [(False, "timeout"), (True, "unrelated")])
+def test_first_confirmation_is_scoped_reusable_and_atomic(app, child, chinese, mode):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child, "语文" if chinese else "数学")
+        resolver, req, _, args = sample(mode=mode, subject_id=scope.subject_id, chinese=chinese)
+        (item,) = resolver.resolve(ACTOR, req).items
+        source = args["contents"]["content"]
+        cid = store_content(db, scope, source.content, source_ids=["s"])
+        content = read_content_part(db, scope.family_id, scope.child_id, cid)
+        target = req.targets[0].model_copy(update={"content_id": cid})
+        prepared = definitions.prepare_education_definition(db, scope, target, content)
+        assert not prepared.canonical_id and prepared.signature_version == 2
+        assert prepared.kind == target.kind and item.origin.kind == "ai_personal"
+        confirm = definitions.confirm_education_definition
+        for invalid in (False, 1):
+            with pytest.raises(ConsentRequiredError):
+                confirm(db, scope, target, content, result=item, confirmed=invalid)
+        for invalid_result in (
+            item.model_copy(update={"target_id": "other"}),
+            item.model_copy(update={"identity_state": "blocked"}),
+            item.model_copy(update={"question_ids": ["other"]}),
+        ):
+            with pytest.raises(ConflictError):
+                confirm(db, scope, target, content, result=invalid_result, confirmed=True)
+        with pytest.raises(ConflictError):
+            confirm(
+                db,
+                scope,
+                target,
+                content.model_copy(update={"content_revision": 2}),
+                result=item,
+                confirmed=True,
+            )
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 0
+        key = confirm(db, scope, target, content, result=item, confirmed=True)
+        assert key.canonical_id and key.semantic_key == prepared.semantic_key
+        identity = education_identity_key(family_catalog_scope(scope.family_id), key.semantic_key)
+        assert reviewed_identities(db, scope, [key.semantic_key]) == {
+            key.semantic_key: (
+                key.canonical_id,
+                identity,
+                "连词成句" if chinese else "数线段",
+                target.kind,
+            )
+        }
+        assert definitions.prepare_education_definition(db, scope, target, content) == key
+        with pytest.raises(ConflictError):
+            confirm(db, scope, target, content, result=item, confirmed=True)
+        mapping = db.scalar(select(DefinitionMap))
+        mapping.reviewed = False
+        db.flush()
+        with pytest.raises(ConflictError):
+            confirm(
+                db,
+                scope,
+                target,
+                content,
+                result=item,
+                confirmed=True,
+                independent_from="另一个定义",
+            )
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 1
+        assert_no_formal_writes(db)
+        db.rollback()
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 0
+
+
+def test_reject_misbound_support_before_staging_any_write(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        args = seed(db, scope)
+        for sources in ({}, {"s1": ("q1", "row1", 1), "s2": ("other", "row2", 2)}):
+            with pytest.raises(ConflictError):
+                stage_target(db, scope, **(args | {"sources": sources}))
+        assert count(db, EducationTarget) == count(db, EducationSupport) == 0
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 0
+        assert_no_formal_writes(db)
+
+
+def test_similar_name_needs_explicit_difference_and_remains_separate(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        args = seed(db, scope)
+        target = args["target"]
+        content = read_content_part(db, scope.family_id, scope.child_id, target.content_id)
+        db.add(
+            KnowledgeConceptDefinition(
+                scope_key="public",
+                subject_name="数学",
+                target_kind="math",
+                concept_code="legacy",
+                definition_signature="b" * 64,
+                name="数线段",
+                catalog_revision="old",
+                structured_identity_json="{}",
+                source_kind="controlled_rule",
+                source_reference="旧规则",
+            )
+        )
+        db.flush()
+        confirm = definitions.confirm_education_definition
+        with pytest.raises(ConsentRequiredError):
+            confirm(db, scope, target, content, result=args["result"], confirmed=True)
+        assert count(db, DefinitionMap) == 0
+        key = confirm(
+            db,
+            scope,
+            target,
+            content,
+            result=args["result"],
+            confirmed=True,
+            independent_from="限标记点作端点",
+        )
+        assert count(db, KnowledgeConceptDefinition) == 2 and count(db, DefinitionMap) == 1
+        row = db.get(KnowledgeConceptDefinition, key.canonical_id)
+        assert row.family_id == scope.family_id and row.source_reference == "限标记点作端点"
+        assert_no_formal_writes(db)
+
+
+def _page_data(db, scope, size):
+    args = seed(db, scope)
+    t = args["target"]
+    points = [
+        Point(code=code, support_group=group, source_ids=sources, name="计数", rule="核对端点")
+        for code, group, sources in (
+            ("A", "g", ["s2", "s1"]),
+            ("a", "g", ["s1"]),
+            ("A", "G", ["s1"]),
+        )
+    ]
+    ids = []
+    for i in range(size):
+        tid = f"t{i:03}"
+        ids.append(tid)
+        target = t.model_copy(update={"target_id": tid, "focus": points if i else []})
+        result = args["result"].model_copy(update={"target_id": tid})
+        stage_target(db, scope, **(args | {"ordinal": i + 1, "target": target, "result": result}))
+    return dict(input_id="input", proposal_revision=1, target_ids=ids)
+
+
+def test_member_pages_and_grouped_points_are_bounded_and_stable(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        read = _page_data(db, scope, 400)
+        expected = sorted(
+            (r.reading_order, r.target_id, r.point_code or "", r.source_id, r.id)
+            for r in db.scalars(select(EducationSupport))
+        )
+        points = sorted(
+            (code, group, tid)
+            for code, group in [("A", "G"), ("A", "g"), ("a", "g")]
+            for tid in read["target_ids"][1:]
+        )
+        captures = []
+        event.listen(db.connection(), "before_cursor_execute", lambda *a: captures.append(a[2:5]))
+        for reader, keys in [(read_support_page, expected), (read_points_page, points)]:
+            prior = None
+            seen = []
+            while True:
+                captures.clear()
+                page = reader(db, scope, **read, limit=50, after=prior)
+                assert len(captures) == 1
+                sql, params, ctx = captures[0]
+                assert "LIMIT" in sql and "edu_targets.resolution" not in sql
+                if reader is read_support_page:
+                    assert "edu_targets.proposal " not in sql
+                if len(seen) in (0, 50):
+                    compiled = str(ctx.compiled.statement.compile(dialect=mysql.dialect()))
+                    assert "LIMIT" in compiled
+                    plan = [
+                        row[-1]
+                        for row in db.connection().exec_driver_sql(
+                            "EXPLAIN QUERY PLAN " + sql, params
+                        )
+                    ]
+                    for table in ("edu_targets", "edu_support"):
+                        assert any(f"SEARCH {table} USING" in item for item in plan), plan
+                        assert not any(item.startswith(f"SCAN {table}") for item in plan), plan
+                assert len(page) <= 51 and len(page) == min(51, len(keys) - len(seen))
+                for key, value in page[:50]:
+                    if reader is read_points_page:
+                        assert key[:2] == (value.code, value.support_group)
+                        if key[:2] == ("A", "g"):
+                            assert value.source_ids == ["s2", "s1"]
+                    else:
+                        assert (value[3], value[4] or "", value[2], value[0]) == (key[0], *key[2:])
+                    seen.append(key)
+                if len(page) <= 50:
+                    break
+                prior = seen[-1]
+            assert seen == keys
+            assert reader(db, scope, **read, after=seen[-1]) == []
+        assert_no_formal_writes(db)
+
+
+@pytest.mark.parametrize("reader", [read_support_page, read_points_page])
+def test_page_anchor_must_belong_to_current_target_scope(app, child, reader):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        read = _page_data(db, scope, 3)
+        anchor = reader(db, scope, **read, limit=1)[0][0]
+        for forged in (anchor[:-1], (*anchor[:-1], "foreign"), (True, *anchor[1:])):
+            with pytest.raises(ValueError):
+                reader(db, scope, **read, after=forged)
+        for limit in [0, True, 51]:
+            with pytest.raises(ValueError):
+                reader(db, scope, **read, limit=limit)
+        for ids in ([], ["t000", "t000"], [f"t{i}" for i in range(401)]):
+            with pytest.raises(ValueError):
+                reader(db, scope, **(read | {"target_ids": ids}))
+        for patch in (
+            {"target_ids": ["t000", "other"]},
+            {"target_ids": ["T000"]},
+            {"proposal_revision": 2},
+            {"input_id": "other"},
+        ):
+            with pytest.raises(NotFoundError):
+                reader(db, scope, **(read | patch))
+        for field in ("family_id", "child_id", "subject_id", "subject_name"):
+            with pytest.raises(NotFoundError):
+                reader(db, scope.model_copy(update={field: "other"}), **read)
+        with pytest.raises(ValueError):
+            reader(db, scope, **(read | {"target_ids": ["t002"]}), after=anchor)
+        assert read_points_page(db, scope, **(read | {"target_ids": ["t000"]})) == []
+
+
+def _word_case(db, scope, goal, action, boundary):
+    resolver, req, _, _ = sample(mode="timeout", subject_id=scope.subject_id)
+    (result,) = resolver.resolve(ACTOR, req).items
+    value = Word(
+        kind="word",
+        template_version=1,
+        lemma="apple",
+        sense="苹果",
+        part_of_speech="名词",
+        pronunciation=None,
+        collocations=[],
+        example=None,
+        translation=None,
+        unit=None,
+        theme=None,
+        order=None,
+        language="en",
+        proper_name=False,
+    )
+    cid = store_content(db, scope, value, source_ids=["s"])
+    view = read_content_part(db, scope.family_id, scope.child_id, cid)
+    target = req.targets[0].model_copy(
+        update={
+            "kind": "word",
+            "object": "apple",
+            "goal": goal,
+            "action": action,
+            "boundary": boundary,
+            "conditions": [],
+            "content_id": cid,
+        }
+    )
+    return target, view, result
+
+
+@pytest.mark.parametrize(
+    "goal,action,boundary",
+    [
+        ("把apple改成复数", "改成复数", "名词复数"),
+        ("用apple造句", "造句", "例句"),
+        ("读出apple", "读出", "词义"),
+    ],
+)
+def test_unproved_word_cannot_become_reviewed_definition(app, child, goal, action, boundary):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child, "英语")
+        target, view, result = _word_case(db, scope, goal, action, boundary)
+        with pytest.raises(ConflictError):
+            definitions.confirm_education_definition(
+                db, scope, target, view, result=result, confirmed=True
+            )
+        with pytest.raises(ConflictError):
+            definitions.confirm_education_definition(
+                db,
+                scope,
+                target,
+                view,
+                result=result,
+                confirmed=True,
+                word_sources={"s": ("q", goal)},
+            )
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 0
+        assert_no_formal_writes(db)
+
+
+def test_legacy_same_name_meets_v2_requires_explicit_review(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        args = seed(db, scope)
+        target = args["target"]
+        view = read_content_part(db, scope.family_id, scope.child_id, target.content_id)
+        old = old_point(name="数线段")
+        before = definitions.prepare_textbook_definition(db, scope, old, hint()["focus"], hint())
+        assert before.reason == "unregistered_identity" and before.supplement
+        definitions.confirm_education_definition(
+            db, scope, target, view, result=args["result"], confirmed=True
+        )
+        plan = definitions.prepare_textbook_definition(db, scope, old, hint()["focus"], hint())
+        assert plan.reason == "client_upgrade_required" and not plan.ready and not plan.supplement
+        with pytest.raises(ConflictError) as error:
+            definitions.confirm_textbook_definition(
+                db,
+                scope,
+                name="数线段",
+                kind="math",
+                confirmed=True,
+                goal=hint()["goal"],
+                boundary=hint()["boundary"],
+                focus=hint()["focus"],
+                evidence=hint()["focus"],
+                independent_from="另一个定义",
+            )
+        assert error.value.code == "client_upgrade_required"
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 1
+        assert_no_formal_writes(db)
+
+
+def test_word_sense_requires_exact_sources_and_is_reusable_across_family_children(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child, "英语")
+        task = ("认识apple的词义苹果", "认识", "水果词义")
+        target, view, result = _word_case(db, scope, *task)
+        confirm = definitions.confirm_education_definition
+        for wrong in (
+            {"s": ("other", task[0])},
+            {"other": ("q", task[0])},
+            {"s": ("q", "另一个词")},
+            {},
+        ):
+            with pytest.raises(ConflictError):
+                confirm(db, scope, target, view, result=result, confirmed=True, word_sources=wrong)
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 0
+        sources = {"s": ("q", task[0])}
+        key = confirm(db, scope, target, view, result=result, confirmed=True, word_sources=sources)
+        other = Child(family_id=scope.family_id, name="合成样本二")
+        db.add(other)
+        db.flush()
+        sibling = scope_for(db, {"id": other.id}, "英语")
+        target2, view2, result2 = _word_case(db, sibling, *task)
+        assert (
+            definitions.prepare_education_definition(
+                db, sibling, target2, view2, word_sources=sources
+            )
+            == key
+        )
+        with pytest.raises(ConflictError):
+            confirm(
+                db, sibling, target2, view2, result=result2, confirmed=True, word_sources=sources
+            )
+        assert count(db, DefinitionMap) == count(db, KnowledgeConceptDefinition) == 1
+        assert_no_formal_writes(db)
+
+
+def test_prepare_and_confirm_accept_reordered_but_not_swapped_support(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        args = seed(db, scope)
+        target = args["target"]
+        view = read_content_part(db, scope.family_id, scope.child_id, target.content_id)
+        one, two = target.focus
+        swapped = target.model_copy(
+            update={
+                "focus": [
+                    one.model_copy(update={"source_ids": ["s2"]}),
+                    two.model_copy(update={"source_ids": ["s1"]}),
+                ]
+            }
+        )
+        with pytest.raises(ConflictError):
+            definitions.confirm_education_definition(
+                db, scope, swapped, view, result=args["result"], confirmed=True
+            )
+        reversed_target = target.model_copy(update={"focus": [two, one]})
+        original = definitions.prepare_education_definition(db, scope, target, view)
+        key = definitions.confirm_education_definition(
+            db, scope, reversed_target, view, result=args["result"], confirmed=True
+        )
+        assert original.semantic_key == key.semantic_key and key.canonical_id
+        assert read_content_part(db, scope.family_id, scope.child_id, target.content_id) == view
+        assert_no_formal_writes(db)
+
+
+def test_occurrence_support_preserves_exact_physical_history_and_fails_closed(app, child):
+    with app.state.database.session_factory() as db:
+        scope = scope_for(db, child)
+        _page_data(db, scope, 14)
+        edges = list(db.scalars(select(EducationSupport).order_by(EducationSupport.id).limit(50)))
+        ids = [e.id for e in edges]
+        assert len(ids) == 50
+        sql = []
+        event.listen(db.connection(), "before_cursor_execute", lambda *a: sql.append(a[2]))
+        rows = read_occurrence_support(db, scope, support_ids=ids[::-1])
+        assert len(sql) == 1 and "LIMIT" in sql[-1]
+        assert "edu_targets.proposal" not in sql[-1] and "edu_targets.resolution" not in sql[-1]
+        assert rows == {
+            e.id: (
+                "input",
+                e.target_id,
+                e.question_row_id,
+                e.source_id,
+                e.reading_order,
+                e.point_code,
+                e.support_group,
+            )
+            for e in edges
+        }
+        for invalid in ([], ids + ["extra"], ids[:1] * 2):
+            with pytest.raises(ValueError):
+                read_occurrence_support(db, scope, support_ids=invalid)
+        with pytest.raises(NotFoundError):
+            read_occurrence_support(db, scope, support_ids=[ids[0], "stale"])
+        for field in ("child_id", "family_id", "subject_id"):
+            with pytest.raises(NotFoundError):
+                read_occurrence_support(
+                    db, scope.model_copy(update={field: "other"}), support_ids=ids
+                )
+        edges[0].edge_digest = "0" * 64
+        db.flush()
+        with pytest.raises(ConflictError):
+            read_occurrence_support(db, scope, support_ids=ids)
+        assert_no_formal_writes(db)

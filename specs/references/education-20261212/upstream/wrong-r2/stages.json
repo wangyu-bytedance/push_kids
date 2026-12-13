@@ -1,0 +1,30 @@
+{
+  "analyze-wrong-questions": {
+    "classify": {
+      "name": "education_wrong_classify",
+      "schema": "schemas/analyze-wrong-questions/classify.json"
+    },
+    "locate": {
+      "name": "education_wrong_locate",
+      "schema": "schemas/analyze-wrong-questions/locate.json"
+    },
+    "check": {
+      "name": "education_wrong_check",
+      "schema": "schemas/analyze-wrong-questions/check.json"
+    },
+    "analyze": {
+      "name": "education_wrong_analyze",
+      "schema": "schemas/analyze-wrong-questions/analyze.json"
+    }
+  },
+  "grade-homework": {
+    "locate": {
+      "name": "education_homework_locate",
+      "schema": "schemas/grade-homework/locate.json"
+    },
+    "grade": {
+      "name": "education_homework_judgments",
+      "schema": "schemas/grade-homework/grade.json"
+    }
+  }
+}

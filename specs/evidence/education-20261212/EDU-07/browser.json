@@ -1,0 +1,2012 @@
+{
+  "revision": "DREV-20261212-EDU-LEARNING-01",
+  "chromium": "147.0.7727.15",
+  "source_sha256": "af0288efecc56dee8d31a08a18995fef3022ed25d03be19a2993166eb1dcaecc",
+  "renderer_sha256": "b93516cdf960612b4283150cffc89ed9d86e1c89eea9ea87f3f564372ed0b548",
+  "manifest_sha256": "a20e177f085fff27bf4b20fe9bd2dfe216816e567f0fabe84eae472344a4fd11",
+  "design_only": true,
+  "scenes": 89,
+  "exports": 199,
+  "views": [
+    {
+      "scene": "entry",
+      "width": 390,
+      "issues": [],
+      "controls": 16,
+      "body": 676,
+      "scroll": 94,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 168.984375,
+          "y": 742.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 354,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 675.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "blank",
+      "width": 390,
+      "issues": [],
+      "controls": 13,
+      "body": 676,
+      "scroll": 135,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 168.984375,
+          "y": 742.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 354,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 675.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "nine",
+      "width": 390,
+      "issues": [],
+      "controls": 21,
+      "body": 676,
+      "scroll": 194,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 168.984375,
+          "y": 742.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 354,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 675.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "crop",
+      "width": 390,
+      "issues": [],
+      "controls": 4,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "voice",
+      "width": 390,
+      "issues": [],
+      "controls": 9,
+      "body": 500,
+      "scroll": 262,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "legacy",
+      "width": 390,
+      "issues": [],
+      "controls": 16,
+      "body": 676,
+      "scroll": 73,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 168.984375,
+          "y": 742.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 354,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 675.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "denied",
+      "width": 390,
+      "issues": [],
+      "controls": 13,
+      "body": 676,
+      "scroll": 194,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 168.984375,
+          "y": 742.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 354,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 675.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "nochild",
+      "width": 390,
+      "issues": [],
+      "controls": 6,
+      "body": 676,
+      "scroll": 0,
+      "minWidth": 77.1875,
+      "minHeight": 45.5
+    },
+    {
+      "scene": "switching",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "upload",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "queued",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "processing",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "parallel",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "cancel",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "cancelled",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "retry",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "failed",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "manual",
+      "width": 390,
+      "issues": [],
+      "controls": 5,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "loading",
+      "width": 390,
+      "issues": [],
+      "controls": 1,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "empty",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "partial",
+      "width": 390,
+      "issues": [],
+      "controls": 4,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "limit",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "review",
+      "width": 390,
+      "issues": [],
+      "controls": 16,
+      "body": 687,
+      "scroll": 189,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "long",
+      "width": 390,
+      "issues": [],
+      "controls": 25,
+      "body": 687,
+      "scroll": 969,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "folded",
+      "width": 390,
+      "issues": [],
+      "controls": 9,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "questions",
+      "width": 390,
+      "issues": [],
+      "controls": 9,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "source",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "continued",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "second",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "sources",
+      "width": 390,
+      "issues": [],
+      "controls": 4,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "missing",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "expired",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "text",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "reassign",
+      "width": 390,
+      "issues": [],
+      "controls": 5,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "stale",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "definition",
+      "width": 390,
+      "issues": [],
+      "controls": 6,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "defined",
+      "width": 390,
+      "issues": [],
+      "controls": 16,
+      "body": 687,
+      "scroll": 246,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "existing",
+      "width": 390,
+      "issues": [],
+      "controls": 6,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "separate",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "edit",
+      "width": 390,
+      "issues": [],
+      "controls": 7,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "invalid",
+      "width": 390,
+      "issues": [],
+      "controls": 7,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "exclude",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "kept",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "unavailable",
+      "width": 390,
+      "issues": [],
+      "controls": 5,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "nomatch",
+      "width": 390,
+      "issues": [],
+      "controls": 4,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "hanzi",
+      "width": 390,
+      "issues": [],
+      "controls": 4,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "words",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 348,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "poem",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "word",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "sentence",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "chinese",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "math",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "formula",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "general",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "unknown",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 687,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "saving",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "saved",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "auto",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "remaining",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "timeout",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "savefail",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "conflict",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "reopen",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "offline",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "readonly",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "frozen",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "archived",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "archiveDraft",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "forbidden",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "gone",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "progress",
+      "width": 390,
+      "issues": [],
+      "controls": 4,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "adjust",
+      "width": 390,
+      "issues": [],
+      "controls": 4,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "progressok",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "catalog",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "noCatalog",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "historyUnknown",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "none",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backfill",
+      "width": 390,
+      "issues": [],
+      "controls": 9,
+      "body": 658,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "selected",
+      "width": 390,
+      "issues": [],
+      "controls": 9,
+      "body": 658,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "all",
+      "width": 390,
+      "issues": [],
+      "controls": 9,
+      "body": 658,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "batchdate",
+      "width": 390,
+      "issues": [],
+      "controls": 5,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "many",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "date",
+      "width": 390,
+      "issues": [],
+      "controls": 5,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "dated",
+      "width": 390,
+      "issues": [],
+      "controls": 5,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "optin",
+      "width": 390,
+      "issues": [],
+      "controls": 5,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backconflict",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backpartial",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "interrupted",
+      "width": 390,
+      "issues": [],
+      "controls": 3,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backdone",
+      "width": 390,
+      "issues": [],
+      "controls": 2,
+      "body": 776,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "entry",
+      "width": 430,
+      "issues": [],
+      "controls": 16,
+      "body": 764,
+      "scroll": 6,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 188.984375,
+          "y": 830.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 394,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 430,
+          "height": 763.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "blank",
+      "width": 430,
+      "issues": [],
+      "controls": 13,
+      "body": 764,
+      "scroll": 47,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 188.984375,
+          "y": 830.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 394,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 430,
+          "height": 763.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "nine",
+      "width": 430,
+      "issues": [],
+      "controls": 21,
+      "body": 764,
+      "scroll": 106,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 188.984375,
+          "y": 830.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 394,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 430,
+          "height": 763.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "crop",
+      "width": 430,
+      "issues": [],
+      "controls": 4,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "voice",
+      "width": 430,
+      "issues": [],
+      "controls": 9,
+      "body": 588,
+      "scroll": 174,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "legacy",
+      "width": 430,
+      "issues": [],
+      "controls": 16,
+      "body": 764,
+      "scroll": 0,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 188.984375,
+          "y": 830.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 394,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 430,
+          "height": 763.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "denied",
+      "width": 430,
+      "issues": [],
+      "controls": 13,
+      "body": 764,
+      "scroll": 106,
+      "minWidth": 56,
+      "minHeight": 44,
+      "host": {
+        "camera": {
+          "x": 188.984375,
+          "y": 830.5,
+          "width": 52,
+          "height": 52
+        },
+        "seg": {
+          "x": 18,
+          "y": 132,
+          "width": 394,
+          "height": 50
+        },
+        "main": {
+          "x": 0,
+          "y": 64,
+          "width": 430,
+          "height": 763.5
+        },
+        "glyph": true,
+        "radius": "999px"
+      }
+    },
+    {
+      "scene": "nochild",
+      "width": 430,
+      "issues": [],
+      "controls": 6,
+      "body": 764,
+      "scroll": 0,
+      "minWidth": 85.1875,
+      "minHeight": 45.5
+    },
+    {
+      "scene": "switching",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "upload",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "queued",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "processing",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "parallel",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "cancel",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "cancelled",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "retry",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "failed",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "manual",
+      "width": 430,
+      "issues": [],
+      "controls": 5,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "loading",
+      "width": 430,
+      "issues": [],
+      "controls": 1,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "empty",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "partial",
+      "width": 430,
+      "issues": [],
+      "controls": 4,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "limit",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "review",
+      "width": 430,
+      "issues": [],
+      "controls": 16,
+      "body": 775,
+      "scroll": 101,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "long",
+      "width": 430,
+      "issues": [],
+      "controls": 25,
+      "body": 775,
+      "scroll": 881,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "folded",
+      "width": 430,
+      "issues": [],
+      "controls": 9,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "questions",
+      "width": 430,
+      "issues": [],
+      "controls": 9,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "source",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "continued",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "second",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "sources",
+      "width": 430,
+      "issues": [],
+      "controls": 4,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "missing",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "expired",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "text",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "reassign",
+      "width": 430,
+      "issues": [],
+      "controls": 5,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "stale",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "definition",
+      "width": 430,
+      "issues": [],
+      "controls": 6,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "defined",
+      "width": 430,
+      "issues": [],
+      "controls": 16,
+      "body": 775,
+      "scroll": 158,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "existing",
+      "width": 430,
+      "issues": [],
+      "controls": 6,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "separate",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "edit",
+      "width": 430,
+      "issues": [],
+      "controls": 7,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "invalid",
+      "width": 430,
+      "issues": [],
+      "controls": 7,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "exclude",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "kept",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "unavailable",
+      "width": 430,
+      "issues": [],
+      "controls": 5,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "nomatch",
+      "width": 430,
+      "issues": [],
+      "controls": 4,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "hanzi",
+      "width": 430,
+      "issues": [],
+      "controls": 4,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "words",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 260,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "poem",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "word",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "sentence",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "chinese",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "math",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "formula",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "general",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "unknown",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 775,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "saving",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "saved",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "auto",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "remaining",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "timeout",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "savefail",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "conflict",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "reopen",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "offline",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "readonly",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "frozen",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "archived",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "archiveDraft",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "forbidden",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "gone",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "progress",
+      "width": 430,
+      "issues": [],
+      "controls": 4,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "adjust",
+      "width": 430,
+      "issues": [],
+      "controls": 4,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "progressok",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "catalog",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "noCatalog",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "historyUnknown",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "none",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backfill",
+      "width": 430,
+      "issues": [],
+      "controls": 9,
+      "body": 746,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "selected",
+      "width": 430,
+      "issues": [],
+      "controls": 9,
+      "body": 746,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "all",
+      "width": 430,
+      "issues": [],
+      "controls": 9,
+      "body": 746,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "batchdate",
+      "width": 430,
+      "issues": [],
+      "controls": 5,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "many",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "date",
+      "width": 430,
+      "issues": [],
+      "controls": 5,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "dated",
+      "width": 430,
+      "issues": [],
+      "controls": 5,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "optin",
+      "width": 430,
+      "issues": [],
+      "controls": 5,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backconflict",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backpartial",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "interrupted",
+      "width": 430,
+      "issues": [],
+      "controls": 3,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    },
+    {
+      "scene": "backdone",
+      "width": 430,
+      "issues": [],
+      "controls": 2,
+      "body": 864,
+      "scroll": 0,
+      "minWidth": 44,
+      "minHeight": 44
+    }
+  ]
+}

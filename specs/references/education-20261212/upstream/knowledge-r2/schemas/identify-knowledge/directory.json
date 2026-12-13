@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "choices"
+  ],
+  "properties": {
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_id",
+          "candidate_id"
+        ],
+        "properties": {
+          "target_id": {
+            "type": "string"
+          },
+          "candidate_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

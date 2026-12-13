@@ -1,0 +1,3348 @@
+
+> push-kids-workspace@0.1.0 test
+> node --test tests/frontend/*.test.js
+
+TAP version 13
+# Subtest: built-in activities map to their own icon instead of one shared ball
+ok 1 - built-in activities map to their own icon instead of one shared ball
+  ---
+  duration_ms: 0.817667
+  type: 'test'
+  ...
+# Subtest: parent-written activity names still match by keyword and fall back to a default icon
+ok 2 - parent-written activity names still match by keyword and fall back to a default icon
+  ---
+  duration_ms: 0.106042
+  type: 'test'
+  ...
+# Subtest: every activity icon class exists in the generated stylesheet and no ball icon remains
+ok 3 - every activity icon class exists in the generated stylesheet and no ball icon remains
+  ---
+  duration_ms: 24.70175
+  type: 'test'
+  ...
+# Subtest: activities follow Monday through Sunday and first-slot start time, with stable ties
+ok 4 - activities follow Monday through Sunday and first-slot start time, with stable ties
+  ---
+  duration_ms: 28.629041
+  type: 'test'
+  ...
+# Subtest: first slot is authoritative even when later weekdays or times are earlier
+ok 5 - first slot is authoritative even when later weekdays or times are earlier
+  ---
+  duration_ms: 10.920666
+  type: 'test'
+  ...
+# Subtest: missing slots and invalid weekdays follow all valid weekdays in original order
+ok 6 - missing slots and invalid weekdays follow all valid weekdays in original order
+  ---
+  duration_ms: 7.455125
+  type: 'test'
+  ...
+# Subtest: invalid times follow valid times within their weekday; seconds sort correctly
+ok 7 - invalid times follow valid times within their weekday; seconds sort correctly
+  ---
+  duration_ms: 4.618583
+  type: 'test'
+  ...
+# Subtest: reload reorders changed schedules, preserves other lists and keeps content on error
+ok 8 - reload reorders changed schedules, preserves other lists and keeps content on error
+  ---
+  duration_ms: 7.796708
+  type: 'test'
+  ...
+# Subtest: late activity response cannot overwrite a newly selected child's sorted list
+ok 9 - late activity response cannot overwrite a newly selected child's sorted list
+  ---
+  duration_ms: 16.475833
+  type: 'test'
+  ...
+# Subtest: assisted capability, bounded scope and manual fallback on old service
+ok 10 - assisted capability, bounded scope and manual fallback on old service
+  ---
+  duration_ms: 49.620542
+  type: 'test'
+  ...
+# Subtest: only a versioned parent decision is sent, repeated taps cannot save twice
+ok 11 - only a versioned parent decision is sent, repeated taps cannot save twice
+  ---
+  duration_ms: 11.914
+  type: 'test'
+  ...
+# Subtest: saved items load only the selected attempt inside the current recording page
+ok 12 - saved items load only the selected attempt inside the current recording page
+  ---
+  duration_ms: 12.95375
+  type: 'test'
+  ...
+# Subtest: late saved question details cannot follow a changed family into the inline result
+ok 13 - late saved question details cannot follow a changed family into the inline result
+  ---
+  duration_ms: 10.581542
+  type: 'test'
+  ...
+# Subtest: inline correction targets the loaded attempt and keeps its batch receipt
+ok 14 - inline correction targets the loaded attempt and keeps its batch receipt
+  ---
+  duration_ms: 12.452833
+  type: 'test'
+  ...
+# Subtest: inline learning is a separate default-unchecked confirmation and never navigates
+ok 15 - inline learning is a separate default-unchecked confirmation and never navigates
+  ---
+  duration_ms: 6.090792
+  type: 'test'
+  ...
+# Subtest: learning sheet synchronizes its own Tab visibility on close, success and leave
+ok 16 - learning sheet synchronizes its own Tab visibility on close, success and leave
+  ---
+  duration_ms: 8.017417
+  type: 'test'
+  ...
+# Subtest: failed model processing still accepts a manually confirmed photo with unknown answer
+ok 17 - failed model processing still accepts a manually confirmed photo with unknown answer
+  ---
+  duration_ms: 18.465166
+  type: 'test'
+  ...
+# Subtest: partial failed receipts retry only the original unresolved input
+ok 18 - partial failed receipts retry only the original unresolved input
+  ---
+  duration_ms: 20.4465
+  type: 'test'
+  ...
+# Subtest: photo mistake uses the first explicit submission instant and keeps it after midnight retry
+ok 19 - photo mistake uses the first explicit submission instant and keeps it after midnight retry
+  ---
+  duration_ms: 6.88225
+  type: 'test'
+  ...
+# Subtest: conflict retains evidence until refresh, viewer and switched child cannot decide
+ok 20 - conflict retains evidence until refresh, viewer and switched child cannot decide
+  ---
+  duration_ms: 10.444375
+  type: 'test'
+  ...
+# Subtest: history labels match the source of each attempt
+ok 21 - history labels match the source of each attempt
+  ---
+  duration_ms: 12.837
+  type: 'test'
+  ...
+# Subtest: correction has a confirmation and targets just the selected attempt
+ok 22 - correction has a confirmation and targets just the selected attempt
+  ---
+  duration_ms: 4.389875
+  type: 'test'
+  ...
+# Subtest: API errors preserve stable backend message
+ok 23 - API errors preserve stable backend message
+  ---
+  duration_ms: 0.779167
+  type: 'test'
+  ...
+# Subtest: validation errors are understandable
+ok 24 - validation errors are understandable
+  ---
+  duration_ms: 0.201958
+  type: 'test'
+  ...
+# Subtest: only the explicit enabled CTA authorizes the batch and success requires evidence
+ok 25 - only the explicit enabled CTA authorizes the batch and success requires evidence
+  ---
+  duration_ms: 35.10025
+  type: 'test'
+  ...
+# Subtest: old servers still require confirmation and viewers cannot post
+ok 26 - old servers still require confirmation and viewers cannot post
+  ---
+  duration_ms: 8.368875
+  type: 'test'
+  ...
+# Subtest: restores scoped partial receipts and discards obsolete child responses
+ok 27 - restores scoped partial receipts and discards obsolete child responses
+  ---
+  duration_ms: 32.857625
+  type: 'test'
+  ...
+# Subtest: timeout keeps the form and its idempotency key
+ok 28 - timeout keeps the form and its idempotency key
+  ---
+  duration_ms: 8.517625
+  type: 'test'
+  ...
+# Subtest: a newly entered batch takes its actual submission instant after a Shanghai midnight
+ok 29 - a newly entered batch takes its actual submission instant after a Shanghai midnight
+  ---
+  duration_ms: 11.03475
+  type: 'test'
+  ...
+# Subtest: an ambiguous failed submission keeps its original instant and key across midnight
+ok 30 - an ambiguous failed submission keeps its original instant and key across midnight
+  ---
+  duration_ms: 10.52275
+  type: 'test'
+  ...
+# Subtest: a local failure exposes standalone manual input before any submission request
+ok 31 - a local failure exposes standalone manual input before any submission request
+  ---
+  duration_ms: 57.606084
+  type: 'test'
+  ...
+# Subtest: lost accepted text response recovers the original key before manual takeover
+ok 32 - lost accepted text response recovers the original key before manual takeover
+  ---
+  duration_ms: 23.52525
+  type: 'test'
+  ...
+# Subtest: lost accepted photo response replays the same photo key without a second batch
+ok 33 - lost accepted photo response replays the same photo key without a second batch
+  ---
+  duration_ms: 9.907291
+  type: 'test'
+  ...
+# Subtest: unknown original submission blocks new batches and standalone manual writes
+ok 34 - unknown original submission blocks new batches and standalone manual writes
+  ---
+  duration_ms: 18.775
+  type: 'test'
+  ...
+# Subtest: scope change during original recovery prevents takeover and stale navigation
+ok 35 - scope change during original recovery prevents takeover and stale navigation
+  ---
+  duration_ms: 19.907375
+  type: 'test'
+  ...
+# Subtest: capability latest and a changed permission cannot replace an unknown original batch
+ok 36 - capability latest and a changed permission cannot replace an unknown original batch
+  ---
+  duration_ms: 16.389292
+  type: 'test'
+  ...
+# Subtest: retry freezes the original authorization even if capabilities refresh
+ok 37 - retry freezes the original authorization even if capabilities refresh
+  ---
+  duration_ms: 8.434958
+  type: 'test'
+  ...
+# Subtest: unavailable material does not freeze a batch or issue a learning request
+ok 38 - unavailable material does not freeze a batch or issue a learning request
+  ---
+  duration_ms: 19.980875
+  type: 'test'
+  ...
+# Subtest: reports consume server-side activity aggregates without loading raw histories
+ok 39 - reports consume server-side activity aggregates without loading raw histories
+  ---
+  duration_ms: 27.051166
+  type: 'test'
+  ...
+# Subtest: Today loads the next Todo page for the same day and keeps prior rows
+ok 40 - Today loads the next Todo page for the same day and keeps prior rows
+  ---
+  duration_ms: 25.93
+  type: 'test'
+  ...
+# Subtest: Today uses the stable daily selection instead of the full due Todo list
+ok 41 - Today uses the stable daily selection instead of the full due Todo list
+  ---
+  duration_ms: 8.141625
+  type: 'test'
+  ...
+# Subtest: Today reports a completed fixed plan without refilling it
+ok 42 - Today reports a completed fixed plan without refilling it
+  ---
+  duration_ms: 11.820625
+  type: 'test'
+  ...
+# Subtest: Today retains loaded Todos when the next page fails
+ok 43 - Today retains loaded Todos when the next page fails
+  ---
+  duration_ms: 6.148208
+  type: 'test'
+  ...
+# Subtest: Today discards a late Todo page after the child generation changes
+ok 44 - Today discards a late Todo page after the child generation changes
+  ---
+  duration_ms: 9.514292
+  type: 'test'
+  ...
+# Subtest: Today ignores future preview data and keeps the review section preference
+ok 45 - Today ignores future preview data and keeps the review section preference
+  ---
+  duration_ms: 6.880625
+  type: 'test'
+  ...
+# Subtest: Today does not show first-use guidance when a future review plan already exists
+ok 46 - Today does not show first-use guidance when a future review plan already exists
+  ---
+  duration_ms: 3.801666
+  type: 'test'
+  ...
+# Subtest: primary tabs use one custom brand navigation and do not repeat the brand in page content
+ok 47 - primary tabs use one custom brand navigation and do not repeat the brand in page content
+  ---
+  duration_ms: 10.513583
+  type: 'test'
+  ...
+# Subtest: primary navigation uses the generated icon and has safe platform geometry fallbacks
+ok 48 - primary navigation uses the generated icon and has safe platform geometry fallbacks
+  ---
+  duration_ms: 1.832917
+  type: 'test'
+  ...
+# Subtest: primary navigation derives safe geometry and falls back when platform APIs fail
+ok 49 - primary navigation derives safe geometry and falls back when platform APIs fail
+  ---
+  duration_ms: 8.637834
+  type: 'test'
+  ...
+# Subtest: deep pages keep native navigation and primary-page context survives brand-row removal
+ok 50 - deep pages keep native navigation and primary-page context survives brand-row removal
+  ---
+  duration_ms: 29.901459
+  type: 'test'
+  ...
+# Subtest: primary surfaces do not explain affordances that the control already shows
+ok 51 - primary surfaces do not explain affordances that the control already shows
+  ---
+  duration_ms: 6.034875
+  type: 'test'
+  ...
+# Subtest: child selection falls back when the stored child was archived
+ok 52 - child selection falls back when the stored child was archived
+  ---
+  duration_ms: 3.152875
+  type: 'test'
+  ...
+# Subtest: child selection keeps the parent's choice and derives switcher labels
+ok 53 - child selection keeps the parent's choice and derives switcher labels
+  ---
+  duration_ms: 0.184125
+  type: 'test'
+  ...
+# Subtest: preschool choices are granular and legacy values remain lossless
+ok 54 - preschool choices are granular and legacy values remain lossless
+  ---
+  duration_ms: 0.447875
+  type: 'test'
+  ...
+# Subtest: selection sync writes the fallback back into global state exactly once
+ok 55 - selection sync writes the fallback back into global state exactly once
+  ---
+  duration_ms: 0.163875
+  type: 'test'
+  ...
+# Subtest: the profile ceiling matches the server and ignores archived profiles
+ok 56 - the profile ceiling matches the server and ignores archived profiles
+  ---
+  duration_ms: 0.10075
+  type: 'test'
+  ...
+# Subtest: settings loads active and archived profiles for the top-right manager
+ok 57 - settings loads active and archived profiles for the top-right manager
+  ---
+  duration_ms: 12.693375
+  type: 'test'
+  ...
+# Subtest: settings opens the top-right profile manager for one child and closes it before editing
+ok 58 - settings opens the top-right profile manager for one child and closes it before editing
+  ---
+  duration_ms: 3.030291
+  type: 'test'
+  ...
+# Subtest: settings profile management lives in the sheet instead of the main page
+ok 59 - settings profile management lives in the sheet instead of the main page
+  ---
+  duration_ms: 0.544584
+  type: 'test'
+  ...
+# Subtest: settings drops a stale response when the parent switched child mid-flight
+ok 60 - settings drops a stale response when the parent switched child mid-flight
+  ---
+  duration_ms: 6.458875
+  type: 'test'
+  ...
+# Subtest: settings refuses to add a profile past the ceiling and never navigates
+ok 61 - settings refuses to add a profile past the ceiling and never navigates
+  ---
+  duration_ms: 1.482042
+  type: 'test'
+  ...
+# Subtest: read-only members cannot reach the profile form
+ok 62 - read-only members cannot reach the profile form
+  ---
+  duration_ms: 1.595708
+  type: 'test'
+  ...
+# Subtest: creating a profile seeds the picked subjects and switches to the new child
+ok 63 - creating a profile seeds the picked subjects and switches to the new child
+  ---
+  duration_ms: 9.883542
+  type: 'test'
+  ...
+# Subtest: an unbound user is returned to the family gate before loading children
+ok 64 - an unbound user is returned to the family gate before loading children
+  ---
+  duration_ms: 2.014458
+  type: 'test'
+  ...
+# Subtest: creating a preschool profile submits the selected class verbatim
+ok 65 - creating a preschool profile submits the selected class verbatim
+  ---
+  duration_ms: 1.537542
+  type: 'test'
+  ...
+# Subtest: editing a legacy preschool grade shows an explicit label and preserves its stored value
+ok 66 - editing a legacy preschool grade shows an explicit label and preserves its stored value
+  ---
+  duration_ms: 4.272917
+  type: 'test'
+  ...
+# Subtest: editing an unknown valid grade keeps it visible and lossless
+ok 67 - editing an unknown valid grade keeps it visible and lossless
+  ---
+  duration_ms: 4.038292
+  type: 'test'
+  ...
+# Subtest: an empty name never reaches the server
+ok 68 - an empty name never reaches the server
+  ---
+  duration_ms: 1.109459
+  type: 'test'
+  ...
+# Subtest: a rejected create keeps the form so the parent can fix the name
+ok 69 - a rejected create keeps the form so the parent can fix the name
+  ---
+  duration_ms: 0.752167
+  type: 'test'
+  ...
+# Subtest: editing an archived profile shows restore instead of archive
+ok 70 - editing an archived profile shows restore instead of archive
+  ---
+  duration_ms: 2.073333
+  type: 'test'
+  ...
+# Subtest: archiving asks first and reports the server's refusal
+ok 71 - archiving asks first and reports the server's refusal
+  ---
+  duration_ms: 3.90575
+  type: 'test'
+  ...
+# Subtest: archiving warns how many records are still unfinished but never blocks
+ok 72 - archiving warns how many records are still unfinished but never blocks
+  ---
+  duration_ms: 1.609166
+  type: 'test'
+  ...
+# Subtest: an unreadable dashboard falls back to the plain archive copy
+ok 73 - an unreadable dashboard falls back to the plain archive copy
+  ---
+  duration_ms: 5.925291
+  type: 'test'
+  ...
+# Subtest: an archived profile never asks the server for unfinished counts
+ok 74 - an archived profile never asks the server for unfinished counts
+  ---
+  duration_ms: 3.542292
+  type: 'test'
+  ...
+# Subtest: cloud requests use callContainer without a client family header
+ok 75 - cloud requests use callContainer without a client family header
+  ---
+  duration_ms: 0.617042
+  type: 'test'
+  ...
+# Subtest: cloud startup initializes the configured environment without a backend domain
+ok 76 - cloud startup initializes the configured environment without a backend domain
+  ---
+  duration_ms: 10.377333
+  type: 'test'
+  ...
+# Subtest: cloud media upload uses the server-issued path and configured environment
+ok 77 - cloud media upload uses the server-issued path and configured environment
+  ---
+  duration_ms: 0.233291
+  type: 'test'
+  ...
+# Subtest: API base URL is build configuration and cannot be overridden from storage
+ok 78 - API base URL is build configuration and cannot be overridden from storage
+  ---
+  duration_ms: 7.023
+  type: 'test'
+  ...
+# Subtest: voice input avoids unsupported app.json microphone permission declarations
+ok 79 - voice input avoids unsupported app.json microphone permission declarations
+  ---
+  duration_ms: 0.4055
+  type: 'test'
+  ...
+# Subtest: parent-facing actions guide an unconfigured family without pretending the app failed
+ok 80 - parent-facing actions guide an unconfigured family without pretending the app failed
+  ---
+  duration_ms: 9.766208
+  type: 'test'
+  ...
+# Subtest: today review section starts collapsed even when there are no due reviews
+ok 81 - today review section starts collapsed even when there are no due reviews
+  ---
+  duration_ms: 0.268583
+  type: 'test'
+  ...
+# Subtest: today removes the future preview without truncating current knowledge names
+ok 82 - today removes the future preview without truncating current knowledge names
+  ---
+  duration_ms: 7.905916
+  type: 'test'
+  ...
+# Subtest: Today provides one shared schedule panel between review and daily tasks with no duplicate add action
+ok 83 - Today provides one shared schedule panel between review and daily tasks with no duplicate add action
+  ---
+  duration_ms: 0.365125
+  type: 'test'
+  ...
+# Subtest: mini program JavaScript parses before static copy assertions run
+ok 84 - mini program JavaScript parses before static copy assertions run
+  ---
+  duration_ms: 3165.889667
+  type: 'test'
+  ...
+# Subtest: settings separates defaults from explicitly added subjects and activities
+ok 85 - settings separates defaults from explicitly added subjects and activities
+  ---
+  duration_ms: 0.627333
+  type: 'test'
+  ...
+# Subtest: key native controls fit their own grid cells without page-level horizontal scrolling
+ok 86 - key native controls fit their own grid cells without page-level horizontal scrolling
+  ---
+  duration_ms: 0.716458
+  type: 'test'
+  ...
+# Subtest: record entry stays unified while report owns history and edit plan disclosures
+ok 87 - record entry stays unified while report owns history and edit plan disclosures
+  ---
+  duration_ms: 0.88475
+  type: 'test'
+  ...
+# Subtest: custom tab bar keeps icon geometry and restores the active tab after direct page entry
+ok 88 - custom tab bar keeps icon geometry and restores the active tab after direct page entry
+  ---
+  duration_ms: 0.645875
+  type: 'test'
+  ...
+# Subtest: textbook picker reads kebiao options for just the selected active subject
+ok 89 - textbook picker reads kebiao options for just the selected active subject
+  ---
+  duration_ms: 15.98775
+  type: 'test'
+  ...
+# Subtest: catalog save sends the server option identity and keeps its retry key
+ok 90 - catalog save sends the server option identity and keeps its retry key
+  ---
+  duration_ms: 8.797209
+  type: 'test'
+  ...
+# Subtest: unavailable catalog never manufactures a version or enables a save
+ok 91 - unavailable catalog never manufactures a version or enables a save
+  ---
+  duration_ms: 6.057041
+  type: 'test'
+  ...
+# Subtest: late catalog data cannot enter another family's textbook sheet
+ok 92 - late catalog data cannot enter another family's textbook sheet
+  ---
+  duration_ms: 3.889125
+  type: 'test'
+  ...
+# Subtest: both editable hosts preserve note identity through draft row removal and do not submit view metadata
+ok 93 - both editable hosts preserve note identity through draft row removal and do not submit view metadata
+  ---
+  duration_ms: 61.066625
+  type: 'test'
+  ...
+# Subtest: a packed twenty-target confirmation fits the 100 KB body budget with edits and evidence intact
+ok 94 - a packed twenty-target confirmation fits the 100 KB body budget with edits and evidence intact
+  ---
+  duration_ms: 14.031
+  type: 'test'
+  ...
+# confirmation body: 94866 bytes
+# Subtest: failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+ok 95 - failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+  ---
+  duration_ms: 7.604542
+  type: 'test'
+  ...
+# Subtest: subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+ok 96 - subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+  ---
+  duration_ms: 25.560833
+  type: 'test'
+  ...
+# Subtest: normalized edits keep the association, saving guards write actions, and manual drafts ignore notes
+ok 97 - normalized edits keep the association, saving guards write actions, and manual drafts ignore notes
+  ---
+  duration_ms: 23.429709
+  type: 'test'
+  ...
+# Subtest: confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+ok 98 - confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+  ---
+  duration_ms: 40.664084
+  type: 'test'
+  ...
+# Subtest: cancel and viewer paths never write; an unconfigured subject has no default selection
+ok 99 - cancel and viewer paths never write; an unconfigured subject has no default selection
+  ---
+  duration_ms: 15.386083
+  type: 'test'
+  ...
+# Subtest: saved exact version is selected; different revision or English starting grade remains distinct
+ok 100 - saved exact version is selected; different revision or English starting grade remains distinct
+  ---
+  duration_ms: 12.542334
+  type: 'test'
+  ...
+# Subtest: source failure keeps every saved legacy field and cannot save or manufacture an option
+ok 101 - source failure keeps every saved legacy field and cannot save or manufacture an option
+  ---
+  duration_ms: 13.351125
+  type: 'test'
+  ...
+# Subtest: network retry keeps identical credentials and key; changing the draft gets a new key
+ok 102 - network retry keeps identical credentials and key; changing the draft gets a new key
+  ---
+  duration_ms: 4.563542
+  type: 'test'
+  ...
+# Subtest: conflict retains the draft, blocks writes, then requires refreshed revision before retry
+ok 103 - conflict retains the draft, blocks writes, then requires refreshed revision before retry
+  ---
+  duration_ms: 5.871834
+  type: 'test'
+  ...
+# Subtest: an expired option remains visible as draft but must be selected again from the new source
+ok 104 - an expired option remains visible as draft but must be selected again from the new source
+  ---
+  duration_ms: 3.139084
+  type: 'test'
+  ...
+# Subtest: empty, unsupported, pending grade and malformed catalogues do not permit writes
+ok 105 - empty, unsupported, pending grade and malformed catalogues do not permit writes
+  ---
+  duration_ms: 44.486916
+  type: 'test'
+  ...
+# Subtest: late catalogue and preference reads are ignored after family, member, child, subject or hide changes
+ok 106 - late catalogue and preference reads are ignored after family, member, child, subject or hide changes
+  ---
+  duration_ms: 88.217042
+  type: 'test'
+  ...
+# Subtest: a loaded sheet cannot send its draft after identity or child changes
+ok 107 - a loaded sheet cannot send its draft after identity or child changes
+  ---
+  duration_ms: 39.228417
+  type: 'test'
+  ...
+# Subtest: saving blocks duplicate submission and closing; a late success never updates another child
+ok 108 - saving blocks duplicate submission and closing; a late success never updates another child
+  ---
+  duration_ms: 4.738542
+  type: 'test'
+  ...
+# Subtest: summary consumes server term and reliable volume, never the old stored term or default-volume candidate
+ok 109 - summary consumes server term and reliable volume, never the old stored term or default-volume candidate
+  ---
+  duration_ms: 4.434375
+  type: 'test'
+  ...
+# Subtest: summary read failure retains the saved row and retry recovers without catalogue requests
+ok 110 - summary read failure retains the saved row and retry recovers without catalogue requests
+  ---
+  duration_ms: 6.292125
+  type: 'test'
+  ...
+# Subtest: new summary wins over an older same-scope response and ignores a family switch
+ok 111 - new summary wins over an older same-scope response and ignores a family switch
+  ---
+  duration_ms: 9.860458
+  type: 'test'
+  ...
+# Subtest: Shanghai midnight and foreground refresh read server context; hide removes the timer
+ok 112 - Shanghai midnight and foreground refresh read server context; hide removes the timer
+  ---
+  duration_ms: 42.884834
+  type: 'test'
+  ...
+# Subtest: sheet visibility hides the settings Tab and closing restores the originating row
+ok 113 - sheet visibility hides the settings Tab and closing restores the originating row
+  ---
+  duration_ms: 16.121166
+  type: 'test'
+  ...
+# Subtest: the settings load survives preference failure and restores its known saved row on later reloads
+ok 114 - the settings load survives preference failure and restores its known saved row on later reloads
+  ---
+  duration_ms: 7.694958
+  type: 'test'
+  ...
+# Subtest: cached saved values and term never cross family or member scope
+ok 115 - cached saved values and term never cross family or member scope
+  ---
+  duration_ms: 59.862125
+  type: 'test'
+  ...
+# Subtest: subject confirmation and late write response cannot mutate another family or downgraded membership
+ok 116 - subject confirmation and late write response cannot mutate another family or downgraded membership
+  ---
+  duration_ms: 22.637125
+  type: 'test'
+  ...
+# Subtest: empty sections collapse and remain manually expandable without storage
+ok 117 - empty sections collapse and remain manually expandable without storage
+  ---
+  duration_ms: 22.498541
+  type: 'test'
+  ...
+# Subtest: full remaining aggregates expand even when rendered preview is empty
+ok 118 - full remaining aggregates expand even when rendered preview is empty
+  ---
+  duration_ms: 1.238417
+  type: 'test'
+  ...
+# Subtest: finished sections collapse; stable plan uses selected count rather than backlog
+ok 119 - finished sections collapse; stable plan uses selected count rather than backlog
+  ---
+  duration_ms: 1.133959
+  type: 'test'
+  ...
+# Subtest: manual choice resets on child/day change and leaving today
+ok 120 - manual choice resets on child/day change and leaving today
+  ---
+  duration_ms: 8.054333
+  type: 'test'
+  ...
+# Subtest: daily completion commits returned facts; duplicate taps are blocked and manual choice retained
+ok 121 - daily completion commits returned facts; duplicate taps are blocked and manual choice retained
+  ---
+  duration_ms: 3.844625
+  type: 'test'
+  ...
+# Subtest: last completion collapses automatically and undo opens it
+ok 122 - last completion collapses automatically and undo opens it
+  ---
+  duration_ms: 0.674625
+  type: 'test'
+  ...
+# Subtest: failed completion keeps original facts and read-only members send no requests
+ok 123 - failed completion keeps original facts and read-only members send no requests
+  ---
+  duration_ms: 1.230084
+  type: 'test'
+  ...
+# Subtest: late completion response cannot overwrite another child or hidden page
+ok 124 - late completion response cannot overwrite another child or hidden page
+  ---
+  duration_ms: 3.220084
+  type: 'test'
+  ...
+# Subtest: settings candidate sheet prefills editable defaults without writes and resets on leaving
+ok 125 - settings candidate sheet prefills editable defaults without writes and resets on leaving
+  ---
+  duration_ms: 4.611583
+  type: 'test'
+  ...
+# Subtest: settings presets are drafts and invalid or cancelled forms perform zero writes
+ok 126 - settings presets are drafts and invalid or cancelled forms perform zero writes
+  ---
+  duration_ms: 1.025125
+  type: 'test'
+  ...
+# Subtest: settings creates then edits the same task and deletion uses confirmation
+ok 127 - settings creates then edits the same task and deletion uses confirmation
+  ---
+  duration_ms: 4.803875
+  type: 'test'
+  ...
+# Subtest: settings write failure retains form; pending blocks edits and late save cannot leak
+ok 128 - settings write failure retains form; pending blocks edits and late save cannot leak
+  ---
+  duration_ms: 2.128125
+  type: 'test'
+  ...
+# Subtest: daily task markup sits below review and retains independent fold semantics
+ok 129 - daily task markup sits below review and retains independent fold semantics
+  ---
+  duration_ms: 0.215917
+  type: 'test'
+  ...
+# Subtest: delete settings keeps the entry neutral and danger at final confirmation
+ok 130 - delete settings keeps the entry neutral and danger at final confirmation
+  ---
+  duration_ms: 0.859209
+  type: 'test'
+  ...
+# Subtest: canceling the confirmation performs no write
+ok 131 - canceling the confirmation performs no write
+  ---
+  duration_ms: 13.4055
+  type: 'test'
+  ...
+# Subtest: child deletion uses exact-name confirmation and persists only the request id
+ok 132 - child deletion uses exact-name confirmation and persists only the request id
+  ---
+  duration_ms: 1.501667
+  type: 'test'
+  ...
+# Subtest: family cleanup success clears family and child context before onboarding
+ok 133 - family cleanup success clears family and child context before onboarding
+  ---
+  duration_ms: 2.13875
+  type: 'test'
+  ...
+# Subtest: local date parts are padded
+ok 134 - local date parts are padded
+  ---
+  duration_ms: 5.797292
+  type: 'test'
+  ...
+# Subtest: date and time convert to a valid ISO instant
+ok 135 - date and time convert to a valid ISO instant
+  ---
+  duration_ms: 1.069875
+  type: 'test'
+  ...
+# Subtest: month and friendly labels are stable
+ok 136 - month and friendly labels are stable
+  ---
+  duration_ms: 0.298208
+  type: 'test'
+  ...
+# Subtest: canonical Shanghai day labels include the weekday
+ok 137 - canonical Shanghai day labels include the weekday
+  ---
+  duration_ms: 0.16125
+  type: 'test'
+  ...
+# Subtest: a mixed photo batch splits into one group per configured subject
+ok 138 - a mixed photo batch splits into one group per configured subject
+  ---
+  duration_ms: 18.490375
+  type: 'test'
+  ...
+# Subtest: the confirmation draft presents new, today-review and history-review effects
+ok 139 - the confirmation draft presents new, today-review and history-review effects
+  ---
+  duration_ms: 12.39325
+  type: 'test'
+  ...
+# Subtest: unlinking a detected review keeps it as an editable new knowledge item
+ok 140 - unlinking a detected review keeps it as an editable new knowledge item
+  ---
+  duration_ms: 7.631125
+  type: 'test'
+  ...
+# Subtest: a review-only draft can be confirmed without inventing a new knowledge item
+ok 141 - a review-only draft can be confirmed without inventing a new knowledge item
+  ---
+  duration_ms: 9.724167
+  type: 'test'
+  ...
+# Subtest: confirmation sends one group per subject with positions that match the kept points
+ok 142 - confirmation sends one group per subject with positions that match the kept points
+  ---
+  duration_ms: 11.752042
+  type: 'test'
+  ...
+# Subtest: an unlisted subject is only created after the parent answers yes
+ok 143 - an unlisted subject is only created after the parent answers yes
+  ---
+  duration_ms: 8.044875
+  type: 'test'
+  ...
+# Subtest: declining the new subject writes nothing and keeps the draft editable
+ok 144 - declining the new subject writes nothing and keeps the draft editable
+  ---
+  duration_ms: 16.057792
+  type: 'test'
+  ...
+# Subtest: moving a whole group onto an existing subject drops the unlisted one
+ok 145 - moving a whole group onto an existing subject drops the unlisted one
+  ---
+  duration_ms: 13.304792
+  type: 'test'
+  ...
+# Subtest: a pending draft is editable in place on the record page without another hop
+ok 146 - a pending draft is editable in place on the record page without another hop
+  ---
+  duration_ms: 14.653375
+  type: 'test'
+  ...
+# Subtest: a viewer cannot edit the pending draft in place
+ok 147 - a viewer cannot edit the pending draft in place
+  ---
+  duration_ms: 18.789375
+  type: 'test'
+  ...
+# Subtest: ordinary launch enters the family bootstrap gate before business tabs
+ok 148 - ordinary launch enters the family bootstrap gate before business tabs
+  ---
+  duration_ms: 16.767083
+  type: 'test'
+  ...
+# Subtest: family bootstrap states route without treating empty children or errors as no family
+ok 149 - family bootstrap states route without treating empty children or errors as no family
+  ---
+  duration_ms: 16.819541
+  type: 'test'
+  ...
+# Subtest: family onboarding creates the family without attempting to create a child
+ok 150 - family onboarding creates the family without attempting to create a child
+  ---
+  duration_ms: 1.781042
+  type: 'test'
+  ...
+# Subtest: join preview explains approval and does not expose family records
+ok 151 - join preview explains approval and does not expose family records
+  ---
+  duration_ms: 3.101583
+  type: 'test'
+  ...
+# Subtest: manual family join accepts only six digits and carries the code to preview
+ok 152 - manual family join accepts only six digits and carries the code to preview
+  ---
+  duration_ms: 1.645458
+  type: 'test'
+  ...
+# Subtest: manager pages expose explicit role choices and last-manager errors stay server-owned
+ok 153 - manager pages expose explicit role choices and last-manager errors stay server-owned
+  ---
+  duration_ms: 13.669083
+  type: 'test'
+  ...
+# Subtest: member management uses a detail sheet and never offers self removal
+ok 154 - member management uses a detail sheet and never offers self removal
+  ---
+  duration_ms: 0.77
+  type: 'test'
+  ...
+# Subtest: manager UI exposes family invite codes and labels post-application codes as verification codes
+ok 155 - manager UI exposes family invite codes and labels post-application codes as verification codes
+  ---
+  duration_ms: 9.319541
+  type: 'test'
+  ...
+# Subtest: an unavailable active-invite list stays non-blocking and does not add a false page warning
+ok 156 - an unavailable active-invite list stays non-blocking and does not add a false page warning
+  ---
+  duration_ms: 0.618375
+  type: 'test'
+  ...
+# Subtest: family actions use full-width semantic containers instead of shrinking native buttons
+ok 157 - family actions use full-width semantic containers instead of shrinking native buttons
+  ---
+  duration_ms: 1.044709
+  type: 'test'
+  ...
+# Subtest: family mutations keep one idempotency key across a failed retry
+ok 158 - family mutations keep one idempotency key across a failed retry
+  ---
+  duration_ms: 3.612209
+  type: 'test'
+  ...
+# Subtest: review card shows at most three observed points and preserves unknown versus zero
+ok 159 - review card shows at most three observed points and preserves unknown versus zero
+  ---
+  duration_ms: 24.157417
+  type: 'test'
+  ...
+# Subtest: expanded observed points use bounded GET windows, deduplicate, and collapse to preview
+ok 160 - expanded observed points use bounded GET windows, deduplicate, and collapse to preview
+  ---
+  duration_ms: 33.089791
+  type: 'test'
+  ...
+# Subtest: point pagination retains rows on failure, restarts invalid cursor, and rejects stale scope
+ok 161 - point pagination retains rows on failure, restarts invalid cursor, and rejects stale scope
+  ---
+  duration_ms: 14.575292
+  type: 'test'
+  ...
+# Subtest: feedback stays visible until acknowledged, blocks duplicates, retains retry key and error
+ok 162 - feedback stays visible until acknowledged, blocks duplicates, retains retry key and error
+  ---
+  duration_ms: 8.541
+  type: 'test'
+  ...
+# Subtest: late feedback failure after a child switch never restores the former child
+ok 163 - late feedback failure after a child switch never restores the former child
+  ---
+  duration_ms: 9.790959
+  type: 'test'
+  ...
+# Subtest: feedback cannot write after role loss or allow a stale success to refresh another family
+ok 164 - feedback cannot write after role loss or allow a stale success to refresh another family
+  ---
+  duration_ms: 12.982541
+  type: 'test'
+  ...
+# Subtest: a confirmed feedback cannot be sent again while the authoritative plan refreshes
+ok 165 - a confirmed feedback cannot be sent again while the authoritative plan refreshes
+  ---
+  duration_ms: 9.453709
+  type: 'test'
+  ...
+# Subtest: duplicate expand does not fetch twice and collapse rejects late rows
+ok 166 - duplicate expand does not fetch twice and collapse rejects late rows
+  ---
+  duration_ms: 3.360334
+  type: 'test'
+  ...
+# Subtest: same-page duplicate points are removed and forbidden reads offer no write retry
+ok 167 - same-page duplicate points are removed and forbidden reads offer no write retry
+  ---
+  duration_ms: 6.453834
+  type: 'test'
+  ...
+# Subtest: opening another knowledge discards the former expanded window and its late request
+ok 168 - opening another knowledge discards the former expanded window and its late request
+  ---
+  duration_ms: 5.872625
+  type: 'test'
+  ...
+# Subtest: a Shanghai midnight rejects pending feedback and clears yesterday's view before refresh
+ok 169 - a Shanghai midnight rejects pending feedback and clears yesterday's view before refresh
+  ---
+  duration_ms: 6.803667
+  type: 'test'
+  ...
+# Subtest: album return survives hide/show but rejects a changed family or detached component
+ok 170 - album return survives hide/show but rejects a changed family or detached component
+  ---
+  duration_ms: 110.553125
+  type: 'test'
+  ...
+# Subtest: editing and date completion keep selection, latest versions and known dates
+ok 171 - editing and date completion keep selection, latest versions and known dates
+  ---
+  duration_ms: 7.532375
+  type: 'test'
+  ...
+# Subtest: partial batch edit retries only unfinished photos without losing form or updated versions
+ok 172 - partial batch edit retries only unfinished photos without losing form or updated versions
+  ---
+  duration_ms: 8.263667
+  type: 'test'
+  ...
+# Subtest: resume restores draft previews and processing polling while preserving unsaved edits
+ok 173 - resume restores draft previews and processing polling while preserving unsaved edits
+  ---
+  duration_ms: 13.232917
+  type: 'test'
+  ...
+# Subtest: focused gallery requests the clicked photo and follows server backward cursors
+ok 174 - focused gallery requests the clicked photo and follows server backward cursors
+  ---
+  duration_ms: 15.008792
+  type: 'test'
+  ...
+# Subtest: partial confirmation removes successful batches and preserves retryable selection
+ok 175 - partial confirmation removes successful batches and preserves retryable selection
+  ---
+  duration_ms: 8.813458
+  type: 'test'
+  ...
+# Subtest: native location return keeps edits and background mutation completes without a stuck busy flag
+ok 176 - native location return keeps edits and background mutation completes without a stuck busy flag
+  ---
+  duration_ms: 46.252584
+  type: 'test'
+  ...
+# Subtest: version conflict refresh preserves form and retries the latest version only after explicit recovery
+ok 177 - version conflict refresh preserves form and retries the latest version only after explicit recovery
+  ---
+  duration_ms: 28.885958
+  type: 'test'
+  ...
+# Subtest: two-file upload retry reuses its batch and skips the successfully received photo
+ok 178 - two-file upload retry reuses its batch and skips the successfully received photo
+  ---
+  duration_ms: 8.990292
+  type: 'test'
+  ...
+# Subtest: late gallery response after close or a new visit cannot replace the visible photo
+ok 179 - late gallery response after close or a new visit cannot replace the visible photo
+  ---
+  duration_ms: 10.020209
+  type: 'test'
+  ...
+# Subtest: unknown capture date and timezone stay unknown
+ok 180 - unknown capture date and timezone stay unknown
+  ---
+  duration_ms: 0.56525
+  type: 'test'
+  ...
+# Subtest: timeline shows confirmed capture minutes without guessing unknown or manual media
+ok 181 - timeline shows confirmed capture minutes without guessing unknown or manual media
+  ---
+  duration_ms: 0.517584
+  type: 'test'
+  ...
+# Subtest: timeline initial, appended and replaced windows retain server order and capture labels
+ok 182 - timeline initial, appended and replaced windows retain server order and capture labels
+  ---
+  duration_ms: 7.704458
+  type: 'test'
+  ...
+# Subtest: unavailable private thumbnail preserves dated capture labels and the detail path
+ok 183 - unavailable private thumbnail preserves dated capture labels and the detail path
+  ---
+  duration_ms: 33.800125
+  type: 'test'
+  ...
+# Subtest: draft capture fields can be cleared but formal dates remain required
+ok 184 - draft capture fields can be cleared but formal dates remain required
+  ---
+  duration_ms: 6.17425
+  type: 'test'
+  ...
+# Subtest: draft paging stops first-page polling and preserves selected rows
+ok 185 - draft paging stops first-page polling and preserves selected rows
+  ---
+  duration_ms: 12.043542
+  type: 'test'
+  ...
+# Subtest: confirmation blocks missing date and keeps only selected versions
+ok 186 - confirmation blocks missing date and keeps only selected versions
+  ---
+  duration_ms: 14.801209
+  type: 'test'
+  ...
+# Subtest: playback changes the native camera overseas and pauses on hide
+ok 187 - playback changes the native camera overseas and pauses on hide
+  ---
+  duration_ms: 8.956375
+  type: 'test'
+  ...
+# Subtest: late child response cannot overwrite another child's view
+ok 188 - late child response cannot overwrite another child's view
+  ---
+  duration_ms: 9.679375
+  type: 'test'
+  ...
+# Subtest: all footprint reads use the current child's complete history, even with obsolete date state
+ok 189 - all footprint reads use the current child's complete history, even with obsolete date state
+  ---
+  duration_ms: 9.011291
+  type: 'test'
+  ...
+# Subtest: timeline traverses beyond 100 using bounded windows, explicit replacement and retryable cursors
+ok 190 - timeline traverses beyond 100 using bounded windows, explicit replacement and retryable cursors
+  ---
+  duration_ms: 11.637542
+  type: 'test'
+  ...
+# Subtest: timeline appends only the remaining capacity within its current window
+ok 191 - timeline appends only the remaining capacity within its current window
+  ---
+  duration_ms: 11.041416
+  type: 'test'
+  ...
+# Subtest: place visits replace a full window, reset its scroll anchor and retry the same cursor on failure
+ok 192 - place visits replace a full window, reset its scroll anchor and retry the same cursor on failure
+  ---
+  duration_ms: 13.551875
+  type: 'test'
+  ...
+# Subtest: a replaced timeline discards late preview files and stops requesting the old window
+ok 193 - a replaced timeline discards late preview files and stops requesting the old window
+  ---
+  duration_ms: 8.508041
+  type: 'test'
+  ...
+# Subtest: archived and viewer profiles cannot start new intake
+ok 194 - archived and viewer profiles cannot start new intake
+  ---
+  duration_ms: 6.644791
+  type: 'test'
+  ...
+# Subtest: import opens the original album directly, blocks reentry and cancellation makes no writes
+ok 195 - import opens the original album directly, blocks reentry and cancellation makes no writes
+  ---
+  duration_ms: 4.942833
+  type: 'test'
+  ...
+# Subtest: selected photos import without changing either AI preference value
+ok 196 - selected photos import without changing either AI preference value
+  ---
+  duration_ms: 17.261541
+  type: 'test'
+  ...
+# Subtest: album cancel/failure restores previews in either hide/show return order and can retry
+ok 197 - album cancel/failure restores previews in either hide/show return order and can retry
+  ---
+  duration_ms: 36.550583
+  type: 'test'
+  ...
+# Subtest: gallery uses bounded pages and can return to the previous page
+ok 198 - gallery uses bounded pages and can return to the previous page
+  ---
+  duration_ms: 11.997583
+  type: 'test'
+  ...
+# Subtest: edit failure preserves values and unsaved close respects cancellation
+ok 199 - edit failure preserves values and unsaved close respects cancellation
+  ---
+  duration_ms: 7.018917
+  type: 'test'
+  ...
+# Subtest: first-file upload failure retains a retryable batch
+ok 200 - first-file upload failure retains a retryable batch
+  ---
+  duration_ms: 15.980958
+  type: 'test'
+  ...
+# Subtest: footprint actions follow permission and archive availability without one-item menus
+ok 201 - footprint actions follow permission and archive availability without one-item menus
+  ---
+  duration_ms: 38.6465
+  type: 'test'
+  ...
+# Subtest: native action cancellation and a late selection leave context untouched
+ok 202 - native action cancellation and a late selection leave context untouched
+  ---
+  duration_ms: 5.674583
+  type: 'test'
+  ...
+# Subtest: archived selection cancellation preserves the current child and unsaved input
+ok 203 - archived selection cancellation preserves the current child and unsaved input
+  ---
+  duration_ms: 24.942416
+  type: 'test'
+  ...
+# Subtest: archived selection uses the existing discard guard before changing children
+ok 204 - archived selection uses the existing discard guard before changing children
+  ---
+  duration_ms: 90.243375
+  type: 'test'
+  ...
+# Subtest: every archived child is reachable through bounded native pages in either direction
+ok 205 - every archived child is reachable through bounded native pages in either direction
+  ---
+  duration_ms: 9.217333
+  type: 'test'
+  ...
+# Subtest: profile loading derives archive availability and permission denial removes it
+ok 206 - profile loading derives archive availability and permission denial removes it
+  ---
+  duration_ms: 5.788541
+  type: 'test'
+  ...
+# Subtest: settings failure keeps the chosen value and retry saves the same preference
+ok 207 - settings failure keeps the chosen value and retry saves the same preference
+  ---
+  duration_ms: 5.903167
+  type: 'test'
+  ...
+# Subtest: settings save restores released thumbnails when returning before completion
+ok 208 - settings save restores released thumbnails when returning before completion
+  ---
+  duration_ms: 5.457834
+  type: 'test'
+  ...
+# Subtest: settings save restores released thumbnails when returning after completion
+ok 209 - settings save restores released thumbnails when returning after completion
+  ---
+  duration_ms: 9.104541
+  type: 'test'
+  ...
+# Subtest: late timeline window preserves loaded photo sheet previews
+ok 210 - late timeline window preserves loaded photo sheet previews
+  ---
+  duration_ms: 7.160959
+  type: 'test'
+  ...
+# Subtest: late timeline window preserves pending photo sheet previews
+ok 211 - late timeline window preserves pending photo sheet previews
+  ---
+  duration_ms: 6.002834
+  type: 'test'
+  ...
+# Subtest: superseding a timeline request resets busy state and ignores its late failure
+ok 212 - superseding a timeline request resets busy state and ignores its late failure
+  ---
+  duration_ms: 5.335417
+  type: 'test'
+  ...
+# Subtest: all twelve labels and exact aliases share one catalog without duplicate picker rows
+ok 213 - all twelve labels and exact aliases share one catalog without duplicate picker rows
+  ---
+  duration_ms: 4.939958
+  type: 'test'
+  ...
+# Subtest: five independent dialogs put selected child first, later continues, tabs do not reset
+ok 214 - five independent dialogs put selected child first, later continues, tabs do not reset
+  ---
+  duration_ms: 17.3065
+  type: 'test'
+  ...
+# Subtest: new foreground waits for bootstrap; blocked input defers until a safe host
+ok 215 - new foreground waits for bootstrap; blocked input defers until a safe host
+  ---
+  duration_ms: 2.659375
+  type: 'test'
+  ...
+# Subtest: native picker lifecycle never starts a second academic-year session
+ok 216 - native picker lifecycle never starts a second academic-year session
+  ---
+  duration_ms: 1.243917
+  type: 'test'
+  ...
+# Subtest: manual grade confirmation or archive prunes cached dialogs before returning from profile
+ok 217 - manual grade confirmation or archive prunes cached dialogs before returning from profile
+  ---
+  duration_ms: 2.959625
+  type: 'test'
+  ...
+# Subtest: restoring an archived child refreshes once at a safe host without repeating deferred children
+ok 218 - restoring an archived child refreshes once at a safe host without repeating deferred children
+  ---
+  duration_ms: 1.644625
+  type: 'test'
+  ...
+# Subtest: a restored child appearing during an in-flight candidate read invalidates the old response
+ok 219 - a restored child appearing during an in-flight candidate read invalidates the old response
+  ---
+  duration_ms: 0.54875
+  type: 'test'
+  ...
+# Subtest: archive invalidates an older in-flight candidate response before returning from profile
+ok 220 - archive invalidates an older in-flight candidate response before returning from profile
+  ---
+  duration_ms: 0.653416
+  type: 'test'
+  ...
+# Subtest: manual-confirmation invalidates an older in-flight candidate response before returning from profile
+ok 221 - manual-confirmation invalidates an older in-flight candidate response before returning from profile
+  ---
+  duration_ms: 1.813167
+  type: 'test'
+  ...
+# Subtest: report filters remain unobstructed when a late candidate read completes
+ok 222 - report filters remain unobstructed when a late candidate read completes
+  ---
+  duration_ms: 4.31775
+  type: 'test'
+  ...
+# Subtest: duplicate submit is blocked, errors preserve input, retry submits the same parent choice
+ok 223 - duplicate submit is blocked, errors preserve input, retry submits the same parent choice
+  ---
+  duration_ms: 2.121959
+  type: 'test'
+  ...
+# Subtest: conflict refresh shows server-confirmed fact without offering an overwrite
+ok 224 - conflict refresh shows server-confirmed fact without offering an overwrite
+  ---
+  duration_ms: 0.815292
+  type: 'test'
+  ...
+# Subtest: viewer, family changes and late results cannot revive an old dialog
+ok 225 - viewer, family changes and late results cannot revive an old dialog
+  ---
+  duration_ms: 0.883667
+  type: 'test'
+  ...
+# Subtest: late submission cannot update a different family's visible children
+ok 226 - late submission cannot update a different family's visible children
+  ---
+  duration_ms: 0.602833
+  type: 'test'
+  ...
+# Subtest: production App lifecycle and five tab bridges wire the shared controller
+ok 227 - production App lifecycle and five tab bridges wire the shared controller
+  ---
+  duration_ms: 46.640583
+  type: 'test'
+  ...
+# Subtest: real edit form omits untouched grade and explicitly confirms picker choices
+ok 228 - real edit form omits untouched grade and explicitly confirms picker choices
+  ---
+  duration_ms: 3.215333
+  type: 'test'
+  ...
+# Subtest: manual grade conflict preserves drafts and requires a fresh parent choice before retrying
+ok 229 - manual grade conflict preserves drafts and requires a fresh parent choice before retrying
+  ---
+  duration_ms: 5.4265
+  type: 'test'
+  ...
+# Subtest: a failed conflict refresh cannot be bypassed by reselecting the old grade
+ok 230 - a failed conflict refresh cannot be bypassed by reselecting the old grade
+  ---
+  duration_ms: 5.541083
+  type: 'test'
+  ...
+# Subtest: component forwards native picker and foreground events after the host data update
+ok 231 - component forwards native picker and foreground events after the host data update
+  ---
+  duration_ms: 18.505208
+  type: 'test'
+  ...
+# Subtest: submission retry keys are stable-format and unique
+ok 232 - submission retry keys are stable-format and unique
+  ---
+  duration_ms: 1.854167
+  type: 'test'
+  ...
+# Subtest: request forwards an idempotency key without exposing it in payload
+ok 233 - request forwards an idempotency key without exposing it in payload
+  ---
+  duration_ms: 1.480042
+  type: 'test'
+  ...
+# Subtest: upload forwards the same retry key
+ok 234 - upload forwards the same retry key
+  ---
+  duration_ms: 1.683917
+  type: 'test'
+  ...
+# Subtest: settings decorative failures leave daily task edits and permissions untouched
+ok 235 - settings decorative failures leave daily task edits and permissions untouched
+  ---
+  duration_ms: 19.338333
+  type: 'test'
+  ...
+# Subtest: report decorative failure preserves statistics and disclosure state
+ok 236 - report decorative failure preserves statistics and disclosure state
+  ---
+  duration_ms: 10.235916
+  type: 'test'
+  ...
+# Subtest: record illustration failures preserve form, upload state and permission without requests
+ok 237 - record illustration failures preserve form, upload state and permission without requests
+  ---
+  duration_ms: 7.855959
+  type: 'test'
+  ...
+# Subtest: calendar compatibility shell owns no artwork, editor or schedule requests
+ok 238 - calendar compatibility shell owns no artwork, editor or schedule requests
+  ---
+  duration_ms: 11.447
+  type: 'test'
+  ...
+# Subtest: partial receipts retain saved items and unresolved identities without inventing success
+ok 239 - partial receipts retain saved items and unresolved identities without inventing success
+  ---
+  duration_ms: 0.571625
+  type: 'test'
+  ...
+# Subtest: private supplement identities use concrete objects and boundaries without generated public claims
+ok 240 - private supplement identities use concrete objects and boundaries without generated public claims
+  ---
+  duration_ms: 0.533959
+  type: 'test'
+  ...
+# Subtest: manual entry creates only the manual endpoint and requires an explicit single-character type
+ok 241 - manual entry creates only the manual endpoint and requires an explicit single-character type
+  ---
+  duration_ms: 2.251834
+  type: 'test'
+  ...
+# Subtest: recoverable save failure preserves the form and reuses its idempotency key
+ok 242 - recoverable save failure preserves the form and reuses its idempotency key
+  ---
+  duration_ms: 2.242708
+  type: 'test'
+  ...
+# Subtest: double taps are blocked and a completed save resumes truthfully after hiding
+ok 243 - double taps are blocked and a completed save resumes truthfully after hiding
+  ---
+  duration_ms: 0.644
+  type: 'test'
+  ...
+# Subtest: a family permission failure clears private results and blocks further writes
+ok 244 - a family permission failure clears private results and blocks further writes
+  ---
+  duration_ms: 0.447
+  type: 'test'
+  ...
+# Subtest: cloud bootstrap cannot expose delete before a writable membership is known
+ok 245 - cloud bootstrap cannot expose delete before a writable membership is known
+  ---
+  duration_ms: 59.375625
+  type: 'test'
+  ...
+# Subtest: delete follows defer, uses a separate event, and requires confirmation
+ok 246 - delete follows defer, uses a separate event, and requires confirmation
+  ---
+  duration_ms: 7.557125
+  type: 'test'
+  ...
+# Subtest: delete is pessimistic, blocks duplicate confirms and retains recoverable errors
+ok 247 - delete is pessimistic, blocks duplicate confirms and retains recoverable errors
+  ---
+  duration_ms: 4.351042
+  type: 'test'
+  ...
+# Subtest: viewer and late delete responses cannot mutate another child or hidden page
+ok 248 - viewer and late delete responses cannot mutate another child or hidden page
+  ---
+  duration_ms: 9.906125
+  type: 'test'
+  ...
+# Subtest: card emits the selected knowledge identity only for a writer
+ok 249 - card emits the selected knowledge identity only for a writer
+  ---
+  duration_ms: 5.102458
+  type: 'test'
+  ...
+# Subtest: history paginates with bounded rows, restores cursor and does not write
+ok 250 - history paginates with bounded rows, restores cursor and does not write
+  ---
+  duration_ms: 22.371209
+  type: 'test'
+  ...
+# Subtest: late search response and hidden page cannot replace current history
+ok 251 - late search response and hidden page cannot replace current history
+  ---
+  duration_ms: 16.412708
+  type: 'test'
+  ...
+# Subtest: filter cancellation is read-only, date semantics reset, old history intent redirects once
+ok 252 - filter cancellation is read-only, date semantics reset, old history intent redirects once
+  ---
+  duration_ms: 26.709542
+  type: 'test'
+  ...
+# Subtest: confirmed and cancelled submissions open read-only and cannot be reconfirmed
+ok 253 - confirmed and cancelled submissions open read-only and cannot be reconfirmed
+  ---
+  duration_ms: 50.153625
+  type: 'test'
+  ...
+# Subtest: viewer sees submitted material without write affordances
+ok 254 - viewer sees submitted material without write affordances
+  ---
+  duration_ms: 11.097708
+  type: 'test'
+  ...
+# Subtest: a terminal confirmation conflict automatically renders the latest read-only result
+ok 255 - a terminal confirmation conflict automatically renders the latest read-only result
+  ---
+  duration_ms: 12.277208
+  type: 'test'
+  ...
+# Subtest: a conflict that does not resolve to a terminal result keeps the edited draft and visible error
+ok 256 - a conflict that does not resolve to a terminal result keeps the edited draft and visible error
+  ---
+  duration_ms: 23.707292
+  type: 'test'
+  ...
+# Subtest: the shared draft no longer renders a manual refresh-conflict prompt
+ok 257 - the shared draft no longer renders a manual refresh-conflict prompt
+  ---
+  duration_ms: 1.2455
+  type: 'test'
+  ...
+# Subtest: record-to-today review intent contains only existing due IDs and does not feedback
+ok 258 - record-to-today review intent contains only existing due IDs and does not feedback
+  ---
+  duration_ms: 16.1405
+  type: 'test'
+  ...
+# Subtest: list permission failure clears protected history
+ok 259 - list permission failure clears protected history
+  ---
+  duration_ms: 19.761875
+  type: 'test'
+  ...
+# Subtest: pending polling covers off-page jobs and stops in confirmed history or on hide
+ok 260 - pending polling covers off-page jobs and stops in confirmed history or on hide
+  ---
+  duration_ms: 10.943208
+  type: 'test'
+  ...
+# Subtest: resuming an upload in detail retains the same submission identity
+ok 261 - resuming an upload in detail retains the same submission identity
+  ---
+  duration_ms: 9.356417
+  type: 'test'
+  ...
+# Subtest: changing a child cannot move a dirty or uploading form to another child
+ok 262 - changing a child cannot move a dirty or uploading form to another child
+  ---
+  duration_ms: 4.65375
+  type: 'test'
+  ...
+# Subtest: history is collapsed by default and loads only when expanded
+ok 263 - history is collapsed by default and loads only when expanded
+  ---
+  duration_ms: 17.114833
+  type: 'test'
+  ...
+# Subtest: explicit new-record intent collapses history and returns to the form
+ok 264 - explicit new-record intent collapses history and returns to the form
+  ---
+  duration_ms: 10.411375
+  type: 'test'
+  ...
+# Subtest: viewer record tab offers the report history route without expanding a hidden list
+ok 265 - viewer record tab offers the report history route without expanding a hidden list
+  ---
+  duration_ms: 8.30825
+  type: 'test'
+  ...
+# Subtest: unified record form rejects empty material and routes text-only submissions without media
+ok 266 - unified record form rejects empty material and routes text-only submissions without media
+  ---
+  duration_ms: 12.137583
+  type: 'test'
+  ...
+# Subtest: unified record form keeps optional text on the existing photo upload path
+ok 267 - unified record form keeps optional text on the existing photo upload path
+  ---
+  duration_ms: 8.907292
+  type: 'test'
+  ...
+# Subtest: every photo add entry offers camera and album and can append repeated captures
+ok 268 - every photo add entry offers camera and album and can append repeated captures
+  ---
+  duration_ms: 15.823959
+  type: 'test'
+  ...
+# Subtest: photo picker cancellation, empty results and failures preserve the form
+ok 269 - photo picker cancellation, empty results and failures preserve the form
+  ---
+  duration_ms: 6.630416
+  type: 'test'
+  ...
+# Subtest: search text travels outside the URL and stays family scoped
+ok 270 - search text travels outside the URL and stays family scoped
+  ---
+  duration_ms: 8.884042
+  type: 'test'
+  ...
+# Subtest: new learning photos wait for batch confirmation and upload the chosen version in order
+ok 271 - new learning photos wait for batch confirmation and upload the chosen version in order
+  ---
+  duration_ms: 24.650625
+  type: 'test'
+  ...
+# Subtest: resuming awaits confirmation and uses only the selected files on the original draft
+ok 272 - resuming awaits confirmation and uses only the selected files on the original draft
+  ---
+  duration_ms: 14.785916
+  type: 'test'
+  ...
+# Subtest: cloud supplement claims the cropped file using the existing batch ticket and draft
+ok 273 - cloud supplement claims the cropped file using the existing batch ticket and draft
+  ---
+  duration_ms: 17.712917
+  type: 'test'
+  ...
+# Subtest: cancelling or switching a child discards the new batch without touching the existing form
+ok 274 - cancelling or switching a child discards the new batch without touching the existing form
+  ---
+  duration_ms: 5.794625
+  type: 'test'
+  ...
+# Subtest: an expired crop asks for reselection and leaves text and upload untouched
+ok 275 - an expired crop asks for reselection and leaves text and upload untouched
+  ---
+  duration_ms: 14.654584
+  type: 'test'
+  ...
+# Subtest: supplement retry reuses the same unacknowledged crop
+ok 276 - supplement retry reuses the same unacknowledged crop
+  ---
+  duration_ms: 50.161166
+  type: 'test'
+  ...
+# Subtest: supplement retry refreshes a changed draft without guessing
+ok 277 - supplement retry refreshes a changed draft without guessing
+  ---
+  duration_ms: 24.687791
+  type: 'test'
+  ...
+# Subtest: free crop maps long portrait selections to pixels and clamps corners inside the image
+ok 278 - free crop maps long portrait selections to pixels and clamps corners inside the image
+  ---
+  duration_ms: 0.929417
+  type: 'test'
+  ...
+# Subtest: touches on the native canvas drag the visible corner in local coordinates
+ok 279 - touches on the native canvas drag the visible corner in local coordinates
+  ---
+  duration_ms: 15.34325
+  type: 'test'
+  ...
+# Subtest: export failure preserves the current selection and only successful paths leave the editor
+ok 280 - export failure preserves the current selection and only successful paths leave the editor
+  ---
+  duration_ms: 7.401541
+  type: 'test'
+  ...
+# Subtest: leaving during export cleans the late file and cancels the whole batch
+ok 281 - leaving during export cleans the late file and cancels the whole batch
+  ---
+  duration_ms: 6.748125
+  type: 'test'
+  ...
+# Subtest: manual form handles failed AI, retains full original text and filters activities
+ok 282 - manual form handles failed AI, retains full original text and filters activities
+  ---
+  duration_ms: 17.156125
+  type: 'test'
+  ...
+# Subtest: manual save bypasses analysis, blocks duplicate click and retains form on failure
+ok 283 - manual save bypasses analysis, blocks duplicate click and retains form on failure
+  ---
+  duration_ms: 18.155042
+  type: 'test'
+  ...
+# Subtest: editing a matched concept or moving its subject clears the old identity
+ok 284 - editing a matched concept or moving its subject clears the old identity
+  ---
+  duration_ms: 11.747875
+  type: 'test'
+  ...
+# Subtest: cloud preview uses the server-signed https url instead of downloadFile
+ok 285 - cloud preview uses the server-signed https url instead of downloadFile
+  ---
+  duration_ms: 1.413458
+  type: 'test'
+  ...
+# Subtest: cloud preview without an https capability fails instead of hitting the container
+ok 286 - cloud preview without an https capability fails instead of hitting the container
+  ---
+  duration_ms: 2.786958
+  type: 'test'
+  ...
+# Subtest: local preview downloads with identity headers and keeps the temp file
+ok 287 - local preview downloads with identity headers and keeps the temp file
+  ---
+  duration_ms: 0.87875
+  type: 'test'
+  ...
+# Subtest: removePreview only unlinks local temp files
+ok 288 - removePreview only unlinks local temp files
+  ---
+  duration_ms: 2.632916
+  type: 'test'
+  ...
+# Subtest: record switch keeps the learning draft separate and submits manual mistakes without AI
+ok 289 - record switch keeps the learning draft separate and submits manual mistakes without AI
+  ---
+  duration_ms: 20.957834
+  type: 'test'
+  ...
+# Subtest: a marked sheet with no visible mark offers number selection, never an automatic all command
+ok 290 - a marked sheet with no visible mark offers number selection, never an automatic all command
+  ---
+  duration_ms: 11.32775
+  type: 'test'
+  ...
+# Subtest: record region uses bounded fractions and is discarded when changing child
+ok 291 - record region uses bounded fractions and is discarded when changing child
+  ---
+  duration_ms: 13.945833
+  type: 'test'
+  ...
+# Subtest: failed next page retains 100 rows, successful next group replaces them and filters reset
+ok 292 - failed next page retains 100 rows, successful next group replaces them and filters reset
+  ---
+  duration_ms: 5.32025
+  type: 'test'
+  ...
+# Subtest: detail conflict keeps the parent's local edits, reapply uses the newest revision
+ok 293 - detail conflict keeps the parent's local edits, reapply uses the newest revision
+  ---
+  duration_ms: 29.708292
+  type: 'test'
+  ...
+# Subtest: no confirmed write after dismissal or family switch
+ok 294 - no confirmed write after dismissal or family switch
+  ---
+  duration_ms: 9.884375
+  type: 'test'
+  ...
+# Subtest: switching children confirms an unsaved mistake once and never prompts for a saved receipt
+ok 295 - switching children confirms an unsaved mistake once and never prompts for a saved receipt
+  ---
+  duration_ms: 38.245792
+  type: 'test'
+  ...
+# Subtest: 6B registers the mistake tab while retaining the calendar compatibility route
+ok 296 - 6B registers the mistake tab while retaining the calendar compatibility route
+  ---
+  duration_ms: 15.52575
+  type: 'test'
+  ...
+# Subtest: calendar forwards only a bounded schedule intent without any request or write
+ok 297 - calendar forwards only a bounded schedule intent without any request or write
+  ---
+  duration_ms: 21.4795
+  type: 'test'
+  ...
+# Subtest: invalid legacy links fall back to Today without forwarding an edit intent
+ok 298 - invalid legacy links fall back to Today without forwarding an edit intent
+  ---
+  duration_ms: 2.943541
+  type: 'test'
+  ...
+# Subtest: opening notebook uses switchTab, while a detail retains the current tab stack
+ok 299 - opening notebook uses switchTab, while a detail retains the current tab stack
+  ---
+  duration_ms: 1.15775
+  type: 'test'
+  ...
+# Subtest: mistake entry refuses an unscoped or stale intent and protects existing learning input
+ok 300 - mistake entry refuses an unscoped or stale intent and protects existing learning input
+  ---
+  duration_ms: 31.158917
+  type: 'test'
+  ...
+# Subtest: confirmed scoped entry preserves learning input and initialises the mistake form once
+ok 301 - confirmed scoped entry preserves learning input and initialises the mistake form once
+  ---
+  duration_ms: 13.461375
+  type: 'test'
+  ...
+# Subtest: viewer, busy, expired and other-child entry intents cannot change the active form
+ok 302 - viewer, busy, expired and other-child entry intents cannot change the active form
+  ---
+  duration_ms: 55.655
+  type: 'test'
+  ...
+# Subtest: a failed calendar handoff clears the shared intent and retry keeps the original date
+ok 303 - a failed calendar handoff clears the shared intent and retry keeps the original date
+  ---
+  duration_ms: 3.769375
+  type: 'test'
+  ...
+# Subtest: explicit learning entry restores the learning form without erasing a mistake draft
+ok 304 - explicit learning entry restores the learning form without erasing a mistake draft
+  ---
+  duration_ms: 58.278417
+  type: 'test'
+  ...
+# Subtest: reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+ok 305 - reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+  ---
+  duration_ms: 17.817
+  type: 'test'
+  ...
+# Subtest: learning intent is consumed once and ignores busy or late confirmations across owners
+ok 306 - learning intent is consumed once and ignores busy or late confirmations across owners
+  ---
+  duration_ms: 58.553375
+  type: 'test'
+  ...
+# Subtest: custom tab selection comes from its pagePath and stale calendar badges do not move
+ok 307 - custom tab selection comes from its pagePath and stale calendar badges do not move
+  ---
+  duration_ms: 6.536667
+  type: 'test'
+  ...
+# Subtest: 6B replaces the calendar tab and retains the independent footprints host
+ok 308 - 6B replaces the calendar tab and retains the independent footprints host
+  ---
+  duration_ms: 6.977875
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for active
+ok 309 - settings opens the diary once without prefetch or writes for active
+  ---
+  duration_ms: 16.1835
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for archived only
+ok 310 - settings opens the diary once without prefetch or writes for archived only
+  ---
+  duration_ms: 9.69225
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for viewer
+ok 311 - settings opens the diary once without prefetch or writes for viewer
+  ---
+  duration_ms: 7.559
+  type: 'test'
+  ...
+# Subtest: settings opens the diary once without prefetch or writes for empty
+ok 312 - settings opens the diary once without prefetch or writes for empty
+  ---
+  duration_ms: 14.476459
+  type: 'test'
+  ...
+# Subtest: an explicit travel intent is consumed once, narrowed to a permitted archived child and goes back to settings
+ok 313 - an explicit travel intent is consumed once, narrowed to a permitted archived child and goes back to settings
+  ---
+  duration_ms: 40.785667
+  type: 'test'
+  ...
+# Subtest: legacy targets fail closed for unknown children, changed families, members and missing IDs
+ok 314 - legacy targets fail closed for unknown children, changed families, members and missing IDs
+  ---
+  duration_ms: 86.99
+  type: 'test'
+  ...
+# Subtest: a stale requested child never falls through to a different child's photos
+ok 315 - a stale requested child never falls through to a different child's photos
+  ---
+  duration_ms: 11.853625
+  type: 'test'
+  ...
+# Subtest: archived-only access preserves draft visibility for editors, with no new import or viewer write
+ok 316 - archived-only access preserves draft visibility for editors, with no new import or viewer write
+  ---
+  duration_ms: 13.878375
+  type: 'test'
+  ...
+# Subtest: a legacy travel preference is removed in isolation while the learning entry remains usable
+ok 317 - a legacy travel preference is removed in isolation while the learning entry remains usable
+  ---
+  duration_ms: 10.484
+  type: 'test'
+  ...
+# Subtest: a root diary link waits for family binding, then gets exactly one settings return frame
+ok 318 - a root diary link waits for family binding, then gets exactly one settings return frame
+  ---
+  duration_ms: 27.271375
+  type: 'test'
+  ...
+# Subtest: a failed legacy tab handoff or a departure during the family read never replays a diary intent
+ok 319 - a failed legacy tab handoff or a departure during the family read never replays a diary intent
+  ---
+  duration_ms: 32.924125
+  type: 'test'
+  ...
+# Subtest: diary system back keeps dirty edits and pending uploads until explicit discard
+ok 320 - diary system back keeps dirty edits and pending uploads until explicit discard
+  ---
+  duration_ms: 12.906916
+  type: 'test'
+  ...
+# Subtest: system back closes a clean layer first, blocks a busy operation and ignores a stale confirmation
+ok 321 - system back closes a clean layer first, blocks a busy operation and ignores a stale confirmation
+  ---
+  duration_ms: 10.441584
+  type: 'test'
+  ...
+# Subtest: native grant starts synchronously before any request from the click
+ok 322 - native grant starts synchronously before any request from the click
+  ---
+  duration_ms: 13.458375
+  type: 'test'
+  ...
+# Subtest: registration recovery uses the original event without a second WeChat request
+ok 323 - registration recovery uses the original event without a second WeChat request
+  ---
+  duration_ms: 9.528542
+  type: 'test'
+  ...
+# Subtest: late callback after identity change cannot register under the new family
+ok 324 - late callback after identity change cannot register under the new family
+  ---
+  duration_ms: 4.655875
+  type: 'test'
+  ...
+# Subtest: global native lock prevents a second click until the callback
+ok 325 - global native lock prevents a second click until the callback
+  ---
+  duration_ms: 2.878166
+  type: 'test'
+  ...
+# Subtest: late native callback stays isolated after controller hide and a new identity show
+ok 326 - late native callback stays isolated after controller hide and a new identity show
+  ---
+  duration_ms: 4.865542
+  type: 'test'
+  ...
+# Subtest: expired candidates skip the gesture and never request WeChat asynchronously
+ok 327 - expired candidates skip the gesture and never request WeChat asynchronously
+  ---
+  duration_ms: 9.504834
+  type: 'test'
+  ...
+# Subtest: guide remains explicit and only its button can opt in
+ok 328 - guide remains explicit and only its button can opt in
+  ---
+  duration_ms: 8.306417
+  type: 'test'
+  ...
+# Subtest: unknown and technical failures are never converted to permission
+ok 329 - unknown and technical failures are never converted to permission
+  ---
+  duration_ms: 1.611625
+  type: 'test'
+  ...
+# Subtest: actual todo-card event reaches the synchronous renewal hook only for complete
+ok 330 - actual todo-card event reaches the synchronous renewal hook only for complete
+  ---
+  duration_ms: 24.999375
+  type: 'test'
+  ...
+# Subtest: settings separate opt-in, current quota and per-type cooldown
+ok 331 - settings separate opt-in, current quota and per-type cooldown
+  ---
+  duration_ms: 15.190417
+  type: 'test'
+  ...
+# Subtest: failed preference and automatic-choice writes retain the server value
+ok 332 - failed preference and automatic-choice writes retain the server value
+  ---
+  duration_ms: 6.467375
+  type: 'test'
+  ...
+# Subtest: pending, unavailable and empty states never claim ready
+ok 333 - pending, unavailable and empty states never claim ready
+  ---
+  duration_ms: 11.599542
+  type: 'test'
+  ...
+# Subtest: old WeChat client gets a manual upgrade explanation
+ok 334 - old WeChat client gets a manual upgrade explanation
+  ---
+  duration_ms: 7.584042
+  type: 'test'
+  ...
+# Subtest: history failure is isolated from settings
+ok 335 - history failure is isolated from settings
+  ---
+  duration_ms: 3.163125
+  type: 'test'
+  ...
+# Subtest: delivery reasons keep real failures actionable
+ok 336 - delivery reasons keep real failures actionable
+  ---
+  duration_ms: 0.115791
+  type: 'test'
+  ...
+# Subtest: confirmation derives readable low-confidence and evidence labels
+ok 337 - confirmation derives readable low-confidence and evidence labels
+  ---
+  duration_ms: 24.536375
+  type: 'test'
+  ...
+# Subtest: cloud resume uploads and claims into the existing draft before finalizing
+ok 338 - cloud resume uploads and claims into the existing draft before finalizing
+  ---
+  duration_ms: 3.401375
+  type: 'test'
+  ...
+# Subtest: activity reminders use an explicit start and end time
+ok 339 - activity reminders use an explicit start and end time
+  ---
+  duration_ms: 3.660625
+  type: 'test'
+  ...
+# Subtest: activity reminder validation preserves invalid ranges
+ok 340 - activity reminder validation preserves invalid ranges
+  ---
+  duration_ms: 0.669125
+  type: 'test'
+  ...
+# Subtest: the same activity time range is synchronized to calendar and today
+ok 341 - the same activity time range is synchronized to calendar and today
+  ---
+  duration_ms: 0.844416
+  type: 'test'
+  ...
+# Subtest: today disclosures and child triggers share vector chevrons
+ok 342 - today disclosures and child triggers share vector chevrons
+  ---
+  duration_ms: 1.608333
+  type: 'test'
+  ...
+# Subtest: today starts with its three fact sections instead of a review-only progress card
+ok 343 - today starts with its three fact sections instead of a review-only progress card
+  ---
+  duration_ms: 1.264125
+  type: 'test'
+  ...
+# Subtest: calendar and today use the end-time boundary for the shared past state
+ok 344 - calendar and today use the end-time boundary for the shared past state
+  ---
+  duration_ms: 0.283459
+  type: 'test'
+  ...
+# Subtest: photo records support single capture and repeated multi-select with one shared cap
+ok 345 - photo records support single capture and repeated multi-select with one shared cap
+  ---
+  duration_ms: 0.336958
+  type: 'test'
+  ...
+# Subtest: interrupted native photo batches can be resumed or cancelled
+ok 346 - interrupted native photo batches can be resumed or cancelled
+  ---
+  duration_ms: 6.540709
+  type: 'test'
+  ...
+# Subtest: native today consumes optional activity suggestions without duplicating fixed schedules
+ok 347 - native today consumes optional activity suggestions without duplicating fixed schedules
+  ---
+  duration_ms: 0.512417
+  type: 'test'
+  ...
+# Subtest: native settings can remove an activity reminder
+ok 348 - native settings can remove an activity reminder
+  ---
+  duration_ms: 0.325625
+  type: 'test'
+  ...
+# Subtest: recordLearning uses the real entry, learning load and intent consumption without mounting the diary
+ok 349 - recordLearning uses the real entry, learning load and intent consumption without mounting the diary
+  ---
+  duration_ms: 34.65225
+  type: 'test'
+  ...
+# Subtest: goRecord uses the real entry, learning load and intent consumption without mounting the diary
+ok 350 - goRecord uses the real entry, learning load and intent consumption without mounting the diary
+  ---
+  duration_ms: 17.659084
+  type: 'test'
+  ...
+# Subtest: leaving the records tab preserves the unsent form, cancels voice and resumes scroll
+ok 351 - leaving the records tab preserves the unsent form, cancels voice and resumes scroll
+  ---
+  duration_ms: 9.484167
+  type: 'test'
+  ...
+# Subtest: late learning responses and polling stop on tab departure, refresh stays on learning
+ok 352 - late learning responses and polling stop on tab departure, refresh stays on learning
+  ---
+  duration_ms: 14.022708
+  type: 'test'
+  ...
+# Subtest: independent footprints page releases playback timers and owns its own state
+ok 353 - independent footprints page releases playback timers and owns its own state
+  ---
+  duration_ms: 24.677667
+  type: 'test'
+  ...
+# Subtest: detaching travel while import creation waits prevents late upload
+ok 354 - detaching travel while import creation waits prevents late upload
+  ---
+  duration_ms: 13.427209
+  type: 'test'
+  ...
+# Subtest: selecting an older archived profile keeps the visible picker aligned to that child
+ok 355 - selecting an older archived profile keeps the visible picker aligned to that child
+  ---
+  duration_ms: 12.902125
+  type: 'test'
+  ...
+# Subtest: an upload remains protected across backgrounding until its outstanding request terminates
+ok 356 - an upload remains protected across backgrounding until its outstanding request terminates
+  ---
+  duration_ms: 18.563292
+  type: 'test'
+  ...
+# Subtest: report disclosures start closed and only fetch bounded history on expansion
+ok 357 - report disclosures start closed and only fetch bounded history on expansion
+  ---
+  duration_ms: 20.633208
+  type: 'test'
+  ...
+# Subtest: switching children clears expanded content and ignores the old child's late history page
+ok 358 - switching children clears expanded content and ignores the old child's late history page
+  ---
+  duration_ms: 11.225667
+  type: 'test'
+  ...
+# Subtest: embedded edit plan runs the same bounded controller and discards detached responses
+ok 359 - embedded edit plan runs the same bounded controller and discards detached responses
+  ---
+  duration_ms: 6.9825
+  type: 'test'
+  ...
+# Subtest: 7, 30 and 100 day ranges always render exactly seven aggregate points
+ok 360 - 7, 30 and 100 day ranges always render exactly seven aggregate points
+  ---
+  duration_ms: 45.316458
+  type: 'test'
+  ...
+# Subtest: new-user zero series remains an honest flat seven-point line
+ok 361 - new-user zero series remains an honest flat seven-point line
+  ---
+  duration_ms: 19.955917
+  type: 'test'
+  ...
+# Subtest: missing or invalid trend contracts degrade all cards to no-trend copy
+ok 362 - missing or invalid trend contracts degrade all cards to no-trend copy
+  ---
+  duration_ms: 31.960166
+  type: 'test'
+  ...
+# Subtest: report panel audit accepts all captured native states and rejects absent rendered sections
+ok 363 - report panel audit accepts all captured native states and rejects absent rendered sections
+  ---
+  duration_ms: 45.121208
+  type: 'test'
+  ...
+# Subtest: report panel audit rejects clipped footer, enlarged adjustment, and overlapping copy
+ok 364 - report panel audit rejects clipped footer, enlarged adjustment, and overlapping copy
+  ---
+  duration_ms: 0.344084
+  type: 'test'
+  ...
+# Subtest: report panel audit rejects missing embedded content and off-screen menu
+ok 365 - report panel audit rejects missing embedded content and off-screen menu
+  ---
+  duration_ms: 1.772583
+  type: 'test'
+  ...
+# Subtest: overview metric cards are passive summaries with seven-point trends
+ok 366 - overview metric cards are passive summaries with seven-point trends
+  ---
+  duration_ms: 22.687375
+  type: 'test'
+  ...
+# Subtest: subject rows expand the report history with their exact range filters
+ok 367 - subject rows expand the report history with their exact range filters
+  ---
+  duration_ms: 14.362333
+  type: 'test'
+  ...
+# Subtest: metric tiles expose no tap affordance and render a native mini trend
+ok 368 - metric tiles expose no tap affordance and render a native mini trend
+  ---
+  duration_ms: 17.162
+  type: 'test'
+  ...
+# Subtest: 100-day reports render as 30, 30, 30 and 10 day swiper pages
+ok 369 - 100-day reports render as 30, 30, 30 and 10 day swiper pages
+  ---
+  duration_ms: 36.477708
+  type: 'test'
+  ...
+# Subtest: report pagination is component-local and uses a six-by-five visual grid
+ok 370 - report pagination is component-local and uses a six-by-five visual grid
+  ---
+  duration_ms: 3.138625
+  type: 'test'
+  ...
+# Subtest: native rectangle audit accepts the one-row time and single-control subject/count filters
+ok 371 - native rectangle audit accepts the one-row time and single-control subject/count filters
+  ---
+  duration_ms: 2.750833
+  type: 'test'
+  ...
+# Subtest: native rectangle audit catches broken selector width, gap and overflow
+ok 372 - native rectangle audit catches broken selector width, gap and overflow
+  ---
+  duration_ms: 0.245167
+  type: 'test'
+  ...
+# Subtest: native rectangle audit catches enlarged ellipsis and title collision
+ok 373 - native rectangle audit catches enlarged ellipsis and title collision
+  ---
+  duration_ms: 0.29825
+  type: 'test'
+  ...
+# Subtest: native rectangle audit checks dropdown targets and anchored menu containment
+ok 374 - native rectangle audit checks dropdown targets and anchored menu containment
+  ---
+  duration_ms: 0.123292
+  type: 'test'
+  ...
+# Subtest: native rectangle audit uses the actual trigger for an upward menu
+ok 375 - native rectangle audit uses the actual trigger for an upward menu
+  ---
+  duration_ms: 1.528834
+  type: 'test'
+  ...
+# Subtest: status audit rejects small targets, missing provenance and scheduling actions in superseded menu
+ok 376 - status audit rejects small targets, missing provenance and scheduling actions in superseded menu
+  ---
+  duration_ms: 0.224875
+  type: 'test'
+  ...
+# Subtest: dates and arrangement labels distinguish reservations and legacy responses
+ok 377 - dates and arrangement labels distinguish reservations and legacy responses
+  ---
+  duration_ms: 14.392584
+  type: 'test'
+  ...
+# Subtest: compact dates keep the year when a review crosses New Year
+ok 378 - compact dates keep the year when a review crosses New Year
+  ---
+  duration_ms: 3.396375
+  type: 'test'
+  ...
+# Subtest: cloud bootstrap may establish family and still load; switching context clears old rows
+ok 379 - cloud bootstrap may establish family and still load; switching context clears old rows
+  ---
+  duration_ms: 5.920583
+  type: 'test'
+  ...
+# Subtest: specific count commits only on confirmation and uses exact server filter
+ok 380 - specific count commits only on confirmation and uses exact server filter
+  ---
+  duration_ms: 3.2875
+  type: 'test'
+  ...
+# Subtest: one active filter picker closes after selection and preserves unconfirmed count
+ok 381 - one active filter picker closes after selection and preserves unconfirmed count
+  ---
+  duration_ms: 5.174
+  type: 'test'
+  ...
+# Subtest: current cursor page groups by subject and resets folding on a new page
+ok 382 - current cursor page groups by subject and resets folding on a new page
+  ---
+  duration_ms: 8.705875
+  type: 'test'
+  ...
+# Subtest: ellipsis menu is one-at-a-time, closes on repeat or fold, and delete still confirms
+ok 383 - ellipsis menu is one-at-a-time, closes on repeat or fold, and delete still confirms
+  ---
+  duration_ms: 2.745
+  type: 'test'
+  ...
+# Subtest: ellipsis menu opens upward when the trigger is near the viewport bottom
+ok 384 - ellipsis menu opens upward when the trigger is near the viewport bottom
+  ---
+  duration_ms: 6.857
+  type: 'test'
+  ...
+# Subtest: pagination replaces rows and old filter responses cannot overwrite selection
+ok 385 - pagination replaces rows and old filter responses cannot overwrite selection
+  ---
+  duration_ms: 5.151709
+  type: 'test'
+  ...
+# Subtest: single subject includes zero-count subjects and requests only selected subject
+ok 386 - single subject includes zero-count subjects and requests only selected subject
+  ---
+  duration_ms: 7.3175
+  type: 'test'
+  ...
+# Subtest: browsing subject pages does not silently change selection; explicit choice survives refresh
+ok 387 - browsing subject pages does not silently change selection; explicit choice survives refresh
+  ---
+  duration_ms: 9.218375
+  type: 'test'
+  ...
+# Subtest: schedule failure preserves selection and retry key; conflicts demand reload
+ok 388 - schedule failure preserves selection and retry key; conflicts demand reload
+  ---
+  duration_ms: 8.725208
+  type: 'test'
+  ...
+# Subtest: delete requires confirmation, blocks duplicate saves, viewer and late family responses
+ok 389 - delete requires confirmation, blocks duplicate saves, viewer and late family responses
+  ---
+  duration_ms: 7.614708
+  type: 'test'
+  ...
+# Subtest: status selection resets filters and cursor, restricts views, and always scopes requests
+ok 390 - status selection resets filters and cursor, restricts views, and always scopes requests
+  ---
+  duration_ms: 2.374375
+  type: 'test'
+  ...
+# Subtest: superseded rows retain real history, name the covering item and omit scheduling dates
+ok 391 - superseded rows retain real history, name the covering item and omit scheduling dates
+  ---
+  duration_ms: 5.151208
+  type: 'test'
+  ...
+# Subtest: late item and subject responses cannot cross a status change
+ok 392 - late item and subject responses cannot cross a status change
+  ---
+  duration_ms: 4.094333
+  type: 'test'
+  ...
+# Subtest: superseded pagination and delete keep the status; scheduling is blocked even for a bad flag
+ok 393 - superseded pagination and delete keep the status; scheduling is blocked even for a bad flag
+  ---
+  duration_ms: 4.610041
+  type: 'test'
+  ...
+# Subtest: viewers can open only a returned original source and cannot modify superseded entries
+ok 394 - viewers can open only a returned original source and cannot modify superseded entries
+  ---
+  duration_ms: 18.641625
+  type: 'test'
+  ...
+# Subtest: embedded inventory shares status logic and readonly permissions
+ok 395 - embedded inventory shares status logic and readonly permissions
+  ---
+  duration_ms: 4.662291
+  type: 'test'
+  ...
+# Subtest: draft material follows its original point after removal and edits use a revisioned separate PATCH
+ok 396 - draft material follows its original point after removal and edits use a revisioned separate PATCH
+  ---
+  duration_ms: 56.830125
+  type: 'test'
+  ...
+# Subtest: a newer material edit on another device reloads material versions without losing local draft edits
+ok 397 - a newer material edit on another device reloads material versions without losing local draft edits
+  ---
+  duration_ms: 6.569875
+  type: 'test'
+  ...
+# Subtest: confirmation waits for draft edit versions while question generation can remain queued
+ok 398 - confirmation waits for draft edit versions while question generation can remain queued
+  ---
+  duration_ms: 9.2275
+  type: 'test'
+  ...
+# Subtest: suggested questions paginate without writing feedback; permission loss discards cached questions
+ok 399 - suggested questions paginate without writing feedback; permission loss discards cached questions
+  ---
+  duration_ms: 5.5945
+  type: 'test'
+  ...
+# Subtest: Today exposes independent confirmed content and opens suggestions without changing review feedback
+ok 400 - Today exposes independent confirmed content and opens suggestions without changing review feedback
+  ---
+  duration_ms: 10.490625
+  type: 'test'
+  ...
+# Subtest: confirmed older record displays backfilled content and opens the canonical knowledge ID
+ok 401 - confirmed older record displays backfilled content and opens the canonical knowledge ID
+  ---
+  duration_ms: 8.916583
+  type: 'test'
+  ...
+# Subtest: bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+ok 402 - bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+  ---
+  duration_ms: 12.105791
+  type: 'test'
+  ...
+# Subtest: suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+ok 403 - suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+  ---
+  duration_ms: 2.112042
+  type: 'test'
+  ...
+# Subtest: today paints the review plan before automatic worksheet reservation finishes
+ok 404 - today paints the review plan before automatic worksheet reservation finishes
+  ---
+  duration_ms: 37.1575
+  type: 'test'
+  ...
+# Subtest: viewer only reads existing worksheet; disabled backend hides entry and does not write
+ok 405 - viewer only reads existing worksheet; disabled backend hides entry and does not write
+  ---
+  duration_ms: 12.366708
+  type: 'test'
+  ...
+# Subtest: no selected or previously planned review never triggers generation
+ok 406 - no selected or previously planned review never triggers generation
+  ---
+  duration_ms: 4.765375
+  type: 'test'
+  ...
+# Subtest: completed plan keeps an existing worksheet inside the manually expanded review section
+ok 407 - completed plan keeps an existing worksheet inside the manually expanded review section
+  ---
+  duration_ms: 4.152875
+  type: 'test'
+  ...
+# Subtest: today discards late worksheet results after family changes
+ok 408 - today discards late worksheet results after family changes
+  ---
+  duration_ms: 6.883834
+  type: 'test'
+  ...
+# Subtest: terminal failure uses an honest status instead of promising retry
+ok 409 - terminal failure uses an honest status instead of promising retry
+  ---
+  duration_ms: 7.920875
+  type: 'test'
+  ...
+# Subtest: detail reads bounded questions and answers remain folded until tapped
+ok 410 - detail reads bounded questions and answers remain folded until tapped
+  ---
+  duration_ms: 9.837834
+  type: 'test'
+  ...
+# Subtest: temporary edits validate all fields, hide stale source and never write
+ok 411 - temporary edits validate all fields, hide stale source and never write
+  ---
+  duration_ms: 5.882
+  type: 'test'
+  ...
+# Subtest: idle reservation and succeeded retry fetch detail after summary responses
+ok 412 - idle reservation and succeeded retry fetch detail after summary responses
+  ---
+  duration_ms: 7.634041
+  type: 'test'
+  ...
+# Subtest: overtaken detail read cannot replace newer questions
+ok 413 - overtaken detail read cannot replace newer questions
+  ---
+  duration_ms: 2.137
+  type: 'test'
+  ...
+# Subtest: refresh during initial reservation eventually reads the accepted worksheet
+ok 414 - refresh during initial reservation eventually reads the accepted worksheet
+  ---
+  duration_ms: 6.624833
+  type: 'test'
+  ...
+# Subtest: viewer cannot edit or retry, but can copy only a safe source
+ok 415 - viewer cannot edit or retry, but can copy only a safe source
+  ---
+  duration_ms: 2.953708
+  type: 'test'
+  ...
+# Subtest: unsafe citation is omitted and cannot reach clipboard
+ok 416 - unsafe citation is omitted and cannot reach clipboard
+  ---
+  duration_ms: 2.1815
+  type: 'test'
+  ...
+# Subtest: clipboard completion after hide cannot mutate page state
+ok 417 - clipboard completion after hide cannot mutate page state
+  ---
+  duration_ms: 2.129958
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (403)
+ok 418 - previously shown questions, answers and local edits disappear when scope is invalid (403)
+  ---
+  duration_ms: 2.076042
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (404)
+ok 419 - previously shown questions, answers and local edits disappear when scope is invalid (404)
+  ---
+  duration_ms: 10.486834
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (409)
+ok 420 - previously shown questions, answers and local edits disappear when scope is invalid (409)
+  ---
+  duration_ms: 4.273417
+  type: 'test'
+  ...
+# Subtest: previously shown questions, answers and local edits disappear when scope is invalid (200)
+ok 421 - previously shown questions, answers and local edits disappear when scope is invalid (200)
+  ---
+  duration_ms: 1.752666
+  type: 'test'
+  ...
+# Subtest: a family change immediately prevents interacting with the previously read worksheet
+ok 422 - a family change immediately prevents interacting with the previously read worksheet
+  ---
+  duration_ms: 2.386
+  type: 'test'
+  ...
+# Subtest: changed role blocks new reads and edits before a server round trip
+ok 423 - changed role blocks new reads and edits before a server round trip
+  ---
+  duration_ms: 5.663041
+  type: 'test'
+  ...
+# Subtest: idle POST with a mismatched scope never requests or reveals that sheet
+ok 424 - idle POST with a mismatched scope never requests or reveals that sheet
+  ---
+  duration_ms: 4.169709
+  type: 'test'
+  ...
+# Subtest: overtaken idle POST still rejects a mismatched scope
+ok 425 - overtaken idle POST still rejects a mismatched scope
+  ---
+  duration_ms: 3.491792
+  type: 'test'
+  ...
+# Subtest: lost initial reservation retries only after explicit refresh still reads idle
+ok 426 - lost initial reservation retries only after explicit refresh still reads idle
+  ---
+  duration_ms: 5.168916
+  type: 'test'
+  ...
+# Subtest: accepted reservation with lost response remains one POST when refresh reads queued
+ok 427 - accepted reservation with lost response remains one POST when refresh reads queued
+  ---
+  duration_ms: 2.8805
+  type: 'test'
+  ...
+# Subtest: retry authorization loss clears the failed attempt and conflict reads the latest status
+ok 428 - retry authorization loss clears the failed attempt and conflict reads the latest status
+  ---
+  duration_ms: 5.278792
+  type: 'test'
+  ...
+# Subtest: retry response for another plan cannot reveal questions or start another read
+ok 429 - retry response for another plan cannot reveal questions or start another read
+  ---
+  duration_ms: 3.06375
+  type: 'test'
+  ...
+# Subtest: late read after a role change clears previously shown answers
+ok 430 - late read after a role change clears previously shown answers
+  ---
+  duration_ms: 4.795708
+  type: 'test'
+  ...
+# Subtest: same-context transient read error keeps the existing question and unsaved edit
+ok 431 - same-context transient read error keeps the existing question and unsaved edit
+  ---
+  duration_ms: 3.650375
+  type: 'test'
+  ...
+# Subtest: HTTP 401 withdraws previously rendered answers and source actions
+ok 432 - HTTP 401 withdraws previously rendered answers and source actions
+  ---
+  duration_ms: 3.186083
+  type: 'test'
+  ...
+# Subtest: HTTP 410 withdraws previously rendered answers and source actions
+ok 433 - HTTP 410 withdraws previously rendered answers and source actions
+  ---
+  duration_ms: 4.232708
+  type: 'test'
+  ...
+# Subtest: real bootstrap role change clears a visible ready sheet without a page action
+ok 434 - real bootstrap role change clears a visible ready sheet without a page action
+  ---
+  duration_ms: 5.598958
+  type: 'test'
+  ...
+# Subtest: polling caps at ten reads and refresh starts one new batch
+ok 435 - polling caps at ten reads and refresh starts one new batch
+  ---
+  duration_ms: 4.02825
+  type: 'test'
+  ...
+# Subtest: failed worksheet retry carries failed attempt and is single flight
+ok 436 - failed worksheet retry carries failed attempt and is single flight
+  ---
+  duration_ms: 2.991125
+  type: 'test'
+  ...
+# Subtest: retry errors remain visible and conflict reloads current state
+ok 437 - retry errors remain visible and conflict reloads current state
+  ---
+  duration_ms: 2.531125
+  type: 'test'
+  ...
+# Subtest: detail ignores late reads after hide and does not leave polling timers
+ok 438 - detail ignores late reads after hide and does not leave polling timers
+  ---
+  duration_ms: 2.679584
+  type: 'test'
+  ...
+# Subtest: a visible worksheet automatically clears its answers and local edit at Shanghai midnight
+ok 439 - a visible worksheet automatically clears its answers and local edit at Shanghai midnight
+  ---
+  duration_ms: 4.951375
+  type: 'test'
+  ...
+# Subtest: midnight blocks copying immediately even when the platform defers its expiry callback
+ok 440 - midnight blocks copying immediately even when the platform defers its expiry callback
+  ---
+  duration_ms: 6.493084
+  type: 'test'
+  ...
+# Subtest: a late successful response cannot restore a worksheet after Shanghai midnight
+ok 441 - a late successful response cannot restore a worksheet after Shanghai midnight
+  ---
+  duration_ms: 4.151541
+  type: 'test'
+  ...
+# Subtest: worksheet route and native content selectors are wired
+ok 442 - worksheet route and native content selectors are wired
+  ---
+  duration_ms: 0.504167
+  type: 'test'
+  ...
+# Subtest: schedule defaults use actual arrangements including elapsed events, and empty days collapse
+ok 443 - schedule defaults use actual arrangements including elapsed events, and empty days collapse
+  ---
+  duration_ms: 22.234917
+  type: 'test'
+  ...
+# Subtest: manual schedule folding survives metadata and data reloads without extra fold requests
+ok 444 - manual schedule folding survives metadata and data reloads without extra fold requests
+  ---
+  duration_ms: 3.696792
+  type: 'test'
+  ...
+# Subtest: an explicit empty day or create intent expands while an open editor rejects collapse
+ok 445 - an explicit empty day or create intent expands while an open editor rejects collapse
+  ---
+  duration_ms: 11.819167
+  type: 'test'
+  ...
+# Subtest: unknown and failed schedule counts are never presented as a confirmed empty day
+ok 446 - unknown and failed schedule counts are never presented as a confirmed empty day
+  ---
+  duration_ms: 11.091
+  type: 'test'
+  ...
+# Subtest: refresh, reentry and a new scope reset the manual fold without changing business data
+ok 447 - refresh, reentry and a new scope reset the manual fold without changing business data
+  ---
+  duration_ms: 10.358625
+  type: 'test'
+  ...
+# Subtest: cached schedule refresh failure keeps its known count and manual folding
+ok 448 - cached schedule refresh failure keeps its known count and manual folding
+  ---
+  duration_ms: 4.449459
+  type: 'test'
+  ...
+# Subtest: adding from a folded schedule preserves the fold and cancelled edits make no request
+ok 449 - adding from a folded schedule preserves the fold and cancelled edits make no request
+  ---
+  duration_ms: 4.176166
+  type: 'test'
+  ...
+# Subtest: schedule context metadata preserves selected day and draft without more requests
+ok 450 - schedule context metadata preserves selected day and draft without more requests
+  ---
+  duration_ms: 7.197375
+  type: 'test'
+  ...
+# Subtest: schedule practice links retain selected historical day and block future and readonly
+ok 451 - schedule practice links retain selected historical day and block future and readonly
+  ---
+  duration_ms: 8.96
+  type: 'test'
+  ...
+# Subtest: server day corrects an untouched fallback date within the week without another read
+ok 452 - server day corrects an untouched fallback date within the week without another read
+  ---
+  duration_ms: 6.801083
+  type: 'test'
+  ...
+# Subtest: late server day never overrides an explicit link and the same link works on a later visit
+ok 453 - late server day never overrides an explicit link and the same link works on a later visit
+  ---
+  duration_ms: 5.415917
+  type: 'test'
+  ...
+# Subtest: rapid day changes discard old responses, bound week cache and global reads to three
+ok 454 - rapid day changes discard old responses, bound week cache and global reads to three
+  ---
+  duration_ms: 8.280458
+  type: 'test'
+  ...
+# Subtest: midnight retains editor input and revalidates its date before write
+ok 455 - midnight retains editor input and revalidates its date before write
+  ---
+  duration_ms: 18.361083
+  type: 'test'
+  ...
+# Subtest: stale delete confirmation cannot delete another child draft
+ok 456 - stale delete confirmation cannot delete another child draft
+  ---
+  duration_ms: 4.964125
+  type: 'test'
+  ...
+# Subtest: same IDs from different sources keep separate occurrences and completed state
+ok 457 - same IDs from different sources keep separate occurrences and completed state
+  ---
+  duration_ms: 12.83175
+  type: 'test'
+  ...
+# Subtest: changing the selected day cancels a pending deep link editor
+ok 458 - changing the selected day cancels a pending deep link editor
+  ---
+  duration_ms: 6.12625
+  type: 'test'
+  ...
+# Subtest: save success cannot be submitted again when its refresh fails
+ok 459 - save success cannot be submitted again when its refresh fails
+  ---
+  duration_ms: 6.172166
+  type: 'test'
+  ...
+# Subtest: cancel leaves zero writes and changing family invalidates an in-flight write response
+ok 460 - cancel leaves zero writes and changing family invalidates an in-flight write response
+  ---
+  duration_ms: 5.229417
+  type: 'test'
+  ...
+# Subtest: calendar preserves an initial day link for Today to resolve the active child
+ok 461 - calendar preserves an initial day link for Today to resolve the active child
+  ---
+  duration_ms: 1.791875
+  type: 'test'
+  ...
+# Subtest: calendar compatibility consumes legacy create once without bypassing Today permissions
+ok 462 - calendar compatibility consumes legacy create once without bypassing Today permissions
+  ---
+  duration_ms: 3.002167
+  type: 'test'
+  ...
+# Subtest: base and custom subject removal needs confirmation; cancel does not write
+ok 463 - base and custom subject removal needs confirmation; cancel does not write
+  ---
+  duration_ms: 6.485
+  type: 'test'
+  ...
+# Subtest: subject manager joins missing and inactive base subjects with existing API
+ok 464 - subject manager joins missing and inactive base subjects with existing API
+  ---
+  duration_ms: 1.384667
+  type: 'test'
+  ...
+# Subtest: subject manager blocks readonly/restricted and stale confirmation after close or child switch
+ok 465 - subject manager blocks readonly/restricted and stale confirmation after close or child switch
+  ---
+  duration_ms: 0.840125
+  type: 'test'
+  ...
+# Subtest: subject manager prevents duplicate confirmation and write; failure keeps panel for retry
+ok 466 - subject manager prevents duplicate confirmation and write; failure keeps panel for retry
+  ---
+  duration_ms: 1.47825
+  type: 'test'
+  ...
+# Subtest: subject manager discards successful response after switching children
+ok 467 - subject manager discards successful response after switching children
+  ---
+  duration_ms: 2.084333
+  type: 'test'
+  ...
+# Subtest: opening and cancelling settings editors performs zero writes
+ok 468 - opening and cancelling settings editors performs zero writes
+  ---
+  duration_ms: 2.83875
+  type: 'test'
+  ...
+# Subtest: travel form preserves validation state and creates one weekly arrangement with canonical slots
+ok 469 - travel form preserves validation state and creates one weekly arrangement with canonical slots
+  ---
+  duration_ms: 1.492834
+  type: 'test'
+  ...
+# Subtest: activity editor opens mixed-time schedule in per-day mode and groups the summary
+ok 470 - activity editor opens mixed-time schedule in per-day mode and groups the summary
+  ---
+  duration_ms: 0.838709
+  type: 'test'
+  ...
+# Subtest: expanding per-day inherits uniform time and added weekday inherits first row
+ok 471 - expanding per-day inherits uniform time and added weekday inherits first row
+  ---
+  duration_ms: 6.264792
+  type: 'test'
+  ...
+# Subtest: removing a weekday drops its per-day row without writes
+ok 472 - removing a weekday drops its per-day row without writes
+  ---
+  duration_ms: 1.463959
+  type: 'test'
+  ...
+# Subtest: merging back to uniform requires confirmation and applies first weekday time
+ok 473 - merging back to uniform requires confirmation and applies first weekday time
+  ---
+  duration_ms: 0.951584
+  type: 'test'
+  ...
+# Subtest: cancelling the merge confirmation keeps every per-day row
+ok 474 - cancelling the merge confirmation keeps every per-day row
+  ---
+  duration_ms: 3.174959
+  type: 'test'
+  ...
+# Subtest: saving a per-day schedule submits distinct slots with the capability header
+ok 475 - saving a per-day schedule submits distinct slots with the capability header
+  ---
+  duration_ms: 2.631167
+  type: 'test'
+  ...
+# Subtest: a flexible activity submits empty slots
+ok 476 - a flexible activity submits empty slots
+  ---
+  duration_ms: 1.658833
+  type: 'test'
+  ...
+# Subtest: a per-day row with end before start blocks the save and keeps rows
+ok 477 - a per-day row with end before start blocks the save and keeps rows
+  ---
+  duration_ms: 1.23625
+  type: 'test'
+  ...
+# Subtest: materials stay lazy, bound download concurrency and clean all temporary previews
+ok 478 - materials stay lazy, bound download concurrency and clean all temporary previews
+  ---
+  duration_ms: 6.632792
+  type: 'test'
+  ...
+# Subtest: late photo completion after leaving is deleted and cannot populate another view
+ok 479 - late photo completion after leaving is deleted and cannot populate another view
+  ---
+  duration_ms: 2.782416
+  type: 'test'
+  ...
+# Subtest: permission loss clears original material and preview URLs
+ok 480 - permission loss clears original material and preview URLs
+  ---
+  duration_ms: 0.63725
+  type: 'test'
+  ...
+# Subtest: embedded materials open and load immediately while keeping ordinary cards lazy
+ok 481 - embedded materials open and load immediately while keeping ordinary cards lazy
+  ---
+  duration_ms: 0.405417
+  type: 'test'
+  ...
+# Subtest: exact sources download and preview only the matching original index, including an unavailable predecessor
+ok 482 - exact sources download and preview only the matching original index, including an unavailable predecessor
+  ---
+  duration_ms: 1.912541
+  type: 'test'
+  ...
+# Subtest: unknown and invalid indices never load another image or mixed batch text
+ok 483 - unknown and invalid indices never load another image or mixed batch text
+  ---
+  duration_ms: 5.519042
+  type: 'test'
+  ...
+# Subtest: exact source preserves manual text and unavailable target without replacing it
+ok 484 - exact source preserves manual text and unavailable target without replacing it
+  ---
+  duration_ms: 0.733042
+  type: 'test'
+  ...
+# Subtest: changing index within a submission invalidates a late thumbnail
+ok 485 - changing index within a submission invalidates a late thumbnail
+  ---
+  duration_ms: 5.85425
+  type: 'test'
+  ...
+# Subtest: exact source errors never request a substitute photo and network failure can retry
+ok 486 - exact source errors never request a substitute photo and network failure can retry
+  ---
+  duration_ms: 1.722583
+  type: 'test'
+  ...
+# Subtest: hiding clears downloaded private media and ignores late platform preview failure
+ok 487 - hiding clears downloaded private media and ignores late platform preview failure
+  ---
+  duration_ms: 0.695875
+  type: 'test'
+  ...
+# Subtest: page adapters retain lifecycle arguments, Promise identity, drafts and current-page chrome ownership
+ok 488 - page adapters retain lifecycle arguments, Promise identity, drafts and current-page chrome ownership
+  ---
+  duration_ms: 5.688291
+  type: 'test'
+  ...
+# Subtest: isolated components synchronize once and unsubscribe even when original detach throws
+ok 489 - isolated components synchronize once and unsubscribe even when original detach throws
+  ---
+  duration_ms: 8.7115
+  type: 'test'
+  ...
+# Subtest: component adapters preserve legacy root lifecycle and native lifetimes precedence
+ok 490 - component adapters preserve legacy root lifecycle and native lifetimes precedence
+  ---
+  duration_ms: 3.30075
+  type: 'test'
+  ...
+# Subtest: unknown subject icons use the six fixed local glyphs, with no user-controlled URL
+ok 491 - unknown subject icons use the six fixed local glyphs, with no user-controlled URL
+  ---
+  duration_ms: 10.499792
+  type: 'test'
+  ...
+# Subtest: picker stages choices, cancels without persistence and emits application failures honestly
+ok 492 - picker stages choices, cancels without persistence and emits application failures honestly
+  ---
+  duration_ms: 1.8805
+  type: 'test'
+  ...
+# Subtest: upload decoration has its own local media role rather than reusing the page banner
+ok 493 - upload decoration has its own local media role rather than reusing the page banner
+  ---
+  duration_ms: 0.673958
+  type: 'test'
+  ...
+# Subtest: themed page headers use one decorative layer and do not inherit card framing
+ok 494 - themed page headers use one decorative layer and do not inherit card framing
+  ---
+  duration_ms: 46.383375
+  type: 'test'
+  ...
+# THEME_PREFERENCE_READ_FAILED
+# THEME_PREFERENCE_WRITE_FAILED
+# THEME_PREFERENCE_WRITE_FAILED
+# Subtest: every registered theme restores a small versioned display preference
+ok 495 - every registered theme restores a small versioned display preference
+  ---
+  duration_ms: 1.249375
+  type: 'test'
+  ...
+# Subtest: invalid, corrupt or unreadable preference restores original without writing
+ok 496 - invalid, corrupt or unreadable preference restores original without writing
+  ---
+  duration_ms: 0.476083
+  type: 'test'
+  ...
+# Subtest: selection persists once, notifies live consumers and ignores invalid or repeated IDs
+ok 497 - selection persists once, notifies live consumers and ignores invalid or repeated IDs
+  ---
+  duration_ms: 0.451583
+  type: 'test'
+  ...
+# Subtest: failed persistence applies only this session and initialize cannot overwrite it
+ok 498 - failed persistence applies only this session and initialize cannot overwrite it
+  ---
+  duration_ms: 0.215208
+  type: 'test'
+  ...
+# Subtest: empty snapshots hide the whole region without starting a request
+ok 499 - empty snapshots hide the whole region without starting a request
+  ---
+  duration_ms: 16.651875
+  type: 'test'
+  ...
+# Subtest: approved tasks stay visible while the unconfirmed suggestion card stays absent
+ok 500 - approved tasks stay visible while the unconfirmed suggestion card stays absent
+  ---
+  duration_ms: 5.286708
+  type: 'test'
+  ...
+# Subtest: only actionable progress and recovery retain an entry and never write on projection
+ok 501 - only actionable progress and recovery retain an entry and never write on projection
+  ---
+  duration_ms: 7.532916
+  type: 'test'
+  ...
+# Subtest: hidden eligible card still claims automatic prompt, and failed reads retain content and retry
+ok 502 - hidden eligible card still claims automatic prompt, and failed reads retain content and retry
+  ---
+  duration_ms: 7.34925
+  type: 'test'
+  ...
+# Subtest: viewer and claimed shared prompt cannot consume another automatic display
+ok 503 - viewer and claimed shared prompt cannot consume another automatic display
+  ---
+  duration_ms: 6.246833
+  type: 'test'
+  ...
+# Subtest: identity changes and hidden pages discard late results
+ok 504 - identity changes and hidden pages discard late results
+  ---
+  duration_ms: 6.020459
+  type: 'test'
+  ...
+# Subtest: generation polling is bounded and stops when hidden
+ok 505 - generation polling is bounded and stops when hidden
+  ---
+  duration_ms: 2.261334
+  type: 'test'
+  ...
+# Subtest: other parent dialogs defer the automatic prompt without consuming its claim
+ok 506 - other parent dialogs defer the automatic prompt without consuming its claim
+  ---
+  duration_ms: 3.925416
+  type: 'test'
+  ...
+# Subtest: losing edit permission keeps confirmed tasks readable
+ok 507 - losing edit permission keeps confirmed tasks readable
+  ---
+  duration_ms: 8.34525
+  type: 'test'
+  ...
+# Subtest: approval only calls approval endpoint and retains its idempotency key
+ok 508 - approval only calls approval endpoint and retains its idempotency key
+  ---
+  duration_ms: 5.604541
+  type: 'test'
+  ...
+# Subtest: invalid suggestion titles preserve input, focus the field and send zero requests
+ok 509 - invalid suggestion titles preserve input, focus the field and send zero requests
+  ---
+  duration_ms: 3.734959
+  type: 'test'
+  ...
+# Subtest: suggestion title counter counts code points and trims only edges before saving
+ok 510 - suggestion title counter counts code points and trims only edges before saving
+  ---
+  duration_ms: 6.113959
+  type: 'test'
+  ...
+# Subtest: legacy suggestion title is retained in edit and must be shortened by the parent
+ok 511 - legacy suggestion title is retained in edit and must be shortened by the parent
+  ---
+  duration_ms: 3.188708
+  type: 'test'
+  ...
+# Subtest: suggestion edit pending blocks close and duplicate save, failure retains draft and retry key
+ok 512 - suggestion edit pending blocks close and duplicate save, failure retains draft and retry key
+  ---
+  duration_ms: 4.551917
+  type: 'test'
+  ...
+# Subtest: queued title error focus cannot affect a reset or hidden child context
+ok 513 - queued title error focus cannot affect a reset or hidden child context
+  ---
+  duration_ms: 6.066208
+  type: 'test'
+  ...
+# Subtest: confirmed actual content retries the same intent and never reconfirms
+ok 514 - confirmed actual content retries the same intent and never reconfirms
+  ---
+  duration_ms: 5.415
+  type: 'test'
+  ...
+# Subtest: pending approval prevents duplicate or close and a failed retry keeps proposal and key
+ok 515 - pending approval prevents duplicate or close and a failed retry keeps proposal and key
+  ---
+  duration_ms: 5.567583
+  type: 'test'
+  ...
+# Subtest: unknown review selection and viewer cannot emit feedback
+ok 516 - unknown review selection and viewer cannot emit feedback
+  ---
+  duration_ms: 5.128916
+  type: 'test'
+  ...
+# Subtest: the child can read schedules while the dashboard is still pending or has failed
+ok 517 - the child can read schedules while the dashboard is still pending or has failed
+  ---
+  duration_ms: 32.878542
+  type: 'test'
+  ...
+# Subtest: Today sends the server day and per-source completion, never an activity name match
+ok 518 - Today sends the server day and per-source completion, never an activity name match
+  ---
+  duration_ms: 14.999416
+  type: 'test'
+  ...
+# Subtest: switching child or role invalidates the former schedule context and editor
+ok 519 - switching child or role invalidates the former schedule context and editor
+  ---
+  duration_ms: 11.2985
+  type: 'test'
+  ...
+# Subtest: external child selection cancels stale data and a background receipt cannot reactivate Today
+ok 520 - external child selection cancels stale data and a background receipt cannot reactivate Today
+  ---
+  duration_ms: 10.868
+  type: 'test'
+  ...
+# Subtest: synchronous archived-child fallback keeps the current load and does not reread children
+ok 521 - synchronous archived-child fallback keeps the current load and does not reread children
+  ---
+  duration_ms: 8.274292
+  type: 'test'
+  ...
+# Subtest: historical practice preserves the Shanghai date and child from the selected occurrence
+ok 522 - historical practice preserves the Shanghai date and child from the selected occurrence
+  ---
+  duration_ms: 7.372166
+  type: 'test'
+  ...
+# Subtest: future, invalid dates and stale practice targets cannot submit
+ok 523 - future, invalid dates and stale practice targets cannot submit
+  ---
+  duration_ms: 22.298833
+  type: 'test'
+  ...
+# Subtest: Shanghai midnight reschedules once while visible and a late timer cannot restart after hiding
+ok 524 - Shanghai midnight reschedules once while visible and a late timer cannot restart after hiding
+  ---
+  duration_ms: 0.903375
+  type: 'test'
+  ...
+# Subtest: todo card projects evidence and emits the exact knowledge source
+ok 525 - todo card projects evidence and emits the exact knowledge source
+  ---
+  duration_ms: 13.427792
+  type: 'test'
+  ...
+# Subtest: today source material UI replaces appearance reason and practice prompt
+ok 526 - today source material UI replaces appearance reason and practice prompt
+  ---
+  duration_ms: 10.033125
+  type: 'test'
+  ...
+# Subtest: travel settings preserve schedule-only copy and owner write actions
+ok 527 - travel settings preserve schedule-only copy and owner write actions
+  ---
+  duration_ms: 2.112875
+  type: 'test'
+  ...
+# Subtest: calendar conflict state has text semantics in addition to red styling
+ok 528 - calendar conflict state has text semantics in addition to red styling
+  ---
+  duration_ms: 3.306625
+  type: 'test'
+  ...
+# Subtest: calendar lists every conflict object with its time and overlap
+ok 529 - calendar lists every conflict object with its time and overlap
+  ---
+  duration_ms: 14.42425
+  type: 'test'
+  ...
+# Subtest: tapping a projected travel item returns to its settings editor
+ok 530 - tapping a projected travel item returns to its settings editor
+  ---
+  duration_ms: 0.20075
+  type: 'test'
+  ...
+# Subtest: view state priority is honest
+ok 531 - view state priority is honest
+  ---
+  duration_ms: 0.49675
+  type: 'test'
+  ...
+# Subtest: analysis states use named progress rather than fake percentages
+ok 532 - analysis states use named progress rather than fake percentages
+  ---
+  duration_ms: 0.333375
+  type: 'test'
+  ...
+# Subtest: authorized hold starts one 60-second Mandarin recognition and appends only final text
+ok 533 - authorized hold starts one 60-second Mandarin recognition and appends only final text
+  ---
+  duration_ms: 1.671042
+  type: 'test'
+  ...
+# Subtest: first microphone authorization completes without auto-start and requires a new hold
+ok 534 - first microphone authorization completes without auto-start and requires a new hold
+  ---
+  duration_ms: 1.124
+  type: 'test'
+  ...
+# Subtest: privacy and microphone prompts can complete together but never start the released gesture
+ok 535 - privacy and microphone prompts can complete together but never start the released gesture
+  ---
+  duration_ms: 0.200958
+  type: 'test'
+  ...
+# Subtest: an ended gesture cannot start recording when the asynchronous setting check returns
+ok 536 - an ended gesture cannot start recording when the asynchronous setting check returns
+  ---
+  duration_ms: 0.088875
+  type: 'test'
+  ...
+# Subtest: permission denial exposes only safe copy and leaves manual input available
+ok 537 - permission denial exposes only safe copy and leaves manual input available
+  ---
+  duration_ms: 0.157916
+  type: 'test'
+  ...
+# Subtest: duplicate gestures are rejected while a recording or cancelled stop is draining
+ok 538 - duplicate gestures are rejected while a recording or cancelled stop is draining
+  ---
+  duration_ms: 0.108917
+  type: 'test'
+  ...
+# Subtest: cancel, context changes, disposal, empty speech and plugin errors never leak transcript data
+ok 539 - cancel, context changes, disposal, empty speech and plugin errors never leak transcript data
+  ---
+  duration_ms: 0.3315
+  type: 'test'
+  ...
+# Subtest: hiding during recognition discards the result without issuing a duplicate stop
+ok 540 - hiding during recognition discards the result without issuing a duplicate stop
+  ---
+  duration_ms: 0.089958
+  type: 'test'
+  ...
+# Subtest: record page appends transcript once, preserves existing text and protects the 4000-character boundary
+ok 541 - record page appends transcript once, preserves existing text and protects the 4000-character boundary
+  ---
+  duration_ms: 18.981583
+  type: 'test'
+  ...
+# Subtest: record page ignores a transcript for another child and blocks submit while voice work is active
+ok 542 - record page ignores a transcript for another child and blocks submit while voice work is active
+  ---
+  duration_ms: 7.759875
+  type: 'test'
+  ...
+# Subtest: record page cancels voice work when the child context disappears
+ok 543 - record page cancels voice work when the child context disappears
+  ---
+  duration_ms: 15.119791
+  type: 'test'
+  ...
+# Subtest: record page wires hold, upward cancel threshold, release and plugin callback end to end
+ok 544 - record page wires hold, upward cancel threshold, release and plugin callback end to end
+  ---
+  duration_ms: 13.393583
+  type: 'test'
+  ...
+# Subtest: record page keeps the mic inside the compact input and declares only the approved plugin
+ok 545 - record page keeps the mic inside the compact input and declares only the approved plugin
+  ---
+  duration_ms: 1.635542
+  type: 'test'
+  ...
+# Subtest: activity workday hydrates and saves uniform time without weekday slots
+ok 546 - activity workday hydrates and saves uniform time without weekday slots
+  ---
+  duration_ms: 23.251125
+  type: 'test'
+  ...
+# Subtest: switching modes preserves unsaved per-day draft and confirms saved heterogenous replacement
+ok 547 - switching modes preserves unsaved per-day draft and confirms saved heterogenous replacement
+  ---
+  duration_ms: 15.223166
+  type: 'test'
+  ...
+# Subtest: activity workday validation, readonly, duplicate save and failure recovery
+ok 548 - activity workday validation, readonly, duplicate save and failure recovery
+  ---
+  duration_ms: 4.21675
+  type: 'test'
+  ...
+# Subtest: calendar workday roundtrip keeps series start date and exclusive repeat flags
+ok 549 - calendar workday roundtrip keeps series start date and exclusive repeat flags
+  ---
+  duration_ms: 14.118792
+  type: 'test'
+  ...
+# Subtest: calendar activity source opens its own settings editor
+ok 550 - calendar activity source opens its own settings editor
+  ---
+  duration_ms: 4.971292
+  type: 'test'
+  ...
+# Subtest: calendar readonly blocks changes; failed writes retain mode, time and inline error
+ok 551 - calendar readonly blocks changes; failed writes retain mode, time and inline error
+  ---
+  duration_ms: 4.956875
+  type: 'test'
+  ...
+# Subtest: closing a heterogeneous replacement confirmation cannot submit its stale draft
+ok 552 - closing a heterogeneous replacement confirmation cannot submit its stale draft
+  ---
+  duration_ms: 7.593334
+  type: 'test'
+  ...
+# Subtest: returning to weekday mode submits the original distinct slots with explicit workday false
+ok 553 - returning to weekday mode submits the original distinct slots with explicit workday false
+  ---
+  duration_ms: 6.999208
+  type: 'test'
+  ...
+# Subtest: coverage warning survives cached day selection and avoids false whole-week empty
+ok 554 - coverage warning survives cached day selection and avoids false whole-week empty
+  ---
+  duration_ms: 8.409166
+  type: 'test'
+  ...
+# Subtest: Today keeps a standalone schedule on unsupported workdays without a duplicate warning
+ok 555 - Today keeps a standalone schedule on unsupported workdays without a duplicate warning
+  ---
+  duration_ms: 13.057459
+  type: 'test'
+  ...
+1..555
+# tests 555
+# suites 0
+# pass 555
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3327.656

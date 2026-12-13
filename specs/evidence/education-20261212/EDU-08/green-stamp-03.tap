@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: 08-TP-02/04 roles retain distinct material, correction and independent reference
+ok 1 - 08-TP-02/04 roles retain distinct material, correction and independent reference
+  ---
+  duration_ms: 1.432083
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 only continuous original working on the same question and source can show first error
+ok 2 - 08-TP-02 only continuous original working on the same question and source can show first error
+  ---
+  duration_ms: 0.167
+  type: 'test'
+  ...
+# Subtest: 08-TP-02/05 late, mismatched and undeclared roles stay out of the next view
+ok 3 - 08-TP-02/05 late, mismatched and undeclared roles stay out of the next view
+  ---
+  duration_ms: 0.068709
+  type: 'test'
+  ...
+# Subtest: 08-TP-01 receipt uses four server counts, not just loaded rows, and binds repeated locators by id
+ok 4 - 08-TP-01 receipt uses four server counts, not just loaded rows, and binds repeated locators by id
+  ---
+  duration_ms: 0.178292
+  type: 'test'
+  ...
+# Subtest: 08-TP-01/05 ambiguous subject requires a choice to save and a stale edit cannot target a new batch
+ok 5 - 08-TP-01/05 ambiguous subject requires a choice to save and a stale edit cannot target a new batch
+  ---
+  duration_ms: 0.0605
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 group headings span pages and counts stay server-owned across shared questions
+ok 6 - 08-TP-03 group headings span pages and counts stay server-owned across shared questions
+  ---
+  duration_ms: 0.135417
+  type: 'test'
+  ...
+# Subtest: 08-TP-03/05 duplicate clicks, stale scopes, failed next page and late retries preserve rows
+ok 7 - 08-TP-03/05 duplicate clicks, stale scopes, failed next page and late retries preserve rows
+  ---
+  duration_ms: 0.125833
+  type: 'test'
+  ...
+# Subtest: 08-TP-01 subject hints cannot silently resolve an ambiguous item, exclusion can be reopened
+ok 8 - 08-TP-01 subject hints cannot silently resolve an ambiguous item, exclusion can be reopened
+  ---
+  duration_ms: 0.067959
+  type: 'test'
+  ...
+# Subtest: 08-TP-02/04 unknown legacy facts and unsaved reviews do not turn into formal states
+ok 9 - 08-TP-02/04 unknown legacy facts and unsaved reviews do not turn into formal states
+  ---
+  duration_ms: 0.224542
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 conflicting or substituted working cannot be used as original evidence
+ok 10 - 08-TP-02 conflicting or substituted working cannot be used as original evidence
+  ---
+  duration_ms: 0.276083
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 time groups follow server labels and the active filter stays fixed across a retry
+ok 11 - 08-TP-03 time groups follow server labels and the active filter stays fixed across a retry
+  ---
+  duration_ms: 0.174875
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 a new window starts with its own group heading and stays bounded
+ok 12 - 08-TP-03 a new window starts with its own group heading and stays bounded
+  ---
+  duration_ms: 0.395042
+  type: 'test'
+  ...
+# Subtest: 08-TP-03/05 only the active book supplies the cursor and page size
+ok 13 - 08-TP-03/05 only the active book supplies the cursor and page size
+  ---
+  duration_ms: 0.0555
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 conflicting absence of process suppresses the alleged first error
+ok 14 - 08-TP-02 conflicting absence of process suppresses the alleged first error
+  ---
+  duration_ms: 0.034791
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 original visible snapshot maps to exactly the approved four cancel versions
+ok 15 - 08-TP-05 C01 original visible snapshot maps to exactly the approved four cancel versions
+  ---
+  duration_ms: 2.428166
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 same input with any changed clock needs a new visible view
+ok 16 - 08-TP-05 C01 same input with any changed clock needs a new visible view
+  ---
+  duration_ms: 0.195417
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 scope replacement or permission loss invalidates a visible cancellation
+ok 17 - 08-TP-05 C01 scope replacement or permission loss invalidates a visible cancellation
+  ---
+  duration_ms: 0.06375
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 no command Batch, learning batch, terminal state or invalid clock can cancel
+ok 18 - 08-TP-05 C01 no command Batch, learning batch, terminal state or invalid clock can cancel
+  ---
+  duration_ms: 0.11425
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.73725

@@ -1,0 +1,22 @@
+{
+  "scope": "UI05 isolated production; excludes Education parallel increments",
+  "production_manifest": "records-settings/430/prepared-manifest.json",
+  "all_production_files": 230,
+  "production_mismatches": [],
+  "today_reuse": [
+    {
+      "width": 390,
+      "source": "today/390/source-manifest.json",
+      "relevant_files": 33,
+      "mismatches": [],
+      "note": "Records-only later fixes do not change these Today hosts/shared styles."
+    },
+    {
+      "width": 430,
+      "source": "today/430/source-manifest.json",
+      "relevant_files": 33,
+      "mismatches": [],
+      "note": "Records-only later fixes do not change these Today hosts/shared styles."
+    }
+  ]
+}

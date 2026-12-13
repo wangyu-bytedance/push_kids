@@ -1,11 +1,15 @@
 from datetime import timedelta
 
+import pytest
+from push_kids.learning.intake_models import LearningIntakeRequest, LearningIntent
 from push_kids.persistence.models import (
     KnowledgeItem,
     KnowledgeOccurrence,
     LearningRecord,
+    LearningSubmission,
     ReviewFeedback,
     ReviewItem,
+    SubmissionRequest,
 )
 from push_kids.platform.time import utcnow
 from sqlalchemy import func, select
@@ -43,6 +47,62 @@ def test_explicit_intent_only(client, app, family_headers, child):
         assert submit(client, family_headers, {**body, **change}).status_code == 422
     with app.state.database.session_factory() as db:
         assert db.scalar(select(func.count(LearningRecord.id))) == 0
+
+
+@pytest.mark.parametrize("photo", [False, True])
+def test_disabled_auto_intake_has_a_typed_zero_acceptance_response(
+    client, app, family_headers, child, photo
+):
+    app.state.settings.automatic_intake_enabled = True
+    capabilities = client.get(
+        f"/api/v1/children/{child['id']}/learning-intake", headers=family_headers
+    )
+    assert capabilities.status_code == 200
+    assert capabilities.json()["automatic_intake_enabled"] is True
+    app.state.settings.automatic_intake_enabled = False
+    url = URL + "/photo-drafts" if photo else URL
+    body = payload(child, **({"expected_media_count": 1} if photo else {}))
+    response = client.post(
+        url, headers={**family_headers, "Idempotency-Key": "disabled-after-capability"}, json=body
+    )
+    assert response.status_code == 409
+    with app.state.database.session_factory() as db:
+        assert [
+            db.scalar(select(func.count(column)))
+            for column in (
+                LearningSubmission.id,
+                LearningIntent.submission_id,
+                LearningIntakeRequest.id,
+                SubmissionRequest.id,
+            )
+        ] == [0, 0, 0, 0]
+    assert response.json()["error"] == {
+        "code": "automatic_intake_disabled",
+        "message": "当前未启用识别并保存，请使用手动确认",
+    }
+
+
+@pytest.mark.parametrize("photo", [False, True])
+def test_accepted_auto_key_replays_before_the_disabled_gate(
+    client, app, family_headers, child, photo
+):
+    app.state.settings.automatic_intake_enabled = True
+    url = URL + "/photo-drafts" if photo else URL
+    body = payload(child, **({"expected_media_count": 1} if photo else {}))
+    headers = {**family_headers, "Idempotency-Key": "accepted-before-disable"}
+    first = client.post(url, headers=headers, json=body)
+    assert first.status_code == 202, first.text
+    app.state.settings.automatic_intake_enabled = False
+    replayed = client.post(url, headers=headers, json=body)
+    assert replayed.status_code == 202, replayed.text
+    assert replayed.json()["id"] == first.json()["id"]
+    changed = client.post(url, headers=headers, json={**body, "input_text": "different"})
+    assert changed.status_code == 409
+    assert changed.json()["error"]["code"] == "conflict"
+    with app.state.database.session_factory() as db:
+        assert db.scalar(select(func.count(LearningSubmission.id))) == 1
+        assert db.scalar(select(func.count(LearningIntent.submission_id))) == 1
+        assert db.scalar(select(func.count(LearningIntakeRequest.id))) == 1
 
 
 def test_receipt_replay_and_occurrence(client, app, family_headers, child):

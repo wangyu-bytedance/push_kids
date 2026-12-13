@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: six frozen content samples retain their own knowledge and observation roles
+ok 1 - six frozen content samples retain their own knowledge and observation roles
+  ---
+  duration_ms: 7.743125
+  type: 'test'
+  ...
+# Subtest: poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+ok 2 - poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+  ---
+  duration_ms: 0.715333
+  type: 'test'
+  ...
+# Subtest: sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+ok 3 - sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+  ---
+  duration_ms: 1.075709
+  type: 'test'
+  ...
+# Subtest: unknown, unasked and unsupported versions stay distinct and read-only
+ok 4 - unknown, unasked and unsupported versions stay distinct and read-only
+  ---
+  duration_ms: 2.832208
+  type: 'test'
+  ...
+# Subtest: a content refresh only emits current presentation intents with no child content
+ok 5 - a content refresh only emits current presentation intents with no child content
+  ---
+  duration_ms: 1.05725
+  type: 'test'
+  ...
+# Subtest: two pages of one question use uploaded coordinates, never the displayed number or a URL
+ok 6 - two pages of one question use uploaded coordinates, never the displayed number or a URL
+  ---
+  duration_ms: 1.091208
+  type: 'test'
+  ...
+# Subtest: text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+ok 7 - text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+  ---
+  duration_ms: 0.647916
+  type: 'test'
+  ...
+# Subtest: loading, missing, expired and forbidden replace the old quote and restrict retries
+ok 8 - loading, missing, expired and forbidden replace the old quote and restrict retries
+  ---
+  duration_ms: 0.702125
+  type: 'test'
+  ...
+# Subtest: reject inverted, noninteger, oversized and unknown coordinate spaces
+ok 9 - reject inverted, noninteger, oversized and unknown coordinate spaces
+  ---
+  duration_ms: 0.714667
+  type: 'test'
+  ...
+# Subtest: invalid page and region metadata cannot anchor even a current downloaded image
+ok 10 - invalid page and region metadata cannot anchor even a current downloaded image
+  ---
+  duration_ms: 0.647459
+  type: 'test'
+  ...
+# Subtest: late callbacks and null payloads cannot restore previous state or emit an intent
+ok 11 - late callbacks and null payloads cannot restore previous state or emit an intent
+  ---
+  duration_ms: 1.443667
+  type: 'test'
+  ...
+# Subtest: long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+ok 12 - long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+  ---
+  duration_ms: 2.095208
+  type: 'test'
+  ...
+# Subtest: parent text keeps its provenance without an image or an inferred original
+ok 13 - parent text keeps its provenance without an image or an inferred original
+  ---
+  duration_ms: 0.574667
+  type: 'test'
+  ...
+# Subtest: proper name and excerpt distinguish false, unknown and unasked
+ok 14 - proper name and excerpt distinguish false, unknown and unasked
+  ---
+  duration_ms: 0.586458
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.875209

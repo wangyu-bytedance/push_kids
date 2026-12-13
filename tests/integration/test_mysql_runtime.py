@@ -54,6 +54,7 @@ def test_mysql_delete_with_stale_plan_reader_and_large_history(materialized):
     """Overlap a repeatable-read snapshot with deletion, then materialize/read the plan."""
     assert MYSQL_URL
     database = Database(Settings(PUSH_KIDS_ENV="test", PUSH_KIDS_DATABASE_URL=MYSQL_URL))
+    database.verify_cloud_schema()
     fid, cid, sid = (str(uuid4()) for _ in range(3))
     kids = [str(uuid4()), str(uuid4())]
     rids = [str(uuid4()), str(uuid4())]
@@ -203,6 +204,7 @@ def test_mysql_cloud_identity_job_idempotency_and_confirmation() -> None:
         )
     )
     app.state.worker.provider = DeterministicTestProvider()
+    app.state.database.verify_cloud_schema()
     with app.state.database.session_factory() as db:
         for openid, family_id in (("parent-a", "mysql-family-a"), ("parent-b", "mysql-family-b")):
             family = Family(id=family_id, display_name=f"{openid} family")
@@ -295,6 +297,7 @@ def test_mysql_empty_pending_repair_is_scoped_locked_and_retryable() -> None:
             ARK_API_KEY="synthetic-mysql-test-key",
         )
     )
+    app.state.database.verify_cloud_schema()
     with app.state.database.session_factory() as db:
         db.add_all(
             [
@@ -601,6 +604,7 @@ def test_mysql_history_reviews_supports_empty_feedback_and_stable_pagination() -
         )
     )
     app.state.worker.provider = DeterministicTestProvider()
+    app.state.database.verify_cloud_schema()
     with app.state.database.session_factory() as db:
         family = Family(id=family_id, display_name="MySQL history family")
         binding = WeChatActorBinding(
@@ -741,6 +745,7 @@ def test_mysql_bounded_read_paths_have_indexed_query_plans() -> None:
             ARK_API_KEY="synthetic-mysql-test-key",
         )
     )
+    app.state.database.verify_cloud_schema()
     with app.state.database.session_factory() as db:
         db.add(Family(id=family_id, display_name="MySQL read plan family"))
         db.add(

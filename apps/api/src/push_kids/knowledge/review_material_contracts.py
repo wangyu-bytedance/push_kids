@@ -2,6 +2,9 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from push_kids.knowledge.content_contracts import ContentView, SummaryFallback
+from push_kids.platform.errors import ClientUpgradeRequiredError
+
 MAX_RULES = 12
 MAX_EXAM_POINTS = 12
 MAX_SUBMISSION_MATERIALS = 40
@@ -53,3 +56,30 @@ class EditReviewMaterial(BaseModel):
         if any(set(point.rule_ids) - rule_ids for point in self.exam_points):
             raise ValueError("考点须关联保留的要点")
         return self
+
+
+def legacy_review_points(view: ContentView) -> tuple[tuple[Rule, ...], tuple[ExamPoint, ...]]:
+    """Project a complete verified view without mutating material IDs or editing the bank."""
+    if (
+        view.part_count != 1
+        or view.issue is not None
+        or view.unknown_fields
+        or isinstance(view.content, SummaryFallback)
+        or len(view.observed_points) > min(MAX_RULES, MAX_EXAM_POINTS)
+    ):
+        raise ClientUpgradeRequiredError("请使用新版查看完整内容")
+    rules: dict[str, Rule] = {}
+    points: list[ExamPoint] = []
+    for point in view.observed_points:
+        if (
+            len(point.code) > 36
+            or len(point.name) > 100
+            or point.code in rules
+            or any(text.strip() != text for text in (point.code, point.name, point.rule))
+        ):
+            raise ClientUpgradeRequiredError("考点无法无损显示，请使用新版")
+        rules[point.code] = Rule(id=point.code, text=point.rule)
+        points.append(
+            ExamPoint(id=point.code, label=point.name, rule=point.rule, rule_ids=(point.code,))
+        )
+    return tuple(rules.values()), tuple(points)

@@ -1,5 +1,31 @@
 # Issue Learning Records
 
+- [小程序恢复与历史包大小](ISS-20261213-EDUCATION-RELEASE-RECEIPT.md) 仍开放。历史版本恢复与账本不能仅凭源码摘要确认实际包大小。
+
+- [Education 正文逐片可见性](ISS-20261213-EDUCATION-CONTENT-VISIBILITY.md) 仍开放。成员降权后聚合与草稿入口已有局部修复，直接读取旧内容 ID 的风险仍在。
+
+- [Education 错题撤回并发风险](ISS-20261213-EDUCATION-WITHDRAWAL-SNAPSHOT.md) 仍开放。跟踪追加与撤回重叠时的幸存作答、原键回放和草稿目标。
+
+- [Education 学习确认页与预览回收](ISS-20261213-EDUCATION-LEARNING-HOST.md) 仍开放。[首轮评审](../../../specs/evidence/education-20261212/REVIEW-EDU-07-IMPLEMENTATION-R1.md)记录编辑退出、补录恢复、回执和历史题源问题。
+
+- [Education 数据库就绪与批次快照](ISS-20261213-EDUCATION-SCHEMA-AND-SNAPSHOT.md) 仍开放。[首轮评审](../../../specs/evidence/education-20261212/REVIEW-EDU-10-BACKEND-R1.md)四项已由[第二轮评审](../../../specs/evidence/education-20261212/REVIEW-EDU-10-BACKEND-R2.md)核实修复。新增复核期间旧任务误领与默认值漂移，[本地修正](../../../specs/evidence/education-20261212/EDU-10/EVD-10-BACKEND-R2-07.md)已由[第三轮](../../../specs/evidence/education-20261212/REVIEW-EDU-10-BACKEND-R3.md)确认，保留跨版本回归跟踪。
+
+- [Education 错题前端状态和证据](ISS-20261213-EDUCATION-MISTAKE-FRONTEND.md) 仍开放。[第二轮评审](../../../specs/evidence/education-20261212/REVIEW-EDU-08-IMPLEMENTATION-R2.md)跟踪分组、历史重试、次页名称和混合作答的整题动作。
+
+- [Education 聚合与恢复](ISS-20261212-EDUCATION-AGGREGATE-RECOVERY.md) 仍开放。跟踪归档学习、确认中断、原根收据及历史身份复用。
+
+- [Education 合同兼容](ISS-20261212-EDUCATION-CONTRACT-COMPATIBILITY.md) 仍开放。取消版本、排除选择、收据发现和规范身份读取待整链复评。
+- [Education 教材和证据](ISS-20261212-EDUCATION-RESOLUTION-EVIDENCE.md) 仍开放。范围冲突、词义任务、考点顺序与旧候选兼容待复评。
+- [Education DTO 校验](ISS-20261212-EDUCATION-DTO-VALIDATION.md) 仍开放。比较式仍需解决。[出站边界设计复核](../../../specs/evidence/education-20261212/REVIEW-EDU-LITERAL-TEXT-DESIGN-R3.md)与实际实施分开记录。
+- [Education 题源完整性](ISS-20261212-EDUCATION-MATERIAL-COMPLETENESS.md) 仍开放。[01 第三轮复评](../../../specs/evidence/education-20261212/REVIEW-EDU-01-IMPLEMENTATION-R3.md)仅通过材料域 07 快照。[跨重启恢复设计](../../../specs/evidence/education-20261212/REVIEW-EDU-TARGET-RECOVERY-DESIGN-R3.md)未实施，自动登记联验未完成。
+- [Education 错题收录](ISS-20261212-EDUCATION-MISTAKE-INTAKE.md) 跟踪重号、父题、空白批注及缺图等误收风险。
+- [Education 内容与取材重放](ISS-20261212-EDUCATION-SAMPLE-REPLAY.md) 跟踪目标与内容的一致性、正文冲突和原选项重用。
+- [Education 补录恢复](ISS-20261212-EDUCATION-BACKFILL-RECOVERY.md) 跟踪进度与覆盖版本、原选择恢复及余量取消。
+
+[UI05原生与恢复边界](ISS-20261212-UI05-NATIVE-AND-RECOVERY.md)：CLOSED / fixed；560前端、1954后端及708组原生通过，独立第三轮APPROVE、四个稳定发现均fixed；真实HTTP/云恢复/系统交互未冒称通过。
+
+[UI04批准正文状态](ISS-20261212-UI-APPROVAL-DOCUMENT-STATE.md)：CLOSED；Spec已批、正文仍未批的残留已修正，snapshot02独立复评APPROVE；无生产行为影响。
+
 [TK-R1-01 复数练习误归水果词义](ISS-20261212-TEXTBOOK-GRAMMAR.md)、[KD-R3-01 部分确认后复用旧草稿版本](ISS-20261212-EDITED-DRAFT-VERSION.md)、[TK-BATCH-01 单科上传未使用本批教材覆盖](ISS-20261212-TEXTBOOK-BATCH-EDITION.md)。
 
 [NAV-R1](ISS-20261212-NAV-LEARNING-ENTRY.md) 学习入口与草稿保护、[AI-R3-01](ISS-20261212-MISTAKE-RETRY-DECISIONS.md) 重试失败后的家长决定、[AI-R3-02](ISS-20261212-MISTAKE-HISTORY-BASIS.md) 历次作答的判错来源。

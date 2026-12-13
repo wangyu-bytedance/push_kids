@@ -1,0 +1,111 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "segments"
+  ],
+  "properties": {
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segment_id",
+          "status",
+          "scope",
+          "scope_quote",
+          "edition_unlisted",
+          "needs_split",
+          "targets"
+        ],
+        "properties": {
+          "segment_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "targets",
+              "no_learning_target",
+              "missing_material",
+              "ambiguous_target"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "subject_code",
+              "target_grade",
+              "school_system",
+              "edition_key",
+              "volume_key",
+              "unit_key"
+            ],
+            "properties": {
+              "subject_code": {
+                "type": "string"
+              },
+              "target_grade": {
+                "type": "integer"
+              },
+              "school_system": {
+                "type": "string",
+                "enum": [
+                  "",
+                  "6-3",
+                  "5-4"
+                ]
+              },
+              "edition_key": {
+                "type": "string"
+              },
+              "volume_key": {
+                "type": "string"
+              },
+              "unit_key": {
+                "type": "string"
+              }
+            }
+          },
+          "scope_quote": {
+            "type": "string"
+          },
+          "edition_unlisted": {
+            "type": "boolean"
+          },
+          "needs_split": {
+            "type": "boolean"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "intent",
+                "quote",
+                "terms"
+              ],
+              "properties": {
+                "intent": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

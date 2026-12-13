@@ -1,0 +1,326 @@
+"""Immutable target projections and exact source edges in the caller's transaction."""
+
+import hashlib
+import json
+from collections.abc import Mapping, Sequence
+from datetime import datetime
+
+from sqlalchemy import (
+    CHAR,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    insert,
+    select,
+)
+from sqlalchemy.orm import Mapped, Session, mapped_column
+
+from push_kids.knowledge.catalog_contracts import KnowledgeScope
+from push_kids.knowledge.catalog_repository import validate_scope
+from push_kids.knowledge.content_contracts import TargetProposal
+from push_kids.knowledge.curriculum_directory_contracts import Resolution
+from push_kids.persistence.models import Base, new_id
+from push_kids.persistence.types import UTCDateTime
+from push_kids.platform.errors import ConflictError, NotFoundError
+from push_kids.platform.time import utcnow
+
+_SCOPE = ("family_id", "child_id")
+
+
+class _ScopedRow:
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    family_id: Mapped[str] = mapped_column(String(80))
+    child_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("children.id", ondelete="RESTRICT"), index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
+def _link(column: str, table: str) -> ForeignKeyConstraint:
+    return ForeignKeyConstraint(
+        [*_SCOPE, column], [f"edu_{table}.{key}" for key in (*_SCOPE, "id")], ondelete="RESTRICT"
+    )
+
+
+class EducationTarget(_ScopedRow, Base):
+    __tablename__ = "edu_targets"
+    __table_args__ = (
+        UniqueConstraint(*_SCOPE, "id", name="uq_edu_targets_scope"),
+        UniqueConstraint(
+            *_SCOPE, "input_id", "proposal_revision", "ordinal", name="uq_edu_targets_order"
+        ),
+        Index(
+            "ix_edu_targets_semantic",
+            *_SCOPE,
+            "input_id",
+            "proposal_revision",
+            "subject_id",
+            "semantic_key",
+            "id",
+        ),
+        Index("ix_edu_targets_subject", *_SCOPE, "subject_id"),
+        Index("ix_edu_targets_content", *_SCOPE, "content_id"),
+        _link("input_id", "inputs"),
+        _link("content_id", "contents"),
+    )
+    input_id: Mapped[str] = mapped_column(String(36))
+    proposal_revision: Mapped[int] = mapped_column(Integer)
+    subject_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("subjects.id", ondelete="RESTRICT"), index=True
+    )
+    ordinal: Mapped[int] = mapped_column(Integer)
+    semantic_key: Mapped[str | None] = mapped_column(CHAR(64))
+    content_id: Mapped[str] = mapped_column(String(36))
+    proposal: Mapped[str] = mapped_column(Text)
+    resolution: Mapped[str] = mapped_column(Text)
+
+
+class EducationSupport(_ScopedRow, Base):
+    __tablename__ = "edu_support"
+    __table_args__ = (
+        UniqueConstraint(*_SCOPE, "id", name="uq_edu_support_scope"),
+        UniqueConstraint(*_SCOPE, "target_id", "edge_digest", name="uq_edu_support_edge"),
+        Index("ix_edu_support_order", *_SCOPE, "target_id", "reading_order", "source_id", "id"),
+        Index("ix_edu_support_source", *_SCOPE, "source_id", "target_id"),
+        Index("ix_edu_support_question", *_SCOPE, "question_row_id"),
+        _link("target_id", "targets"),
+        _link("question_row_id", "questions"),
+        _link("source_id", "sources"),
+    )
+    target_id: Mapped[str] = mapped_column(String(36))
+    question_row_id: Mapped[str] = mapped_column(String(36))
+    source_id: Mapped[str] = mapped_column(String(36))
+    support_group: Mapped[str | None] = mapped_column(String(36))
+    point_code: Mapped[str | None] = mapped_column(String(80))
+    edge_digest: Mapped[str] = mapped_column(CHAR(64))
+    reading_order: Mapped[int] = mapped_column(Integer)
+
+
+def _check_pair(scope: KnowledgeScope, target: TargetProposal, result: Resolution) -> None:
+    if (
+        target.subject_id != scope.subject_id
+        or target.target_id != result.target_id
+        or set(target.question_ids) != set(result.question_ids)
+        or (
+            result.coverage_eligible
+            and (
+                result.identity_state not in ("new", "equivalent")
+                or not result.canonical_id
+                or not result.origin.citations
+                or any(
+                    not c.entry_id
+                    or not c.directory_revision
+                    or c.objective != target.goal
+                    or c.quote != target.goal
+                    for c in result.origin.citations
+                )
+                or len({c.directory_revision for c in result.origin.citations}) != 1
+                or len({c.entry_id for c in result.origin.citations})
+                != len(result.origin.citations)
+            )
+        )
+    ):
+        raise ConflictError("知识目标与查证结果不一致")
+
+
+def _edges(target: TargetProposal) -> list[tuple[str, str | None, str | None]]:
+    edges: list[tuple[str, str | None, str | None]] = [
+        (source, point.code, point.support_group)
+        for point in target.focus
+        for source in point.source_ids
+    ]
+    covered = {e[0] for e in edges}
+    if len(set(edges)) != len(edges) or not covered.issubset(target.source_ids):
+        raise ConflictError("考点与材料依据不一致")
+    edges.extend((s, None, None) for s in target.source_ids if s not in covered)
+    return edges
+
+
+def _digest(question_row_id: str, source_id: str, group: str | None, code: str | None) -> str:
+    raw = json.dumps(
+        [question_row_id, source_id, group, code], ensure_ascii=False, separators=(",", ":")
+    )
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def stage_target(
+    db: Session,
+    scope: KnowledgeScope,
+    *,
+    input_id: str,
+    proposal_revision: int,
+    ordinal: int,
+    target: TargetProposal,
+    result: Resolution,
+    semantic_key: str | None,
+    sources: Mapping[str, tuple[str, str, int]],
+) -> None:
+    """Stage one target after the caller locks the input and verifies its 01 source map.
+
+    Sources map each ID to the logical question, physical row and reading order.
+    Neither question IDs nor row identifiers come from a model or client.
+    """
+    validate_scope(db, scope)
+    target = TargetProposal.model_validate_json(target.model_dump_json())
+    result = Resolution.model_validate_json(result.model_dump_json())
+    _check_pair(scope, target, result)
+    if (
+        type(ordinal) is not int
+        or not 1 <= ordinal <= 400
+        or type(proposal_revision) is not int
+        or not 1 <= proposal_revision <= 2147483647
+        or (
+            semantic_key is not None
+            and (len(semantic_key) != 64 or any(c not in "0123456789abcdef" for c in semantic_key))
+        )
+        or (result.coverage_eligible and not semantic_key)
+        or not set(target.source_ids).issubset(sources)
+        or {sources[s][0] for s in target.source_ids} != set(target.question_ids)
+    ):
+        raise ConflictError("知识目标来源或版本无法核实")
+    proposal, resolution = target.model_dump_json(), result.model_dump_json()
+    if max(len(proposal.encode()), len(resolution.encode())) > 48 * 1024:
+        raise ConflictError("知识目标过长，请分批核对")
+    rows = []
+    for source_id, code, group in _edges(target):
+        _, question_row_id, order = sources[source_id]
+        if not question_row_id or type(order) is not int or not 1 <= order <= 100:
+            raise ConflictError("题目定位无效")
+        rows.append(
+            dict(
+                family_id=scope.family_id,
+                child_id=scope.child_id,
+                target_id=target.target_id,
+                source_id=source_id,
+                question_row_id=question_row_id,
+                point_code=code,
+                support_group=group,
+                edge_digest=_digest(question_row_id, source_id, group, code),
+                reading_order=order,
+            )
+        )
+    row = dict(
+        family_id=scope.family_id,
+        child_id=scope.child_id,
+        id=target.target_id,
+        input_id=input_id,
+        proposal_revision=proposal_revision,
+        subject_id=scope.subject_id,
+        ordinal=ordinal,
+        semantic_key=semantic_key,
+        content_id=target.content_id,
+        proposal=proposal,
+        resolution=resolution,
+    )
+    db.execute(insert(EducationTarget), [row])
+    db.execute(insert(EducationSupport), rows)
+
+
+def read_targets(
+    db: Session,
+    scope: KnowledgeScope,
+    *,
+    input_id: str,
+    proposal_revision: int,
+    target_ids: Sequence[str],
+) -> dict[str, tuple[TargetProposal, Resolution, str | None]]:
+    """Read one exact fragment. Missing or stale members cannot become partial consent."""
+    if (
+        isinstance(target_ids, str)
+        or not 1 <= len(target_ids) <= 20
+        or len(set(target_ids)) != len(target_ids)
+    ):
+        raise ValueError("expected 1..20 distinct targets")
+    validate_scope(db, scope)
+    rows = db.scalars(
+        select(EducationTarget)
+        .where(
+            EducationTarget.family_id == scope.family_id,
+            EducationTarget.child_id == scope.child_id,
+            EducationTarget.subject_id == scope.subject_id,
+            EducationTarget.input_id == input_id,
+            EducationTarget.proposal_revision == proposal_revision,
+            EducationTarget.id.in_(target_ids),
+        )
+        .order_by(EducationTarget.ordinal, EducationTarget.id)
+        .limit(len(target_ids))
+    )
+    found = {}
+    for row in rows:
+        target = TargetProposal.model_validate_json(row.proposal)
+        result = Resolution.model_validate_json(row.resolution)
+        if (
+            (row.family_id, row.child_id, row.subject_id, row.input_id)
+            != (scope.family_id, scope.child_id, scope.subject_id, input_id)
+            or row.content_id != target.content_id
+            or row.id != target.target_id
+        ):
+            raise NotFoundError("未找到对应知识目标")
+        _check_pair(scope, target, result)
+        found[row.id] = (target, result, row.semantic_key)
+    if set(found) != set(target_ids):
+        raise NotFoundError("未找到对应知识目标")
+    return found
+
+
+def read_support(
+    db: Session,
+    scope: KnowledgeScope,
+    *,
+    input_id: str,
+    proposal_revision: int,
+    target_ids: Sequence[str],
+) -> dict[str, list[tuple[str, str, str, int, str | None, str | None]]]:
+    """Return the exact internal fragment, at most 20 targets × 20 points × 20 sources.
+
+    Each edge carries its PK, physical question row, source, order, point and group.
+    The material owner verifies physical-to-logical question bindings before use.
+    """
+    targets = read_targets(
+        db, scope, input_id=input_id, proposal_revision=proposal_revision, target_ids=target_ids
+    )
+    remaining = {key: set(_edges(target)) for key, (target, _, _) in targets.items()}
+    found: dict[str, list[tuple[str, str, str, int, str | None, str | None]]] = {
+        key: [] for key in targets
+    }
+    edge = EducationSupport
+    rows = db.scalars(
+        select(edge)
+        .where(
+            edge.family_id == scope.family_id,
+            edge.child_id == scope.child_id,
+            edge.target_id.in_(target_ids),
+        )
+        .order_by(edge.target_id, edge.reading_order, edge.source_id, edge.id)
+        .limit(sum(map(len, remaining.values())) + 1)
+        .execution_options(populate_existing=True)
+    )
+    for row in rows:
+        key = (row.source_id, row.point_code, row.support_group)
+        if (
+            (row.family_id, row.child_id) != (scope.family_id, scope.child_id)
+            or row.target_id not in remaining
+            or key not in remaining[row.target_id]
+            or not 1 <= row.reading_order <= 100
+            or row.edge_digest
+            != _digest(row.question_row_id, row.source_id, row.support_group, row.point_code)
+        ):
+            raise ConflictError("来源与目标不符，请重新核对")
+        remaining[row.target_id].remove(key)
+        found[row.target_id].append(
+            (
+                row.id,
+                row.question_row_id,
+                row.source_id,
+                row.reading_order,
+                row.point_code,
+                row.support_group,
+            )
+        )
+    if any(remaining.values()):
+        raise ConflictError("目标来源不完整")
+    return found

@@ -1,0 +1,51 @@
+const roles = {
+  student_answer:"孩子原答", working:"原过程", teacher_annotation:"教师批注",
+  correction:"图上订正", reference_answer:"卷面答案", ai_reference:"AI 独立参考",
+  diagram:"题图", parent_note:"家长备注"
+};
+const absent = { student_answer:"未填写", working:"未写出", reference_answer:"未印出" };
+const outcomes = { saved:"已收录", needs_review:"待核对", missing_material:"待补图", excluded:"未收录" };
+
+// A FieldValue has no question id. Capture the active observation before each read.
+function observation(item, loads) {
+  const fields = [];
+  let firstError = null;
+  for (const role of Object.keys(roles)) {
+    if (!item.field_roles.includes(role)) continue;
+    const matches = loads.filter(r=>r.owner === item && r.role === role && r.field.role === role);
+    if (matches.length !== 1) continue;
+    const { value, source_ids, author } = matches[0].field;
+    const present = value.status === "present";
+    const text = present ? value.text : value.status === "not_present" ? absent[role] || "未见" :
+      value.status === "uncertain" ? "待核对" : "未知";
+    fields.push({ role, label:roles[role], text, status:value.status, source_ids, author });
+    const error = item.first_error;
+    if (role === "working" && author === "material" && present && error && !item.inherited_from &&
+        item.process_verdict !== "not_present" && item.question_id === error.question_id &&
+        source_ids.includes(error.source_id) &&
+        text.includes(error.quote)) firstError = error;
+  }
+  const saved = item.outcome === "saved";
+  return { fields, firstError, answer:item.answer_verdict, process:item.process_verdict,
+    correction:!saved ? null : item.corrected_at ? "已订正" : item.legacy ? "未知" : "尚未标记",
+    review:saved ? ({ pending_review:"待复习", recorded:"录入" })[item.review_state] || null : null };
+}
+
+function receipt(page) {
+  return {
+    counts:Object.keys(outcomes).map(key=>({label:outcomes[key],count:page.counts[key]})),
+    rows:page.items.map(row=>({ ...row,label:outcomes[row.outcome] }))
+  };
+}
+
+function decision(page, row, choice, subject) {
+  if (!page.items.includes(row)) return null;
+  if (subject === undefined) subject = ["resolved","parent"].includes(row.subject_resolution) ? row.subject_id : null;
+  if (choice === "wrong") {
+    if (!subject || !["needs_review","excluded"].includes(row.outcome)) return null;
+  } else if (choice !== "correct" || row.outcome !== "needs_review") return null;
+  return { expected_revision:row.decision_revision, expected_input_revision:page.revision,
+    question_id:row.question_id, decision:choice, subject_id:subject };
+}
+
+module.exports = { observation, receipt, decision };

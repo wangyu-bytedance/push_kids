@@ -1,0 +1,25 @@
+# EDU-04 本地实施增量 03
+
+2026-12-12 · EDU-04-SPEC-02 · EDU-CONTRACTS-02 + 03 批准增量 · R3 · PARTIAL。前轮基线、授权、失败和旧快照见 [EVD-02](EVD-02.md)。原快照是历史哈希，当前评审使用 [snapshot-03.sha256](snapshot-03.sha256)，SHA-256 491fbb4e5d7dd856e34170e8956fdf7441dd7d0626632905981b23d494f7814f。工作树基线 25412ff2605562e52ea65b0aff6e299669c12f8b，未修改索引。清单包括 11 个 tracked 文件和 8 个未跟踪路径（同上一轮，另修改 learning/edit_drafts.py），19/19 核对。公共依赖由各自 owner 固定。
+
+## 实测
+
+```bash
+uv run --no-sync pytest tests/integration/test_education_confirmation.py -q --tb=short -p no:cacheprovider
+uv run --no-sync pytest tests/integration/test_education_confirmation.py tests/integration/test_canonical_knowledge_intake.py tests/integration/test_automatic_intake.py tests/integration/test_math_decomposition_identity.py tests/integration/test_canonical_deletion.py tests/integration/test_education_textbook_resolution.py tests/integration/test_textbook_backfill.py tests/integration/test_edit_drafts.py tests/integration/test_education_end_to_end.py::test_education_http_contract_and_cancellation -q --tb=short -p no:cacheprovider -rs
+uv run --no-sync ruff check apps/api/src/push_kids/knowledge/{identity,identity_models,observed_points,batch_aggregation,observed_queries,canonical_cleanup,catalog_repository}.py apps/api/src/push_kids/learning/{service,edit_drafts,commit,save_results,resolutions,education_models,education_service,education_router,education_intake,backfill_commands}.py tests/integration/test_education_confirmation.py && uv run --no-sync ruff format --check apps/api/src/push_kids/knowledge/{identity,identity_models,observed_points,batch_aggregation,observed_queries,canonical_cleanup,catalog_repository}.py apps/api/src/push_kids/learning/{service,edit_drafts,commit,save_results,resolutions,education_models,education_service,education_router,education_intake,backfill_commands}.py tests/integration/test_education_confirmation.py && uv run --no-sync mypy --follow-imports=silent apps/api/src/push_kids/knowledge/{identity,identity_models,observed_points,batch_aggregation,observed_queries,canonical_cleanup,catalog_repository}.py apps/api/src/push_kids/learning/{service,edit_drafts,commit,save_results,resolutions,education_models,education_service,education_router,education_intake,backfill_commands}.py && uv run --no-sync python tools/check_architecture.py && git diff --check -- apps/api/src/push_kids/knowledge/{identity,identity_models,observed_points,batch_aggregation,observed_queries,canonical_cleanup,catalog_repository}.py apps/api/src/push_kids/learning/{service,edit_drafts,commit,save_results,resolutions,education_models,education_service,education_router,education_intake,backfill_commands}.py tests/integration/test_education_confirmation.py specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md
+shasum -a 256 -c specs/evidence/education-20261212/EDU-04/snapshot-03.sha256
+```
+
+- 第一条用于增量，以下 -k 选择均追加至该命令。-k 'terminal_input or second_command' 首次 2 failed（已终止索引不可用、夹具操作号过短）。修正操作号后 -k second_command 验证新键重复进入片提交，1 failed。改用 01 batch_receipt_scope 并持锁检查未决占用后第一条 23 passed。TP-03/05，旧草稿读取未开放，取消后仅能发现本人根收据。
+- -k 'split_uses or parent_content' 2 failed，真实成员拆分和内容编辑被拒。实现不可变内容覆盖、逐项来源和内容版本核验、原始题序及目标 ordinal 重排后 2 passed。-k merge_only 首次合并等价项被拒，1 failed。修复后 -k 'merge_only or split_uses or parent_content' 3 passed。TP-01/04/05，拆开两边均撤销自动资格，未确认新定义不允许合并，无隐式正式写入。
+- -k 'each_question or worker_only' 首次 3 failed。第二题引文裁去一个字仍能创建定义，另外两项尚无 auto_confirm 入口。使用 01 同题同源授权引用、02 全篇重建和 target_supported、03 当前 prepare/confirm 及本人原授权后第一条 29 passed。TP-01/04/07 合成子集。03 当前引用参数仍名 word_sources，04 对所有类型传映射并逐题复核。03 后续统一参数、更严格复核和多片定义须按新快照联验。
+- -k poem_text_conflict 首次同版全文异文未阻断，1 failed / 1 passed。新增同科同键 compatible_poem_texts 与同孩子有效已存发生核验，正文不入键。-k 'poem_text or parent_content or merge_only' 4 passed。TP-01/02/07，合成夹具仅证明同批冲突，未宣称真实历史全链通过。
+- 10 联调定位 .not_in_ 引发 HTTP 500，改为 SQLAlchemy .not_in，04 扫描无同类项。-k cancel_pending 1 passed，真实未决行及草稿标 stale，任务停止回调用合成对象。-k textbook_coverage_requires 缺书和目录漂移两例首败 2 failed / 1 passed；修复后 -k 'textbook_coverage_requires or worker_only or cancel_pending' 6 passed。TP-04/05/06，可信快照经 01 read_book，版本和目标引文重验通过后才可标覆盖，单元/主题需目录证明，02 append_occurrence 仅在正式事务内调用。
+- 测试失败均 exit 1，成功 exit 0。第二条当前全量定向 exit 0，175 passed，2 skipped（test_math_decomposition_identity.py:306 缺 review material bank），1 条 Starlette TestClient 弃用警告，40.41s。包括旧稿件回归和 10 的 HTTP 取消核对。第三条初次 mypy 提示构造及类型收窄等 19 项，补测后另有 E731。修正后第三条 exit 0，限定 ruff 与格式 18 文件，mypy 17 生产文件，运行时/延迟架构 297 模块无环，受限 diff 检查。第四条 19/19 OK。
+
+## 评审与交接
+
+- 10 注入 Operations，先完成作业租约和发布事务后以无活动事务 Session 调 auto_confirm(db,registry,actor,batch_id,revision,proposal_revision)。仅原 actor 原批次授权 auto、无续页、唯一已确认候选、无编辑可进。依旧未开生产执行器。正式片重验时钟、权限、版本、来源和发生时间。人工后续动作必须按原收据处理。
+- 旧卡 source_count 当前只读旧 KnowledgeObservedEvidence，新来源在发生路由。已转 10 协调读投影兼容，尚未擅增旧表复制或反向导入。跨科、改变身份、改变考点边的稿件仍需重解析。未验证完整长诗定义提交、历史异文跨批、真实目录单元正例、超过 100 项的执行器恢复、全链租约、SQL/字节压力及 MySQL 并发。应继续关注取消与片提交竞态、待决授权及重复提交保护。
+- 非本会话路径没有改动。对照 Feature、Behavior、架构、UI 和发布约束，新增聚合、原操作、冻结覆盖与受限清理须由主会话同步到当前正文，不能直接沿用旧版单科事实。UI 及发布流程无修改。合成夹具不替代金标或真实 66 图三轮、MCP、原生、真机。独立审查、部署和上传 NOT_RUN，保留 [active Spec](../../../active/EDU-04-AGGREGATION-AND-CONFIRMATION.md) APPROVED / IMPLEMENTING。无新增子代理或用量数据，收益 NOT_MEASURED。

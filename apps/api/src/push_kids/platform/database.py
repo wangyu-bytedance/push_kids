@@ -1,26 +1,39 @@
 from collections.abc import Generator
 from datetime import time
 from pathlib import Path
+from threading import Lock
 from uuid import uuid4
 
-from sqlalchemy import create_engine, event, inspect, text
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy import Table, UniqueConstraint, create_engine, event, inspect, text
+from sqlalchemy.engine import Connection, Inspector
+from sqlalchemy.engine.interfaces import ReflectedColumn
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import ORMExecuteState, Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from push_kids.children import curriculum_models  # noqa: F401 - ORM registration
+from push_kids.curriculum_progress import models as progress_models  # noqa: F401
 from push_kids.footprints import (
     models as footprint_models,  # noqa: F401 - explicit ORM registration
 )
-from push_kids.knowledge import (
+from push_kids.knowledge import (  # noqa: F401
+    content_models,
+    education_targets,
     historical_models,  # noqa: F401
     identity_models,  # noqa: F401
 )
 from push_kids.knowledge import learning_context as knowledge_context_models  # noqa: F401
 from push_kids.knowledge import review_models as review_material_models  # noqa: F401
+from push_kids.learning import education_models as learning_education_models  # noqa: F401
 from push_kids.learning import intake_models  # noqa: F401
 from push_kids.learning_suggestions import models as suggestion_models  # noqa: F401
+from push_kids.material_analysis import models as material_models  # noqa: F401
+from push_kids.mistakes import education_models as mistake_education_models  # noqa: F401
 from push_kids.mistakes import models as mistake_models  # noqa: F401
-from push_kids.persistence import early_review_slots_v1
+from push_kids.persistence import (
+    early_review_slots_v1,
+    education_operations,  # noqa: F401
+)
 from push_kids.persistence.canonical_schema_v1 import replace_legacy_name_constraint
 from push_kids.persistence.models import Base
 from push_kids.persistence.review_queue_v1 import uninstall as uninstall_review_queue_v1
@@ -35,8 +48,145 @@ def begin_sqlite_write(db: Session) -> None:
         db.connection().exec_driver_sql("BEGIN IMMEDIATE")
 
 
+def _education_type_matches(schema: Inspector, expected, actual) -> bool:
+    dialect = schema.bind.dialect
+    declared = expected.compile(dialect=dialect)
+    reflected = actual.compile(dialect=dialect)
+    if dialect.name == "mysql":
+        # MySQL 5.7 reports display widths and maps BOOL to TINYINT(1).
+        if declared == "BOOL":
+            return reflected == "TINYINT(1)"
+        if declared == "INTEGER":
+            return reflected in {"INTEGER", "INTEGER(11)"}
+        # The frozen 0036 DDL uses table-default CHAR(64) for progress
+        # digests. Only the VARCHAR(100) operation key specifies ascii_bin.
+        if declared == "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin":
+            return reflected == "CHAR(64)"
+    return declared == reflected
+
+
+def _check_education_keys(schema: Inspector, table: Table) -> None:
+    primary = schema.get_pk_constraint(table.name)["constrained_columns"]
+    if tuple(primary) != tuple(table.primary_key.columns.keys()):
+        raise RuntimeError(f"Education primary key mismatch: {table.name}")
+    expected = {
+        tuple(key.columns.keys()) for key in table.constraints if isinstance(key, UniqueConstraint)
+    }
+    keys: set[tuple[str | None, ...]] = {
+        tuple(key["column_names"]) for key in schema.get_unique_constraints(table.name)
+    }
+    indexes = {i["name"]: i for i in schema.get_indexes(table.name)}
+    # SQLite reports unique indexes separately. MySQL also reports its unique
+    # constraints as indexes. An unexpected uniqueness rule can reject legal writes.
+    keys.update(tuple(i["column_names"]) for i in indexes.values() if i["unique"])
+    if keys != expected:
+        raise RuntimeError(f"Education unique key mismatch: {table.name}")
+    for index in table.indexes:
+        found = indexes.get(index.name)
+        if (
+            found is None
+            or tuple(found["column_names"]) != tuple(index.columns.keys())
+            or bool(found["unique"]) != bool(index.unique)
+        ):
+            raise RuntimeError(f"Education index mismatch: {table.name}")
+    for idx in indexes.values():
+        options = idx.get("dialect_options", {})
+        if idx.get("column_sorting") or options.get("mysql_length") or options.get("mysql_prefix"):
+            raise RuntimeError(f"Education index options mismatch: {table.name}")
+    if schema.bind.dialect.name == "sqlite":
+        # Reflection skips expression indexes and omits direction and collation.
+        if not isinstance(schema.bind, Connection):
+            raise RuntimeError("Education inspection requires one connection")
+        invalid = schema.bind.execute(
+            text("""SELECT 1 FROM pragma_index_list(:name) i
+                JOIN pragma_index_xinfo(i.name) x ON x.key=1
+                WHERE i.partial OR x.cid<0 OR x.desc OR x.coll!='BINARY' LIMIT 1"""),
+            {"name": table.name},
+        ).first()
+        if invalid:
+            raise RuntimeError(f"Education index options mismatch: {table.name}")
+
+
+def _education_default_matches(table: str, column: ReflectedColumn) -> bool:
+    # Compare the frozen DDL, not ORM client defaults or FetchedValue. Never
+    # evaluate reflected expressions. In particular 'NULL' is a string.
+    if column.get("computed") or column.get("identity"):
+        return False
+    value = column.get("default")
+    if (table, column["name"]) == ("edu_inputs", "cancel_revision"):
+        return str(value).strip() in {"0", "'0'"}
+    return value is None or (column["nullable"] and str(value).strip().upper() == "NULL")
+
+
+def _check_education_schema(schema: Inspector, *, expanded: bool) -> None:
+    """Never infer new write support from a head number or a partially applied DDL."""
+    present = {name for name in schema.get_table_names() if name.startswith("edu_")}
+    tables = [t for t in Base.metadata.tables.values() if t.name.startswith("edu_")]
+    if not schema.has_table("mistake_inputs"):
+        raise RuntimeError("Education input table missing")
+    hint = {c["name"]: c for c in schema.get_columns("mistake_inputs")}
+    if "subject_id" not in hint:
+        raise RuntimeError("Education input subject missing")
+    if not _education_default_matches("mistake_inputs", hint["subject_id"]):
+        raise RuntimeError("Education input subject default mismatch")
+    if not expanded:
+        if present or "contract_version" in hint or hint["subject_id"]["nullable"]:
+            raise RuntimeError("Education expansion is incomplete")
+        return
+    if (
+        present != {t.name for t in tables}
+        or "contract_version" not in hint
+        or not hint["contract_version"]["nullable"]
+        or not _education_default_matches("mistake_inputs", hint["contract_version"])
+        or any(
+            not _education_type_matches(
+                schema, Base.metadata.tables["mistake_inputs"].c[name].type, hint[name]["type"]
+            )
+            for name in ("contract_version", "subject_id")
+        )
+        or not hint["subject_id"]["nullable"]
+    ):
+        raise RuntimeError("Education schema is incomplete")
+    for table in tables:
+        columns = {c["name"]: c for c in schema.get_columns(table.name)}
+        if set(columns) != set(table.columns.keys()) or any(
+            columns[c.name]["nullable"] != c.nullable
+            or not _education_type_matches(schema, c.type, columns[c.name]["type"])
+            or not _education_default_matches(table.name, columns[c.name])
+            for c in table.columns
+        ):
+            raise RuntimeError(f"Education column mismatch: {table.name}")
+        _check_education_keys(schema, table)
+        fks = {
+            (
+                tuple(f["constrained_columns"]),
+                f["referred_table"],
+                tuple(f["referred_columns"]),
+                f.get("options", {}).get("ondelete", "RESTRICT"),
+            )
+            for f in schema.get_foreign_keys(table.name)
+        }
+        expected_fks = {
+            (
+                tuple(k.column_keys),
+                k.referred_table.name,
+                tuple(e.column.name for e in k.elements),
+                k.ondelete or "RESTRICT",
+            )
+            for k in table.foreign_key_constraints
+        }
+        if fks != expected_fks:
+            raise RuntimeError(f"Education foreign key mismatch: {table.name}")
+    if schema.bind.dialect.name == "mysql":
+        operation_id = next(
+            c for c in schema.get_columns("edu_operations") if c["name"] == "operation_id"
+        )
+        if getattr(operation_id["type"], "collation", None) != "ascii_bin":
+            raise RuntimeError("Education operation keys must be case-sensitive")
+
+
 class Database:
-    expected_cloud_revision = "20261212_0035"
+    expected_cloud_revision = "20261212_0037"
 
     _local_read_indexes = {
         "ix_learning_submissions_family_child_state_created_id",
@@ -62,21 +212,25 @@ class Database:
         engine_options: dict[str, object] = {}
         if database_url == "sqlite:///:memory:":
             engine_options["poolclass"] = StaticPool
-        elif database_url.startswith("sqlite:///./"):
-            Path(database_url.removeprefix("sqlite:///")).parent.mkdir(parents=True, exist_ok=True)
         elif database_url.startswith("mysql"):
             connect_args.update({"connect_timeout": 10, "read_timeout": 15, "write_timeout": 15})
             engine_options.update(
                 {"pool_pre_ping": True, "pool_recycle": 1200, "pool_size": 5, "max_overflow": 5}
             )
         self.engine = create_engine(database_url, connect_args=connect_args, **engine_options)
+        self._existing_only = False
         if database_url.startswith("sqlite"):
+            event.listen(self.engine, "do_connect", self._sqlite_connect_options)
             event.listen(self.engine, "connect", self._enable_sqlite_foreign_keys)
+        self._schema_check = Lock()
+        self._verified_mode: bool | None = None
+        self._schema_generation: object | None = None
         self.session_factory = sessionmaker(
             bind=self.engine,
             expire_on_commit=False,
             class_=Session,
             info={
+                "education_schema_ready": None,
                 "empty_day_early_review_enabled": settings.empty_day_early_review_enabled,
                 "learning_suggestions_enabled": settings.learning_suggestions_enabled,
                 "review_worksheets_enabled": (
@@ -86,6 +240,31 @@ class Database:
                 "review_materials_enabled": settings.review_materials_enabled,
             },
         )
+        # Only this factory's sessions participate. A session opened before a
+        # failed check cannot resume, even if the next check succeeds.
+        event.listen(self.session_factory, "after_begin", self.require_current_schema)
+        event.listen(self.session_factory, "do_orm_execute", self._check_statement)
+        event.listen(self.session_factory, "before_flush", self.require_current_schema)
+        event.listen(self.session_factory, "before_commit", self.require_current_schema)
+
+    def require_current_schema(self, db: Session, *_args: object) -> None:
+        generation = self._schema_generation
+        if generation is None or db.info.get("_schema_generation") is not generation:
+            raise RuntimeError("Database schema not verified for this session")
+
+    def _check_statement(self, state: ORMExecuteState) -> None:
+        self.require_current_schema(state.session)
+
+    def _sqlite_connect_options(self, dialect, record, args, options) -> None:
+        # Maintenance may later perform an expressly requested write, but
+        # opening its connection must never create a database or directory.
+        if self._existing_only:
+            if options.get("uri") or args[0] == ":memory:":
+                raise RuntimeError("Existing SQLite schema required")
+            args[0] = Path(args[0]).absolute().as_uri() + "?mode=rw"
+            options["uri"] = True
+        elif (self.engine.url.database or "").startswith("./"):
+            Path(args[0]).parent.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
     def _enable_sqlite_foreign_keys(dbapi_connection, _connection_record) -> None:
@@ -95,7 +274,57 @@ class Database:
         finally:
             cursor.close()
 
-    def create_schema(self) -> None:
+    def create_schema(self, *, verify_only: bool = False) -> None:
+        if self.engine.dialect.name == "mysql":
+            # MySQL always uses explicit migrations, including local rehearsals.
+            try:
+                self.verify_cloud_schema()
+            except (RuntimeError, SQLAlchemyError):
+                if verify_only:
+                    raise RuntimeError("Existing MySQL schema verification failed") from None
+                raise
+            return
+        with self._schema_check:
+            self._existing_only = self._existing_only or verify_only
+            try:
+                self._create_local_schema()
+                self._publish_schema(True)
+            except Exception:
+                self._invalidate_schema()
+                if self._existing_only:
+                    raise RuntimeError("Existing SQLite schema verification failed") from None
+                raise
+
+    def _create_local_schema(self) -> None:
+        if self.engine.dialect.name == "sqlite":
+            schema = inspect(self.engine)
+            versions: list[str] = []
+            if schema.has_table("alembic_version"):
+                with self.engine.connect() as connection:
+                    versions = list(
+                        connection.scalars(text("SELECT version_num FROM alembic_version"))
+                    )
+                if versions and versions != [self.expected_cloud_revision]:
+                    raise RuntimeError("Versioned SQLite database requires explicit migration")
+            has_hint = schema.has_table("mistake_inputs")
+            input_columns = (
+                {c["name"] for c in schema.get_columns("mistake_inputs")} if has_hint else set()
+            )
+            if (
+                versions
+                or self._existing_only
+                or self._verified_mode is not None
+                or "contract_version" in input_columns
+                or any(name.startswith("edu_") for name in schema.get_table_names())
+            ):
+                # Never recreate a missing ownership table and expose its jobs to
+                # the old worker. Validate before local repairs or create_all.
+                with self.engine.connect() as connection:
+                    _check_education_schema(inspect(connection), expanded=True)
+                if versions or self._existing_only or self._verified_mode is not None:
+                    return
+            elif has_hint:
+                self._expand_local_mistake_input()
         Base.metadata.create_all(self.engine)
         self._upgrade_local_sqlite()
         if self.engine.dialect.name == "sqlite":
@@ -206,17 +435,67 @@ class Database:
                     WHERE x.family_id=c.family_id AND x.child_id=c.id)""")
                 )
 
+        with self.engine.connect() as connection:
+            _check_education_schema(inspect(connection), expanded=True)
+
+    def _expand_local_mistake_input(self) -> None:
+        """Only for unversioned local schemas, retaining all prior mistake input columns."""
+        from alembic.migration import MigrationContext
+        from alembic.operations import Operations
+        from sqlalchemy import Column, String
+
+        with self.engine.begin() as connection:
+            operations = Operations(MigrationContext.configure(connection))
+            with operations.batch_alter_table("mistake_inputs") as batch:
+                batch.add_column(Column("contract_version", String(12), nullable=True))
+                batch.alter_column("subject_id", existing_type=String(36), nullable=True)
+
+    def _invalidate_schema(self) -> None:
+        self._schema_generation = None
+        self.session_factory.configure(
+            info={
+                **self.session_factory.kw["info"],
+                "education_schema_ready": None,
+                "_schema_generation": None,
+            }
+        )
+
+    def _publish_schema(self, expanded: bool) -> None:
+        if self._verified_mode is not None and self._verified_mode != expanded:
+            raise RuntimeError("Database schema revision changed; restart required")
+        if self._schema_generation is not None:
+            return
+        self._verified_mode = expanded
+        self._schema_generation = object()
+        self.session_factory.configure(
+            info={
+                **self.session_factory.kw["info"],
+                "education_schema_ready": expanded,
+                "_schema_generation": self._schema_generation,
+            }
+        )
+
     def verify_cloud_schema(self, *, verify_triggers: bool = False) -> None:
         """Validate runtime-visible structure; release accounts also verify trigger metadata.
 
         MySQL requires TRIGGER privilege to expose that metadata. CRUD-only app
         accounts must not gain DDL privileges just to pass startup/readiness.
         """
+        with self._schema_check:
+            try:
+                expanded = self._inspect_cloud_schema(verify_triggers=verify_triggers)
+                self._publish_schema(expanded)
+            except Exception:
+                self._invalidate_schema()
+                raise
+
+    def _inspect_cloud_schema(self, *, verify_triggers: bool) -> bool:
         if self.engine.dialect.name != "mysql":
             raise RuntimeError("云环境数据库必须是 MySQL")
         with self.engine.connect() as connection:
-            revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
-            if revision != self.expected_cloud_revision:
+            versions = connection.scalars(text("SELECT version_num FROM alembic_version")).all()
+            expanded = versions == [self.expected_cloud_revision]
+            if not expanded and (verify_triggers or versions != ["20261212_0035"]):
                 raise RuntimeError("数据库 Schema 未迁移到当前版本")
             schema = inspect(connection)
             required = {
@@ -405,10 +684,21 @@ class Database:
                 for item in schema.get_unique_constraints("knowledge_items")
             ):
                 raise RuntimeError("数据库仍保留冲突的旧知识名称唯一约束")
+            _check_education_schema(schema, expanded=expanded)
+            return expanded
 
     def check_ready(self) -> None:
-        with self.engine.connect() as connection:
-            connection.execute(text("SELECT 1"))
+        with self._schema_check:
+            # SQLite has no second schema verification in /health/ready.
+            # A successful ping cannot restore a revoked generation.
+            if self.engine.dialect.name == "sqlite" and self._schema_generation is None:
+                raise RuntimeError("Database schema not verified")
+            try:
+                with self.engine.connect() as connection:
+                    connection.execute(text("SELECT 1"))
+            except Exception:
+                self._invalidate_schema()
+                raise
 
     def _upgrade_local_sqlite(self) -> None:
         """Apply the small pre-release SQLite evolution without hiding production migrations."""

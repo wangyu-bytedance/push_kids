@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: six frozen content samples retain their own knowledge and observation roles
+ok 1 - six frozen content samples retain their own knowledge and observation roles
+  ---
+  duration_ms: 3.586208
+  type: 'test'
+  ...
+# Subtest: poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+ok 2 - poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+  ---
+  duration_ms: 0.451667
+  type: 'test'
+  ...
+# Subtest: sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+ok 3 - sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+  ---
+  duration_ms: 0.653875
+  type: 'test'
+  ...
+# Subtest: unknown, unasked and unsupported versions stay distinct and read-only
+ok 4 - unknown, unasked and unsupported versions stay distinct and read-only
+  ---
+  duration_ms: 0.714625
+  type: 'test'
+  ...
+# Subtest: a content refresh only emits current presentation intents with no child content
+ok 5 - a content refresh only emits current presentation intents with no child content
+  ---
+  duration_ms: 0.579917
+  type: 'test'
+  ...
+# Subtest: two pages of one question use uploaded coordinates, never the displayed number or a URL
+ok 6 - two pages of one question use uploaded coordinates, never the displayed number or a URL
+  ---
+  duration_ms: 0.676958
+  type: 'test'
+  ...
+# Subtest: text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+ok 7 - text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+  ---
+  duration_ms: 0.412125
+  type: 'test'
+  ...
+# Subtest: loading, missing, expired and forbidden replace the old quote and restrict retries
+ok 8 - loading, missing, expired and forbidden replace the old quote and restrict retries
+  ---
+  duration_ms: 0.344916
+  type: 'test'
+  ...
+# Subtest: reject inverted, noninteger, oversized and unknown coordinate spaces
+ok 9 - reject inverted, noninteger, oversized and unknown coordinate spaces
+  ---
+  duration_ms: 0.653083
+  type: 'test'
+  ...
+# Subtest: invalid page and region metadata cannot anchor even a current downloaded image
+ok 10 - invalid page and region metadata cannot anchor even a current downloaded image
+  ---
+  duration_ms: 0.565208
+  type: 'test'
+  ...
+# Subtest: late callbacks and null payloads cannot restore previous state or emit an intent
+ok 11 - late callbacks and null payloads cannot restore previous state or emit an intent
+  ---
+  duration_ms: 0.5675
+  type: 'test'
+  ...
+# Subtest: long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+ok 12 - long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+  ---
+  duration_ms: 0.431625
+  type: 'test'
+  ...
+# Subtest: parent text keeps its provenance without an image or an inferred original
+ok 13 - parent text keeps its provenance without an image or an inferred original
+  ---
+  duration_ms: 0.257292
+  type: 'test'
+  ...
+# Subtest: proper name and excerpt distinguish false, unknown and unasked
+ok 14 - proper name and excerpt distinguish false, unknown and unasked
+  ---
+  duration_ms: 0.359417
+  type: 'test'
+  ...
+# Subtest: 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+ok 15 - 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+  ---
+  duration_ms: 0.191375
+  type: 'test'
+  ...
+# Subtest: 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+ok 16 - 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+  ---
+  duration_ms: 0.10225
+  type: 'test'
+  ...
+# Subtest: 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+ok 17 - 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+  ---
+  duration_ms: 0.327667
+  type: 'test'
+  ...
+# Subtest: 03 C02 invalid choices never truncate, fall back to all, or change the edit
+ok 18 - 03 C02 invalid choices never truncate, fall back to all, or change the edit
+  ---
+  duration_ms: 0.1095
+  type: 'test'
+  ...
+# Subtest: 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+ok 19 - 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+  ---
+  duration_ms: 0.24025
+  type: 'test'
+  ...
+# Subtest: 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+ok 20 - 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+  ---
+  duration_ms: 0.218792
+  type: 'test'
+  ...
+# Subtest: 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+ok 21 - 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+  ---
+  duration_ms: 0.21275
+  type: 'test'
+  ...
+# Subtest: 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+ok 22 - 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+  ---
+  duration_ms: 0.32375
+  type: 'test'
+  ...
+# Subtest: 03 C02 keep the three 02 branches while refusing to discard exclusions
+ok 23 - 03 C02 keep the three 02 branches while refusing to discard exclusions
+  ---
+  duration_ms: 0.04925
+  type: 'test'
+  ...
+# Subtest: 03 C02 equal counts never transfer consent to another frozen selection
+ok 24 - 03 C02 equal counts never transfer consent to another frozen selection
+  ---
+  duration_ms: 0.040084
+  type: 'test'
+  ...
+# Subtest: 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+ok 25 - 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+  ---
+  duration_ms: 0.100875
+  type: 'test'
+  ...
+# Subtest: 03 C01 the route stays tied to the original batch even if the host object changes
+ok 26 - 03 C01 the route stays tied to the original batch even if the host object changes
+  ---
+  duration_ms: 0.028208
+  type: 'test'
+  ...
+# Subtest: 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+ok 27 - 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+  ---
+  duration_ms: 0.062375
+  type: 'test'
+  ...
+# Subtest: 03 C03 automatic intake requires discovery support and this batch's explicit consent
+ok 28 - 03 C03 automatic intake requires discovery support and this batch's explicit consent
+  ---
+  duration_ms: 0.044292
+  type: 'test'
+  ...
+# Subtest: records/index resolves both shared components locally alongside UI05 controls
+ok 29 - records/index resolves both shared components locally alongside UI05 controls
+  ---
+  duration_ms: 1.223417
+  type: 'test'
+  ...
+# Subtest: submission/confirm resolves both shared components locally alongside UI05 controls
+ok 30 - submission/confirm resolves both shared components locally alongside UI05 controls
+  ---
+  duration_ms: 0.755667
+  type: 'test'
+  ...
+# Subtest: 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+ok 31 - 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+  ---
+  duration_ms: 0.602792
+  type: 'test'
+  ...
+# Subtest: 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+ok 32 - 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+  ---
+  duration_ms: 0.343125
+  type: 'test'
+  ...
+# Subtest: 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+ok 33 - 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+  ---
+  duration_ms: 0.048417
+  type: 'test'
+  ...
+# Subtest: 03 incomplete root or detail payloads cannot grant actions or expose private data
+ok 34 - 03 incomplete root or detail payloads cannot grant actions or expose private data
+  ---
+  duration_ms: 0.11875
+  type: 'test'
+  ...
+# Subtest: records opens only the matched child learning batch and leaves disabled capability on legacy flow
+ok 35 - records opens only the matched child learning batch and leaves disabled capability on legacy flow
+  ---
+  duration_ms: 6.811333
+  type: 'test'
+  ...
+# Subtest: learning page separates definition from explicit learning, binds content and exact source, then checks receipt
+ok 36 - learning page separates definition from explicit learning, binds content and exact source, then checks receipt
+  ---
+  duration_ms: 7.380125
+  type: 'test'
+  ...
+# Subtest: actual receipt lookup and cancellation pin the four clocks; hidden page removes prior data
+ok 37 - actual receipt lookup and cancellation pin the four clocks; hidden page removes prior data
+  ---
+  duration_ms: 4.650959
+  type: 'test'
+  ...
+# Subtest: progress page excludes one across pages, no default opt in, requires a fresh second confirmation
+ok 38 - progress page excludes one across pages, no default opt in, requires a fresh second confirmation
+  ---
+  duration_ms: 4.874208
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.361166

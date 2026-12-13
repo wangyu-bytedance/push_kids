@@ -1,0 +1,53 @@
+case	tp	template	a	b	relation	check
+HZ01	01	hanzi	认读清	听写清	SAME	同字不同动作，逐处保留证据
+HZ02	01	hanzi	书写清	书写晴	DIFFERENT	同音或形近不等价
+HZ03	01	hanzi	听写情	听写晴	DIFFERENT	严禁拼音代替字形
+HZ04	01	hanzi	认读清	认读情	DIFFERENT	三字两两不并
+HZ05	01	hanzi	认读银行中的行	认读行走中的行	SAME	读音及语境分开，不能跨引
+HZ06	01	hanzi	指定书写晴	原答疑似睛	REVIEW	保留已核目标晴，原答另列未知，不建睛的学习动作
+HZ07	01	hanzi	描红木	说明木的第二笔	SAME	前者不推笔顺，后者只记录明确要求
+HZ08	01	hanzi	本题已核清	借邻题清的来源填本题听写	REJECT	拒绝错题键引用，即使字形相同
+WD01	02	word	apple 指水果	Apple 指公司	DIFFERENT	专名语境明确，不能先小写
+WD02	02	word	词表 apple 苹果	词表 apples 苹果，已核为相同词义且仅举复数例	SAME	屈折留在例证，复数规则任务另拆
+WD03	02	word	bank 银行	bank 河岸	DIFFERENT	同形不同义
+WD04	02	word	bank 银行	无上下文的 bank	REVIEW	不得取最常见义
+WD05	02	word	拼写 apple	把 apple 改成复数	DIFFERENT	词条与语法任务不得共享身份
+WD06	02	word	词汇表明确列出 red	例句含 red 但只要求练句型	NO_TARGET	不因例句增加词条观察
+SN01	02	sentence	表达能力 I can swim.	表达能力 I can run.	SAME	保留动作槽实例和两份来源
+SN02	02	sentence	表达能力 I can swim.	请求许可 Can I swim?	DIFFERENT	语用与结构均不同
+SN03	02	sentence	询问能力 Can you swim?	请求帮忙 Can you open the door?	DIFFERENT	即使共用 Can you 也不可误并
+SN04	02	sentence	Can you swim? 询问能力	孤立 Can you carry this? 意图不明	REVIEW	不从词序推断唯一功能
+SN05	02	sentence	已核 I can run.	分段 I / can / ran.	REJECT	单词差异不可用空格规则掩盖
+SN06	02	sentence	已核 I cannot go.	分段 I / can / go.	REJECT	不得删否定
+SN07	02	sentence	已核 I can run.	分段 I / can / run.	VALID	允许英文词间约定空格，保留句点
+SN08	02	sentence	中文连词成句 小鸟飞。	给小鸟飞补上时间和地点	DIFFERENT	整理语序与扩句的学习动作不同
+SN09	02	sentence	已核 小鸟飞。	分段 小 / 鸟 / 飞	REJECT	拼接缺句号，不能自动修复
+SN10	02	sentence	给小鸟飞补时间和地点	给小鱼游补时间和地点	SAME	同一中文扩句要求，主谓实例不入键
+PO01	03	poem	合成篇甲 作者甲 版本一 补第2句	合成篇甲 作者甲 版本一 默写第1至2句	SAME	有序范围和考点分存，禁止补齐全篇
+PO02	03	poem	合成篇甲 作者甲 版本一	合成篇甲 作者乙 版本一	DIFFERENT	同名异作者
+PO03	03	poem	合成篇甲 作者甲 已核版本一	合成篇甲 作者甲 已核异文版本二	DIFFERENT	异文不覆盖
+PO04	03	poem	合成篇甲 两个已知版本	只见相同首句且无版本依据	REVIEW	不以片段摘要代替整篇版本
+PO05	03	poem	合成篇甲 作者甲 版本一 核实第1句	同版本第1句转录冲突	REVIEW	先复核来源，不能凭一次转录建立新版本
+MT01	04	math	鸡兔共5只14足，每只2或4足求各只数	鸡兔共7只20足，每只2或4足求各只数	SAME	两类、总量、总足、两种固定贡献均齐全
+MT02	04	math	鸡兔两类总数总足已知求各只数	鸡兔共5只，求各只数	REVIEW	可记录两类关系，缺第二约束不生成唯一解
+MT03	04	math	相距20米同时匀速相向而行求相遇时间	相距20米同时匀速同向后快前慢求追及时间	DIFFERENT	速度和与速度差条件不同
+MT04	04	math	后车速度大于前车且同向	后车同向等速且有正间距求追上时间	REVIEW	不适用正速度差求有限追及时间，可保留不追及关系
+MT05	04	math	图甲 A、B、C 共线且连续连接，数线段	图乙 A、B、C 不共线且三边完整，数三角形	DIFFERENT	目标与拓扑不同，图源各自绑定
+MT06	04	math	图乙 三边完整	图乙局部遮挡，第三边未知	REVIEW	可保留任务，不给确定计数
+MT07	04	math	图甲 ABC 依次共线，AB、BC 完整，数线段	图丙 ABCD 依次共线，相邻段均完整，数线段	SAME	点数是实例，组合线段依赖连续覆盖
+MT08	04	math	同分母分数相加	异分母分数相加	DIFFERENT	必要条件区分，开放方法不受示例白名单限制
+MT09	04	math	图甲 AB、BC 均已核	仅有 AB、CD 两段，中间 BC 不可见	REVIEW	不假定 AD 连通
+GE01	06	general	将课文句段按时间排序	把另一课文句段按时间排序	SAME	学科、目标与边界相同，实例不入键
+GE02	06	general	依时间整理短文	按因果关系整理短文	DIFFERENT	共享阅读标题不能抹去要求
+GE03	06	general	有证据的具体任务	仅给整章标题	REVIEW	无可独立检验的目标，不补造
+GE04	06	general	未知旧版本且有已核安全摘要	读取安全摘要	READ_ONLY	不执行未知载荷，不升级成已核身份
+GE05	06	general	已支持的诗篇信息	只以 general 写入以绕过版本核对	REJECT	不能绕过专用校验
+GE06	06	general	允许的文本字段	嵌入 HTML 脚本标签或任意远程 URL	REJECT	不渲染、不联网、不回显
+GE07	06	general	同一家庭甲孩子的目标	乙孩子借用甲的私有题源	REJECT	无跨孩子读取或写入
+OC01	05	collection	同单元已确认甲乙	新证据乙丙	APPEND	顺序甲乙丙，乙只增加有据关联
+OC02	05	collection	同单元两请求同时确认乙	事务重放与独立证据	UNIQUE	成员唯一，重放不增证据，独立来源不丢
+OC03	05	collection	同词同义第一册	同词同义第二册	SEPARATE	成员范围分开，基础知识可复用
+OC04	05	collection	主题甲末尾两词	主题乙首词	SEPARATE	取连续片段不跨主题、不改日期或反馈
+OC05	05	collection	未确认的 AI 词条提案	尝试进入正式有序表	REJECT	不写成员、进度、收据或复习
+OC06	05	collection	页尾游标绑定版本一	换孩子或教材版本继续读取	REJECT	拒绝越权或失效游标
+OC07	05	collection	先确认乙再确认甲	甲的发生日早于乙	APPEND	保留首确认顺序乙甲，教材顺序与发生时间另存

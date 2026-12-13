@@ -1,0 +1,45 @@
+{
+  "purpose": "EDU-06-SPEC-02 synthetic test data only. No DTO, credential, model result or live gold.",
+  "scope": ["F1", "C1", "S1"],
+  "book": "B1",
+  "directory": "D1",
+  "chapters_in_order": [
+    ["A1", "A2", "A3"],
+    ["B1a", "B2", "B3"],
+    ["C1a", "C2", "C3"],
+    ["D1a", "D2"],
+    ["E1", "E2"]
+  ],
+  "history_columns": ["family", "child", "subject", "identity", "fact"],
+  "history": [
+    ["F1", "C1", "S1", "A1", "verified_confirmed"],
+    ["F1", "C1", "S1", "A1", "verified_confirmed"],
+    ["F1", "C1", "S1", "B2", "verified_receipted_segment"],
+    ["F1", "C1", "S1", "A2", "ai_personal_only"],
+    ["F1", "C1", "S1", "A3", "draft"],
+    ["F1", "C1", "S1", "B1a", "definition_only"],
+    ["F1", "C1", "S1", "B3", "mistake_only"],
+    ["F1", "C2", "S1", "C1a", "verified_confirmed"],
+    ["F2", "C3", "S1", "C2", "verified_confirmed"],
+    ["F1", "C1", "S2", "C3", "verified_confirmed"]
+  ],
+  "expected_candidates_by_confirmed_chapter": {
+    "1": [],
+    "4": ["A2", "A3", "B1a", "B3", "C1a", "C2", "C3"],
+    "5": ["A2", "A3", "B1a", "B3", "C1a", "C2", "C3", "D1a", "D2"]
+  },
+  "large_case": {
+    "chapter_sizes": [21, 50, 30, 2],
+    "confirmed_chapter": 4,
+    "candidate_count": 101,
+    "pages_at_20": [20, 20, 20, 20, 20, 1],
+    "pages_at_50": [50, 50, 1],
+    "chapter_2_one_based_range": [22, 71],
+    "all_confirmation_chunks": [100, 1]
+  },
+  "clock": {
+    "parent_occurred_at": "2026-10-08T09:00:00+08:00",
+    "server_now": "2026-12-11T16:01:00Z",
+    "expected_first_due_if_opted_in": "2026-12-12"
+  }
+}

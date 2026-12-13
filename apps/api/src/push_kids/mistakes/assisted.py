@@ -3,11 +3,14 @@
 import json
 from collections import Counter
 
-from sqlalchemy import delete, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from push_kids.agent_processing.mistake_extraction import AssistedItem, AssistedSheet
+from push_kids.material_analysis.contracts import InputBinding, Issue, QuestionDetail
+from push_kids.material_analysis.evidence import QuestionEvidence
 from push_kids.mistakes.domain import canonical, digest
+from push_kids.mistakes.education_contracts import FirstError, Outcome, Verdict
 from push_kids.mistakes.models import (
     MistakeAttempt,
     MistakeInput,
@@ -15,6 +18,7 @@ from push_kids.mistakes.models import (
     MistakeSource,
 )
 from push_kids.mistakes.ownership import bump
+from push_kids.mistakes.service import lock_survivor, store_attempt, withdraw_attempt
 from push_kids.platform.errors import AppError, ConflictError, NotFoundError
 
 
@@ -55,8 +59,6 @@ def _persist(db: Session, row: MistakeInput, data: dict) -> None:
 
 
 def _save(db: Session, row: MistakeInput, sub, owner, media, entry: dict, basis: str) -> None:
-    from push_kids.mistakes.service import store_attempt
-
     assert row.revision
     q, attempt = store_attempt(
         db,
@@ -218,6 +220,7 @@ def decide(db: Session, row: MistakeInput, sub, owner, media, item_id: str, deci
                 MistakeQuestion.id == entry["question_id"],
             )
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
         attempt = db.scalar(
             select(MistakeAttempt)
@@ -229,34 +232,16 @@ def decide(db: Session, row: MistakeInput, sub, owner, media, item_id: str, deci
                 MistakeAttempt.question_id == entry["question_id"],
             )
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
-        if not q or not attempt:
+        if (
+            not q
+            or not attempt
+            or (q.family_id, q.child_id, q.id, attempt.id, attempt.input_id)
+            != (row.family_id, row.child_id, entry["question_id"], entry["attempt_id"], row.id)
+        ):
             raise ConflictError("错题已变化，请刷新后核对")
-        db.execute(
-            delete(MistakeAttempt).where(
-                MistakeAttempt.id == attempt.id,
-                MistakeAttempt.family_id == row.family_id,
-                MistakeAttempt.child_id == row.child_id,
-            )
-        )
-        db.flush()
-        remaining = db.scalar(
-            select(MistakeAttempt)
-            .where(
-                MistakeAttempt.family_id == row.family_id,
-                MistakeAttempt.child_id == row.child_id,
-                MistakeAttempt.question_id == q.id,
-            )
-            .order_by(MistakeAttempt.occurred_at.desc(), MistakeAttempt.id.desc())
-            .limit(1)
-        )
-        if remaining:
-            assert q.attempt_count and q.revision
-            q.attempt_count -= 1
-            q.latest_id, q.occurred_at = remaining.id, remaining.occurred_at
-            q.revision += 1
-        else:
-            db.delete(q)
+        withdraw_attempt(db, q, attempt, survivor=lock_survivor(db, q, attempt))
         data["items"].pop(entry["number"], None)
         entry.update(state="excluded", question_id=None, attempt_id=None, basis="parent_confirmed")
         bump(db, str(row.family_id), str(row.child_id))
@@ -267,3 +252,120 @@ def decide(db: Session, row: MistakeInput, sub, owner, media, item_id: str, deci
         e["number"] for e in data["entries"] if e["state"] in ("pending", "incomplete")
     ]
     _persist(db, row, data)
+
+
+def disposition(
+    batch: InputBinding,
+    node: QuestionEvidence,
+    checked: AssistedItem | None,
+    *,
+    assisted_enabled: bool = False,
+    process: Verdict = "not_checked",
+    first_error: FirstError | None = None,
+    ambiguous: bool = False,
+) -> tuple[Outcome, Issue | None]:
+    """Reduce only the authorized material unit, before assigning any formal IDs."""
+    question, refs, fields = node
+    if batch.kind != "mistake" or (batch.authorization == "assisted" and not assisted_enabled):
+        raise ValueError("capability_unavailable")
+    if (question.batch_id, question.revision) != (batch.batch_id, batch.revision):
+        raise ValueError("stale_revision")
+    if ambiguous:
+        return "needs_review", "ambiguous"
+    if question.transcription_status == "missing_material" or not question.statement:
+        return "missing_material", "missing_material"
+    if not question.subject_id:
+        return "needs_review", (
+            "missing_subject"
+            if question.subject_resolution in ("missing", "unconfigured")
+            else "subject_ambiguous"
+        )
+    if question.transcription_status != "readable" or question.issue:
+        return "needs_review", question.issue or "unreadable"
+    if not checked:
+        return "needs_review", "invalid_evidence"
+    if checked.verdict == "incomplete":
+        return "missing_material", "missing_material"
+    values = {f.role: f for f in fields}
+    answer = values.get("student_answer")
+    working = values.get("working")
+    if (process != "not_checked" or first_error is not None) and (
+        batch.authorization != "assisted"
+        or not working
+        or working.author != "material"
+        or working.value.status != "present"
+        or not working.source_ids
+        or process not in ("correct", "incorrect", "uncertain")
+    ):
+        return "needs_review", "invalid_evidence"
+    if checked.stem != question.statement or (
+        answer and (checked.answer or None) != (answer.value.text or None)
+    ):
+        return "needs_review", "invalid_evidence"
+    if batch.authorization == "parent_designated":
+        return "saved", "parent_decision"
+    if not answer or answer.value.status in ("uncertain", "legacy_unknown"):
+        return "needs_review", "answer_uncertain"
+    if answer.value.status == "not_present":
+        return "needs_review", "unanswered"
+    mark = values.get("teacher_annotation")
+    if not mark or mark.value.status != "not_present":
+        if process != "not_checked" or first_error:
+            return "needs_review", "teacher_conflict"
+        if mark and mark.author == "material" and mark.value.status == "present":
+            if checked.verdict == "marked_wrong" and checked.mark == mark.value.text:
+                return "saved", "incorrect"
+            if checked.verdict == "marked_correct" and mark.value.text in (
+                "√",
+                "✓",
+                "✔",
+                "对",
+                "正确",
+            ):
+                return "excluded", "verified_correct"
+        return "needs_review", "conflicting_marks"
+    if batch.authorization != "assisted":
+        return "needs_review", "unmarked"
+    if checked.reason == "unavailable":
+        return "needs_review", "service_failure"
+    if first_error is not None and (
+        process != "incorrect"
+        or not working
+        or working.author != "material"
+        or first_error.question_id != question.question_id
+        or first_error.source_id not in working.source_ids
+        or first_error.quote not in (working.value.text or "")
+        or not any(
+            ref.question_id == question.question_id
+            and ref.role == "working"
+            and ref.source_id == first_error.source_id
+            and first_error.quote in (ref.quote or "")
+            for ref in refs
+        )
+    ):
+        return "needs_review", "invalid_evidence"
+    if checked.verdict == "correct" and process == "incorrect":
+        return "needs_review", "process_conflict"
+    if not checked.expected or not checked.explanation or checked.mark:
+        return "needs_review", "uncertain"
+    if checked.verdict == "wrong":
+        return "saved", "incorrect"
+    if checked.verdict == "correct":
+        return "excluded", "verified_correct"
+    return "needs_review", "uncertain"
+
+
+def inherited_error(
+    current: QuestionDetail, previous: QuestionDetail, first: FirstError | None
+) -> bool:
+    """Only a known earlier first error on the same parent and subject may be carried."""
+    return bool(
+        first
+        and first.question_id == previous.question_id
+        and current.parent_question_id
+        and current.question_id != previous.question_id
+        and current.subject_id
+        and current.reading_order > previous.reading_order
+        and (current.batch_id, current.revision, current.parent_question_id, current.subject_id)
+        == (previous.batch_id, previous.revision, previous.parent_question_id, previous.subject_id)
+    )

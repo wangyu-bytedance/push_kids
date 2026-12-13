@@ -38,6 +38,7 @@ pytestmark = pytest.mark.skipif(not MYSQL_URL, reason="isolated MySQL URL not co
 
 def seed():
     database = Database(Settings(PUSH_KIDS_ENV="test", PUSH_KIDS_DATABASE_URL=MYSQL_URL))
+    database.verify_cloud_schema()
     family, child, submission, job = (str(uuid4()) for _ in range(4))
     with database.session_factory() as db:
         db.add(Family(id=family, display_name="synthetic"))

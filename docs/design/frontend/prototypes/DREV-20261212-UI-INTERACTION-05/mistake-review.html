@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>错题录入与错题集 · 集中预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#24372e;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}h1,h2,p{margin:0}a{color:#174c36;text-decoration:none}a:focus-visible{outline:3px solid #174c36;outline-offset:3px}.layout{max-width:1060px;margin:auto;display:grid;grid-template-columns:350px 430px;gap:64px;justify-content:center;padding:36px 20px}.intro{font-size:14px;color:#52675a}h1{font:700 30px/1.4 "Songti SC",serif;margin:12px 0}h2{font-size:16px;margin:24px 0 8px}.copy{margin:12px 0;color:#52675a}.links{display:flex;flex-direction:column;gap:8px}.scene{display:flex;min-height:52px;flex-direction:column;justify-content:center;border:1px solid #d0d9cd;background:#fffdf8;padding:10px 14px;border-radius:12px}.scene small{font-size:14px;color:#5b6e60}.scene[aria-current=true]{background:#e4eddf;border-color:#557c5e}.source{font-size:14px;display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.source a{text-decoration:underline;min-height:44px;display:flex;align-items:center}.viewer{width:430px;max-width:100%}.caption{font-size:14px;color:#52675a;min-height:58px;margin-bottom:12px}.frame{background:#fffdf8;border-radius:14px;padding:10px;width:410px;box-shadow:0 8px 30px #2a4f3317}iframe{display:block;border:0;width:390px;height:844px;background:#faf7f0}.scope{margin-top:18px;font-size:14px;color:#52675a}.warning{padding:12px;background:#f3ead8;border-radius:10px;color:#765923;font-size:14px}.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.shots figure{margin:0}.shots a{display:block}.shots img{display:block;width:100%;height:auto;border-radius:10px}.shots figcaption{font-size:14px;margin:7px 0;color:#52675a}@media(max-width:900px){.layout{grid-template-columns:minmax(0,430px);gap:24px;padding:20px 12px}.frame{max-width:100%;overflow:auto}.viewer{width:100%}h1{font-size:26px}.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.scene:last-child{grid-column:1/-1}}
+</style>
+<div class="layout">
+<aside>
+  <p class="intro">知芽 · 错题流程集中预览</p>
+  <h1>录入、核对，<br>再到错题集回看。</h1>
+  <p class="copy">点下面的场景，可直接操作已有原型。先展示原始风格、390×844；各源稿内可切换六种风格和另一档尺寸。</p>
+  <div class="warning">录入／当前页结果：设计05已批准，已合并每日任务折叠和删除独立建议卡。错题集：已有范围的3B目标效果，设计仍待批准。这里没有新增业务流程，也不代表已发布。</div>
+  <h2>记录页 · 设计05已批准</h2>
+  <div class="links">
+    <a class="scene" target="mistake-preview" aria-current="true" data-caption="错题录入 · 设计05已批准。照片、科目、单一录入按钮；无需先填写孩子作答与错因。" href="index.html?export&scene=S11-one&theme=original&width=390"><b>1 · 错题录入</b><small>照片录入／裁剪／科目</small></a>
+    <a class="scene" target="mistake-preview" data-caption="本批结果 · 设计05已批准。回执、核对和重试留在记录页；不自动跳错题集。" href="index.html?export&scene=S13-saved&theme=original&width=390"><b>2 · 当前批结果</b><small>已收录回执／同页返回</small></a>
+    <a class="scene" target="mistake-preview" data-caption="已存题内联详情 · 设计05已批准。孩子作答、参考结果与判定来源分列，可查看原图。" href="index.html?export&scene=S13-detail&theme=original&width=390"><b>3 · 当前页查看题目</b><small>已存题详情／原图／纠正</small></a>
+  </div>
+  <h2>错题集 · 3B目标效果待批准</h2>
+  <div class="links">
+    <a class="scene" target="mistake-preview" data-caption="错题集列表 · DREV-20261212-MISTAKE-REVIEW-01，待批准的3B目标效果。展示两态筛选及原有错题内容。" href="../DREV-20261212-MISTAKE-REVIEW-01/index.html?export&scene=list&theme=original&width=390"><b>4 · 错题集列表</b><small>列表／两态筛选／题目预览</small></a>
+    <a class="scene" target="mistake-preview" data-caption="错题集详情 · DREV-20261212-MISTAKE-REVIEW-01，待批准的3B目标效果。与记录页内联详情是不同访问入口。" href="../DREV-20261212-MISTAKE-REVIEW-01/index.html?export&scene=detail&theme=original&width=390"><b>5 · 错题集题目详情</b><small>原题与作答／复习状态</small></a>
+  </div>
+  <div class="source"><a href="index.html" target="_blank">设计05完整源稿</a><a href="../DREV-20261212-MISTAKE-REVIEW-01/index.html" target="_blank">3B完整源稿</a></div>
+  <p class="scope">本页仅导航和嵌入既有文件，不复制控制器，不修改已固定的设计源与导出。示例是合成内容；原型和截图不等于云端、真机或内容验收。</p>
+  <div class="source"><a href="../DREV-20261212-MISTAKE-NOTEBOOK-01/index.html?scene=list" target="_blank">历史已批错题集稿</a><a href="../DREV-20261212-AI-MISTAKE-CHECK-01/index.html?scene=detail" target="_blank">历史已批AI判题详情</a></div>
+</aside>
+<section class="viewer" aria-label="所选错题效果">
+  <p id="caption" class="caption" aria-live="polite">错题录入 · 设计05已批准。照片、科目、单一录入按钮；无需先填写孩子作答与错因。</p>
+  <div class="frame"><iframe name="mistake-preview" title="错题已有原型预览" src="index.html?export&scene=S11-one&theme=original&width=390"></iframe></div>
+  <h2>直接看已有导出</h2>
+  <div class="shots">
+    <figure><a href="../../snapshots/UI-019/DREV-20261212-UI-INTERACTION-04/original-S11-one-390x844.png"><img alt="设计05已批准：错题照片录入" src="../../snapshots/UI-019/DREV-20261212-UI-INTERACTION-04/original-S11-one-390x844.png"></a><figcaption>录入 · 设计05已批准</figcaption></figure>
+    <figure><a href="../../snapshots/UI-019/DREV-20261212-UI-INTERACTION-04/original-S13-saved-390x844.png"><img alt="设计05已批准：本批错题回执" src="../../snapshots/UI-019/DREV-20261212-UI-INTERACTION-04/original-S13-saved-390x844.png"></a><figcaption>回执 · 设计05已批准</figcaption></figure>
+    <figure><a href="../../snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-list-390x844.png"><img alt="待批准的3B目标效果：错题集列表" src="../../snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-list-390x844.png"></a><figcaption>错题集列表 · 3B待批准</figcaption></figure>
+    <figure><a href="../../snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-detail-390x844.png"><img alt="待批准的3B目标效果：错题集详情" src="../../snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/original-detail-390x844.png"></a><figcaption>错题集详情 · 3B待批准</figcaption></figure>
+  </div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.scene').forEach(link=>link.addEventListener('click',()=>{
+  document.querySelectorAll('.scene').forEach(item=>item.removeAttribute('aria-current'));
+  link.setAttribute('aria-current','true');
+  document.querySelector('#caption').textContent=link.dataset.caption;
+}));
+</script>
+</html>
+

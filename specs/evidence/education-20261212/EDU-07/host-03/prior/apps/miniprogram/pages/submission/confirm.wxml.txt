@@ -1,0 +1,107 @@
+<view class="{{theme.classes}} theme-page" style="{{theme.style}}">
+<import src="detail.wxml" />
+<import src="draft.wxml" />
+<import src="review-material.wxml" />
+<import src="intake.wxml" />
+<view class="page confirm-page {{loading || error || readOnly ? '' : 'sticky-cta'}}" aria-hidden="{{!!materialEditor}}">
+  <block wx:if="{{loading}}">
+    <view class="sk h20 mt2"></view>
+    <view class="sk card-sk"></view>
+    <view class="sk card-sk"></view>
+  </block>
+
+  <view class="pk-notice err mt2" wx:elif="{{error}}">
+    <theme-icon class="ico  sm" name="cloud-off" tone="danger" size="sm"></theme-icon>
+    <text class="n-txt">{{error}}</text>
+    <view class="theme-icon-action" aria-role="button" aria-label="重新读取" bindtap="load"><theme-icon name="refresh" tone="danger" size="sm"></theme-icon></view>
+  </view>
+
+  <template wx:elif="{{newIntake}}" is="intake-content" data="{{submission, canWrite, intakeView, intakeBusy, intakeError, intakeSubjects, intakeSubjectIndex, intakeSubjectName, intakeManual, intakeDate, intakeText, intakeTextKind, intakeSupplement, intakeKindNames, intakeCorrectionOpen, intakeCorrectionNote, intakeCommitIndex}}" />
+  <block wx:else>
+    <template is="review-material-state" data="{{loading: materialLoading, error: materialError}}" />
+    <!-- 只读态：已确认 / 已取消 / 还在整理 / 只读成员（D7、D8） -->
+    <block wx:if="{{readOnly}}">
+      <view class="theme-header">
+        <view class="rec-head">
+          <view class="grow">
+            <text class="rec-meta">学习于 {{submission.time_label}} · 提交于 {{submission.submitted_label}}</text>
+            <text class="rec-title">{{titleText}}</text>
+          </view>
+          <view class="pill {{statusTone}}">{{statusLabel}}</view>
+        </view>
+        <include src="../../presentation/theme/header-art.wxml" />
+      </view>
+
+      <view class="pk-notice err" wx:if="{{submission.state === 'failed'}}">
+        <theme-icon class="ico  sm" name="cloud-off" tone="danger" size="sm"></theme-icon>
+        <view class="n-txt">
+          <text class="n-t">这次没整理出来</text>
+          <text class="n-c">可以重试整理，或改成人工录入。原图和文字都已保留。</text>
+        </view>
+      </view>
+      <view class="pk-notice info" wx:elif="{{submission.awaiting_upload}}">
+        <theme-icon class="ico  sm" name="image" tone="ink" size="sm"></theme-icon>
+        <view class="n-txt">
+          <text class="n-t">照片还没有传完</text>
+          <text class="n-c">已上传 {{submission.media_count}} 张，可以补传后再继续整理。</text>
+        </view>
+      </view>
+      <view class="pk-notice quiet" wx:elif="{{submission.state === 'cancelled'}}">
+        <theme-icon class="ico  sm" name="info" tone="ink" size="sm"></theme-icon>
+        <text class="n-txt">这条提交已取消，原图已删除或不可再查看。</text>
+      </view>
+      <view class="pk-notice quiet" wx:elif="{{submission.state !== 'confirmed'}}">
+        <theme-icon class="ico  sm" name="refresh" tone="ink" size="sm"></theme-icon>
+        <text class="n-txt">{{statusLabel}}，整理好会自动出现在这里，也可以先去别的页面。</text>
+      </view>
+
+      <view class="mt3" wx:if="{{detailView.hasRecord}}">
+        <template is="rec-summary" data="{{view: detailView}}" />
+      </view>
+      <template is="rec-curriculum-reviews" data="{{view: detailView}}" />
+      <template is="review-material-readonly-draft" wx:if="{{submission.state === 'pending_confirmation'}}" data="{{items: readOnlyMaterials}}" />
+
+      <view class="mt3">
+        <submission-materials child-id="{{submission.child_id}}" submission-id="{{id}}"
+          submission-state="{{submission.state}}" default-open="{{submission.state !== 'confirmed'}}" />
+      </view>
+
+      <view class="mt3" wx:if="{{detailView.hasRecord}}">
+        <template is="rec-reviews" data="{{view: detailView, reviewsOpen, reviews, reviewsLoading, reviewsError, hasDue}}" />
+      </view>
+
+      <view class="pk-notice err mt3" wx:if="{{actionError}}">
+        <theme-icon class="ico  sm" name="warn" tone="danger" size="sm"></theme-icon>
+        <text class="n-txt">{{actionError}}</text>
+      </view>
+
+      <block wx:if="{{canWrite && submission.state !== 'confirmed' && submission.state !== 'cancelled'}}">
+        <template is="rec-draft-actions" data="{{state: submission.state, awaitingUpload: submission.awaiting_upload && submission.media_count < 9, canFinalize: submission.can_finalize_upload, saving}}" />
+      </block>
+      <view class="pk-notice quiet mt3" wx:elif="{{!canWrite}}">
+        <theme-icon class="ico  sm" name="eye" tone="ink" size="sm"></theme-icon>
+        <text class="n-txt">你现在是只读成员，可以查看这条记录，暂时不能确认或修改。</text>
+      </view>
+      <view class="safe-tail"></view>
+    </block>
+
+    <!-- 可编辑草稿：AI 整理草稿（E1 / E2）、人工录入（E3）、保存失败（E4） -->
+    <block wx:else>
+      <template is="draft-form" data="{{manual, saving, saveError, proposal, groups, subjectPicks, subjectReview, submission, hasReviewMatches, theme}}" />
+
+      <view class="mt4">
+        <submission-materials child-id="{{submission.child_id}}" submission-id="{{id}}"
+          submission-state="{{submission.state}}" default-open="{{false}}" />
+      </view>
+
+      <view class="safe-tail"></view>
+    </block>
+  </block>
+</view>
+
+<block wx:if="{{!newIntake && !loading && !error && !readOnly && !materialEditor}}">
+  <template is="draft-cta" data="{{saving, saveError}}" />
+</block>
+<template is="review-material-editor" data="{{editor: materialEditor}}" />
+
+</view>

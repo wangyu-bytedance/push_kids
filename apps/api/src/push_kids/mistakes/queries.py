@@ -9,6 +9,39 @@ from sqlalchemy.orm import Session, load_only
 from push_kids.children.service import ChildrenService
 from push_kids.learning import mistake_commands as inputs
 from push_kids.mistakes.domain import decisions_allowed
+from push_kids.mistakes.education_queries import (
+    attempt_field as attempt_field,
+)
+from push_kids.mistakes.education_queries import (
+    attempt_links as attempt_links,
+)
+from push_kids.mistakes.education_queries import (
+    attempt_observation as attempt_observation,
+)
+from push_kids.mistakes.education_queries import (
+    attempt_page as attempt_page,
+)
+from push_kids.mistakes.education_queries import (
+    attempt_sources as attempt_sources,
+)
+from push_kids.mistakes.education_queries import (
+    cards as cards,
+)
+from push_kids.mistakes.education_queries import (
+    eligibility as eligibility,
+)
+from push_kids.mistakes.education_queries import (
+    entry_summary as entry_summary,
+)
+from push_kids.mistakes.education_queries import (
+    links as links,
+)
+from push_kids.mistakes.education_queries import (
+    result_observation as result_observation,
+)
+from push_kids.mistakes.education_queries import (
+    result_page as result_page,
+)
 from push_kids.mistakes.models import MistakeAttempt as Attempt
 from push_kids.mistakes.models import MistakeInput, MistakeInventory
 from push_kids.mistakes.models import MistakeKnowledgeLink as Link
@@ -205,19 +238,6 @@ def attempt_data(a: Attempt) -> dict:
         "basis": a.basis,
         "mark": a.mark,
     }
-
-
-def links(db: Session, q: Question) -> list[Link]:
-    return list(
-        db.scalars(
-            select(Link)
-            .where(
-                Link.family_id == q.family_id, Link.child_id == q.child_id, Link.question_id == q.id
-            )
-            .order_by(Link.concept_id, Link.point_id)
-            .limit(20)
-        )
-    )
 
 
 def detail(

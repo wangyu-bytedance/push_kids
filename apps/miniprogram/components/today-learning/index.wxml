@@ -2,8 +2,7 @@
 <view class="sec study-region" wx:if="{{card}}" aria-hidden="{{!!sheet}}">
   <view class="sec-bar"><text class="s-t">今日学习</text></view>
   <view class="sec-rule"></view>
-  <view class="pk-card study-card" wx:if="{{card === 'task' || card === 'proposal'}}">
-    <block wx:if="{{card === 'task'}}">
+  <view class="pk-card study-card" wx:if="{{card === 'task'}}">
       <text class="study-status">{{current.task.last_partial_at ? '已记录部分 · 继续待学' : '家长已确认 · 待学'}}</text>
       <text class="study-title">{{current.task.content.title}}</text>
       <text class="study-meta">{{current.task.content.subject_name}}{{current.task.content.estimated_minutes ? ' · 预计 ' + current.task.content.estimated_minutes + ' 分钟' : ''}}</text>
@@ -14,12 +13,6 @@
         <button class="link-btn study-card-remove" bindtap="openRemove">删除并换一项</button>
       </block>
       <text class="study-copy" wx:else>当前为只读，请有编辑权限的家长记录。</text>
-    </block>
-    <block wx:else>
-      <text class="study-title">{{current.proposal.title}}</text>
-      <text class="study-meta">{{current.proposal.subject_name}}{{current.proposal.estimated_minutes ? ' · 预计 ' + current.proposal.estimated_minutes + ' 分钟' : ''}} · AI 建议</text>
-      <button class="btn md secondary" focus="{{restoreFocus}}" bindtap="open">查看学习建议</button>
-    </block>
   </view>
   <view class="study-progress" wx:else aria-role="status">
     <text>{{card === 'generating' ? '正在准备学习建议' : card === 'generation-error' ? '学习建议暂时没准备好' : card === 'stale' ? '学习内容有更新，请重新准备建议' : '已移除待学，可以重新准备建议'}}</text>

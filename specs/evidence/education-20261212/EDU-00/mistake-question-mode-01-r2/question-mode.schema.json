@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MistakeQuestionMode01",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "view",
+    "child_id",
+    "id",
+    "attempt_id",
+    "revision",
+    "has_education_attempts"
+  ],
+  "properties": {
+    "view": {
+      "const": "question_mode_v1"
+    },
+    "id": {
+      "$ref": "#/$defs/Id"
+    },
+    "child_id": {
+      "$ref": "#/$defs/Id"
+    },
+    "attempt_id": {
+      "$ref": "#/$defs/Id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "has_education_attempts": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "minLength": 1,
+      "maxLength": 36,
+      "not": {
+        "pattern": "[^A-Za-z0-9._:-]"
+      }
+    }
+  },
+  "examples": [
+    {
+      "view": "question_mode_v1",
+      "child_id": "c1",
+      "id": "q1",
+      "attempt_id": "a2",
+      "revision": 2,
+      "has_education_attempts": true
+    },
+    {
+      "view": "question_mode_v1",
+      "child_id": "c1",
+      "id": "q1",
+      "attempt_id": "a2",
+      "revision": 3,
+      "has_education_attempts": false
+    }
+  ]
+}

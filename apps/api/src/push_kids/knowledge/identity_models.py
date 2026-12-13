@@ -1,6 +1,16 @@
 """Owned catalogue, observed scope and provenance for canonical knowledge."""
 
-from sqlalchemy import Boolean, Column, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    CHAR,
+    Boolean,
+    Column,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 
 from push_kids.persistence.models import Base, new_id
 from push_kids.persistence.types import UTCDateTime
@@ -138,3 +148,33 @@ class LegacyExamPointLink(Base):
         nullable=False,
     )
     reviewed = Column(Boolean, nullable=False, default=False)
+
+
+class DefinitionMap(Base):
+    """Reviewed semantic mappings only. The original definition signature stays immutable."""
+
+    __tablename__ = "edu_definition_map"
+    __table_args__ = (
+        UniqueConstraint(
+            "scope_key",
+            "subject_name",
+            "signature_version",
+            "semantic_key",
+            name="uq_edu_definition_map_key",
+        ),
+        Index("ix_edu_definition_map_concept", "scope_key", "subject_name", "concept_id"),
+    )
+    id = Column(String(36), primary_key=True, default=new_id)
+    created_at = Column(UTCDateTime(), nullable=False, default=utcnow)
+    scope_key = Column(String(80), nullable=False)
+    subject_name = Column(String(40), nullable=False)
+    signature_version = Column(Integer, nullable=False)
+    semantic_key = Column(CHAR(64), nullable=False)
+    concept_id = Column(
+        String(36),
+        ForeignKey("knowledge_concept_definitions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    original_signature = Column(CHAR(64), nullable=False)
+    reviewed = Column(Boolean, nullable=False)

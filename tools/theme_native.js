@@ -21,8 +21,25 @@ const caseFilter = process.argv.find((v) => v.startsWith("--case="))?.slice(7);
 const headerBlend = process.argv.includes("--header-blend");
 const navigation = process.argv.includes("--navigation");
 const childHeading = process.argv.includes("--child-heading");
+const interaction = process.argv.includes("--interaction");
+const interactionFixtures = interaction ? [require("./interaction_record_fixtures"), require("./interaction_settings_fixtures")] : [];
+let interactionManifest, interactionBaseline;
+if (interaction) {
+  if (!Object.hasOwn(currentViewports, width)) throw Error("Interaction uses only current 390/430 viewports");
+  interactionManifest = JSON.parse(fs.readFileSync(path.join(project, "schedule-native-manifest.json"), "utf8"));
+  if (interactionManifest.marker !== "schedule-native-offline-v1" ||
+      interactionManifest.spec_revision !== "UI-INTERACTION-SPEC-05" ||
+      interactionManifest.design_revision !== "DREV-20261212-UI-INTERACTION-05") throw Error("Prepared interaction Spec05 copy required");
+  for (const [file, expected] of Object.entries(interactionManifest.prepared_sha256)) {
+    if (file === "project.private.config.json") continue;
+    const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(project, file))).digest("hex");
+    if (digest !== expected) throw Error("Prepared interaction source changed: " + file);
+  }
+}
 const headerCapture = headerBlend || childHeading;
-const themes = only ? registry.listThemes().filter((t) => t.id === only) : registry.listThemes();
+const registeredThemes = registry.listThemes();
+const themes = only ? registeredThemes.filter((t) => t.id === only) : registeredThemes;
+if (interaction && !themes.length) throw Error("Unknown interaction theme: " + only);
 const child = { id: "synthetic", name: "小满", label: "小满", avatar: "满", active: true,
   grade: "小学二年级", gradeLabel: "小学二年级", daily_budget_minutes: 15 };
 const common = { loading: false, error: "", children: [child], child, childId: child.id, childIndex: 0,
@@ -233,6 +250,61 @@ const navigationGeometry = `function(){return new Promise(resolve=>{
     base_library:wx.getAppBaseInfo().SDKVersion,nodes:[].concat(...groups),
     source:'native selector bounds; synthetic fixtures; production WXML/WXSS; loading suppressed'}));
 })}`;
+const interactionControls = [".btn", ".icon-btn", ".m-switch button", ".rm", ".up-tile", ".pcell.add", ".pimg", ".voice-touch", ".m-check", ".child-chip",
+  ".m-learn-close", ".m-detail-close", ".m-consent", ".curriculum-entry", ".curriculum-close", ".subject-close",
+  ".curriculum-picker", ".pk-picker", ".curriculum-sheet .curriculum-action", ".subject-sheet .subject-change"];
+const interactionBounds = [".page", ".pk-sheet", ".m-form", ".pk-notice", ".pk-textarea", ".pk-input",
+  ".record-cta", ".pgrid", ".pimg", ".curriculum-note", ".curriculum-latest", ".subject-list"];
+async function interactionGeometry(item) {
+  const expected = item.expected || {};
+  const countKeys = Object.keys(expected.counts || expected).filter(key => key.startsWith("."));
+  const selectors = [...new Set([...interactionControls, ...interactionBounds, ...countKeys,
+    ...Object.keys(expected.minCounts || {}), ...(expected.hidden || []), ".tabbar"])];
+  return call(`function(selectors){return new Promise(resolve=>{
+    const p=getCurrentPages().slice(-1)[0],w=wx.getWindowInfo();
+    function collect(host,label){return new Promise(done=>{
+      const q=wx.createSelectorQuery().in(host);selectors.forEach(s=>q.selectAll(s).boundingClientRect());
+      q.exec(groups=>done(selectors.flatMap((selector,i)=>(groups[i]||[]).map(
+        ({left,right,top,bottom,width,height})=>({host:label,selector,left,right,top,bottom,width,height})))));
+    });}
+    const jobs=[collect(p,'page')],bar=p.getTabBar&&p.getTabBar();if(bar)jobs.push(collect(bar,'tab-bar'));
+    Promise.all(jobs).then(groups=>resolve({route:p.route,theme:p.data.theme.id,
+      viewport:{width:w.windowWidth,height:w.windowHeight,screenWidth:w.screenWidth,screenHeight:w.screenHeight},
+      base_library:wx.getAppBaseInfo().SDKVersion,nodes:[].concat(...groups),
+      learnConfirmed:!!(p.data.m&&p.data.m.learnConfirmed),
+      source:'native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS'}));
+  })}`, [selectors]);
+}
+async function interactionGuard() {
+  const status = await call("function(){const a=getApp();return a.scheduleNativeFixtureStatus&&a.scheduleNativeFixtureStatus();}");
+  if (!status || status.marker !== interactionManifest.marker || status.useCloud || status.transportAttempts !== 0 ||
+      !Number.isInteger(status.businessRequests) || (interactionBaseline && status.businessRequests !== interactionBaseline.businessRequests))
+    throw Error("Interaction offline transport contract failed: " + JSON.stringify(status));
+  return status;
+}
+function validateInteraction(measured, item) {
+  const nodes = selector => measured.nodes.filter(node => node.host === "page" && node.selector === selector);
+  const expected = item.expected || {}, counts = expected.counts || expected;
+  for (const [selector, count] of Object.entries(counts)) {
+    if (selector.startsWith(".") && nodes(selector).length !== count)
+      measured.validation_errors.push("Expected " + selector + "=" + count + ", got " + nodes(selector).length);
+  }
+  for (const [selector, count] of Object.entries(expected.minCounts || {})) {
+    if (nodes(selector).length < count) measured.validation_errors.push("Missing controls: " + selector);
+  }
+  for (const selector of expected.hidden || []) {
+    if (nodes(selector).length) measured.validation_errors.push("Removed control is still present: " + selector);
+  }
+  if (expected.learnConfirmed !== undefined && measured.learnConfirmed !== expected.learnConfirmed)
+    measured.validation_errors.push("Learning confirmation must start unchecked");
+  const modal = item.data.curriculumOpen || item.data.showSubjectManager || item.data.m?.learnOpen || item.data.m?.focus;
+  if (item.data.m?.focus && !item.data.m?.learnOpen && nodes(".m-detail-close").length !== 1)
+    measured.validation_errors.push("Detail dialog needs its close control");
+  if (modal && measured.nodes.some(node => node.host === "tab-bar" && node.selector === ".tabbar"))
+    measured.validation_errors.push("Modal background navigation must be hidden");
+  measured.native_viewer = item.nativeAction ? "NOT_RUN/sourceCTA_only" : "N/A";
+  measured.system_confirmation = item.data.subjectConfirming ? "NOT_RUN/underlying_sheet_only" : "N/A";
+}
 const headerGeometry = `function(){return new Promise(resolve=>{
   const p=getCurrentPages().slice(-1)[0], info=wx.getWindowInfo();
   const selectors=['.theme-header','.theme-header-art','.theme-header-content','.theme-header .pg-title',
@@ -352,10 +424,11 @@ async function capture(theme, item) {
     "const p=getCurrentPages().slice(-1)[0],bar=p.getTabBar&&p.getTabBar();" +
     "if(bar){const tabs=['pages/today/index','pages/mistakes/index','pages/records/index','pages/reports/index','pages/settings/index'];" +
     "bar.setData({selected:tabs.indexOf(p.route)});}" +
+    "if(action==='interaction'){p.hidden=false;if(p.syncSettingsOverlay)p.syncSettingsOverlay();if(p.syncMistakeOverlay)p.syncMistakeOverlay();if(bar&&bar.syncSelected)bar.syncSelected();}" +
     "if(action==='picker')p.openThemePicker();if(action!=='header')wx.pageScrollTo({scrollTop:action==='diary'?100000:0,duration:0});return true;}",
-  [theme.id, item.data, headerCapture ? "header" : item.action || ""]);
+  [theme.id, item.data, interaction ? "interaction" : headerCapture ? "header" : item.action || ""]);
   await pause(140);
-  const measured = await call(navigation ? navigationGeometry : headerCapture ? headerGeometry : geometry);
+  const measured = interaction ? await interactionGeometry(item) : await call(navigation ? navigationGeometry : headerCapture ? headerGeometry : geometry);
   if (navigation && item.route === "pages/settings/index") {
     measured.styles = await readHeaderStyles([".diary-entry .r-s", ".diary-heading"]);
     const subtitle = measured.nodes.find(n => n.selector === ".diary-entry .r-s");
@@ -386,15 +459,23 @@ async function capture(theme, item) {
       title.height > parseFloat(title.lineHeight) + 1 || title.left < -1 || title.right > width + 1))
     measured.validation_errors.push("Fixed report title must remain a full 24px line");
   const banner = measured.nodes.find((n) => n.host === "page" && n.selector === ".theme-header-art");
-  if (item.route === "pages/records/index" && theme.assets.hero && !item.data.themeArtFailed && !banner)
+  if (!interaction && item.route === "pages/records/index" && theme.assets.hero && !item.data.themeArtFailed && !banner)
     measured.validation_errors.push("Expected record banner is absent");
   if (banner && (Math.abs(banner.height - banner.width * 304 / 780) > 1 || banner.left < -1 || banner.right > width + 1))
     measured.validation_errors.push("Record banner must retain its natural ratio inside the viewport");
   if (item.category === "navigation") validateNavigation(measured, item);
-  measured.touch_errors = measured.nodes.filter((n) => [".btn", ".theme-picker-close", ".theme-choice", ".icon-btn", ".add-entry"].includes(n.selector)
+  if (interaction) {
+    validateInteraction(measured, item);
+    measured.offline_guard = await interactionGuard();
+    measured.styles = await readHeaderStyles([".help.center", ".add-photo-tile .us", ".curriculum-note", ".subject-note"]);
+    for (const [selector, style] of Object.entries(measured.styles)) {
+      if (parseFloat(style["font-size"]) < 14) measured.validation_errors.push("Body text below14px: " + selector);
+    }
+  }
+  measured.touch_errors = measured.nodes.filter((n) => (interaction ? interactionControls : [".btn", ".theme-picker-close", ".theme-choice", ".icon-btn", ".add-entry"]).includes(n.selector)
     && (n.height < 43.5 || n.width < 43.5)).map((n) => ({ selector: n.selector, width: n.width, height: n.height }));
   if (measured.touch_errors.length) measured.validation_errors.push("Native control touch target below44px");
-  measured.horizontal_overflow = measured.nodes.filter((n) => [".page", ".theme-picker-sheet", ".grade-sheet", ".pk-sheet"].includes(n.selector)
+  measured.horizontal_overflow = measured.nodes.filter((n) => (interaction ? [...interactionBounds, ...interactionControls] : [".page", ".theme-picker-sheet", ".grade-sheet", ".pk-sheet"]).includes(n.selector)
     && (n.left < -1 || n.right > width + 1)).map((n) => ({ selector: n.selector, left: n.left, right: n.right }));
   if (headerCapture) {
     measured.styles = await readHeaderStyles();
@@ -545,13 +626,17 @@ async function run() {
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   fs.mkdirSync(out, { recursive: true });
   const start = Date.now(), results = [], failures = [];
-  const matrixKind = navigation ? "-navigation" : childHeading ? "-child-heading" : headerBlend ? "-headers" : "";
+  const matrixKind = interaction ? "-interaction" : navigation ? "-navigation" : childHeading ? "-child-heading" : headerBlend ? "-headers" : "";
   const reportFile = path.join(out, "matrix" + matrixKind + (only ? "-" + only : "") + (caseFilter ? "-" + caseFilter : "") +
     ".json");
   const saveReport = () => fs.writeFileSync(reportFile, JSON.stringify({ width, themes: themes.map((t) => t.id),
     groups: results.length, elapsed_ms: Date.now() - start, results, failures, navigation_diagnostics: navigationDiagnostics,
     source_manifest_sha256: crypto.createHash("sha256").update(fs.readFileSync(path.join(out, "source-sha256.json"))).digest("hex") }, null, 2) + "\n");
   fs.copyFileSync(path.join(project, "theme-source-sha256.json"), path.join(out, "source-sha256.json"));
+  if (interaction) {
+    fs.copyFileSync(path.join(project, "schedule-native-manifest.json"), path.join(out, "prepared-manifest.json"));
+    interactionBaseline = await interactionGuard();
+  }
   if (process.argv.includes("--child-sheet-actions")) {
     await childSheetActions();
     return;
@@ -583,20 +668,23 @@ async function run() {
           draft:p.data.dailyTaskName,minutes:p.data.dailyTaskMinutes,
           preference:wx.getStorageSync('pk.theme.v1'),business_requests:app.themeFixtureRequestCount()-before,
           next_tick_ms:Date.now()-started,latency_scope:'native nextTick, not visible stability or real-device timing'};
-      }`, [themes[i].id, themes[(i + 1) % themes.length].id]);
+      }`, [themes[i].id, registeredThemes[(registeredThemes.findIndex(t => t.id === themes[i].id) + 1) % registeredThemes.length].id]);
       if (!result.staged || !result.cancelled || !result.closed || result.current !== themes[i].id ||
           result.page !== result.current || result.picker !== result.current || result.tab !== result.current ||
           result.draft !== "未提交的自然观察" || result.minutes !== "25" || result.preference.id !== result.current || result.business_requests !== 0)
         throw Error("Native theme action contract failed: " + JSON.stringify(result));
       actions.push(result);
     }
+    if (interaction) await interactionGuard();
     fs.writeFileSync(path.join(out, "actions.json"), JSON.stringify(actions, null, 2) + "\n");
     console.log("NATIVE_THEME_ACTIONS_PASS " + actions.length);return;
   }
-  const allItems = navigation ? navigationScenarios : childHeading ? childHeadingScenarios : headerBlend ? headerScenarios : [...appConfig.pages.map((route) => ({ name: route.replace(/^pages\//, "").replace(/\//g, "-"),
+  const allItems = interaction ? interactionFixtures.flatMap(source => source.scenes.map(source.fixture)) : navigation ? navigationScenarios : childHeading ? childHeadingScenarios : headerBlend ? headerScenarios : [...appConfig.pages.map((route) => ({ name: route.replace(/^pages\//, "").replace(/\//g, "-"),
     category: "route", route, data: { ...common, ...fixtures[route] } })), ...shared.map((s) => ({ ...s, name: "state-" + s.name, category: "state" })),
     ...(process.argv.includes("--refinement") ? refinement : [])];
   const items = caseFilter ? allItems.filter((item) => caseFilter.split(",").includes(item.name)) : allItems;
+  if (interaction && (!items.length || (caseFilter && caseFilter.split(",").some(name => !allItems.some(item => item.name === name)))))
+    throw Error("Unknown interaction scene filter: " + caseFilter);
   saveReport();
   // Keep each native route open while checking its themes; this bounds WebView churn.
   let consecutiveFailures = 0;

@@ -1,5 +1,13 @@
 # Specs Directory
 
+2026-12-12 [今日提示与日程操作顺序](active/UI-20261212-FUTURE-REVIEW-NOTICE.md) · `UI-INTERACTION-SPEC-06` DRAFT / [设计06](../docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/FRONTEND-SPEC.md) AWAITING_APPROVAL。合并删除未来复习提示、日程右侧「添加→最右折叠箭头」两条批注；当前生产已无日期提示，但按钮仍为旧顺序，审批后再改原组件。生产本轮无改动，Spec05结论保持。
+
+Education 迁移的[首轮交接](evidence/education-20261212/EDU-10/HANDOFF.md)和[审阅包](evidence/education-20261212/EDU-10/REVIEW-PACKAGE-01.md)保留当时状态。五项方案及合同 03 对应接线已批。双库 HTTP 通过了部分合成用例，评审发现的误收和不完整自动保存仍阻断启用，见[集成记录](evidence/education-20261212/EDU-10/INTEGRATION-04.md)。
+
+2026-12-12 [Education 迁移总方案](EDUCATION-MINIPROGRAM-20261212.md) · [11 个并行会话](education/EDU-SESSION-REGISTRY-01.json) · [研发授权和落点](education/EDU-SESSION-EXECUTION-20261212.md)。EDU-MP-PLAN-02 / ARCH-01，00/10-SPEC-03、01…08-SPEC-02 主范围获批，09-SPEC-01 仅延期。合同 02 与 [03 增量](evidence/education-20261212/EDU-00/FROZEN-03.sha256)已冻结，07/08 两份原始风格设计与共享提案已批准。[UI05 已交接](evidence/UI05-EDUCATION-HANDOFF-20261212.md)，客户端沿用现有宿主，分域接线和联验进行中。[设计核对 R1](evidence/education-20261212/REVIEW-CONTRACTS-02-R1.md) 仍待闭环。66 图人工金标、实际评测、原生及独立实现评审尚未完成。未云交付，均留 active。
+
+2026-12-12 [UI 交互优化合并 Spec](active/UI-20261212-INTERACTION-SIMPLIFICATION.md) · `UI-INTERACTION-SPEC-05` / `UI-INTERACTION-ARCH-02` · APPROVED / LOCAL_VERIFIED / DELIVERY_PENDING（R2）。Spec05与DREV05已批准，今日/记录/逐科教材本地实现；560前端、1954后端/194SKIP、六主题双视口708组原生呈现PASS。独立第三轮APPROVE，四个稳定发现均fixed、0未解决问题。未上传或部署，Spec留active等待匹配交付。[本轮证据](evidence/EVD-20261212-UI-INTERACTION-05.md)。
+
 2026-12-12 决策 ⑥ 已明确。[保留草稿](active/FEAT-001-KEEP-EDITED-DRAFT.md)须包含家长修改，重新打开可继续编辑，保留不产生学习或复习。[两入口回放](evidence/EVD-20261212-KEEP-EDITED-DRAFT-01.md)已复现当前修改丢失。Spec01 为 IMPLEMENTING，[架构方案](../docs/architecture/decisions/ADR-20261212-KEEP-EDITED-DRAFT.md)已批准，服务端已接入，两个入口待设计批准。
 
 2026-12-12 决策 ④、⑤ 已明确。按孩子的教材版本和年级经 MCP 匹配，无需预录全册。未命中或外部服务不可用时允许 AI 按可复习的粒度补充。首次新增由家长编辑确认，之后直接复用。[联合修订](active/FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md) IMPLEMENTING · [架构提案](../docs/architecture/decisions/ADR-20261212-TEXTBOOK-MCP-KNOWLEDGE.md) · [公开样例](evidence/EVD-20261212-TEXTBOOK-MCP-KNOWLEDGE-01.md)。服务端已接入默认关闭的章节检索和首次补充确认，见[执行证据](evidence/EVD-20261212-LEARNING-3456-01.md)。界面待设计批准。

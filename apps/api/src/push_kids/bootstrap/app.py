@@ -13,12 +13,14 @@ from fastapi.responses import JSONResponse
 
 from push_kids.activities.router import router as activities_router
 from push_kids.agent_processing.coverage_worker import CoverageWorker
+from push_kids.agent_processing.curriculum_options import KebiaoCatalog
 from push_kids.agent_processing.footprint_provider import build_footprint_provider
 from push_kids.agent_processing.providers import build_provider
 from push_kids.agent_processing.review_material_worker import ReviewMaterialWorker
 from push_kids.agent_processing.suggestion_provider import build_suggestion_provider
 from push_kids.agent_processing.worker import AnalysisWorker
 from push_kids.agent_processing.worksheet_provider import build_worksheet_provider
+from push_kids.bootstrap.education import install_education
 from push_kids.children.router import router as children_router
 from push_kids.daily_tasks.router import router as daily_tasks_router
 from push_kids.data_management.router import router as data_management_router
@@ -81,6 +83,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     ):
         raise ValueError("今日复习题单需要可用的本地执行器")
     database = Database(config)
+    curriculum_catalog = KebiaoCatalog()
+    database.session_factory.configure(
+        info={**database.session_factory.kw["info"], "curriculum_catalog": curriculum_catalog}
+    )
     provider = build_provider(config)
     media_store = build_media_store(config)
     review_material_worker = (
@@ -264,6 +270,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=None if config.is_cloud else "/openapi.json",
     )
     app.state.settings = config
+    app.state.curriculum_catalog = curriculum_catalog
     app.state.suggestion_worker = suggestion_worker
     app.state.worksheet_worker = worksheet_worker
     app.state.review_material_worker = review_material_worker
@@ -412,4 +419,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(footprints_router, prefix=api_prefix)
     app.include_router(worksheet_router, prefix=api_prefix)
     app.include_router(review_material_router, prefix=api_prefix)
+    install_education(app, prefix=api_prefix)
     return app

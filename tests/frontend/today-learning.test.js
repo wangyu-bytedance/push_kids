@@ -21,7 +21,7 @@ test("empty snapshots hide the whole region without starting a request", () => {
   assert.equal(c.data.card, ""); assert.equal(requests, 0);
 });
 
-test("task wins over qualification and proposal while unapproved content needs write permission", () => {
+test("approved tasks stay visible while the unconfirmed suggestion card stays absent", () => {
   const { c } = setup(async () => initial());
   const proposal = { id: "proposal", title: "具体建议" }, task = { id: "task" };
   for (const eligibility of ["disabled", "recent_new", "pending", "unknown"]) {
@@ -31,13 +31,14 @@ test("task wins over qualification and proposal while unapproved content needs w
     assert.equal(c.data.card, "task", "viewer retains approved task");
     c.data.canWrite = true;
   }
-  c.setCurrent({ ...initial(), proposal }); assert.equal(c.data.card, "proposal");
+  c.setCurrent({ ...initial(), proposal }); assert.equal(c.data.card, "");
+  assert.equal(c.data.current.proposal.id, "proposal");
   c.setCurrent({ ...initial(), proposal, eligibility: "disabled" }); assert.equal(c.data.card, "");
   c.setCurrent({ ...initial(), proposal });
   c.data.canWrite = false; c.properties.canWrite.observer.call(c, false);
   assert.equal(c.data.card, "");
   c.data.canWrite = true; c.properties.canWrite.observer.call(c, true);
-  assert.equal(c.data.card, "proposal");
+  assert.equal(c.data.card, "");
 });
 
 test("only actionable progress and recovery retain an entry and never write on projection", () => {
@@ -71,9 +72,11 @@ test("hidden eligible card still claims automatic prompt, and failed reads retai
     return initial();
   });
   await c.refresh(true);
-  assert.equal(claims, 1); assert.equal(c.data.card, "proposal");
+  assert.equal(claims, 1); assert.equal(c.data.card, "");
+  assert.equal(c.data.current.proposal.id, "proposal");
   fail = true; await c.refresh(false);
-  assert.equal(c.data.card, "proposal"); assert.match(c.data.error, /网络/);
+  assert.equal(c.data.card, ""); assert.match(c.data.error, /网络/);
+  assert.equal(c.data.current.proposal.id, "proposal");
   fail = false; await c.refresh(false);
   assert.equal(c.data.card, ""); assert.equal(c.data.error, "");
   c.reset(); assert.equal(c.data.current, null); assert.equal(c.data.card, "");

@@ -140,6 +140,7 @@ def main() -> None:
         raise SystemExit("historical_database_not_configured")
     try:
         database = Database(Settings(PUSH_KIDS_DATABASE_URL=database_url))
+        database.create_schema(verify_only=True)
         print(json.dumps(run(args, database), sort_keys=True))
     except KnowledgeRepairConflict as exc:
         raise SystemExit(str(exc)) from None

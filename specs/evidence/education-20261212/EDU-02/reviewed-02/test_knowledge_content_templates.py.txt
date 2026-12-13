@@ -1,0 +1,482 @@
+"""Independent, synthetic content and scope cases for EDU-02."""
+
+import pytest
+from push_kids.knowledge.content_contracts import TargetProposal
+from push_kids.knowledge.content_templates import semantic_key, validate_content
+
+
+def hanzi(char="清", action="认读"):
+    return dict(
+        kind="hanzi",
+        template_version=1,
+        character=char,
+        pinyin=[],
+        radical=None,
+        words=[],
+        observed_actions=[action],
+        confusable_source_ids=[],
+    )
+
+
+def word(**changes):
+    return (
+        dict(
+            kind="word",
+            template_version=1,
+            language="en",
+            lemma="apple",
+            sense="fruit",
+            proper_name=False,
+            part_of_speech=None,
+            pronunciation=None,
+            collocations=[],
+            example=None,
+            translation=None,
+            unit=None,
+            theme=None,
+            order=None,
+        )
+        | changes
+    )
+
+
+def poem(**changes):
+    return (
+        dict(
+            kind="poem",
+            template_version=1,
+            title="春日小诗",
+            author="甲",
+            text_version="甲本",
+            lines=[dict(line_no=1, text="春来一片青", source_ids=["s"])],
+            excerpt=True,
+            work_part=None,
+        )
+        | changes
+    )
+
+
+def sentence(action="swim", **changes):
+    return (
+        dict(
+            kind="sentence",
+            template_version=1,
+            language="en",
+            function="表达能力",
+            canonical_pattern="I can + V.",
+            conditions=["原形"],
+            sentence=f"I can {action}.",
+            segments=[
+                dict(text=t, role=r)
+                for t, r in [
+                    ("I", "fixed"),
+                    (" ", "space"),
+                    ("can", "fixed"),
+                    (" ", "space"),
+                    (action, "slot"),
+                    (".", "punctuation"),
+                ]
+            ],
+            examples=[],
+            translation=None,
+        )
+        | changes
+    )
+
+
+def math(family, conditions, **changes):
+    return (
+        dict(
+            kind="math",
+            template_version=1,
+            problem_family=family,
+            objects=["甲", "乙"],
+            relations=["匀速"],
+            conditions=conditions,
+            representation=None,
+            method_steps=[],
+            diagram_source_ids=[],
+            visible_edges=[],
+            unknown_edges=[],
+        )
+        | changes
+    )
+
+
+def target(kind, **changes):
+    return TargetProposal.model_validate(
+        dict(
+            batch_id="b",
+            revision=1,
+            target_id="t",
+            question_ids=["q"],
+            subject_id="sub",
+            kind=kind,
+            object="对象",
+            action="求解",
+            conditions=[],
+            goal="目标",
+            boundary="指定范围",
+            focus=[],
+            source_ids=["s"],
+            content_id="c",
+        )
+        | changes
+    )
+
+
+def key(subject, values, **kwargs):
+    return semantic_key(subject, validate_content(values), **kwargs)
+
+
+def test_hanzi_identity_excludes_observations():
+    expected = "df97309afa4cf46a1f90a484258ae324d2e04dbaa2b6bf41fcb3198c8bba33f3"
+    assert {key("语文", hanzi(action=a)) for a in ("认读", "书写", "听写")} == {expected}
+    assert len({key("语文", hanzi(c)) for c in "清晴情"}) == 3
+    assert validate_content(hanzi()).observed_actions == ["认读"]
+
+
+def test_word_sense_case_and_nfc():
+    fruit = key("英语", word())
+    assert fruit and fruit == key("英语", word(order=8, theme="food"))
+    assert fruit != key("英语", word(lemma="Apple", proper_name=True, sense="company"))
+    assert key("英语", word(lemma="bank", sense="shore")) != key(
+        "英语", word(lemma="bank", sense="finance")
+    )
+    assert key("英语", word(lemma="café")) == key("英语", word(lemma="cafe\u0301"))
+    assert key("英语", word(sense=None)) is None
+    assert key("英语", word(proper_name=None)) is None
+
+
+def test_sentences_keep_function_not_example():
+    ability = key("英语", sentence())
+    assert ability and ability == key("英语", sentence("run"))
+    assert ability != key(
+        "英语",
+        sentence(function="请求许可", canonical_pattern="Can I + V?", sentence=None, segments=[]),
+    )
+    zh = sentence(
+        language="zh", function="扩句", canonical_pattern="时间+主谓", sentence=None, segments=[]
+    )
+    assert key("语文", zh) != key("语文", zh | {"function": "连词成句"})
+
+
+@pytest.mark.parametrize("text", ["I canswim.", "I can run.", "I cannot swim.", "I can swim"])
+def test_segments_must_reconstruct_exactly(text):
+    with pytest.raises(ValueError):
+        validate_content(sentence(sentence=text))
+
+
+def test_poem_distinguishes_versions_and_observations():
+    original = key("语文", poem())
+    assert original and original == key("语文", poem(lines=[], excerpt=None))
+    for change in ({"author": "乙"}, {"text_version": "乙本"}, {"work_part": "其二"}):
+        assert original != key("语文", poem(**change))
+    assert key("语文", poem(author=None)) is None
+    assert key("语文", poem(text_version=None)) is None
+    with pytest.raises(ValueError):
+        validate_content(poem(lines=[dict(line_no=2, text="缺首行", source_ids=["s"])]))
+
+
+def test_math_roles_constraints_and_diagram():
+    def compare(values, action="求解"):
+        return key("数学", values, target=target("math", action=action))
+
+    meet = math("相遇", ["相向", "同时出发"])
+    chase = math("追及", ["同向", "后快前慢"])
+    heads = math("鸡兔同笼", ["两类贡献固定"], objects=["鸡", "兔"], relations=["总只数", "总足数"])
+    line = math(
+        "线段计数",
+        ["端点可见"],
+        relations=["共线"],
+        diagram_source_ids=["s"],
+        visible_edges=["AB", "BC"],
+        representation="图示",
+    )
+    tri = math(
+        "三角形计数",
+        ["三点不共线"],
+        relations=["闭合三边"],
+        diagram_source_ids=["s"],
+        visible_edges=["AB", "BC", "CA"],
+        representation="图示",
+    )
+    keys = {compare(v) for v in [meet, chase, heads, line, tri]}
+    assert None not in keys and len(keys) == 5
+    assert compare(meet) == compare(
+        meet | {"conditions": ["同时出发", "相向", "相向"], "method_steps": ["20÷5"]}
+    )
+    assert compare(meet) != compare(meet | {"conditions": ["相向", "延迟出发"]})
+    assert compare(meet) != compare(meet, "求路程")
+    assert compare(heads | {"relations": []}) is None
+    assert compare(tri | {"diagram_source_ids": []}) is None
+    assert compare(line | {"unknown_edges": ["CD"]}) is None
+
+
+def test_general_needs_actual_object_and_action():
+    content = dict(
+        kind="general",
+        template_version=1,
+        title="句段",
+        goal="目标",
+        boundary="指定范围",
+        rule=None,
+        examples=[],
+    )
+    a = key("语文", content, target=target("general", action="按时间排序"))
+    assert a and a != key("语文", content, target=target("general", action="梳理因果"))
+    assert key("语文", content) is None
+
+
+@pytest.mark.parametrize(
+    "unsafe",
+    [
+        "<script>x</script>",
+        "https://example.test",
+        "javascript:x",
+        "data:text/html,x",
+        "<img src=x>",
+    ],
+)
+def test_reject_executable_material(unsafe):
+    with pytest.raises(ValueError):
+        validate_content(word(collocations=[unsafe]))
+
+
+def test_long_poem_roundtrip_keeps_page_and_line_ownership():
+    from push_kids.knowledge.content_templates import content_parts
+
+    lines = [dict(line_no=n, text="春" * 300, source_ids=["s"]) for n in range(1, 81)]
+    value = validate_content(poem(lines=lines))
+    parts = content_parts(value, content_id="c", revision=3, source_ids={"s"})
+    assert len(parts) > 1
+    assert [line.model_dump() for p in parts for line in p.content.lines] == lines
+    for i, p in enumerate(parts, 1):
+        assert (p.part, p.part_count, p.content_revision) == (i, len(parts), 3)
+        assert len(p.model_dump_json().encode()) <= 49152
+    with pytest.raises(ValueError):
+        content_parts(value, content_id="c", revision=3, source_ids={"other"})
+
+
+def test_unknown_template_read_cannot_trust_the_payload():
+    from push_kids.knowledge.content_templates import read_content_view
+
+    for changes in ({"template_version": 2}, {"kind": "other"}):
+        body = hanzi() | changes | {"words": ["<script>"]}
+        with pytest.raises(ValueError):
+            validate_content(body)
+        v = read_content_view(
+            dict(
+                content_id="c",
+                content_revision=2,
+                content=body,
+                read_only=False,
+                part=1,
+                part_count=1,
+                unknown_fields=[],
+                unasked_fields=[],
+                observed_points=[],
+                issue=None,
+            ),
+            safe_summary="已核摘录",
+        )
+        assert v.read_only and v.content.summary == "已核摘录" and not v.observed_points
+        assert "script" not in v.model_dump_json()
+
+
+def test_scope_and_missing_fields():
+    from push_kids.knowledge.content_templates import content_parts
+
+    params = dict(content_id="c", revision=1, source_ids={"s"})
+    value = validate_content(word(sense=None))
+    (v,) = content_parts(value, **params, unknown_fields=["sense"], unasked_fields=["order"])
+    assert v.issue == "missing_material" and v.content.sense is None
+    for bad in ("lemma", "fake", "order"):
+        with pytest.raises(ValueError):
+            content_parts(value, **params, unknown_fields=[bad], unasked_fields=["order"])
+    with pytest.raises(ValueError):
+        content_parts(validate_content(hanzi() | {"confusable_source_ids": ["other"]}), **params)
+
+
+def test_read_only_legacy_projection_never_truncates():
+    from push_kids.knowledge.content_contracts import Point
+    from push_kids.knowledge.content_templates import content_parts
+    from push_kids.knowledge.review_material_contracts import legacy_review_points
+    from push_kids.platform.errors import ClientUpgradeRequiredError
+
+    def project(n, **change):
+        points = [
+            Point.model_validate(
+                dict(
+                    code=f"p{i}", name="认读", rule="认读本字", support_group="g", source_ids=["s"]
+                )
+                | change
+            )
+            for i in range(n)
+        ]
+        (v,) = content_parts(
+            validate_content(hanzi()), content_id="c", revision=1, source_ids={"s"}, points=points
+        )
+        return legacy_review_points(v)
+
+    rules, points = project(12)
+    assert len(rules) == len(points) == 12
+    assert points[-1].rule_ids == (rules[-1].id,) == ("p11",)
+    with pytest.raises(ClientUpgradeRequiredError):
+        project(13)
+    for change in ({"name": "字" * 101}, {"code": "c" * 37}):
+        with pytest.raises(ClientUpgradeRequiredError):
+            project(1, **change)
+
+
+def test_revalidate_nested_arrays_before_using_frozen_values():
+    value = validate_content(hanzi())
+    value.observed_actions.extend(["认读"] * 20)
+    with pytest.raises(ValueError):
+        validate_content(value)
+
+
+def test_stored_summary_requires_a_separately_checked_source():
+    from push_kids.knowledge.content_templates import read_content_view
+
+    raw = dict(
+        content_id="c",
+        content_revision=1,
+        content=dict(kind="summary_only", summary="未核摘要"),
+        observed_points=[],
+        read_only=True,
+        issue="unsupported_scope",
+        part=1,
+        part_count=1,
+        unknown_fields=[],
+        unasked_fields=[],
+    )
+    assert read_content_view(raw).content.summary is None
+    assert read_content_view(raw, safe_summary="已核").content.summary == "已核"
+
+
+def test_remote_point_cannot_be_stored_then_rejected_on_read():
+    from push_kids.knowledge.content_contracts import Point
+    from push_kids.knowledge.content_templates import content_parts
+
+    point = Point(
+        code="read", name="认读", rule="认字", support_group="g", source_ids=["s"]
+    ).model_copy(update={"rule": "ftp://invalid"})
+    with pytest.raises(ValueError):
+        content_parts(
+            validate_content(hanzi()), content_id="c", revision=1, source_ids={"s"}, points=[point]
+        )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        dict(action="改成复数", goal="把apple改成复数"),
+        dict(boundary="名词复数"),
+        dict(conditions=["plural form"]),
+        dict(object="pineapple"),
+        dict(action="造句", goal="用apple造句"),
+        dict(action="朗读例句", goal="朗读例句I eat an apple（苹果）"),
+    ],
+)
+def test_word_key_cannot_label_another_task(changes):
+    task = target("word", **(dict(object="apple", action="理解词义") | changes))
+    assert key("英语", word(sense="苹果"), target=task) is None
+
+
+def test_word_support_requires_direct_same_task_and_verified_sense():
+    from push_kids.knowledge.content_templates import word_target_supported
+
+    value = validate_content(word(sense="苹果"))
+    task = target("word", object="apple", action="学习词义", goal="学习词义apple苹果")
+    assert word_target_supported(value, task, ["学习词义apple苹果"])
+    assert key("英语", word(sense="苹果"), target=task) == key("英语", word(sense="苹果"))
+    for quotes in (
+        [],
+        ["读出apple"],
+        ["学习词义pineapple苹果"],
+        ["学习词义apple梨"],
+        ["学习词义apple", "苹果"],
+        ["把apple改成复数"],
+        ["学习词义apple苹果", "把apple改成复数"],
+        ["用apple（苹果）造句"],
+        ["I eat an apple. 我吃一个苹果。"],
+    ):
+        assert not word_target_supported(value, task, quotes)
+    alternate = task.model_copy(update={"action": "拼写", "goal": "拼写apple（苹果）"})
+    assert word_target_supported(value, alternate, [alternate.goal])
+    assert not word_target_supported(value, alternate, [task.goal])
+    chinese = validate_content(word(lemma="春风", sense="春天的风", language="zh"))
+    chinese_task = target("word", object="春风", action="解释", goal="解释春风：春天的风")
+    assert word_target_supported(chinese, chinese_task, [chinese_task.goal])
+
+
+def test_point_comparison_preserves_each_registered_support_edge():
+    from push_kids.knowledge.content_contracts import Point
+    from push_kids.knowledge.content_templates import same_observed_points
+
+    a = Point(code="p0", support_group="g0", name="认", rule="认字", source_ids=["s1", "s2"])
+    b = Point(code="p1", support_group="g1", name="写", rule="写字", source_ids=["s3"])
+    assert same_observed_points([], [])
+    assert same_observed_points([a, b], [b, a.model_copy(update={"source_ids": ["s2", "s1"]})])
+    assert a.source_ids == ["s1", "s2"]
+    for changes in (
+        dict(name="写"),
+        dict(rule="写字"),
+        dict(support_group="g1"),
+        dict(code="p2"),
+        dict(source_ids=["s1"]),
+        dict(source_ids=["s1", "s1", "s2"]),
+        dict(source_ids=[]),
+    ):
+        assert not same_observed_points([a, b], [a.model_copy(update=changes), b])
+    assert not same_observed_points([a, a], [a, a])
+    assert not same_observed_points([a, b], [a])
+    assert not same_observed_points(
+        [a, b],
+        [
+            a.model_copy(update={"source_ids": b.source_ids}),
+            b.model_copy(update={"source_ids": a.source_ids}),
+        ],
+    )
+    second_group = a.model_copy(update={"support_group": "g2", "source_ids": ["s3"]})
+    assert same_observed_points([a, second_group], [second_group, a])
+
+
+@pytest.mark.parametrize(
+    "expr", ["a<b，c>d", "a<b>c", "a < b，c > d", "甲<乙，丙>丁", "甲<乙\n丙>丁"]
+)
+def test_content_reassembly_preserves_literal_inequalities(expr):
+    from push_kids.knowledge.content_contracts import Math
+    from push_kids.knowledge.content_templates import content_parts, read_content_view
+
+    payload = math("大小关系", [expr])
+    typed = Math.model_validate(payload)
+    (part,) = content_parts(typed, content_id="c", revision=2, source_ids=["s"])
+    assert read_content_view(part.model_dump()).content.conditions == [expr]
+
+
+@pytest.mark.parametrize(
+    "unsafe",
+    [
+        "前\x85后",
+        "前\x9f后",
+        "<script>alert(1)</script>",
+        "<img src=x>",
+        "ftp://invalid",
+        "//example.test",
+    ],
+)
+def test_content_read_write_and_dto_reject_the_same_unsafe_text(unsafe):
+    from push_kids.knowledge.content_contracts import Math
+    from push_kids.knowledge.content_templates import content_parts, read_content_view
+
+    clean = validate_content(math("大小关系", ["a<b"]))
+    (v,) = content_parts(clean, content_id="c", revision=1, source_ids=["s"])
+    for payload in (math("大小关系", [unsafe]), math("大小关系", [], representation=unsafe)):
+        with pytest.raises(ValueError):
+            validate_content(payload)
+        with pytest.raises(ValueError):
+            read_content_view(v.model_dump() | {"content": payload})
+        with pytest.raises(ValueError):
+            Math.model_validate(payload)

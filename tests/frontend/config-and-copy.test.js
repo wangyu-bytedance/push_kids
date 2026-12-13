@@ -51,7 +51,6 @@ test("parent-facing actions guide an unconfigured family without pretending the 
   assert.match(source("pages/settings/index.wxml"), /还没有学习档案/);
   assert.match(source("pages/settings/index.wxml"), /建立学习档案/);
   assert.match(source("pages/settings/index.wxml"), /新建学习档案/);
-  assert.match(source("pages/today/index.wxml"), /记下今天学到的/);
   assert.match(source("pages/today/index.wxml"), /记录学习/);
   assert.match(source("pages/today/index.wxml"), /<schedule-panel /);
   assert.doesNotMatch(source("pages/settings/index.wxml"), /新建档案|保存资料|保存设置/);
@@ -61,7 +60,6 @@ test("today review section starts collapsed even when there are no due reviews",
   const script = source("pages/today/index.js");
   const template = source("pages/today/index.wxml");
 
-  assert.match(script, /const DEFAULT_SECTIONS = \{ review: false, daily: false, learning: false \}/);
   assert.doesNotMatch(script, /if \(!counts\[section\]/);
   assert.doesNotMatch(script, /readPreference\("todaySections"|writePreference\("todaySections"/);
   assert.match(template, /<view class="sec-body" wx:if="\{\{sections\.review\}\}">/);
@@ -136,10 +134,11 @@ test("record entry stays unified while report owns history and edit plan disclos
   assert.ok(reports.indexOf("id=\"report-history\"") < reports.indexOf("id=\"report-edit-plan\""));
   assert.ok(reports.indexOf("id=\"report-edit-plan\"") < reports.indexOf("id=\"sec-activities\""));
   assert.match(records, /写下今天学了什么…/);
-  assert.match(records, /添加照片或文字后继续/);
-  assert.match(records, />添加学习照片</);
-  assert.match(records, />拍摄或从相册选择</);
-  assert.equal((records.match(/bindtap="addPhotos"/g) || []).length, 2);
+  const photos = source("pages/records/photos.wxml");
+  assert.match(records, /photoTitle:'学习照片'/);
+  assert.match(photos, />添加\{\{photoTitle\}\}</);
+  assert.match(photos, />拍摄或从相册选择</);
+  assert.equal((photos.match(/bindtap="addPhotos"/g) || []).length, 2);
   assert.doesNotMatch(records, /bindtap="chooseCamera"|bindtap="chooseAlbum"/);
   assert.match(records, /class="pk-cta-bar record-cta"/);
   assert.match(styles, /\.record-cta\s*\{[^}]*bottom:\s*calc\(var\(--pk-tabbar-h\) \+ var\(--pk-s4\) \+ env\(safe-area-inset-bottom\)\)/s);

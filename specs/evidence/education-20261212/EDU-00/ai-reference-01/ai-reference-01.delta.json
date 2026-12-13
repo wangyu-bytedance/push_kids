@@ -1,0 +1,111 @@
+{
+  "status": "DRAFT",
+  "revision": "AI-REFERENCE-SPEC-01",
+  "base": "EDU-CONTRACTS-03",
+  "er": {
+    "table": "edu_attempt_details",
+    "column": "ai_reference",
+    "storage": "TEXT",
+    "nullable": true,
+    "max_utf8_bytes": 4096,
+    "default": null
+  },
+  "non_null_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "expected",
+      "explanation"
+    ],
+    "properties": {
+      "expected": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "pattern": "\\S"
+      },
+      "explanation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "pass": [
+    {
+      "expected": "7",
+      "explanation": "把 4 和 3 合在一起得到 7。"
+    },
+    {
+      "expected": "0",
+      "explanation": "4 − 4 = 0"
+    }
+  ],
+  "fail": [
+    {},
+    null,
+    {
+      "expected": "7"
+    },
+    {
+      "expected": 7,
+      "explanation": "把 4 和 3 合在一起得到 7。"
+    },
+    {
+      "expected": "7",
+      "explanation": ""
+    },
+    {
+      "expected": "  ",
+      "explanation": "把 4 和 3 合在一起得到 7。"
+    },
+    {
+      "expected": "7",
+      "explanation": "把 4 和 3 合在一起得到 7。",
+      "author": "parent"
+    },
+    {
+      "expected": "7",
+      "explanation": "把 4 和 3 合在一起得到 7。",
+      "source_ids": [
+        "x"
+      ]
+    },
+    {
+      "expected": "7",
+      "explanation": "把 4 和 3 合在一起得到 7。",
+      "raw": {}
+    },
+    {
+      "expected": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲",
+      "explanation": "把 4 和 3 合在一起得到 7。"
+    }
+  ],
+  "field_value": {
+    "role": "ai_reference",
+    "value": {
+      "status": "present",
+      "text": "7\n把 4 和 3 合在一起得到 7。"
+    },
+    "author": "verified_reference",
+    "source_ids": []
+  },
+  "legacy_projection": {
+    "expected": "7",
+    "explanation": "把 4 和 3 合在一起得到 7。",
+    "can_decide": false
+  },
+  "semantic_reject": [
+    "assigned teacher mark",
+    "parent decision",
+    "unverified model response",
+    "role from original question",
+    "different attempt",
+    "wrong input revision",
+    "withdrawn",
+    "stale lease",
+    "non-text markup or remote URL",
+    "duplicate JSON keys"
+  ]
+}

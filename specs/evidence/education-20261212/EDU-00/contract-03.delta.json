@@ -1,0 +1,434 @@
+{
+  "base_sha256": "db495a26709333e99f0b5da56a8b35805f81b4874ef58bf018364bf36d2f2b0f",
+  "version": "EDU-CONTRACTS-03",
+  "status": "DRAFT",
+  "schemas": {
+    "Capabilities03": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learning",
+        "mistake",
+        "progress",
+        "assisted",
+        "auto_save",
+        "writable",
+        "content_versions",
+        "contract_revision"
+      ],
+      "properties": {
+        "learning": {
+          "type": "boolean"
+        },
+        "mistake": {
+          "type": "boolean"
+        },
+        "progress": {
+          "type": "boolean"
+        },
+        "assisted": {
+          "type": "boolean"
+        },
+        "auto_save": {
+          "type": "boolean"
+        },
+        "writable": {
+          "type": "boolean"
+        },
+        "content_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "contract_revision": {
+          "const": "EDU-CONTRACTS-03"
+        }
+      }
+    },
+    "BatchSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batch_id",
+        "revision",
+        "intake_kind",
+        "occurred_at",
+        "created_at",
+        "phase",
+        "pages",
+        "has_text",
+        "question_count",
+        "target_count",
+        "remaining",
+        "issue",
+        "continuation",
+        "proposal_revision",
+        "decision_revision",
+        "processed_units",
+        "shared_parent_count",
+        "cancel_revision"
+      ],
+      "properties": {
+        "batch_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "intake_kind": {
+          "enum": [
+            "learning",
+            "mistake"
+          ]
+        },
+        "occurred_at": {
+          "$ref": "#/components/schemas/Instant"
+        },
+        "created_at": {
+          "$ref": "#/components/schemas/Instant"
+        },
+        "phase": {
+          "enum": [
+            "uploading",
+            "queued",
+            "processing",
+            "ready",
+            "partial",
+            "failed",
+            "cancelled",
+            "stale",
+            "committed"
+          ]
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PageImage"
+          },
+          "minItems": 0,
+          "maxItems": 9
+        },
+        "has_text": {
+          "type": "boolean"
+        },
+        "question_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "target_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Issue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "continuation": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Continuation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposal_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "decision_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "processed_units": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "shared_parent_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cancel_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "CancelPending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_revision",
+        "expected_proposal_revision",
+        "expected_decision_revision",
+        "expected_cancel_revision"
+      ],
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "expected_proposal_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "expected_decision_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "expected_cancel_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "Select03": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_revision",
+        "snapshot",
+        "scope"
+      ],
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "snapshot": {
+          "$ref": "#/components/schemas/Digest"
+        },
+        "scope": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "candidate_ids"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "items"
+                },
+                "candidate_ids": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Id"
+                  },
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "uniqueItems": true
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "chapter_id"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "chapter"
+                },
+                "chapter_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "all"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "excluded_candidate_ids"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "all_except"
+                },
+                "excluded_candidate_ids": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Id"
+                  },
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "uniqueItems": true
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "chapter_id",
+                "excluded_candidate_ids"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "chapter_except"
+                },
+                "chapter_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "\\S"
+                },
+                "excluded_candidate_ids": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Id"
+                  },
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "uniqueItems": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ReceiptRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_id",
+        "revision",
+        "state",
+        "created_at"
+      ],
+      "properties": {
+        "operation_id": {
+          "$ref": "#/components/schemas/Operation"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "state": {
+          "enum": [
+            "processing",
+            "partial",
+            "committed",
+            "failed",
+            "cancelled",
+            "reversed"
+          ]
+        },
+        "created_at": {
+          "$ref": "#/components/schemas/Instant"
+        }
+      }
+    },
+    "ReceiptRefPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ReceiptRef"
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Cursor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "changes": {
+    "educationCapabilities": {
+      "response": "Capabilities03"
+    },
+    "readBatch": {
+      "response": "BatchSnapshot"
+    },
+    "cancelPending": {
+      "request": "CancelPending"
+    },
+    "selectBackfill": {
+      "request": "Select03"
+    }
+  },
+  "add": {
+    "operationId": "listBatchReceipts",
+    "template": "previewLearning",
+    "path": "/api/v1/children/{child_id}/education/batches/{batch_id}/receipts",
+    "parameters": [
+      "child_id",
+      "batch_id",
+      "X-Client-Capabilities",
+      "limit",
+      "cursor",
+      "revision"
+    ],
+    "response": "ReceiptRefPage"
+  }
+}

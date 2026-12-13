@@ -4,7 +4,8 @@ const fs = require("node:fs"), path = require("node:path"), crypto = require("no
 const { current, byBaseline } = require("./frontend_viewports.json");
 const viewports = byBaseline[current];
 const sceneNames = ["today", "future", "past", "empty", "clash", "warning", "load", "error", "review", "viewer",
-  "long", "create", "edit", "work", "remove", "saving", "failed", "keyboard", "midnight", "calendar"];
+  "long", "create", "edit", "work", "remove", "saving", "failed", "keyboard", "midnight",
+  "folded", "unknown", "guide-removed", "daily-open", "daily-complete", "daily-folded"];
 const arg = (name) => process.argv.find((value) => value.startsWith(`--${name}=`))?.slice(name.length + 3);
 if (process.argv.includes("--list-scenes")) { console.log(sceneNames.join("\n")); process.exit(0); }
 if (process.argv.includes("--list-viewports")) {
@@ -64,13 +65,16 @@ function fixture(name) {
       conflict_lines: [`与「${rows[other].name}」重叠 15 分钟`],
       conflicts: [{ name: rows[other].name, start_time: rows[other].start_time, end_time: rows[other].end_time, overlap_minutes: 15 }] });
   }
-  const items = ["empty", "load", "error"].includes(name) ? [] : rows;
+  const items = ["empty", "load", "error", "unknown"].includes(name) ? [] : rows;
   const editor = ["create", "edit", "work", "remove", "saving", "failed", "keyboard", "midnight"].includes(name);
   const editing = ["edit", "remove"].includes(name);
   const context = { childId: child.id, canWrite, active: true, revision: 1, today: home, completed: [], suggestions: [] };
   const panel = { context, childId: child.id, canWrite, selectedDay: day, todayKey: home,
     monthLabel: "2026 年 12 月", weekKicker: "12 月 7 日 – 12 月 13 日", dayTitle: label,
     week: week(day, home, name === "empty"), weekEmpty: false, items, itemCount: items.length,
+    expanded: !["folded", "unknown", "daily-open", "daily-complete", "daily-folded"].includes(name),
+    countKnown: !["load", "error", "unknown"].includes(name),
+    summary: ["load", "unknown"].includes(name) ? "今天 加载中" : name === "error" ? "今天 加载失败" : `今天 ${items.length} 项`,
     conflictCount: name === "clash" ? 2 : 0, loading: name === "load",
     error: name === "error" ? "日程加载失败，请重试" : "",
     workdayWarning: name === "warning" ? "工作日安排待更新" : "", suggestions: [],
@@ -87,10 +91,15 @@ function fixture(name) {
       daily_tasks: { day: today, total_count: 1, remaining_count: 1, items: [] }, daily_summary: { record_count: 1, subjects: [] },
       schedule_items: [], optional_activity_suggestions: [] },
     hero: { total: 2, required: 2, minutes: 15, ticks: [], note: "按自己的节奏，一点点来" },
-    sections: { review: false, daily: false, learning: false, activity: false },
-    sectionMeta: { review: "今天 2 项", daily: "阅读 20 分钟", learning: "已确认 1 条", activity: "今天没有安排" },
+    sections: { review: false, daily: name === "daily-open" },
+    sectionMeta: { review: "今天 2 项", daily: name === "daily-complete" ? "1 / 1 已完成" : "0 / 1 已完成" },
     selectedDay: day, weekKicker: panel.weekKicker };
-  return { name, route: name === "calendar" ? "pages/calendar/index" : "pages/today/index", page, panel,
+  if (name === "guide-removed") page.dashboard.show_guide = true;
+  if (name.startsWith("daily-")) page.dashboard.daily_tasks = { day: today, total_count: 1,
+    remaining_count: name === "daily-complete" ? 0 : 1,
+    items: [{ id: "reading", name: "读一会儿喜欢的书", target_minutes: 20, completed: name === "daily-complete" }] };
+  // The legacy calendar route is a compatibility redirect, not a panel host.
+  return { name, route: "pages/today/index", page, panel,
     unverified: name === "remove" ? ["NOT_RUN: native delete confirmation and cancel; capture shows the repeated-series editor"] :
       name === "keyboard" ? ["NOT_RUN: actual native keyboard, focus and keyboard avoidance; capture shows the input editor"] :
         name === "midnight" ? ["NOT_RUN: actual clock transition; cross-day notice and preserved draft are injected"] : [] };
@@ -123,8 +132,8 @@ const call = async (functionDeclaration, args = []) => (await send("App.callFunc
 const geometry = `function(){return new Promise(resolve=>{
   const p=getCurrentPages().slice(-1)[0],c=p.selectComponent('#schedule'),w=wx.getWindowInfo();
   if(!c)throw Error('Actual schedule component #schedule is missing');
-  const selectors=['.page','.theme-header','.theme-heading-row','.child-chip','.pk-hero','.sec','.daily-task-section',
-    '.schedule-panel','.schedule-heading','.wk-nav','.wk-picker','.week','.wd','.day-bar','.day-title','.back-today',
+  const selectors=['.page','.theme-header','.theme-heading-row','.child-chip','.pk-hero','.guide','.rowlist','.sec','.sec-bar','.daily-task-section','.daily-task-row','.daily-task-action',
+    '.schedule-panel','.schedule-heading','.schedule-toggle','.schedule-summary','.wk-nav','.wk-picker','.week','.wd','.day-bar','.day-title','.back-today',
     '.add-schedule','.tl','.tl-item','.tl-time','.tl-card','.tl-name','.tl-sub','.conflict-line','.calendar-conflict-summary',
     '.workday-status','.schedule-retry','.practice-link','.pk-empty','.sk','.pk-notice','.schedule-mask','.editor-sheet',
     '.sheet-head','.sheet-body','.sheet-foot','.pk-field','.pk-input','.pk-picker','.seg','.seg > view','.btn','.icon-btn',
@@ -139,7 +148,7 @@ const geometry = `function(){return new Promise(resolve=>{
   Promise.all(hosts.map(([host,label])=>collect(host,label))).then(groups=>resolve({route:p.route,theme:p.data.theme.id,
     component_theme:c.data.theme.id,viewport:{width:w.windowWidth,height:w.windowHeight,screenWidth:w.screenWidth,screenHeight:w.screenHeight},
     base_library:wx.getAppBaseInfo().SDKVersion,nodes:[].concat(...groups),fixture_status:getApp().scheduleNativeFixtureStatus(),
-    state:{selectedDay:c.data.selectedDay,todayKey:c.data.todayKey,itemCount:c.data.itemCount,showEditor:c.data.showEditor,
+    state:{selectedDay:c.data.selectedDay,todayKey:c.data.todayKey,itemCount:c.data.itemCount,expanded:c.data.expanded,countKnown:c.data.countKnown,summary:c.data.summary,showEditor:c.data.showEditor,
       saving:c.data.saving,eventName:c.data.eventName,eventDate:c.data.eventDate,canWrite:c.data.canWrite,
       workdayWarning:c.data.workdayWarning,eventError:c.data.eventError,editorNotice:c.data.editorNotice,
       dashboardDay:p.data.dashboard&&p.data.dashboard.day},
@@ -148,8 +157,9 @@ const geometry = `function(){return new Promise(resolve=>{
 function validate(measured, item) {
   const errors = [], nodes = (selector) => measured.nodes.filter((node) => node.host === "schedule" && node.selector === selector);
   const expectCount = (selector, count) => { if (nodes(selector).length !== count) errors.push(`${selector}: expected ${count}, got ${nodes(selector).length}`); };
-  expectCount(".week", 1); expectCount(".wd", 7); expectCount(".day-title", 1);
-  expectCount(".tl-item", item.panel.items.length); expectCount(".editor-sheet", Number(item.panel.showEditor));
+  const visible = item.panel.expanded;
+  expectCount(".week", Number(visible)); expectCount(".wd", visible ? 7 : 0); expectCount(".day-title", Number(visible));
+  expectCount(".tl-item", visible ? item.panel.items.length : 0); expectCount(".editor-sheet", Number(item.panel.showEditor));
   expectCount(".add-schedule", Number(item.panel.canWrite));
   expectCount(".conflict-line", item.name === "clash" ? 2 : 0);
   expectCount(".workday-status", item.name === "warning" ? 1 : 0);
@@ -158,12 +168,15 @@ function validate(measured, item) {
   if (item.name === "empty" && !nodes(".pk-empty").length) errors.push("Schedule empty state is absent");
   if (item.name === "failed" && !nodes(".err-text").length) errors.push("Preserved-draft save error is absent");
   if (["future", "viewer"].includes(item.name)) expectCount(".practice-link", 0);
-  if (item.panel.selectedDay !== item.panel.todayKey && !nodes(".back-today").length) errors.push("Return-to-today action is absent");
+  if (visible && item.panel.selectedDay !== item.panel.todayKey && !nodes(".back-today").length) errors.push("Return-to-today action is absent");
+  if (measured.nodes.some(node => node.host === "page" && [".guide", ".rowlist"].includes(node.selector))) errors.push("Deleted guide or learning summary still renders");
+  if (item.name.startsWith("daily-") && measured.nodes.filter(node => node.host === "page" && node.selector === ".daily-task-row").length !== Number(item.name === "daily-open")) errors.push("Daily fold body differs from fixture");
+  if (!item.panel.countKnown && /0\s*项/.test(measured.state.summary)) errors.push("Unknown count misreported as zero");
   if (measured.state.selectedDay !== item.panel.selectedDay || measured.state.todayKey !== item.panel.todayKey ||
       (item.route === "pages/today/index" && measured.state.dashboardDay !== today)) errors.push("Schedule/host dates differ from fixture");
   const horizontal = measured.nodes.filter((node) => node.width > 0 && (node.left < -1 || node.right > width + 1));
   const controls = measured.nodes.filter((node) => node.host === "schedule" &&
-    [".wd", ".icon-btn", ".add-schedule", ".back-today", ".schedule-retry", ".practice-link", ".btn", ".seg > view"].includes(node.selector));
+    [".schedule-toggle", ".wd", ".icon-btn", ".add-schedule", ".back-today", ".schedule-retry", ".practice-link", ".btn", ".seg > view"].includes(node.selector));
   const small = controls.filter((node) => node.width < 43.5 || node.height < 43.5);
   if (small.length) errors.push("Native touch target below 44px");
   const days = nodes(".wd");
@@ -189,7 +202,7 @@ async function capture(theme, item) {
     const p=getCurrentPages().slice(-1)[0],c=p.selectComponent('#schedule');
     if(!c||!c.applySchedulePresentationFixture)throw Error('Offline schedule fixture adapter is absent');
     c.applySchedulePresentationFixture(JSON.stringify(panel));
-    const bar=p.getTabBar&&p.getTabBar();if(bar)bar.setData({selected:p.route==='pages/calendar/index'?1:0,scheduleOverlayVisible:panel.showEditor});
+    const bar=p.getTabBar&&p.getTabBar();if(bar)bar.setData({selected:0,scheduleOverlayVisible:panel.showEditor});
     await new Promise(resolve=>wx.nextTick(resolve));wx.pageScrollTo({scrollTop:0,duration:0});return true;
   }`, [theme.id, item.page, item.panel]);
   const name = `${theme.id}--${item.name}`, screenshotErrors = [];
@@ -211,7 +224,7 @@ async function capture(theme, item) {
   }
   // The actual host remains visible in a separate top capture. Main captures
   // scroll the new panel into view so its rows are not hidden below the hero.
-  const hostScreenshot = ["today", "calendar"].includes(item.name) ? await screenshot("--host-top") : null;
+  const hostScreenshot = item.name === "today" ? await screenshot("--host-top") : null;
   if (!item.panel.showEditor) await call(`function(){return new Promise(resolve=>{
     const c=getCurrentPages().slice(-1)[0].selectComponent('#schedule');
     c.createSelectorQuery().select('.schedule-panel').boundingClientRect(rect=>{
@@ -223,7 +236,7 @@ async function capture(theme, item) {
   let measured;
   for (let attempt = 0; attempt < 4; attempt++) {
     measured = await call(geometry);
-    if (measured.nodes.some((node) => node.host === "schedule" && node.selector === ".week")) break;
+    if (measured.nodes.some((node) => node.host === "schedule" && node.selector === (item.panel.expanded ? ".week" : ".schedule-toggle"))) break;
     await call("function(){return new Promise(resolve=>wx.nextTick(resolve));}");
   }
   if (measured.route !== item.route || measured.theme !== theme.id || measured.component_theme !== theme.id ||
@@ -252,6 +265,32 @@ async function run() {
   if (!status || status.marker !== manifest.marker || status.useCloud) throw Error("Refusing a project without the offline fixture marker");
   fs.mkdirSync(out, { recursive: true });
   fs.copyFileSync(manifestFile, path.join(out, "source-manifest.json"));
+  if (process.argv.includes("--fold-actions")) {
+    const results = [];
+    for (const theme of themes) {
+      const item = fixture("daily-open");
+      await capture(theme, item);
+      const result = await call(`async function(){
+        const app=getApp(),p=getCurrentPages().slice(-1)[0],c=p.selectComponent('#schedule');
+        const before=app.scheduleNativeFixtureStatus();
+        c.setData({expanded:true});
+        const observe=()=>({schedule:c.data.expanded,daily:p.data.sections.daily,review:p.data.sections.review});
+        const start=observe();c.toggleExpanded();await new Promise(r=>wx.nextTick(r));const folded=observe();
+        p.toggleSection({currentTarget:{dataset:{section:'daily'}}});await new Promise(r=>wx.nextTick(r));const daily=observe();
+        c.toggleExpanded();await new Promise(r=>wx.nextTick(r));const opened=observe();
+        p.toggleSection({currentTarget:{dataset:{section:'daily'}}});await new Promise(r=>wx.nextTick(r));const restored=observe();
+        return {start,folded,daily,opened,restored,before,after:app.scheduleNativeFixtureStatus(),
+          source:'actual production handlers through native bridge; offline synthetic data; not physical touch'};
+      }`);
+      if (!result.start.schedule || result.folded.schedule || result.daily.daily || !result.opened.schedule ||
+          !result.restored.daily || result.start.review !== result.restored.review ||
+          result.before.businessRequests !== result.after.businessRequests || result.after.transportAttempts)
+        throw Error("Independent fold handler contract failed: " + JSON.stringify(result));
+      results.push({theme:theme.id,...result});
+    }
+    fs.writeFileSync(path.join(out,"fold-actions.json"),JSON.stringify({width,results},null,2)+"\n");
+    console.log("NATIVE_FOLD_HANDLERS_PASS " + results.length);return;
+  }
   const started = Date.now(), results = [], failures = [];
   const report = path.join(out, "matrix" + (only ? "-" + only : "") + (arg("case") ? "-" + cases.join("-") : "") + ".json");
   const save = () => {

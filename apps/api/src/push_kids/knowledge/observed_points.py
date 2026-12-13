@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from push_kids.knowledge.batch_aggregation import SupportedTarget
 from push_kids.knowledge.catalog_contracts import IdentityTarget, KnowledgeScope, ResolvedTarget
 from push_kids.knowledge.catalog_repository import definition_id, validate_scope, verify_resolution
 from push_kids.knowledge.identity import resolve_targets
@@ -151,3 +154,111 @@ def record_observed_points(
         knowledge.observed_scope_revision = int(knowledge.observed_scope_revision or 0) + 1
     db.flush()
     return tuple(ids)
+
+
+def observe_supported_points(
+    db: Session,
+    scope: KnowledgeScope,
+    *,
+    knowledge_id: str,
+    occurrence_id: str,
+    semantic_key: str,
+    concept_id: str,
+    members: Sequence[SupportedTarget],
+    allow_private_registration: bool,
+) -> dict[str, str]:
+    """Observe supported points only. The caller links each exact support to its occurrence."""
+    from push_kids.knowledge.catalog_repository import reviewed_identities
+    from push_kids.knowledge.identity import family_catalog_scope
+    from push_kids.knowledge.identity_models import KnowledgeConceptDefinition
+
+    binding = reviewed_identities(db, scope, [semantic_key], lock=True).get(semantic_key)
+    if not binding or binding[0] != concept_id:
+        raise ConflictError("定义已变化")
+    item = db.scalar(
+        select(KnowledgeItem)
+        .join(KnowledgeOccurrence, KnowledgeOccurrence.knowledge_item_id == KnowledgeItem.id)
+        .join(LearningRecord, LearningRecord.id == KnowledgeOccurrence.learning_record_id)
+        .where(
+            KnowledgeItem.family_id == scope.family_id,
+            KnowledgeItem.child_id == scope.child_id,
+            KnowledgeItem.subject_id == scope.subject_id,
+            KnowledgeItem.id == knowledge_id,
+            KnowledgeItem.identity_key == binding[1],
+            KnowledgeOccurrence.id == occurrence_id,
+            KnowledgeOccurrence.family_id == scope.family_id,
+            LearningRecord.family_id == scope.family_id,
+            LearningRecord.child_id == scope.child_id,
+            LearningRecord.subject_id == scope.subject_id,
+        )
+        .with_for_update()
+    )
+    if not item or item.id != knowledge_id or item.identity_key != binding[1]:
+        raise NotFoundError("学习来源不存在")
+    points: dict[str, tuple[str, str]] = {}
+    for member in members:
+        if member.semantic != semantic_key or member.target.subject_id != scope.subject_id:
+            raise ConflictError("考点不属于当前知识")
+        for point in member.target.focus:
+            if points.setdefault(point.code, (point.name, point.rule)) != (point.name, point.rule):
+                raise ConflictError("考点定义不一致")
+    if not points:
+        return {}
+    model = ExamPointDefinition
+    existing = {
+        str(p.point_code): p
+        for p in db.scalars(
+            select(model)
+            .where(
+                model.concept_id == concept_id,
+                model.point_code.in_(points.keys()),
+            )
+            .order_by(model.point_code)
+            .limit(len(points) + 1)
+            .with_for_update()
+        )
+    }
+    if set(existing) != set(points):
+        private = db.scalar(
+            select(KnowledgeConceptDefinition.id).where(
+                KnowledgeConceptDefinition.id == concept_id,
+                KnowledgeConceptDefinition.scope_key == family_catalog_scope(scope.family_id),
+                KnowledgeConceptDefinition.family_id == scope.family_id,
+                KnowledgeConceptDefinition.source_kind == "parent_private",
+            )
+        )
+        if not allow_private_registration or private != concept_id:
+            raise ConflictError("有未核对的考点")
+    for code, (name, rule) in sorted(points.items()):
+        p = existing.get(code)
+        if p is None:
+            existing[code] = model(concept_id=concept_id, point_code=code, name=name, rule=rule)
+            db.add(existing[code])
+        elif not p.active or (p.name, p.rule) != (name, rule):
+            raise ConflictError("已登记考点发生变化")
+    db.flush()
+    ids = {code: str(p.id) for code, p in existing.items()}
+    seen = set(
+        db.scalars(
+            select(KnowledgeObservedPoint.point_id)
+            .where(
+                KnowledgeObservedPoint.family_id == scope.family_id,
+                KnowledgeObservedPoint.child_id == scope.child_id,
+                KnowledgeObservedPoint.knowledge_id == knowledge_id,
+                KnowledgeObservedPoint.point_id.in_(ids.values()),
+            )
+            .limit(len(ids))
+        )
+    )
+    for pid in set(ids.values()) - seen:
+        db.add(
+            KnowledgeObservedPoint(
+                family_id=scope.family_id,
+                child_id=scope.child_id,
+                knowledge_id=knowledge_id,
+                point_id=pid,
+            )
+        )
+    item.observed_scope_revision = int(item.observed_scope_revision or 0) + 1
+    db.flush()
+    return ids

@@ -1,0 +1,124 @@
+<template name="edu-action">
+  <button class="btn {{primary ? 'primary' : 'neutral'}} intake-button" data-action="{{action}}" data-stamp="{{edu.stamp}}" data-id="{{id}}" bindtap="educate" disabled="{{edu.busy || off}}">{{label}}</button>
+</template>
+
+<template name="edu-learning">
+<view class="intake-content">
+  <view class="theme-header">
+    <text class="rec-title">{{edu.phase}}</text>
+    <text class="intake-hint" wx:if="{{!edu.progress}}">学习于 {{edu.time}} · 提交于 {{edu.created}} · 已处理 {{edu.processed}} 题 · {{edu.remaining===null?'批次余量待核对':'批次剩余 '+edu.remaining+' 项'}}</text>
+    <text class="intake-hint" wx:if="{{readOnly}}">当前仅可查看</text>
+  </view>
+  <view class="pk-notice quiet mt2" wx:if="{{edu.busy}}" aria-live="polite">正在处理</view>
+  <view wx:if="{{edu.message}}" class="pk-notice err mt2" aria-live="polite">{{edu.message}}</view>
+  <text class="intake-source" wx:if="{{edu.previousGoal}}">{{edu.previousGoal}}</text>
+  <text class="intake-source" wx:if="{{edu.previousReason}}">原定义理由　{{edu.previousReason}}</text>
+  <template wx:if="{{edu.retry}}" is="edu-action" data="{{edu,action:'replay',label:'按原请求重试'}}"/>
+  <button wx:if="{{edu.locked}}" class="btn neutral intake-button" bindtap="load">重新核对</button>
+  <view class="card intake-card" wx:if="{{edu.result}}" aria-live="polite">
+    <text class="intake-heading">{{edu.result}}</text>
+    <text class="intake-hint">本次已保存 {{edu.saved}} 项 · 未保存 {{edu.pendingCount}} 项 · 本次剩余 {{edu.left}} 项</text>
+    <text wx:for="{{edu.issues}}" wx:key="*this" class="intake-hint">{{item}}</text>
+    <block wx:if="{{!edu.progress && edu.saved && !edu.source && !edu.locked && !edu.retry}}">
+      <template is="edu-action" data="{{edu,action:'evidence',id:edu.evidence,label:'查看已学来源 · 第 '+(edu.evidence+1)+' 项'}}"/>
+      <template wx:if="{{edu.saved > 1}}" is="edu-action" data="{{edu,action:'evidence',id:(edu.evidence+1)%edu.saved,label:'下一项来源'}}"/>
+    </block>
+    <template wx:if="{{edu.resume && !edu.source && !edu.locked && !edu.retry}}" is="edu-action" data="{{edu,action:'resume',label:'继续保存剩余项'}}"/>
+  </view>
+  <block wx:if="{{!edu.retry && !edu.locked}}">
+    <view class="card intake-card" wx:if="{{edu.source}}">
+      <text class="intake-source" wx:if="{{edu.statement}}">{{edu.statement}}</text>
+      <question-source frame="{{edu.source}}" bind:intent="educate">
+        <image wx:if="{{edu.image}}" src="{{edu.image}}" style="width:100%;display:block" mode="widthFix" aria-label="原题及所在区域" data-action="imageError" data-stamp="{{edu.source.stamp}}" binderror="educate"/>
+      </question-source>
+    </view>
+    <view class="card intake-card" wx:elif="{{edu.detail}}">
+      <text class="intake-heading">{{edu.detail.name}}</text>
+      <text class="intake-hint">{{edu.detail.goal}} · {{edu.detail.boundary}}</text>
+      <knowledge-content frame="{{edu.content}}" bind:intent="educate"/>
+      <template wx:if="{{edu.content.view.part < edu.content.view.part_count}}" is="edu-action" data="{{edu,action:'part',label:'下一段'}}"/>
+      <block wx:if="{{edu.detail.focus_count}}">
+        <text class="intake-heading">本次考点 · 共 {{edu.detail.focus_count}} 项</text>
+        <text wx:for="{{edu.points}}" wx:key="index" class="intake-hint">{{item.name}} · {{item.rule}}</text>
+        <template wx:if="{{edu.pointsLeft}}" is="edu-action" data="{{edu,action:'morePoints',label:'核对后续考点 · 剩余 '+edu.pointsLeft+' 项'}}"/>
+      </block>
+      <text wx:if="{{edu.detail.difference}}" class="intake-hint">{{edu.detail.difference}}</text>
+      <block wx:if="{{edu.editable && !edu.content.view.read_only}}">
+        <template wx:if="{{edu.detail.state === 'excluded'}}" is="edu-action" data="{{edu,action:'restore',label:'恢复建议'}}"/>
+        <block wx:elif="{{edu.writing}}">
+          <textarea class="pk-textarea mt2" aria-label="学习目标" maxlength="300" value="{{edu.goal}}" data-action="goal" data-stamp="{{edu.stamp}}" bindinput="educate"/>
+          <template is="edu-action" data="{{edu,action:'edit',label:'保存草稿',off:!edu.goal}}"/>
+        </block>
+        <block wx:else>
+          <block wx:for="{{edu.detail.candidates}}" wx:key="candidate_id">
+            <text class="intake-hint">{{item.name}} · {{item.difference}}</text>
+            <template wx:if="{{!edu.reuse}}" is="edu-action" data="{{edu,action:'choose',id:item.candidate_id,label:'选择已有知识'}}"/>
+          </block>
+          <textarea wx:if="{{edu.define && edu.detail.candidates.length}}" class="pk-textarea mt2" placeholder="说明与已有知识的区别" maxlength="300" value="{{edu.reason}}" data-stamp="{{edu.stamp}}" data-action="reason" bindinput="educate"/>
+          <block wx:if="{{edu.define || edu.reuse}}">
+            <template is="edu-action" data="{{edu,action:'define',label:edu.defined?'取消选入':edu.reuse?'选入已有知识':'核对并确认新定义',off:edu.pointsLeft || edu.define && edu.detail.candidates.length && !edu.reason}}"/>
+            <text class="intake-hint">确认保存后才会记为已学。</text>
+            <template is="edu-action" data="{{edu,action:'confirm',label:'确认已学并保存',primary:true,off:!edu.defined}}"/>
+          </block>
+          <text wx:else class="intake-hint">知识归属待核对，暂不能保存。</text>
+          <template wx:if="{{edu.canEdit && edu.content.view.part_count===1}}" is="edu-action" data="{{edu,action:'write',label:'编辑目标'}}"/>
+          <template is="edu-action" data="{{edu,action:'exclude',label:'排除建议'}}"/>
+        </block>
+      </block>
+      <template is="edu-action" data="{{edu,action:'back',label:'返回核对'}}"/>
+    </view>
+    <view wx:elif="{{edu.count}}" class="card intake-card">
+      <text class="intake-heading">本次补录 {{edu.count}} 项 · 其余 {{edu.total - edu.count}} 项需另行确认</text>
+      <picker mode="date" value="{{edu.day}}" end="{{edu.today}}" bindchange="educate" data-action="date" data-stamp="{{edu.stamp}}">
+        <view class="intake-option" aria-role="button">实际学习日期　{{edu.day || '请选择日期'}}</view>
+      </picker>
+      <label class="flex between mt3">加入复习<switch checked="{{edu.review}}" data-action="review" data-stamp="{{edu.stamp}}" bindchange="educate"/></label>
+      <text class="intake-hint">{{edu.review ? '从现在开始安排检查，不补过去的待办。' : '只补学习记录，不新增复习。'}}</text>
+      <template is="edu-action" data="{{edu,action:'backfill',primary:true,label:'确认已学并补录 '+edu.count+' 项',off:!edu.day}}"/>
+      <template is="edu-action" data="{{edu,action:'undo',label:'取消剩余选择'}}"/>
+    </view>
+    <view wx:elif="{{edu.chapters}}" class="card intake-card">
+      <view wx:for="{{edu.chapters}}" wx:key="chapter_id">
+        <text class="intake-heading">{{item.chapter_name}}</text>
+        <template wx:if="{{!readOnly}}" is="edu-action" data="{{edu,action:'chapterConfirm',id:item.chapter_id,label:'确认进度到这里'}}"/>
+        <template is="edu-action" data="{{edu,action:'chapter',id:item.chapter_id,label:'查看本章'}}"/>
+      </view>
+      <template wx:if="{{edu.chapterMore}}" is="edu-action" data="{{edu,action:'moreChapters',label:'下一页'}}"/>
+      <button class="btn neutral intake-button" bindtap="load">返回教材</button>
+    </view>
+    <view wx:elif="{{edu.items}}" class="card intake-card">
+      <text class="intake-heading">教材补录 · 已选 {{edu.chosen}} 项</text>
+      <text class="intake-hint">{{edu.selectable ? '仅选择实际学过的内容' : '暂无可补录内容或进度待核对'}}</text>
+      <template wx:if="{{edu.selectable}}" is="edu-action" data="{{edu,action:'all',label:edu.all?'取消全选':'全部选择 '+edu.eligible+' 项'}}"/>
+      <button wx:for="{{edu.items}}" wx:key="id" class="intake-option {{item.checked?'is-selected':''}}" aria-pressed="{{item.checked}}" disabled="{{!edu.selectable || item.unknown || edu.busy}}" data-action="pick" data-stamp="{{edu.stamp}}" data-id="{{item.id}}" bindtap="educate">{{item.name}} · {{item.goal}} {{item.unknown?'历史待核对':item.checked?'已选':''}}</button>
+      <template wx:if="{{edu.itemMore}}" is="edu-action" data="{{edu,action:'moreItems',label:'下一页'}}"/>
+      <template wx:if="{{edu.selectable}}" is="edu-action" data="{{edu,action:'select',primary:true,label:'选择学习日期',off:!edu.chosen}}"/>
+      <button class="btn neutral intake-button" bindtap="load">返回教材</button>
+    </view>
+    <block wx:elif="{{!edu.finished}}">
+      <view class="seg n2 mt2" wx:if="{{!edu.progress && edu.questions}}">
+        <button class="{{edu.kind==='aggregates'?'on':''}}" data-action="aggregates" data-stamp="{{edu.stamp}}" bindtap="educate">按知识</button>
+        <button class="{{edu.kind==='questions'?'on':''}}" data-action="questions" data-stamp="{{edu.stamp}}" bindtap="educate">按题目</button>
+      </view>
+      <view class="card intake-card" wx:for="{{edu.groups}}" wx:key="key">
+        <button class="btn ghost intake-button" aria-expanded="{{!item.folded}}" data-action="fold" data-stamp="{{edu.stamp}}" data-id="{{item.key}}" bindtap="educate">{{item.name}} · 本页 {{item.rows.length}} 项</button>
+        <block wx:if="{{!item.folded}}" wx:for="{{item.rows}}" wx:key="id" wx:for-item="row">
+          <button class="intake-option" data-action="{{edu.progress?'candidates':'detail'}}" data-id="{{row.id}}" data-stamp="{{edu.stamp}}" bindtap="educate">
+            <text class="intake-heading">{{row.name}}</text><text class="intake-hint">{{row.note}}</text>
+          </button>
+          <template wx:if="{{edu.progress}}" is="edu-action" data="{{edu,action:'chapters',id:row.id,label:'查看章节与调整进度'}}"/>
+        </block>
+      </view>
+      <text class="intake-hint" wx:if="{{edu.groups && !edu.groups.length}}">暂无可核对内容</text>
+      <template wx:if="{{edu.more}}" is="edu-action" data="{{edu,action:'more',label:'下一页'}}"/>
+      <block wx:if="{{!edu.progress}}">
+        <template wx:for="{{edu.roots}}" wx:key="id" is="edu-action" data="{{edu,action:'receipt',id:item.id,label:item.title}}"/>
+        <text wx:if="{{edu.roots && !edu.roots.length}}" class="intake-hint">暂无保存收据</text>
+        <template wx:if="{{!edu.roots || edu.moreRoots}}" is="edu-action" data="{{edu,action:'receipts',label:edu.moreRoots?'更多收据':'查看保存收据'}}"/>
+        <template wx:if="{{edu.cancel}}" is="edu-action" data="{{edu,action:'cancel',label:'取消未决项'}}"/>
+      </block>
+      <button class="btn neutral intake-button" disabled="{{edu.busy}}" bindtap="load">刷新</button>
+    </block>
+  </block>
+</view>
+</template>

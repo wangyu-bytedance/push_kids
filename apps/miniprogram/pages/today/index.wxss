@@ -2,11 +2,12 @@
 .today-page { padding-top: 0; }
 .daily-task-card { padding: 0 28rpx; }
 .today-page .sec-bar { min-height: 44px; }
+.today-page .sec-bar .s-m { font-size: 14px; }
 .daily-task-row { display: flex; align-items: center; gap: 24rpx; padding: 24rpx 0; }
 .daily-task-row + .daily-task-row { border-top: var(--pk-border-soft); }
 .daily-task-copy { min-width: 0; }
 .daily-task-name { display: block; font-size: 15px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
-.daily-task-meta { display: block; margin-top: 8rpx; font-size: 13px; line-height: 1.5; color: var(--pk-text-muted); }
+.daily-task-meta { display: block; margin-top: 8rpx; font-size: 14px; line-height: 1.5; color: var(--pk-text-muted); }
 .daily-task-row .daily-task-action { flex: none; width: auto; min-width: 64px; min-height: 44px; height: auto; margin: 0; padding: 10px 14px; border-radius: var(--pk-r-pill); box-shadow: none; font-size: 14px; }
 
 .pk-notice .back-link { flex: none; display: flex; align-items: center; gap: 8rpx; min-height: 88rpx; font-size: 12px; font-weight: 500; color: var(--pk-ink-2); }
@@ -26,13 +27,6 @@
   .pk-hero .ring { transform: scale(.82); transform-origin: 100% 50%; }
   .pk-hero .hero-main .hero-line { font-size: 17px; }
 }
-
-/* 首次引导 Hero（B3）：三步说明必须写清「你确认后才生效」。 */
-.pk-hero.guide .hero-line { font-family: var(--pk-serif); font-size: 22px; line-height: 1.35; }
-.pk-hero.guide .steps { position: relative; margin-top: 28rpx; }
-.pk-hero.guide .step { display: flex; align-items: flex-start; gap: 16rpx; min-height: 64rpx; }
-.pk-hero.guide .step .sn { flex: none; width: 38rpx; height: 38rpx; margin-top: 6rpx; border-radius: 50%; background: var(--pk-primary-tint); color: var(--pk-primary-strong); font-family: var(--pk-serif); font-size: 12px; font-weight: 600; line-height: 38rpx; text-align: center; }
-.pk-hero.guide .step .sc { flex: 1; min-width: 0; font-size: 13px; line-height: 1.65; color: var(--pk-ink-2); }
 
 /* 可选 Todo 分组小标题 */
 .opt-head { display: flex; align-items: center; gap: 16rpx; margin-top: 32rpx; padding: 0 4rpx; }

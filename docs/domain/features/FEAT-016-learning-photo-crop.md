@@ -1,11 +1,13 @@
 # FEAT-016 — 学习截图上传前裁剪
 
+2026-12-12 · `FEAT-016-20261212-EDU-01` · [隔离联调](../../../specs/evidence/education-20261212/EDU-10/INTEGRATION-04.md)，仅本地后端。Education 以实际上传的提交图片和页序为证据，不从上传结果推测裁剪前照片或变换。原任务和到期媒体清理会跳过已有 Education 输入的提交。新批次的可信解码快照、错题本地受控预览、原生裁剪联验仍待完成，原上传入口和限制未改。
+
 2026-12-12 · `FEAT-016-20261212-MISTAKES-01` · 本地验证中，未上传。[错题录入](FEAT-017-mistake-notebook.md)复用原选图、预览、裁剪与 9 张上限。圈选只保存当前版本题图中的归一化矩形，不修改已上传图片。更改材料后重新指定范围。学习裁剪行为保持。
 
 2026-12-12 · `FEAT-016-STATE-20261212-INTAKE-01` · 本地新增保存模式沿用同一相册、预览、裁剪和最多 9 张的约束。未提交时取消选图不会创建任务。新模式按预期张数核验，只有本批上传者可补传和结束上传。表单重试复用原键和已接收数量。服务端返回正式收据后才显示已保存。旧草稿沿用原补传与确认。下述 0.1.23 证据只适用于已交付裁剪功能。[本地验证](../../../specs/evidence/EVD-20261212-INTAKE-01.md)
 
 - Status: PARTIAL。裁剪功能随 0.1.22 开发版上传，云端 044 新增与补传及两档六主题原生模拟器通过。按钮对齐修正随 0.1.23 开发版上传，单机型单场景复测通过。体验版和真机验收待完成。
-- Current-state revision: FEAT-016-STATE-20261212-INTAKE-01（本地），FEAT-STATE-20261130-LEARNING-PHOTO-CROP-03（已上传）
+- Current-state revision: FEAT-016-20261212-EDU-01（本地后端），FEAT-016-STATE-20261212-INTAKE-01（本地录入），FEAT-STATE-20261130-LEARNING-PHOTO-CROP-03（已上传）
 - Owner: 学习记录
 - Related Feature: [FEAT-001](FEAT-001-push-kids-mvp.md)
 - Change reference: [获批 Spec01](../../../specs/completed/FEAT-016-LEARNING-PHOTO-CROP.md) · [获批 DREV01](../../design/frontend/snapshots/UI-001/DREV-20261130-LEARNING-PHOTO-CROP-01/APPROVAL.md) · [实施证据](../../../specs/evidence/EVD-20261130-LEARNING-PHOTO-CROP-01.md) · [0.1.22 上传](../../deploy/releases/20261130-client-0.1.22-upload.md) · [0.1.23 上传](../../deploy/releases/20261130-client-0.1.23-upload.md)

@@ -4,6 +4,7 @@ const { friendlyTime } = require("../../utils/date");
 const detail = require("./detail");
 const draft = require("./draft");
 const intake = require("./intake");
+const education = require("./intake.education");
 
 const STATUS_TONE = { failed: "dan", pending_confirmation: "att", confirmed: "suc", cancelled: "neutral" };
 
@@ -14,17 +15,35 @@ Page(withThemePage({
   ...detail.methods,
   ...draft.methods,
   ...intake.methods,
-  onLoad(options) { this.setData({ id: options.id, manual: options.manual === "1" }); if (options.manual === "1" && !options.id) return this.initManualIntake(options); this.load(); },
-  onHide() { this.hidden = true; this.loadRequest = (this.loadRequest || 0) + 1; this.pauseReviewMaterials(); if (this.detailTimer) clearTimeout(this.detailTimer); },
-  onUnload() { this.disposePhotoResume(); this.onHide(); },
+  ...education.methods,
+  onLoad(options) {
+    if (options.education) {
+      this.education = options;
+      return this.load();
+    }
+    this.setData({ id: options.id, manual: options.manual === "1" }); if (options.manual === "1" && !options.id) return this.initManualIntake(options); this.load(); },
+  onHide() {
+    this.hidden = true;
+    if (this.education) return this.clearEducation(true);
+    this.loadRequest = (this.loadRequest || 0) + 1;
+    this.pauseReviewMaterials();
+    if (this.detailTimer) clearTimeout(this.detailTimer);
+  },
+  onUnload() {
+    if (this.education) { this.hidden = true; return this.clearEducation(); }
+    this.disposePhotoResume();
+    this.onHide();
+  },
   onShow() {
     const returning = this.hidden;
     this.hidden = false;
+    if (this.education) return returning && this.load();
     if (this.resumeIntake()) return;
     if (returning && this.data.readOnly) return this.load();
     if (returning) return this.resumeReviewMaterials();
   },
   async load() {
+    if (this.education) return this.loadEducation();
     const generation = (this.loadRequest || 0) + 1;
     this.loadRequest = generation;
     this.setData({ error: "" });

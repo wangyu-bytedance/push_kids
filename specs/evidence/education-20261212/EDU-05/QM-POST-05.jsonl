@@ -1,0 +1,17 @@
+{"isolation": "REPEATABLE-READ", "version": "5.7.44"}
+{"start": "same-last"}
+{"attempt_count": null, "case": "same-last", "delta": 1, "http": [200, 404], "latest_matches_manual": false, "manual": 0, "ok": false, "original_remaining": false, "protected": true, "replay": true, "revision": null, "revoked": 403, "root_parts": [1, 1], "sequential_conflict": 409, "survivors": 0, "waited": true}
+{"start": "same-rest"}
+{"attempt_count": 1, "case": "same-rest", "delta": 1, "http": [200, 404], "latest_matches_manual": true, "manual": 1, "ok": false, "original_remaining": false, "protected": true, "replay": true, "revision": 3, "revoked": 403, "root_parts": [1, 1], "sequential_conflict": 409, "survivors": 1, "waited": true}
+{"start": "different"}
+{"attempt_count": null, "case": "different", "delta": 1, "http": [200, 404], "latest_matches_manual": false, "manual": 0, "ok": false, "original_remaining": false, "protected": true, "replay": true, "revision": null, "revoked": 403, "root_parts": [1, 1], "sequential_conflict": 409, "survivors": 0, "waited": true}
+{"start": "edu-early"}
+{"attempt_count": 1, "case": "edu-early", "delta": 2, "http": [201, 200], "latest_matches_manual": true, "manual": 1, "ok": true, "original_remaining": false, "protected": true, "replay": true, "revision": 3, "revoked": null, "root_parts": [1, 1], "sequential_conflict": null, "survivors": 1, "waited": true}
+{"start": "edu-equal"}
+{"attempt_count": 1, "case": "edu-equal", "delta": 2, "http": [201, 200], "latest_matches_manual": true, "manual": 1, "ok": true, "original_remaining": false, "protected": true, "replay": true, "revision": 3, "revoked": null, "root_parts": [1, 1], "sequential_conflict": null, "survivors": 1, "waited": true}
+{"start": "assisted-early"}
+{"attempt_count": 1, "case": "assisted-early", "delta": 2, "http": [201, 200], "latest_matches_manual": true, "manual": 1, "ok": true, "original_remaining": false, "protected": true, "replay": true, "revision": 3, "revoked": null, "root_parts": [0, 0], "sequential_conflict": null, "survivors": 1, "waited": true}
+{"start": "assisted-equal"}
+{"attempt_count": 1, "case": "assisted-equal", "delta": 2, "http": [201, 200], "latest_matches_manual": true, "manual": 1, "ok": true, "original_remaining": false, "protected": true, "replay": true, "revision": 3, "revoked": null, "root_parts": [0, 0], "sequential_conflict": null, "survivors": 1, "waited": true}
+{"cases": 7, "failed": 3}
+{"removed": true}

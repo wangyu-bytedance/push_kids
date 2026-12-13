@@ -1,0 +1,327 @@
+{
+  "base": "25412ff2605562e52ea65b0aff6e299669c12f8b",
+  "spec_revision": "EDU-05-SPEC-02",
+  "description": "Mechanical extraction only. The later scoped purge change is separate.",
+  "test": "uv run --frozen pytest tests/integration/test_education_mistakes.py tests/unit/test_assisted_mistake_check.py tests/integration/test_mistake_review.py tests/unit/test_mistake_policy.py tests/integration/test_mistake_assisted.py tests/integration/test_assisted_worker.py tests/integration/test_mistake_notebook.py -q --tb=short",
+  "pre_files": [
+    "1b77e1bfc877b4f241c7f2a5b56349818647f05946ead67b72a0901f7807457e  apps/api/src/push_kids/mistakes/models.py",
+    "5b10c74c5e83cbd5028cbb77838d7220fa1a6a4ec1b6eaab5de812f9e20b0d0b  apps/api/src/push_kids/mistakes/education_models.py",
+    "9f98604e7016a54bc131e57d60bd0c330ca2d3fbec0a0e47bf8f25f3a0645c89  apps/api/src/push_kids/mistakes/intake.py",
+    "4bd420d70fa29fc6b28c45d4ce6627e4ac94a03731c1ccdff56613626047e2a0  apps/api/src/push_kids/mistakes/service.py",
+    "357b06cbc408fd8f79b895a4f01d66af9829425334675fd591d5f1d81256bed9  apps/api/src/push_kids/mistakes/queries.py",
+    "4eee9563df8af4858a638bfb7f45995c8c0b178f8b3b944f55d07e3aeffc3e3b  apps/api/src/push_kids/mistakes/assisted.py",
+    "c02022986a3870e4e547de845224c51471bc235bbb390cba87d91ae598eb7479  apps/api/src/push_kids/mistakes/router.py",
+    "d1cb8da5505e4e34807ebc80cd99da691a1b16d38912a7d610fac2e1aa56ec0b  apps/api/src/push_kids/mistakes/sources.py",
+    "feaec6043a79047253e19e735972930abcb1153aaea9323341cced16e6b4e00d  apps/api/src/push_kids/agent_processing/mistake_extraction.py",
+    "4db2a355efa8e2a31e65a9cc971d7fadd1ea9ddb4c88f85d3ed216f622c02200  apps/api/src/push_kids/agent_processing/mistake_jobs.py",
+    "6adb3856ad84e3b4d20bc663e3074e1f4c4d907c15bdeb5d3b0dc7ca4e3aa3b1  tests/integration/test_education_mistakes.py"
+  ],
+  "post_files": [
+    "1b77e1bfc877b4f241c7f2a5b56349818647f05946ead67b72a0901f7807457e  apps/api/src/push_kids/mistakes/models.py",
+    "5b10c74c5e83cbd5028cbb77838d7220fa1a6a4ec1b6eaab5de812f9e20b0d0b  apps/api/src/push_kids/mistakes/education_models.py",
+    "1974b7184e9e42adf7bcd79c0e5dcafc74b1d92d56b09b0f5135e71b0e46f398  apps/api/src/push_kids/mistakes/education_intake.py",
+    "8c6ee6fca3c7f6486e31124a4ab0562d5b7d76a60c0b8d51ec39a6f836070cac  apps/api/src/push_kids/mistakes/education_checks.py",
+    "6784e1b9633c1396ca7e455645778d65981f7d506abbcd89ec8cc1578db1942a  apps/api/src/push_kids/mistakes/education_queries.py",
+    "d67199b180ba43d11b94aca878f0c62dedc2ac06c48f9000bc9ea2e48411d93d  apps/api/src/push_kids/mistakes/intake.py",
+    "4bd420d70fa29fc6b28c45d4ce6627e4ac94a03731c1ccdff56613626047e2a0  apps/api/src/push_kids/mistakes/service.py",
+    "042b1721c55b47a745c7412c64db86feb796f6eea5d731d6bbee78607aa1ec32  apps/api/src/push_kids/mistakes/queries.py",
+    "4eee9563df8af4858a638bfb7f45995c8c0b178f8b3b944f55d07e3aeffc3e3b  apps/api/src/push_kids/mistakes/assisted.py",
+    "c02022986a3870e4e547de845224c51471bc235bbb390cba87d91ae598eb7479  apps/api/src/push_kids/mistakes/router.py",
+    "d1cb8da5505e4e34807ebc80cd99da691a1b16d38912a7d610fac2e1aa56ec0b  apps/api/src/push_kids/mistakes/sources.py",
+    "feaec6043a79047253e19e735972930abcb1153aaea9323341cced16e6b4e00d  apps/api/src/push_kids/agent_processing/mistake_extraction.py",
+    "4db2a355efa8e2a31e65a9cc971d7fadd1ea9ddb4c88f85d3ed216f622c02200  apps/api/src/push_kids/agent_processing/mistake_jobs.py",
+    "6adb3856ad84e3b4d20bc663e3074e1f4c4d907c15bdeb5d3b0dc7ca4e3aa3b1  tests/integration/test_education_mistakes.py"
+  ],
+  "ast_rule": "All top-level def, async def and class objects in mistakes/{intake,queries,education_intake,education_checks,education_queries}.py. Python 3.12 ast.dump(node,include_attributes=False) encoded UTF-8. Entries contain name, original module, current module and SHA-256 shared by both.",
+  "mismatched": [],
+  "definitions": [
+    [
+      "InvalidRange",
+      "intake",
+      "education_checks",
+      "eab1f0a01b5d7168999e6192b51057e8e7e2ac5aa94e3dc85fb925de1a4655ab"
+    ],
+    [
+      "_bounded_status",
+      "intake",
+      "intake",
+      "7c229b455644160fd71f58b7be6eeb9690406bc53b26f208460aed321e58c18b"
+    ],
+    [
+      "_decision_metadata",
+      "queries",
+      "queries",
+      "65da404f6f60be92f0869ddc52e03e13cb71f1a5dce9c25e6935f4a6c46e96c3"
+    ],
+    [
+      "_exact",
+      "queries",
+      "education_queries",
+      "c45000e40b1e31b390b121b605d233c3d1dbedf586d5dc0206482669ca7267ec"
+    ],
+    [
+      "_inventory",
+      "queries",
+      "education_queries",
+      "9292f8523c1e4da0b6b0276fa738f3f3a342acf5f19656b00d91a76557cb1dc5"
+    ],
+    [
+      "_lock",
+      "intake",
+      "intake",
+      "1e41d964939cc41a028f3edc1ccc4c3d1b1179446f3a1de818afb3ac6423fd20"
+    ],
+    [
+      "_locked_input",
+      "intake",
+      "education_intake",
+      "5e6ab0898271603ee68423ce2182046e3d5592092633a45628eb067b4f9741cf"
+    ],
+    [
+      "_next",
+      "queries",
+      "education_queries",
+      "ff62e0515bc2098206f678209ccf9dd930703e934b73b90d016ea0559e66c25f"
+    ],
+    [
+      "_page",
+      "queries",
+      "queries",
+      "889c90129296c62bb85ede2cea5decc1357819b69d5f795517673df585b467e5"
+    ],
+    [
+      "_project",
+      "queries",
+      "education_queries",
+      "b16407cc2424192d58206b935de667a0fa02ae0ce23efd261e5e8ae6926056bc"
+    ],
+    [
+      "_read_batch",
+      "queries",
+      "education_queries",
+      "406f58793dda737f4b3244c5bbff5d2d770b59c80b6461717744f104e1da557e"
+    ],
+    [
+      "_remove_pending",
+      "intake",
+      "education_intake",
+      "69678dbad7b241df2450fe02eb6b90e88d9bd45d1770bf8f03b809a9577c6e58"
+    ],
+    [
+      "_results",
+      "queries",
+      "education_queries",
+      "9f40676b874de3c8e76ad1657421ed010324f8453eebde047d15c26a0f561244"
+    ],
+    [
+      "_resume",
+      "queries",
+      "education_queries",
+      "eb68dd0010318c80facc22164f30819e0ef8d8d07b005a6522fe04581e8e9cea"
+    ],
+    [
+      "_save_observation",
+      "intake",
+      "education_checks",
+      "6ae7caa71ed10bdec6ecf60ee6c481675c845913486e2ed43940d19b55266026"
+    ],
+    [
+      "_selected",
+      "intake",
+      "education_checks",
+      "f9796df0ce8267cb062d75ae8c90e35b18acbac316cca7d59a6d8789e7d82b0c"
+    ],
+    [
+      "_slice",
+      "queries",
+      "education_queries",
+      "541fa9c0498a1abd601fd538152207b92c74994b38c3cc7c2ff6c71869f5d0a7"
+    ],
+    [
+      "attempt_data",
+      "queries",
+      "queries",
+      "50f39fa21964a5d8a91fcac6e9e2d06639d554341dc2648008fcf3e537e9dee3"
+    ],
+    [
+      "attempt_field",
+      "queries",
+      "education_queries",
+      "07519d8f4dcd9113caedc259bf99b27974bf61c00846cc8f7aff8f146acb7b27"
+    ],
+    [
+      "attempt_links",
+      "queries",
+      "education_queries",
+      "fc5a26b9333d4a1329eb12e7fd55db20c50420d50e5ccab8cfd3069ad2b6265f"
+    ],
+    [
+      "attempt_observation",
+      "queries",
+      "education_queries",
+      "671d7f5a8bb279afdd64140e4154747a12ade16e5b6c6e8548337d59b5bb4d50"
+    ],
+    [
+      "attempt_page",
+      "queries",
+      "education_queries",
+      "df337eac1fcda3b99c12c4d3730cc2e9e392f7308e58c71c46979d9bdd688d7f"
+    ],
+    [
+      "attempt_sources",
+      "queries",
+      "education_queries",
+      "38dbfb818e04df392243dfd41425072e487b35286a38f240d7450e4f9fd247b8"
+    ],
+    [
+      "attempts",
+      "queries",
+      "queries",
+      "e0b0371f1fe546182c57a91605b29c8b42788f0c465a3cf64a949e464fea89ff"
+    ],
+    [
+      "cancel",
+      "intake",
+      "intake",
+      "55d00ae6dc0d777159d36c8051a661525980b59595372f937d6fe9780a694c82"
+    ],
+    [
+      "cancel_pending",
+      "intake",
+      "education_intake",
+      "244e04ba2263326d285c574a79ce4aa4306a9f3cd971f4c1dd3a4446e1cf4aca"
+    ],
+    [
+      "cards",
+      "queries",
+      "education_queries",
+      "850bff6cbf0b125c48da778a50d942e466c383cf6c330abf6fb90d18b4621d6e"
+    ],
+    [
+      "complete",
+      "intake",
+      "intake",
+      "b0c203b29e6d0f2a5be6eec2d521c851b8a61ab4c8bf3faaf62b88118145621c"
+    ],
+    [
+      "concepts",
+      "queries",
+      "queries",
+      "3b993495c6e612160fcdc72c9849de9debf87a6a6cb2369ee06c1eedea3d5339"
+    ],
+    [
+      "decide",
+      "intake",
+      "intake",
+      "af4093a61b56a7d8c8aa72c2cb8cec251da0d4fe721b8809f22f30278dd7efc8"
+    ],
+    [
+      "decide_education",
+      "intake",
+      "education_intake",
+      "8309dc43650aafb4f6007e29f2b06693a97e233df0e3621d330744645cca932b"
+    ],
+    [
+      "detail",
+      "queries",
+      "queries",
+      "b9f8b88065eba210d5544820f232522053788172e77943c10c4430975e91d391"
+    ],
+    [
+      "eligibility",
+      "queries",
+      "education_queries",
+      "3ffe9fa8f6c7614152686274c4bf5cdaf3be406ef339ab19e6d7b4e1a8407d92"
+    ],
+    [
+      "entry_summary",
+      "queries",
+      "education_queries",
+      "d007e893f4ecfc9bf1027662c125b8b51e76b841f25975577098f9422a5458dc"
+    ],
+    [
+      "invalidate",
+      "intake",
+      "education_intake",
+      "307b239aa3792c4c3bd896be47a501bad7b2e2698ce4b01ac54ba5fe3bb7f799"
+    ],
+    [
+      "links",
+      "queries",
+      "education_queries",
+      "02fc68fba0ffcd653e740eb4c7219217ee08aa30e5778b9b4a8f42f3ac9f86ca"
+    ],
+    [
+      "list_questions",
+      "queries",
+      "queries",
+      "28ac886ac2ff53a4aeb700d1211209cf8e0d5b463840141eb7f52cc3c383bbd6"
+    ],
+    [
+      "lookup",
+      "intake",
+      "intake",
+      "e84658a2a42b7e7c4f12285a3c403db0809ba634273fd279a42cbff6da2ca897"
+    ],
+    [
+      "publish_checks",
+      "intake",
+      "education_checks",
+      "51c7e1398a25aff9949032851e47b8d179b6896e35b527ba27842d9b0cc253a9"
+    ],
+    [
+      "recognize",
+      "intake",
+      "intake",
+      "b9a8f5310e97ccf40f449c935efd963130c059380aa79ffb1c8a8ac27fc02cd0"
+    ],
+    [
+      "recognize_education",
+      "intake",
+      "education_intake",
+      "592e787bd6cd00f54670f9baffb317b092c21a023ee6e7570a9bc0744dc032be"
+    ],
+    [
+      "result_observation",
+      "queries",
+      "education_queries",
+      "f3802c5ee0609477c64d534bbef46bf2a6a663eb5def87072889870825186744"
+    ],
+    [
+      "result_page",
+      "queries",
+      "education_queries",
+      "a1847f68c0ac39b072f527578a88f1da962812eb397e1324d9d37f42208be27b"
+    ],
+    [
+      "retry_mistake",
+      "intake",
+      "education_intake",
+      "5c4617ee7a7cc0112d71ac4e8e6187b3fd94280dc89ba87d0be4e8bac2cb3dbf"
+    ],
+    [
+      "start",
+      "intake",
+      "intake",
+      "9b954f5be8b6e564e54fd352fcf4f46ec01603e134cd004d395303d7794f9225"
+    ],
+    [
+      "start_education",
+      "intake",
+      "education_intake",
+      "d1512b0d22d8b47b7e1b69ed86b9cceeac52826131c729b47e818d8f2033f202"
+    ],
+    [
+      "status",
+      "intake",
+      "intake",
+      "d7ee45f1105e6a954c54b93525aee3dd6fe4c5e99bcef08d9c9c56a817bbab01"
+    ],
+    [
+      "summary",
+      "queries",
+      "queries",
+      "25df2549e196095682bb3257c2ee77499c1882eb43eed511617d7f6b65ce83e9"
+    ]
+  ]
+}

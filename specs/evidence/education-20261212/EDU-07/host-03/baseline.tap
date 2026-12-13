@@ -1,0 +1,352 @@
+TAP version 13
+# Subtest: only the explicit enabled CTA authorizes the batch and success requires evidence
+ok 1 - only the explicit enabled CTA authorizes the batch and success requires evidence
+  ---
+  duration_ms: 12.661375
+  type: 'test'
+  ...
+# Subtest: old servers still require confirmation and viewers cannot post
+ok 2 - old servers still require confirmation and viewers cannot post
+  ---
+  duration_ms: 4.985709
+  type: 'test'
+  ...
+# Subtest: restores scoped partial receipts and discards obsolete child responses
+ok 3 - restores scoped partial receipts and discards obsolete child responses
+  ---
+  duration_ms: 12.841458
+  type: 'test'
+  ...
+# Subtest: timeout keeps the form and its idempotency key
+ok 4 - timeout keeps the form and its idempotency key
+  ---
+  duration_ms: 5.907958
+  type: 'test'
+  ...
+# Subtest: a typed zero-acceptance rejection allows manual input without resubmitting
+ok 5 - a typed zero-acceptance rejection allows manual input without resubmitting
+  ---
+  duration_ms: 5.336458
+  type: 'test'
+  ...
+# Subtest: a definitively rejected automatic batch retries as confirmation-required with its original instant
+ok 6 - a definitively rejected automatic batch retries as confirmation-required with its original instant
+  ---
+  duration_ms: 5.247708
+  type: 'test'
+  ...
+# Subtest: a generic conflict cannot unlock an unknown submitted batch
+ok 7 - a generic conflict cannot unlock an unknown submitted batch
+  ---
+  duration_ms: 5.573083
+  type: 'test'
+  ...
+# Subtest: a newly entered batch takes its actual submission instant after a Shanghai midnight
+ok 8 - a newly entered batch takes its actual submission instant after a Shanghai midnight
+  ---
+  duration_ms: 6.620708
+  type: 'test'
+  ...
+# Subtest: an ambiguous failed submission keeps its original instant and key across midnight
+ok 9 - an ambiguous failed submission keeps its original instant and key across midnight
+  ---
+  duration_ms: 4.54075
+  type: 'test'
+  ...
+# Subtest: a local failure exposes standalone manual input before any submission request
+ok 10 - a local failure exposes standalone manual input before any submission request
+  ---
+  duration_ms: 10.229584
+  type: 'test'
+  ...
+# Subtest: lost accepted text response recovers the original key before manual takeover
+ok 11 - lost accepted text response recovers the original key before manual takeover
+  ---
+  duration_ms: 8.154541
+  type: 'test'
+  ...
+# Subtest: lost accepted photo response replays the same photo key without a second batch
+ok 12 - lost accepted photo response replays the same photo key without a second batch
+  ---
+  duration_ms: 4.855917
+  type: 'test'
+  ...
+# Subtest: unknown original submission blocks new batches and standalone manual writes
+ok 13 - unknown original submission blocks new batches and standalone manual writes
+  ---
+  duration_ms: 4.386625
+  type: 'test'
+  ...
+# Subtest: scope change during original recovery prevents takeover and stale navigation
+ok 14 - scope change during original recovery prevents takeover and stale navigation
+  ---
+  duration_ms: 6.91225
+  type: 'test'
+  ...
+# Subtest: capability latest and a changed permission cannot replace an unknown original batch
+ok 15 - capability latest and a changed permission cannot replace an unknown original batch
+  ---
+  duration_ms: 7.266541
+  type: 'test'
+  ...
+# Subtest: retry freezes the original authorization even if capabilities refresh
+ok 16 - retry freezes the original authorization even if capabilities refresh
+  ---
+  duration_ms: 4.512416
+  type: 'test'
+  ...
+# Subtest: unavailable material does not freeze a batch or issue a learning request
+ok 17 - unavailable material does not freeze a batch or issue a learning request
+  ---
+  duration_ms: 4.403083
+  type: 'test'
+  ...
+# Subtest: six frozen content samples retain their own knowledge and observation roles
+ok 18 - six frozen content samples retain their own knowledge and observation roles
+  ---
+  duration_ms: 3.201
+  type: 'test'
+  ...
+# Subtest: poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+ok 19 - poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+  ---
+  duration_ms: 0.588
+  type: 'test'
+  ...
+# Subtest: sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+ok 20 - sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+  ---
+  duration_ms: 0.655375
+  type: 'test'
+  ...
+# Subtest: unknown, unasked and unsupported versions stay distinct and read-only
+ok 21 - unknown, unasked and unsupported versions stay distinct and read-only
+  ---
+  duration_ms: 0.471667
+  type: 'test'
+  ...
+# Subtest: a content refresh only emits current presentation intents with no child content
+ok 22 - a content refresh only emits current presentation intents with no child content
+  ---
+  duration_ms: 0.478583
+  type: 'test'
+  ...
+# Subtest: two pages of one question use uploaded coordinates, never the displayed number or a URL
+ok 23 - two pages of one question use uploaded coordinates, never the displayed number or a URL
+  ---
+  duration_ms: 0.612917
+  type: 'test'
+  ...
+# Subtest: text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+ok 24 - text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+  ---
+  duration_ms: 0.665834
+  type: 'test'
+  ...
+# Subtest: loading, missing, expired and forbidden replace the old quote and restrict retries
+ok 25 - loading, missing, expired and forbidden replace the old quote and restrict retries
+  ---
+  duration_ms: 0.390083
+  type: 'test'
+  ...
+# Subtest: reject inverted, noninteger, oversized and unknown coordinate spaces
+ok 26 - reject inverted, noninteger, oversized and unknown coordinate spaces
+  ---
+  duration_ms: 0.574291
+  type: 'test'
+  ...
+# Subtest: invalid page and region metadata cannot anchor even a current downloaded image
+ok 27 - invalid page and region metadata cannot anchor even a current downloaded image
+  ---
+  duration_ms: 0.531625
+  type: 'test'
+  ...
+# Subtest: late callbacks and null payloads cannot restore previous state or emit an intent
+ok 28 - late callbacks and null payloads cannot restore previous state or emit an intent
+  ---
+  duration_ms: 0.62275
+  type: 'test'
+  ...
+# Subtest: long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+ok 29 - long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+  ---
+  duration_ms: 0.417542
+  type: 'test'
+  ...
+# Subtest: parent text keeps its provenance without an image or an inferred original
+ok 30 - parent text keeps its provenance without an image or an inferred original
+  ---
+  duration_ms: 0.278542
+  type: 'test'
+  ...
+# Subtest: proper name and excerpt distinguish false, unknown and unasked
+ok 31 - proper name and excerpt distinguish false, unknown and unasked
+  ---
+  duration_ms: 0.353834
+  type: 'test'
+  ...
+# Subtest: 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+ok 32 - 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+  ---
+  duration_ms: 0.195958
+  type: 'test'
+  ...
+# Subtest: 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+ok 33 - 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+  ---
+  duration_ms: 0.092833
+  type: 'test'
+  ...
+# Subtest: 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+ok 34 - 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+  ---
+  duration_ms: 0.32825
+  type: 'test'
+  ...
+# Subtest: 03 C02 invalid choices never truncate, fall back to all, or change the edit
+ok 35 - 03 C02 invalid choices never truncate, fall back to all, or change the edit
+  ---
+  duration_ms: 0.107416
+  type: 'test'
+  ...
+# Subtest: 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+ok 36 - 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+  ---
+  duration_ms: 0.234792
+  type: 'test'
+  ...
+# Subtest: 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+ok 37 - 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+  ---
+  duration_ms: 0.243792
+  type: 'test'
+  ...
+# Subtest: 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+ok 38 - 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+  ---
+  duration_ms: 0.220459
+  type: 'test'
+  ...
+# Subtest: 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+ok 39 - 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+  ---
+  duration_ms: 0.331333
+  type: 'test'
+  ...
+# Subtest: 03 C02 keep the three 02 branches while refusing to discard exclusions
+ok 40 - 03 C02 keep the three 02 branches while refusing to discard exclusions
+  ---
+  duration_ms: 0.054083
+  type: 'test'
+  ...
+# Subtest: 03 C02 equal counts never transfer consent to another frozen selection
+ok 41 - 03 C02 equal counts never transfer consent to another frozen selection
+  ---
+  duration_ms: 0.051041
+  type: 'test'
+  ...
+# Subtest: 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+ok 42 - 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+  ---
+  duration_ms: 0.108625
+  type: 'test'
+  ...
+# Subtest: 03 C01 the route stays tied to the original batch even if the host object changes
+ok 43 - 03 C01 the route stays tied to the original batch even if the host object changes
+  ---
+  duration_ms: 0.030292
+  type: 'test'
+  ...
+# Subtest: 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+ok 44 - 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+  ---
+  duration_ms: 0.065167
+  type: 'test'
+  ...
+# Subtest: 03 C03 automatic intake requires discovery support and this batch's explicit consent
+ok 45 - 03 C03 automatic intake requires discovery support and this batch's explicit consent
+  ---
+  duration_ms: 0.047208
+  type: 'test'
+  ...
+# Subtest: records/index resolves both shared components locally alongside UI05 controls
+ok 46 - records/index resolves both shared components locally alongside UI05 controls
+  ---
+  duration_ms: 0.85175
+  type: 'test'
+  ...
+# Subtest: submission/confirm resolves both shared components locally alongside UI05 controls
+ok 47 - submission/confirm resolves both shared components locally alongside UI05 controls
+  ---
+  duration_ms: 0.709375
+  type: 'test'
+  ...
+# Subtest: 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+ok 48 - 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+  ---
+  duration_ms: 0.684166
+  type: 'test'
+  ...
+# Subtest: 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+ok 49 - 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+  ---
+  duration_ms: 0.3305
+  type: 'test'
+  ...
+# Subtest: 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+ok 50 - 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+  ---
+  duration_ms: 0.051541
+  type: 'test'
+  ...
+# Subtest: 03 incomplete root or detail payloads cannot grant actions or expose private data
+ok 51 - 03 incomplete root or detail payloads cannot grant actions or expose private data
+  ---
+  duration_ms: 0.069083
+  type: 'test'
+  ...
+# Subtest: partial receipts retain saved items and unresolved identities without inventing success
+ok 52 - partial receipts retain saved items and unresolved identities without inventing success
+  ---
+  duration_ms: 0.450917
+  type: 'test'
+  ...
+# Subtest: private supplement identities use concrete objects and boundaries without generated public claims
+ok 53 - private supplement identities use concrete objects and boundaries without generated public claims
+  ---
+  duration_ms: 0.303166
+  type: 'test'
+  ...
+# Subtest: manual entry creates only the manual endpoint and requires an explicit single-character type
+ok 54 - manual entry creates only the manual endpoint and requires an explicit single-character type
+  ---
+  duration_ms: 1.429542
+  type: 'test'
+  ...
+# Subtest: recoverable save failure preserves the form and reuses its idempotency key
+ok 55 - recoverable save failure preserves the form and reuses its idempotency key
+  ---
+  duration_ms: 0.459958
+  type: 'test'
+  ...
+# Subtest: double taps are blocked and a completed save resumes truthfully after hiding
+ok 56 - double taps are blocked and a completed save resumes truthfully after hiding
+  ---
+  duration_ms: 0.410459
+  type: 'test'
+  ...
+# Subtest: a family permission failure clears private results and blocks further writes
+ok 57 - a family permission failure clears private results and blocks further writes
+  ---
+  duration_ms: 0.414666
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 250.865709

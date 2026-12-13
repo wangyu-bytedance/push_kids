@@ -1,0 +1,448 @@
+TAP version 13
+# Subtest: six frozen content samples retain their own knowledge and observation roles
+ok 1 - six frozen content samples retain their own knowledge and observation roles
+  ---
+  duration_ms: 3.317875
+  type: 'test'
+  ...
+# Subtest: poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+ok 2 - poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+  ---
+  duration_ms: 0.411709
+  type: 'test'
+  ...
+# Subtest: sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+ok 3 - sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+  ---
+  duration_ms: 1.009417
+  type: 'test'
+  ...
+# Subtest: unknown, unasked and unsupported versions stay distinct and read-only
+ok 4 - unknown, unasked and unsupported versions stay distinct and read-only
+  ---
+  duration_ms: 0.504083
+  type: 'test'
+  ...
+# Subtest: a content refresh only emits current presentation intents with no child content
+ok 5 - a content refresh only emits current presentation intents with no child content
+  ---
+  duration_ms: 0.463209
+  type: 'test'
+  ...
+# Subtest: two pages of one question use uploaded coordinates, never the displayed number or a URL
+ok 6 - two pages of one question use uploaded coordinates, never the displayed number or a URL
+  ---
+  duration_ms: 0.603291
+  type: 'test'
+  ...
+# Subtest: text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+ok 7 - text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+  ---
+  duration_ms: 0.367042
+  type: 'test'
+  ...
+# Subtest: loading, missing, expired and forbidden replace the old quote and restrict retries
+ok 8 - loading, missing, expired and forbidden replace the old quote and restrict retries
+  ---
+  duration_ms: 0.363958
+  type: 'test'
+  ...
+# Subtest: reject inverted, noninteger, oversized and unknown coordinate spaces
+ok 9 - reject inverted, noninteger, oversized and unknown coordinate spaces
+  ---
+  duration_ms: 0.627125
+  type: 'test'
+  ...
+# Subtest: invalid page and region metadata cannot anchor even a current downloaded image
+ok 10 - invalid page and region metadata cannot anchor even a current downloaded image
+  ---
+  duration_ms: 0.564333
+  type: 'test'
+  ...
+# Subtest: late callbacks and null payloads cannot restore previous state or emit an intent
+ok 11 - late callbacks and null payloads cannot restore previous state or emit an intent
+  ---
+  duration_ms: 0.554041
+  type: 'test'
+  ...
+# Subtest: long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+ok 12 - long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+  ---
+  duration_ms: 0.4075
+  type: 'test'
+  ...
+# Subtest: parent text keeps its provenance without an image or an inferred original
+ok 13 - parent text keeps its provenance without an image or an inferred original
+  ---
+  duration_ms: 0.301167
+  type: 'test'
+  ...
+# Subtest: proper name and excerpt distinguish false, unknown and unasked
+ok 14 - proper name and excerpt distinguish false, unknown and unasked
+  ---
+  duration_ms: 0.349834
+  type: 'test'
+  ...
+# Subtest: 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+ok 15 - 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+  ---
+  duration_ms: 0.191333
+  type: 'test'
+  ...
+# Subtest: 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+ok 16 - 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+  ---
+  duration_ms: 0.094167
+  type: 'test'
+  ...
+# Subtest: 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+ok 17 - 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+  ---
+  duration_ms: 0.338125
+  type: 'test'
+  ...
+# Subtest: 03 C02 invalid choices never truncate, fall back to all, or change the edit
+ok 18 - 03 C02 invalid choices never truncate, fall back to all, or change the edit
+  ---
+  duration_ms: 0.104417
+  type: 'test'
+  ...
+# Subtest: 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+ok 19 - 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+  ---
+  duration_ms: 0.234125
+  type: 'test'
+  ...
+# Subtest: 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+ok 20 - 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+  ---
+  duration_ms: 0.211417
+  type: 'test'
+  ...
+# Subtest: 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+ok 21 - 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+  ---
+  duration_ms: 0.21225
+  type: 'test'
+  ...
+# Subtest: 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+ok 22 - 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+  ---
+  duration_ms: 0.318583
+  type: 'test'
+  ...
+# Subtest: 03 C02 keep the three 02 branches while refusing to discard exclusions
+ok 23 - 03 C02 keep the three 02 branches while refusing to discard exclusions
+  ---
+  duration_ms: 0.051625
+  type: 'test'
+  ...
+# Subtest: 03 C02 equal counts never transfer consent to another frozen selection
+ok 24 - 03 C02 equal counts never transfer consent to another frozen selection
+  ---
+  duration_ms: 0.043667
+  type: 'test'
+  ...
+# Subtest: 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+ok 25 - 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+  ---
+  duration_ms: 0.108167
+  type: 'test'
+  ...
+# Subtest: 03 C01 the route stays tied to the original batch even if the host object changes
+ok 26 - 03 C01 the route stays tied to the original batch even if the host object changes
+  ---
+  duration_ms: 0.032667
+  type: 'test'
+  ...
+# Subtest: 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+ok 27 - 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+  ---
+  duration_ms: 0.068541
+  type: 'test'
+  ...
+# Subtest: 03 C03 automatic intake requires discovery support and this batch's explicit consent
+ok 28 - 03 C03 automatic intake requires discovery support and this batch's explicit consent
+  ---
+  duration_ms: 0.041833
+  type: 'test'
+  ...
+# Subtest: records/index resolves both shared components locally alongside UI05 controls
+ok 29 - records/index resolves both shared components locally alongside UI05 controls
+  ---
+  duration_ms: 0.987417
+  type: 'test'
+  ...
+# Subtest: submission/confirm resolves both shared components locally alongside UI05 controls
+ok 30 - submission/confirm resolves both shared components locally alongside UI05 controls
+  ---
+  duration_ms: 0.614792
+  type: 'test'
+  ...
+# Subtest: 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+ok 31 - 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+  ---
+  duration_ms: 0.58375
+  type: 'test'
+  ...
+# Subtest: 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+ok 32 - 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+  ---
+  duration_ms: 0.705875
+  type: 'test'
+  ...
+# Subtest: 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+ok 33 - 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+  ---
+  duration_ms: 0.092584
+  type: 'test'
+  ...
+# Subtest: 03 incomplete root or detail payloads cannot grant actions or expose private data
+ok 34 - 03 incomplete root or detail payloads cannot grant actions or expose private data
+  ---
+  duration_ms: 0.081125
+  type: 'test'
+  ...
+# Subtest: records opens only the matched child learning batch and leaves disabled capability on legacy flow
+ok 35 - records opens only the matched child learning batch and leaves disabled capability on legacy flow
+  ---
+  duration_ms: 6.322667
+  type: 'test'
+  ...
+# Subtest: learning page separates definition from explicit learning, binds content and exact source, then checks receipt
+ok 36 - learning page separates definition from explicit learning, binds content and exact source, then checks receipt
+  ---
+  duration_ms: 7.02725
+  type: 'test'
+  ...
+# Subtest: actual receipt lookup and cancellation pin the four clocks; hidden page removes prior data
+ok 37 - actual receipt lookup and cancellation pin the four clocks; hidden page removes prior data
+  ---
+  duration_ms: 4.552417
+  type: 'test'
+  ...
+# Subtest: progress page excludes one across pages, no default opt in, requires a fresh second confirmation
+ok 38 - progress page excludes one across pages, no default opt in, requires a fresh second confirmation
+  ---
+  duration_ms: 4.234
+  type: 'test'
+  ...
+# Subtest: learning template mounts both frame consumers and forwards events in the actual confirmation branch
+ok 39 - learning template mounts both frame consumers and forwards events in the actual confirmation branch
+  ---
+  duration_ms: 0.355875
+  type: 'test'
+  ...
+# Subtest: receipt partial action reuses its issued root revision and reports only complete record references
+not ok 40 - receipt partial action reuses its issued root revision and reports only complete record references
+  ---
+  duration_ms: 4.098333
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:678:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '/receipts/auto-A001'
+    - '/receipts/auto-A001/actions'
+                          ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/receipts/auto-A001/actions'
+  actual: '/receipts/auto-A001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:684:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an unconfirmed or mismatched receipt never becomes a successful save
+not ok 41 - an unconfirmed or mismatched receipt never becomes a successful save
+  ---
+  duration_ms: 5.550875
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:689:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:695:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: same command retry pins the payload, even on timeout, and permits no second tap
+ok 42 - same command retry pins the payload, even on timeout, and permits no second tap
+  ---
+  duration_ms: 3.76125
+  type: 'test'
+  ...
+# Subtest: official candidate reuse, access revoked and delayed response across children
+not ok 43 - official candidate reuse, access revoked and delayed response across children
+  ---
+  duration_ms: 7.948084
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:715:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   busy: true,
+    +   cancel: true,
+    +   content: null,
+    +   day: '',
+    +   detail: null,
+    +   groups: [
+    +     {
+    +       key: 's',
+    +       name: '语文',
+    +       rows: [
+    +         {
+    +           id: 'a',
+    +           name: '练习',
+    +           note: 'AI 个人建议 · 未核实教材出处 · undefined 道原题'
+    +         }
+    +       ]
+    +     }
+    +   ],
+    +   kind: 'aggregates',
+    +   message: '',
+    +   more: false,
+    +   phase: '待家长核对',
+    +   processed: 1,
+    +   progress: false,
+    +   questions: 1,
+    +   remaining: 1,
+    +   review: false,
+    +   roots: null,
+    +   source: null,
+    +   stamp: 100000,
+    +   time: '',
+    +   today: '2026-12-13'
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    stamp: 100000
+    progress: false
+    review: false
+    day: ''
+    today: '2026-12-13'
+    cancel: true
+    phase: '待家长核对'
+    time: ''
+    questions: 1
+    processed: 1
+    remaining: 1
+    groups:
+      0:
+        key: 's'
+        name: '语文'
+        rows:
+          0:
+            id: 'a'
+            name: '练习'
+            note: 'AI 个人建议 · 未核实教材出处 · undefined 道原题'
+    kind: 'aggregates'
+    more: false
+    content: ~
+    source: ~
+    detail: ~
+    roots: ~
+    busy: true
+    message: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:732:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an editor's unsubmitted goal survives hiding for the same scope but a viewer cannot submit
+not ok 44 - an editor's unsubmitted goal survives hiding for the same scope but a viewer cannot submit
+  ---
+  duration_ms: 4.249292
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:735:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '改过的目标'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '改过的目标'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:744:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: source projection keeps point edges and server cursor even when physical references repeat
+not ok 45 - source projection keeps point edges and server cursor even when physical references repeat
+  ---
+  duration_ms: 3.879667
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:753:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /p/. Input:
+    
+    '第 1 题'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '第 1 题'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:764:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: preview expires, cleans up, and retries only against the same question and version
+not ok 46 - preview expires, cleans up, and retries only against the same question and version
+  ---
+  duration_ms: 4.479041
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:769:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'ready' !== 'failed'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'failed'
+  actual: 'ready'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/education-learning.test.js:789:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 40
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.618917

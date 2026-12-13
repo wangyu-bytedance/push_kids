@@ -1,5 +1,6 @@
 """Freeze the active child's version before model work and retain its provenance."""
 
+import json
 from datetime import timedelta
 
 from push_kids.learning import intake, service
@@ -14,6 +15,76 @@ from push_kids.platform.time import utcnow
 from sqlalchemy import func, select
 
 from tests.integration.test_canonical_knowledge_intake import URL, auto, post, setup, version
+
+
+def test_new_batches_use_occurrence_term_evidence_and_old_override_stays_explicit(
+    client, app, family_headers, child, monkeypatch
+):
+    from datetime import date, datetime
+
+    from push_kids.children.curriculum_preferences import CurriculumPreferences
+    from push_kids.learning.schemas import IntakeOptions
+    from push_kids.persistence.models import Child
+    from push_kids.platform.time import local_date
+
+    from tests.integration.test_curriculum_options import choose, install_catalogue, urls
+
+    body = setup(client, app, family_headers, child)
+    calls = install_catalogue(app, monkeypatch)
+    options_url, preference_url = urls(child)
+    selection = choose(client, family_headers, options_url, body["subject_id"])
+    saved = client.put(
+        preference_url,
+        headers={**family_headers, "Idempotency-Key": "term-configuration"},
+        json=selection,
+    )
+    assert saved.status_code == 200
+    current = auto({**body, "occurred_at": utcnow().isoformat()})
+    response = post(client, family_headers, current)
+    assert response.status_code == 202
+    sid = response.json()["id"]
+    with app.state.database.session_factory() as db:
+        frozen = json.loads(db.get(LearningIntent, sid).context_json)
+        assert frozen["items"][0]["volume"] == "上册"
+        assert frozen["academic_context"]["term"] == "上学期"
+        profile = db.get(Child, child["id"])
+        # An old stored manual volume cannot pin new batches across terms.
+        from push_kids.children.curriculum_models import CurriculumPreference
+
+        preference = db.scalar(
+            select(CurriculumPreference).where(CurriculumPreference.child_id == child["id"])
+        )
+        preference.volume = "上册"
+        preference.term = "旧学期"
+        db.commit()
+        monkeypatch.setattr(
+            intake,
+            "local_date",
+            lambda value=None: local_date(value) if value else date(2027, 2, 1),
+        )
+        next_input = LearningSubmission(
+            family_id="family-test-a",
+            child_id=child["id"],
+            occurred_at=datetime.fromisoformat("2027-02-01T00:00:00+08:00"),
+        )
+        next_snapshot = intake._freeze_curriculum(db, profile, next_input, IntakeOptions())
+        assert next_snapshot["items"][0]["volume"] == "下册"
+        assert next_snapshot["items"][0]["term"] == "下学期"
+        assert json.loads(db.get(LearningIntent, sid).context_json) == frozen
+        override = IntakeOptions(
+            curriculum_context={"subject_id": body["subject_id"], "volume": "上册"}
+        )
+        explicit = intake._freeze_curriculum(db, profile, next_input, override)
+        assert explicit["override"]["volume"] == "上册"
+        assert explicit["items"][0]["volume"] == "下册"
+        app.state.curriculum_catalog._cache.clear()
+        unknown = intake._freeze_curriculum(db, profile, next_input, IntakeOptions())
+        assert unknown["items"][0]["volume"] is None
+        stored = CurriculumPreferences.snapshot(db, "family-test-a", child["id"])
+        assert stored.items[0].volume == "上册" and stored.revision == 1
+    assert len(calls) == 1
+    # Original replay never reinterprets an already-frozen batch.
+    assert post(client, family_headers, current).json()["id"] == sid
 
 
 def test_frozen_subject_does_not_follow_later_changes(client, app, family_headers, child):

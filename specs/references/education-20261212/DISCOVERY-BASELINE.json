@@ -1,0 +1,83 @@
+{
+  "revision": "EDU-DISCOVERY-01",
+  "head": "25412ff2605562e52ea65b0aff6e299669c12f8b",
+  "scope": "Read-only local discovery; hashes bind documents and selected code, not complete release snapshot",
+  "files": [
+    {
+      "path": "docs/domain/features/FEAT-001-push-kids-mvp.md",
+      "sha256": "70d50663e98825140f37349ef87bb7d29e1fa7ac4c04d90e44dbad81ef816115"
+    },
+    {
+      "path": "docs/domain/features/FEAT-017-mistake-notebook.md",
+      "sha256": "5d1ce0fc7f9f7a848fefcc44e85e9d5e3b5d82a5cddc5eb9c7553ec69b59f9ac"
+    },
+    {
+      "path": "docs/domain/features/FEAT-014-daily-review-worksheet.md",
+      "sha256": "868df3a697336096791a4182b483f078cdfe914d77ea49142735f05b9fa32902"
+    },
+    {
+      "path": "docs/domain/features/FEAT-016-learning-photo-crop.md",
+      "sha256": "f0fb3b48600b46122c65cfcd7a55bae35cb6e63cf82a203d16ab73a3e4452266"
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "sha256": "d48834e6ebc04f6bc8386728e2e2a648dae683ab2cf21e0a91a0a5b8a8f75b9f"
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-001-parent-miniapp.md",
+      "sha256": "7771a1a7e706cab40883bd6da1713a227e083ca1c08cca22cff5abca9ce5a972"
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-019-mistake-notebook.md",
+      "sha256": "88979025d9c7eeda19e36b57b74f12bb1b6cbe8f9307f41654f310c15035e6f0"
+    },
+    {
+      "path": "specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md",
+      "sha256": "051b71bd17f7f10ebfdaa383f5ba9f6446c34cc05e4eab5b61f2a83c204bddae"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/stage_contracts.py",
+      "sha256": "246af02aefbfe4db6b5a9466b44509773c207c1be408d29a9e2744ee5f8be8e0"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/textbook_chapter.py",
+      "sha256": "ac3e0b6bad7f45b52d952b6759b6f73a45960628415e73b61b96b2f7aa61d8ef"
+    },
+    {
+      "path": "apps/api/src/push_kids/agent_processing/mistake_extraction.py",
+      "sha256": "388bdf0a55ad54cd6071e23d0fc665c25e35c0e011db955b3db4e0acbf03abd0"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/catalog_contracts.py",
+      "sha256": "01ff9ceebb22255c19fc034f4ff5ec00486f0344ddb2852396ac4ace86282d15"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/identity.py",
+      "sha256": "70732b1b3b300348663aea8b72f3f048451342a4c42cd70b2cb56cbdfb798996"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/identity_models.py",
+      "sha256": "aae755c8dfe2961566e0cb2043a90110044fe3a830b0a92e4928f3cd6d34acdd"
+    },
+    {
+      "path": "apps/api/src/push_kids/knowledge/textbook_definitions.py",
+      "sha256": "d58e4ba433b25aed20d7cfa99c2bb649bf3a7ae0f8e90a3b2af7572e5fe12525"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/intake.py",
+      "sha256": "492fc3eee68541f7db9852fd8a261706ce74195a0fc17a78e94f32ec5b002a4b"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/models.py",
+      "sha256": "ca31f23238d3ad740dc0a23cbdc8a299c1337bdd3ea0731c25503ce991fa354d"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/intake.py",
+      "sha256": "ba4ef4772f483398ab86e2c5718ec68078a619b4b6d22b93fdb640144419b6a8"
+    },
+    {
+      "path": "apps/api/src/push_kids/mistakes/schemas.py",
+      "sha256": "0d2e1efebff06e0b5e00768060a803f5c6a10a9928f105ff70c9cf2189abbed3"
+    }
+  ]
+}

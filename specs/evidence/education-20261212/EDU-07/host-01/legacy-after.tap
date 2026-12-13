@@ -1,0 +1,311 @@
+TAP version 13
+# Subtest: both editable hosts preserve note identity through draft row removal and do not submit view metadata
+ok 1 - both editable hosts preserve note identity through draft row removal and do not submit view metadata
+  ---
+  duration_ms: 17.662334
+  type: 'test'
+  ...
+# Subtest: a packed twenty-target confirmation fits the 100 KB body budget with edits and evidence intact
+ok 2 - a packed twenty-target confirmation fits the 100 KB body budget with edits and evidence intact
+  ---
+  duration_ms: 6.729166
+  type: 'test'
+  ...
+# confirmation body: 94866 bytes
+# Subtest: failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+ok 3 - failed save preserves collapse state and Unicode edits; remove can be undone before submitting
+  ---
+  duration_ms: 5.420459
+  type: 'test'
+  ...
+# Subtest: subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+ok 4 - subject or type changes and review unlink do not carry over associated notes; explicit removal writes its ID
+  ---
+  duration_ms: 9.470042
+  type: 'test'
+  ...
+# Subtest: normalized edits keep the association, saving guards write actions, and manual drafts ignore notes
+ok 5 - normalized edits keep the association, saving guards write actions, and manual drafts ignore notes
+  ---
+  duration_ms: 8.107709
+  type: 'test'
+  ...
+# Subtest: confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+ok 6 - confirmed notes attach to visible knowledge, including review-only history, and restrict copying to scoped source rows
+  ---
+  duration_ms: 10.69275
+  type: 'test'
+  ...
+# Subtest: a mixed photo batch splits into one group per configured subject
+ok 7 - a mixed photo batch splits into one group per configured subject
+  ---
+  duration_ms: 9.296625
+  type: 'test'
+  ...
+# Subtest: the confirmation draft presents new, today-review and history-review effects
+ok 8 - the confirmation draft presents new, today-review and history-review effects
+  ---
+  duration_ms: 4.527666
+  type: 'test'
+  ...
+# Subtest: unlinking a detected review keeps it as an editable new knowledge item
+ok 9 - unlinking a detected review keeps it as an editable new knowledge item
+  ---
+  duration_ms: 4.16225
+  type: 'test'
+  ...
+# Subtest: a review-only draft can be confirmed without inventing a new knowledge item
+ok 10 - a review-only draft can be confirmed without inventing a new knowledge item
+  ---
+  duration_ms: 3.785666
+  type: 'test'
+  ...
+# Subtest: confirmation sends one group per subject with positions that match the kept points
+ok 11 - confirmation sends one group per subject with positions that match the kept points
+  ---
+  duration_ms: 4.431208
+  type: 'test'
+  ...
+# Subtest: an unlisted subject is only created after the parent answers yes
+ok 12 - an unlisted subject is only created after the parent answers yes
+  ---
+  duration_ms: 3.99175
+  type: 'test'
+  ...
+# Subtest: declining the new subject writes nothing and keeps the draft editable
+ok 13 - declining the new subject writes nothing and keeps the draft editable
+  ---
+  duration_ms: 4.318333
+  type: 'test'
+  ...
+# Subtest: moving a whole group onto an existing subject drops the unlisted one
+ok 14 - moving a whole group onto an existing subject drops the unlisted one
+  ---
+  duration_ms: 4.000375
+  type: 'test'
+  ...
+# Subtest: a pending draft is editable in place on the record page without another hop
+ok 15 - a pending draft is editable in place on the record page without another hop
+  ---
+  duration_ms: 4.318917
+  type: 'test'
+  ...
+# Subtest: a viewer cannot edit the pending draft in place
+ok 16 - a viewer cannot edit the pending draft in place
+  ---
+  duration_ms: 5.185833
+  type: 'test'
+  ...
+# Subtest: history paginates with bounded rows, restores cursor and does not write
+ok 17 - history paginates with bounded rows, restores cursor and does not write
+  ---
+  duration_ms: 9.596375
+  type: 'test'
+  ...
+# Subtest: late search response and hidden page cannot replace current history
+ok 18 - late search response and hidden page cannot replace current history
+  ---
+  duration_ms: 4.676708
+  type: 'test'
+  ...
+# Subtest: filter cancellation is read-only, date semantics reset, old history intent redirects once
+ok 19 - filter cancellation is read-only, date semantics reset, old history intent redirects once
+  ---
+  duration_ms: 5.179417
+  type: 'test'
+  ...
+# Subtest: confirmed and cancelled submissions open read-only and cannot be reconfirmed
+ok 20 - confirmed and cancelled submissions open read-only and cannot be reconfirmed
+  ---
+  duration_ms: 8.706458
+  type: 'test'
+  ...
+# Subtest: viewer sees submitted material without write affordances
+ok 21 - viewer sees submitted material without write affordances
+  ---
+  duration_ms: 4.350167
+  type: 'test'
+  ...
+# Subtest: a terminal confirmation conflict automatically renders the latest read-only result
+ok 22 - a terminal confirmation conflict automatically renders the latest read-only result
+  ---
+  duration_ms: 3.865791
+  type: 'test'
+  ...
+# Subtest: a conflict that does not resolve to a terminal result keeps the edited draft and visible error
+ok 23 - a conflict that does not resolve to a terminal result keeps the edited draft and visible error
+  ---
+  duration_ms: 3.705791
+  type: 'test'
+  ...
+# Subtest: the shared draft no longer renders a manual refresh-conflict prompt
+ok 24 - the shared draft no longer renders a manual refresh-conflict prompt
+  ---
+  duration_ms: 0.186958
+  type: 'test'
+  ...
+# Subtest: record-to-today review intent contains only existing due IDs and does not feedback
+ok 25 - record-to-today review intent contains only existing due IDs and does not feedback
+  ---
+  duration_ms: 3.610208
+  type: 'test'
+  ...
+# Subtest: list permission failure clears protected history
+ok 26 - list permission failure clears protected history
+  ---
+  duration_ms: 5.744875
+  type: 'test'
+  ...
+# Subtest: pending polling covers off-page jobs and stops in confirmed history or on hide
+ok 27 - pending polling covers off-page jobs and stops in confirmed history or on hide
+  ---
+  duration_ms: 3.85075
+  type: 'test'
+  ...
+# Subtest: resuming an upload in detail retains the same submission identity
+ok 28 - resuming an upload in detail retains the same submission identity
+  ---
+  duration_ms: 3.751916
+  type: 'test'
+  ...
+# Subtest: changing a child cannot move a dirty or uploading form to another child
+ok 29 - changing a child cannot move a dirty or uploading form to another child
+  ---
+  duration_ms: 4.448542
+  type: 'test'
+  ...
+# Subtest: history is collapsed by default and loads only when expanded
+ok 30 - history is collapsed by default and loads only when expanded
+  ---
+  duration_ms: 4.119916
+  type: 'test'
+  ...
+# Subtest: explicit new-record intent collapses history and returns to the form
+ok 31 - explicit new-record intent collapses history and returns to the form
+  ---
+  duration_ms: 4.025666
+  type: 'test'
+  ...
+# Subtest: viewer record tab offers the report history route without expanding a hidden list
+ok 32 - viewer record tab offers the report history route without expanding a hidden list
+  ---
+  duration_ms: 4.855958
+  type: 'test'
+  ...
+# Subtest: unified record form rejects empty material and routes text-only submissions without media
+ok 33 - unified record form rejects empty material and routes text-only submissions without media
+  ---
+  duration_ms: 4.425458
+  type: 'test'
+  ...
+# Subtest: unified record form keeps optional text on the existing photo upload path
+ok 34 - unified record form keeps optional text on the existing photo upload path
+  ---
+  duration_ms: 4.105791
+  type: 'test'
+  ...
+# Subtest: every photo add entry offers camera and album and can append repeated captures
+ok 35 - every photo add entry offers camera and album and can append repeated captures
+  ---
+  duration_ms: 5.539666
+  type: 'test'
+  ...
+# Subtest: photo picker cancellation, empty results and failures preserve the form
+ok 36 - photo picker cancellation, empty results and failures preserve the form
+  ---
+  duration_ms: 6.301666
+  type: 'test'
+  ...
+# Subtest: search text travels outside the URL and stays family scoped
+ok 37 - search text travels outside the URL and stays family scoped
+  ---
+  duration_ms: 3.964625
+  type: 'test'
+  ...
+# Subtest: manual form handles failed AI, retains full original text and filters activities
+ok 38 - manual form handles failed AI, retains full original text and filters activities
+  ---
+  duration_ms: 7.720417
+  type: 'test'
+  ...
+# Subtest: manual save bypasses analysis, blocks duplicate click and retains form on failure
+ok 39 - manual save bypasses analysis, blocks duplicate click and retains form on failure
+  ---
+  duration_ms: 4.176666
+  type: 'test'
+  ...
+# Subtest: editing a matched concept or moving its subject clears the old identity
+ok 40 - editing a matched concept or moving its subject clears the old identity
+  ---
+  duration_ms: 3.609708
+  type: 'test'
+  ...
+# Subtest: confirmation derives readable low-confidence and evidence labels
+ok 41 - confirmation derives readable low-confidence and evidence labels
+  ---
+  duration_ms: 7.569417
+  type: 'test'
+  ...
+# Subtest: cloud resume uploads and claims into the existing draft before finalizing
+ok 42 - cloud resume uploads and claims into the existing draft before finalizing
+  ---
+  duration_ms: 0.803083
+  type: 'test'
+  ...
+# Subtest: draft material follows its original point after removal and edits use a revisioned separate PATCH
+ok 43 - draft material follows its original point after removal and edits use a revisioned separate PATCH
+  ---
+  duration_ms: 8.808958
+  type: 'test'
+  ...
+# Subtest: a newer material edit on another device reloads material versions without losing local draft edits
+ok 44 - a newer material edit on another device reloads material versions without losing local draft edits
+  ---
+  duration_ms: 4.309875
+  type: 'test'
+  ...
+# Subtest: confirmation waits for draft edit versions while question generation can remain queued
+ok 45 - confirmation waits for draft edit versions while question generation can remain queued
+  ---
+  duration_ms: 3.906417
+  type: 'test'
+  ...
+# Subtest: suggested questions paginate without writing feedback; permission loss discards cached questions
+ok 46 - suggested questions paginate without writing feedback; permission loss discards cached questions
+  ---
+  duration_ms: 1.98075
+  type: 'test'
+  ...
+# Subtest: Today exposes independent confirmed content and opens suggestions without changing review feedback
+ok 47 - Today exposes independent confirmed content and opens suggestions without changing review feedback
+  ---
+  duration_ms: 1.812625
+  type: 'test'
+  ...
+# Subtest: confirmed older record displays backfilled content and opens the canonical knowledge ID
+ok 48 - confirmed older record displays backfilled content and opens the canonical knowledge ID
+  ---
+  duration_ms: 4.228125
+  type: 'test'
+  ...
+# Subtest: bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+ok 49 - bank-mode Today keeps a zero-question entry and reads the valid plan without requesting generation
+  ---
+  duration_ms: 5.878542
+  type: 'test'
+  ...
+# Subtest: suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+ok 50 - suggested question retry is deduplicated, resumes bounded polling, and honors server read-only status
+  ---
+  duration_ms: 1.681208
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 483.447958

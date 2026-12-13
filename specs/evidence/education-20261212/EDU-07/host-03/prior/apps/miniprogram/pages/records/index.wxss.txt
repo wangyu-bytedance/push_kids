@@ -1,0 +1,57 @@
+/* 记录（D1~D6）：只写本页特有几何，其余全部复用 tokens / atoms / icons。 */
+.record-page { padding-bottom: var(--pk-s6); }
+.record-page.sticky-cta { padding-bottom: calc(376rpx + env(safe-area-inset-bottom)); }
+
+/* 记录页是原生 Tab 页：固定主操作需同时避开 TabBar 和中央凸起按钮。 */
+.record-cta {
+  bottom: calc(var(--pk-tabbar-h) + var(--pk-s4) + env(safe-area-inset-bottom));
+  padding-bottom: var(--pk-s3);
+}
+
+.record-heading { padding: 0 var(--pk-gutter); }
+
+/* 字段标题行 */
+.field-head { margin: var(--pk-s4) 0 var(--pk-s2); }
+.add-photo-tile { width: 100%; height: auto; min-height: 320rpx; padding: 16rpx 24rpx 28rpx; }
+.record-upload-art { flex: none; width: 280rpx; height: 190rpx; pointer-events: none; }
+.record-upload-glyph { display: flex; align-items: center; justify-content: center; flex: none; width: 136rpx; height: 136rpx; margin: 16rpx 0; border-radius: var(--pk-r-xl); background: var(--pk-primary-tint); box-shadow: 0 12rpx 0 -4rpx var(--pk-primary-wash); pointer-events: none; }
+.pcell .rm { width:44px; height:44px; }
+
+/* 文字记录输入区 */
+.voice-input-shell { position: relative; min-height: 184rpx; }
+.text-input { height: 184rpx; min-height: 184rpx; padding: 22rpx 112rpx 58rpx 24rpx; }
+.text-counter { position: absolute; left: 24rpx; bottom: 18rpx; z-index: 2; }
+.voice-touch { position: absolute; right: 8rpx; bottom: 4rpx; z-index: 4; display: flex; align-items: center; justify-content: center; width: 88rpx; height: 88rpx; }
+.voice-touch.is-disabled { opacity: .48; }
+.voice-face { display: flex; align-items: center; justify-content: center; width: 72rpx; height: 72rpx; border-radius: 50%; background: var(--pk-primary-tint); border: var(--pk-border-primary); }
+.voice-status { position: absolute; top: 1rpx; right: 1rpx; bottom: 1rpx; left: 1rpx; z-index: 3; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 24rpx 104rpx 24rpx 24rpx; border-radius: var(--pk-r-md); background: var(--pk-white-wash); color: var(--pk-primary-strong); font-size: 15px; font-weight: 500; pointer-events: none; }
+.state-cancel_armed .voice-status { background: var(--pk-white-wash); color: var(--pk-danger-ink); }
+.state-recognizing .voice-status, .state-requesting_permission .voice-status { background: var(--pk-white-wash); color: var(--pk-ink-2); }
+.voice-overflow { margin-top: var(--pk-s2); padding: var(--pk-s3); border: 1rpx solid var(--pk-attention-line); border-radius: var(--pk-r-md); background: var(--pk-attention-bg); }
+.overflow-help { display: block; margin-top: 4rpx; }
+.overflow-input { height: 180rpx; min-height: 180rpx; margin-top: var(--pk-s2); background: var(--pk-surface); }
+.help.center { display: block; margin-top: var(--pk-s2); text-align: center; font-size:14px; }
+.add-photo-tile .us { font-size:14px; }
+.submit-row { display: block; }
+.submit-row > .btn { width: 100%; }
+.m-switch > button { min-height:44px; }
+.m-paper { position:relative; }
+.m-paper image { display:block; width:100%; }
+.m-frame { position:absolute; border:4rpx solid var(--pk-primary); box-sizing:border-box; pointer-events:none; }
+.m-frame text { background:var(--pk-primary); color:var(--pk-on-primary); padding:6rpx; }
+.m-form { display:grid; gap:20rpx; min-width:0; overflow-wrap:anywhere; }
+.m-form .pk-textarea { min-height:96px; height:auto; }
+.m-form .btn { min-height:44px; }
+.m-pages { display:flex; flex-wrap:wrap; gap:10rpx; }
+.m-pages .btn { min-width:44px; padding:0; }
+.m-form button.m-check, .m-form button.btn:not(.sm) { width:100%; margin:0; }
+.m-form button.m-check { font-weight:400; border-radius:0; display:flex; align-items:center; justify-content:space-between; text-align:left; width:100%; min-height:64px; padding:20rpx 0; color:var(--pk-ink); background:transparent; line-height:1.5; }
+.m-check + .m-check { border-top:1px solid var(--pk-line-soft); }
+.m-check .grow { min-width:0; overflow-wrap:anywhere; }
+.m-check::after { border:0; }
+.m-check .t-sub { font-weight:400; color:var(--pk-ink-2); }
+.m-check .chev { transform:rotate(-45deg); }
+.m-consent { display:flex; align-items:center; min-height:44px; font-size:14px; }
+.m-learn-sheet, .m-detail-sheet { font-size:14px; }
+.m-learn-sheet button.m-learn-close, .m-detail-sheet button.m-detail-close { flex:none; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; margin:0; border-radius:50%; }
+.m-learn-sheet .btn, .m-detail-sheet .btn { width:100%; min-height:44px; margin:0; }

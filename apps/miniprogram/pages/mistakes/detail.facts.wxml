@@ -1,0 +1,22 @@
+<template name="attemptFacts">
+  <view class="pk-card">
+    <view>收录依据　{{facts.basis}}</view>
+    <view wx:for="{{facts.fields}}" wx:key="role">
+      <view class="t-sub c-ink-2">{{item.label}}{{item.author==='parent'?' · 家长修改':''}}</view>
+      <text class="question" selectable>{{item.text}}</text>
+      <view wx:if="{{item.source}}" class="t-sub c-ink-2">依据　{{item.source}}</view>
+    </view>
+    <view>答案核对　{{facts.answerLabel}}</view>
+    <view>过程核对　{{facts.processLabel}}</view>
+    <view wx:if="{{facts.firstError}}" class="pk-notice">
+      <view>可见错处 · AI 整理草稿</view>
+      <text selectable>「{{facts.firstError.quote}}」{{facts.firstError.rule}}</text>
+    </view>
+    <view>家长订正　{{facts.correction}}</view>
+    <view wx:if="{{facts.review}}">复习状态　{{facts.review}}</view>
+    <block wx:if="{{editable}}">
+      <button class="btn neutral" disabled="{{busy}}" bindtap="markAttempt">{{facts.correction==='已订正'?'取消订正标记':'标记已订正'}}</button>
+      <button class="btn neutral" disabled="{{busy}}" data-action="withdraw" bindtap="markAttempt">这次答对了</button>
+    </block>
+  </view>
+</template>

@@ -43,6 +43,7 @@ def main() -> int:
         parser.error("--apply requires --family-id and at least one --submission-id")
 
     database = Database(Settings())
+    database.create_schema(verify_only=True)
     with database.session_factory() as db:
         matches = LearningService.repair_empty_pending_analysis(
             db,

@@ -1,0 +1,125 @@
+const api = require("../../utils/api");
+const v3 = cap => cap?.contract_revision === "EDU-CONTRACTS-03";
+const clock = n => Number.isInteger(n) && n >= 0 && n <= 2147483647;
+
+// Capture at display time. current() belongs to the host's actor/child/view generation.
+function learningView(cap, batch, current) {
+  if (!v3(cap) || cap.learning !== true || batch?.intake_kind !== "learning" || !current()) return null;
+  const { batch_id, revision } = batch;
+  const expected = {};
+  for (const key of ["revision", "proposal_revision", "decision_revision", "cancel_revision"]) {
+    if (!clock(batch[key])) return null;
+    expected["expected_" + key] = batch[key];
+  }
+  if (!revision || !batch_id) return null;
+  const pending = ["uploading", "queued", "processing", "partial", "ready"].includes(batch.phase) &&
+    batch.cancel_revision < 2147483647;
+  Object.freeze(expected);
+  let cursor, refs = [], generation = 0, active = true;
+  const visible = () => active && current();
+  function invalidate() {
+    active = false;
+    refs = [];
+    cursor = null;
+    return null;
+  }
+  async function request(ticket, read, ...args) {
+    try {
+      return await read(...args);
+    } catch (error) {
+      if (!visible() || ticket !== generation) return null;
+      invalidate();
+      throw error;
+    }
+  }
+  return {
+    batchId: batch_id,
+    cancel: () => pending && visible() && cap.writable === true ? expected : null,
+    async page(read) {
+      if (!visible() || cursor === null) return null;
+      refs = [];
+      const query = { revision, limit: 50 };
+      if (cursor) query.cursor = cursor;
+      const ticket = ++generation;
+      const page = await request(ticket, read, batch_id, query);
+      if (!visible() || ticket !== generation) return null;
+      const { items, next_cursor } = page;
+      if (!Array.isArray(items) || items.length > 50 ||
+          !items.every(i => typeof i?.operation_id === "string" && /^[\w.:-]{8,100}$/.test(i.operation_id) &&
+            clock(i.revision) && i.revision > 0) || new Set(items.map(i => i.operation_id)).size !== items.length ||
+          (next_cursor !== null && (!items.length || typeof next_cursor !== "string" ||
+            !next_cursor.trim() || next_cursor.length > 1500 || cursor === next_cursor))) return invalidate();
+      refs = items.map(i => ({ ...i }));
+      cursor = next_cursor;
+      return page;
+    },
+    async receipt(key, read) {
+      const ref = refs.find(i => i.operation_id === key);
+      if (!visible() || !ref) return null;
+      const ticket = ++generation;
+      const value = await request(ticket, read, key);
+      if (!visible() || ticket !== generation) return null;
+      return Array.isArray(value?.items) && value.items.length > 0 && value.items.length <= 100 &&
+        value.operation_id === key && value.revision === ref.revision &&
+        value.state === ref.state ? value : invalidate();
+    }
+  };
+}
+
+const writable = cap => cap?.progress && cap.writable && (v3(cap) || cap.contract_revision === undefined);
+
+function selectBackfill(cap, progress, page, mode, ids, chapter) {
+  if (!writable(cap) || !progress.complete || progress.status !== "confirmed" || !page.complete ||
+      progress.coverage_revision !== page.coverage_revision || !(page.eligible_count > 0) ||
+      !Array.isArray(ids) || ids.length > 100 || new Set(ids).size !== ids.length ||
+      !ids.every(id => typeof id === "string" && /^[A-Za-z0-9._:-]{1,36}$/.test(id))) return null;
+  const scope = { mode };
+  if (mode === "chapter") {
+    if (typeof chapter !== "string" || !chapter.trim() || [...chapter].length > 100) return null;
+    scope.chapter_id = chapter;
+  } else if (chapter !== undefined) return null;
+  if (mode === "items") {
+    if (!ids.length || ids.length > page.eligible_count) return null;
+    scope.candidate_ids = ids.slice();
+  } else if (mode === "chapter" || mode === "all") {
+    if (ids.length >= page.eligible_count) return null;
+    if (ids.length) {
+      if (!v3(cap)) return null;
+      scope.mode += "_except";
+      scope.excluded_candidate_ids = ids.slice().sort();
+    }
+  } else return null;
+  return { expected_revision: progress.revision, snapshot: page.snapshot, scope };
+}
+
+function confirmBackfill(cap, selection, consent) {
+  if (!writable(cap) || !selection || consent?.selection !== selection || consent.confirmed_learned !== true ||
+      !consent.occurred_at || consent.count !== selection.next_count ||
+      consent.count !== Math.min(100, selection.count)) return null;
+  return { expected_revision: selection.revision, selection_token: selection.selection_token,
+    range_digest: selection.range_digest, expected_progress_revision: selection.progress_revision,
+    occurred_at: consent.occurred_at, confirmed_learned: true, review_opt_in: consent.review_opt_in === true };
+}
+
+const autoSaveAllowed = (cap, consent) => v3(cap) && cap.learning === true &&
+  cap.writable === true && cap.auto_save === true && consent === true;
+// Read only. Never retry an education request through the legacy intake API.
+async function openLearning(child, id, current) {
+  if (!current() || typeof id !== "string" || !/^[\w.:-]{1,36}$/.test(id) || id === "." || id === "..") return null;
+  const get = path => api.education(child, path);
+  const cap = await get("/capabilities");
+  if (!current() || !v3(cap) || cap.learning !== true) return null;
+  const path = "/batches/" + id;
+  const batch = await get(path);
+  if (!current() || batch.batch_id !== id) return null;
+  const view = learningView(cap, batch, current);
+  if (!view) return null;
+  return {
+    batch: Object.freeze(batch), cancel: view.cancel,
+    page: () => view.page((_, q) => get(path + "/receipts?revision=" + q.revision + "&limit=" + q.limit +
+      (q.cursor ? "&cursor=" + encodeURIComponent(q.cursor) : ""))),
+    receipt: key => view.receipt(key, op => get("/receipts/" + encodeURIComponent(op)))
+  };
+}
+
+module.exports = { learningView, selectBackfill, confirmBackfill, autoSaveAllowed, openLearning };

@@ -1,0 +1,94 @@
+{
+  "phase": "BASELINE",
+  "result": {
+    "route": "pages/today/index",
+    "width": 390,
+    "height": 844,
+    "nodes": [
+      [
+        {
+          "id": "",
+          "dataset": {},
+          "left": 18,
+          "right": 372,
+          "top": -340,
+          "bottom": -35.4609375,
+          "width": 354,
+          "height": 304.5390625
+        }
+      ],
+      [
+        {
+          "id": "",
+          "dataset": {},
+          "left": 18,
+          "right": 372,
+          "top": -11.4609375,
+          "bottom": 33.5390625,
+          "width": 354,
+          "height": 45
+        },
+        {
+          "id": "",
+          "dataset": {},
+          "left": 18,
+          "right": 372,
+          "top": 605.96875,
+          "bottom": 650.96875,
+          "width": 354,
+          "height": 45
+        },
+        {
+          "id": "",
+          "dataset": {},
+          "left": 18,
+          "right": 372,
+          "top": 674.96875,
+          "bottom": 792.96875,
+          "width": 354,
+          "height": 118
+        }
+      ],
+      [
+        {
+          "id": "",
+          "dataset": {},
+          "left": 20,
+          "right": 89.6015625,
+          "top": -1.7890625,
+          "bottom": 22.859375,
+          "width": 69.6015625,
+          "height": 24.6484375
+        },
+        {
+          "id": "",
+          "dataset": {},
+          "left": 20,
+          "right": 89.6015625,
+          "top": 615.640625,
+          "bottom": 640.2890625,
+          "width": 69.6015625,
+          "height": 24.6484375
+        },
+        {
+          "id": "",
+          "dataset": {},
+          "left": 20,
+          "right": 141.8046875,
+          "top": 684.640625,
+          "bottom": 709.2890625,
+          "width": 121.8046875,
+          "height": 24.6484375
+        }
+      ]
+    ],
+    "fixture": {
+      "marker": "schedule-native-offline-v1",
+      "useCloud": false,
+      "transportAttempts": 0,
+      "businessRequests": 2
+    }
+  },
+  "screenshot_sha256": "3208c29523fdc577336362dc53c832af3ef11a45c897b72b130a7f8c3a3cffb3",
+  "production_source_manifest": "source-manifest.json"
+}

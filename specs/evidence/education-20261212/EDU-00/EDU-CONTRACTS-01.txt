@@ -1,0 +1,156 @@
+# EDU 公共领域与交换契约提案
+
+- Contract revision: EDU-CONTRACTS-01；Architecture revision: EDU-MP-ARCH-01；Status: DRAFT。
+- Owner：[00](../active/EDU-00-CONTRACTS-AND-DATA.md)；本文件是跨 session 唯一字段/状态/身份提案。批准后 00 生成严格 Schema、DTO 与契约夹具；本版尚非已部署 API。
+- [总方案](../EDUCATION-MINIPROGRAM-20261212.md)中的产品决定与当前事实优先。下文新增模块/表名均为 proposed，不声称当前已有。
+
+## 1. 数据所有权与依赖 DAG
+
+```mermaid
+flowchart TD
+  B[bootstrap 装配与完成接线] --> L[learning 确认事务]
+  B --> W[mistakes 作答与纠正]
+  B --> A[agent_processing 外部执行]
+  B --> P[curriculum_progress 进度补录]
+  L --> K[knowledge 身份和内容公共合同]
+  W --> K
+  P --> K
+  P --> L
+  A --> K
+  A --> M[material_analysis 题目证据合同]
+  L --> M
+  W --> M
+  M --> F[media 私有媒体合同]
+  L --> R[planning 正常复习公共合同]
+```
+
+- material_analysis 只拥有材料/页/题/小问/来源和版本，不拥有已学、错题是否收录、知识身份或排期。
+- knowledge 拥有规范定义/考点、内容模板与有序字词分组，不调用模型、learning、mistakes 或 curriculum_progress。
+- agent_processing 是 provider/编排适配；外部 I/O 在事务外，结果持久化前验证 scope/revision/lease。不得把完成回调藏成反向领域 import；bootstrap 接线。
+- curriculum_progress 的纯政策不依赖 provider；应用服务通过注入的公开目录读取 port 获取冻结目录。这个公共port与目录DTO由knowledge拥有（拟新增knowledge/curriculum_directory_contracts.py），适配实现由agent_processing提供；agent_processing不得反向导入curriculum_progress。写已学通过learning的补录命令，不直接写其表。这也避免curriculum_progress→learning→agent_processing→curriculum_progress形成包级环。
+- planning 保持纯日期政策，无模型、材料、MCP 依赖。跨领域事务由当前发起用例 owner 持有，不逐个 service 自行 commit。
+- 所有消费者只用公开 contract/service，不导入对方私有函数。00/10 用现有架构检查及新增边界测试防循环；不创建通用 common/utils 包。
+
+## 2. 标识、材料与来源
+
+| 对象 | 必填核心字段/边界 |
+|---|---|
+| Scope | family_id 由服务端身份解析；child_id、actor 权限和冻结状态在读写边界核验；任何 ID 不能跨作用域引用 |
+| MaterialBatch | batch_id、intake_kind=learning/mistake、revision、occurred_at、created_at、教材快照及原入口授权；一批不限定单科 |
+| MaterialPage | media_id（永久来源）、page_ordinal=1..9、content_digest、dimensions、transform_version；image-N 只是本批顺序别名 |
+| QuestionUnit | 服务端 question_id、batch_id/revision、parent_question_id 可空、display_locator、reading_order、subject_resolution、sources、transcription_status；可表达无编号/重号/小问/跨页 |
+| SourceRef | source_id、media_id 或 text-1、page_ordinal、region、连续 quote、coordinate_space、transform_version；引用绑定题键和版本 |
+| QuestionRevision | 原题修改、重新分题、分科或换材料递增；保留旧已确认来源快照，未确认下游结果标 stale |
+
+规范区域：图像 `[left,top,right,bottom]` 为左上原点、0..1000 整数，满足 left < right、top < bottom；文本 region 为 []。裁剪后坐标带 transform_version，查看原件可逆映射；原始选区 `[x,y,width,height]` 0..1 使用显式适配，拒绝单位混用。重复上传以内容摘要标记证据复现，不因此自动删除两次真实学习事件。
+
+共用题干保持父题来源，小问单独定位；题号只是展示文字，永久键由宿主分配。模型只能返回输入白名单里的 item_key/target_id；响应漏键、重键、伪造/跨题 ID 拒绝到题级，批次继续保留其他合法题。
+
+## 3. 目标、知识和聚合
+
+| 对象 | 字段及语义 |
+|---|---|
+| TargetProposal | target_id、question_id、subject、kind、object/action/condition、goal/boundary、focus、source_refs、template_version、resolution；一个可独立学习/复习目标 |
+| CanonicalIdentity | 复用 KnowledgeConceptDefinition；subject + 结构语义签名 + 作用域。名字/相似度/MCP编号都不是唯一身份 |
+| ObservedPoint | 复用 ExamPointDefinition/KnowledgeObservedPoint；本次认读/书写/义项/运算条件等可检验动作，不凭课名推断 |
+| AggregateProposal | aggregate_id、canonical_id 可空、member_target_ids、question_refs、去重后 focus/source_refs、resolution、editable_fields、version |
+| Origin | textbook_verified / standard_only / ai_personal / parent_manual；reference_ids、连续出处引文、查询结果/失败原因；覆盖资格与建议来源独立 |
+| Selection | aggregate_id、expected_revision、确认字段、definition_decision、occurred_at、review_opt_in（补录专用）；不接受客户端自造已核教材标志 |
+| SaveReceipt | operation_id、payload_digest、accepted/needs_confirmation/rejected/stale 逐项状态、正式记录ID、余量与 continuation；只有收据算已保存 |
+
+一个字一个身份；一个英语词条按必要义项消歧；诗篇按篇名/作者/文本版本消歧，一个诗篇身份下有补句/默写/理解考点；英语句式按交际功能/结构/关键条件；数学按可复用方法/能力及必要条件。数字例子通常是范围，不为每个数字新建身份；独立数学类型不能混为“应用题”。不得把展示分组当身份合并。
+
+`resolution` = existing_equivalent / verified_new / needs_definition_confirmation / ambiguous / missing_material / lookup_unavailable / no_reference_match / unsupported_scope；身份决定与 MCP 查询状态分别保存，服务失败不能推出不存在。补充来源与失败原因可以同时存在，如 ai_personal + lookup_unavailable。所有新定义在首次家长确认后才可复用。
+
+相似聚合流程：确定性规范化 → 按同科/类型/语义键分桶 → 证据核验 → 唯一等价合并；模型/检索的相似只生成候选。人工拆开/选已有/编辑后重查，合并保留来源并集。并发首次确认必须由 DB 唯一键和作用域锁兜底。
+
+## 4. 类型化内容合同
+
+所有内容为严格数据，不含 HTML/JS/远端任意 URL；字段缺失与不确定不能用猜测补全。识别、知识详情、错题说明共用内容语义，不共用授权状态。
+
+| kind | 稳定结构 | 易错边界 |
+|---|---|---|
+| hanzi | character、pinyin[]、radical、words[]、observed_actions[]、confusable_evidence[] | 规范印刷字与原手写截图分列；多音字义项/读音带依据；笔顺资料不可由字体形状推断 |
+| word | lemma、sense、part_of_speech、pronunciation、collocations[]、example/translation、unit/theme/order | 不把完整句子拆成错误词条；音标无把握留空；复现追加证据，不重排首录顺序 |
+| poem | title、author、text_version、lines[]、observed_points[]、source_refs | 每篇一个身份；同名/异文消歧；原文/补句/答案分列，不凭模型记忆改教材文本 |
+| sentence | language、function、canonical_pattern、segments[]、examples[]、translation、observed_points[] | segments 拼接等于核实句子（除允许空格）；能力表达与请求许可分开；变量槽不存学生隐私 |
+| math | problem_family、objects、relations、conditions、representation、method_steps[]、diagram_refs[]、observed_points[] | 鸡兔/相遇/追及/数三角形/数线段分别建模；几何拓扑和可见条件不足就未知 |
+| general | title、goal、boundary、rule、examples[]、observed_points[] | 其他有据类型兜底，不设题型白名单，不把整章作单个知识目标 |
+
+有序字词表拥有 child + verified textbook snapshot + volume + unit/theme + first_confirmed_order；列表是索引/展示与复习取材范围，基础身份仍可跨课复用。随机连续片段只作为材料选取，不改变到期日和完成状态；如实际要改变正式排期或学习单位，返回 Spec 批准。
+
+## 5. 错题观察与判断
+
+- Attempt 独立保存 student_answer、working、teacher_annotation、correction、reference_answer；未写为 "" + not_present，遮挡/归属不明为 null + uncertain，旧 null 不静默认定空白。
+- source_mode=parent_designated / teacher_marked / assisted；沿用已批 AI-MISTAKE-CHECK-SPEC-01 的唯一主动提交例外，其他入口不能借用自动判错权限。
+- answer_verdict 与 process_verdict 分开；correct/incorrect/uncertain/not_present 不等于掌握程度。
+- first_error 可空；数学只有结果没有过程时必须 null，error_kind=unknown。可见首错带本题 SourceRef、quote、rule。
+- 复核与批注冲突进入家长待核；同一图重复上传不能增加独立薄弱证据。本轮不生产“薄弱/偶发”标签。
+- 错题重试只更新原未决项，保留已收录；纠正只撤回该 Attempt，独立 LearningRecord 与 ReviewFeedback 保留。
+- 订正事实与复习状态分别定义：家长标记“已订正”不等于已学/掌握/完成复习；保留旧整理字段兼容，不擅自重释。默认仍为 recorded / pending_review 正常排期投影。
+
+## 6. 教材进度与补录
+
+ProgressProposal 必须按孩子/科目/版本/年级/册次/目录revision冻结；farther_chapter 为有直接证据的最远章提案而非掌握。家长可调整/撤销提案，不能撤销独立学习历史。
+
+BackfillCandidate 来自可靠教材目录中“确认进度之前的章节”与正式已学集合的差集。未知目录、分页未取全或超预算时返回 partial/lookup_unavailable，不能宣称全部缺项；AI个人点不计教材覆盖。页默认20/最大50，稳定作用域/目录revision游标。全选按固定候选快照/范围摘要生成选择令牌，每次确认最多100项，更多分片并逐片回执，不允许隐藏截断。
+
+家长确认：默认不选、选择发生日期、独立 review_opt_in 默认 false。无历史原题的补录显示来源为“家长教材补录”，不伪造题图或模型直接识别。请求确认命令由 learning owner 持有记录/occurrence/收据事务；opt_in=false 不新增复习、不删除既有复习，true 时历史日期只按确定性政策生成当前检查，不制造过去债务。
+
+## 7. 状态、错误和资源
+
+```mermaid
+stateDiagram-v2
+  [*] --> uploading
+  uploading --> queued: 材料完成并授权
+  queued --> processing: 有效租约
+  processing --> ready: 全部可处理
+  processing --> partial: 部分需核对
+  processing --> failed: 任务错误
+  partial --> processing: 仅重试未决
+  ready --> committed: 明确确认或已批授权
+  partial --> committed: 部分确认有收据
+  processing --> cancelled: 取消令牌生效
+  ready --> stale: 原题或范围版本变化
+```
+
+committed 为所选片段终态；有余量的 batch 仍 partial。任务/题目/提交状态各自独立，不能用一个“完成”同时表达识别成功和已入库。failed/cancelled 有界恢复，取消后旧租约不得写回。
+
+- 新建建议预算：每批最多9图；100题/批、20题/模型分片；每题最多20个小问、每原子片段1..4目标、每批最多400目标，超出返回 needs_split/continuation，绝不默默丢题。00 在批准前核对与当前20项合并限制及provider上下文预算；这些是提案，未提高任何线上上限。
+- 题目正文沿用最大8000字；来源/考点列表每题最多20，过长保留有界摘要并分页。列表默认20/最大50；服务端 O(1) 页查询，family-leading索引及 SQLite/MySQL 5.7真实计划。
+- JSON API新请求和单页响应目标各 ≤64KiB，传输硬边界遵守现有100KB限制；超出正文按详情分片，不传base64。模型结果总量不能直接 setData；每个页面需另记录节点/内存/包体实测。
+- proposed error_code：missing_material、needs_split、subject_ambiguous、lookup_unavailable、lookup_budget_exhausted、no_reference_match、invalid_evidence、stale_revision、selection_conflict、capability_unavailable。
+- 认证/权限使用现有 HTTP 语义；版本/键内容冲突409，语义不合法422，容量413/有界continuation，依赖不可用503 + 可重试分类。逐题结果可用时200/partial；整轮失败不能报“全对/无知识点”。
+
+## 8. 接口草案与并发
+
+保持 /api/v1 老入口为薄适配，新增能力通过服务端 capability 和 schema_version 宣告。00 在实施前冻结具体路由与 OpenAPI，不允许各消费者自行起名。当前拟定功能边界：
+
+| 合同ID | 调用 | 输入/输出 |
+|---|---|---|
+| MAT-READ / MAT-EDIT | 读取/改题 | batch+cursor；QuestionUnit分页 / expected_revision+changes；变更使依赖提案失效 |
+| RESOLVE-TARGETS | 分析适配→知识匹配 | 冻结题目+targets；同scope带出处的resolution；无写学习权 |
+| LEARN-PREVIEW / LEARN-CONFIRM | 原学习入口 | AggregateProposal分页；operation_id+digest+version+选择→逐项正式收据 |
+| MISTAKE-RECEIPT / DECIDE | 原错题入口 | 逐题subject/question_key与四类结果；原输入版本/attempt限定纠正 |
+| PROGRESS-PREVIEW / BACKFILL-CONFIRM | 进度入口 | 教材snapshot+候选cursor；选择token+日期/复习选项→补录回执 |
+
+operation_id 同scope同命令同payload重放旧收据，不同payload冲突。新材料/换孩子/改题不能沿用旧选择令牌。事务固定 family→child→聚合/输入→receipt 锁顺序并重核当前权限；外部调用不占用写锁。匿名审计只记录阶段、计数、版本、耗时、错误码与关联ID，不记题面、作答、儿童图片、凭据或原始payload。
+
+## 9. 数据设计与兼容
+
+| 领域 | 复用/新增提议 | 迁移约束 |
+|---|---|---|
+| material_analysis | proposed MaterialDocument/Page/Question/Source/Revision 关系 | 私有资源按family/child；媒体引用计数与清理合同由owner提供 |
+| knowledge | 现有规范定义/考点/观察证据 + typed content revision + 有序字词索引 | 签名变化需legacy→canonical映射，不能重算覆盖历史身份或进度 |
+| learning | 保留提交/编辑草稿/slots/receipts/occurrences；补录新增授权类型及review_opt_in | 不改旧已学时间、进度或反馈；旧草稿可读且保留修改 |
+| mistakes | 保留Question/Attempt/Source/Links；新增逐题学科/过程/批注/内容快照 | 旧单科批次按已存科目兼容；无法证明的过程/首错记legacy_unknown |
+| curriculum_progress | proposed ProgressProposal/ConfirmedProgress/BackfillSelection | 目录/选择有revision；只产生家长确认的发生事实 |
+
+所有迁移脚本只由10串行编写，00审批字段与约束；新增表的family/child联合索引、外键级联/保留语义、媒体清理和恢复必须有实际验证。先expand+双版本read，再启用新写；回退旧版看不懂新数据时必须停写/兼容读取，不直接drop新列/表。禁止未授权生产全量回填或不可逆清库。
+
+## 10. 扩展与契约测试
+
+- 内容模板 open（owner knowledge）：kind+version注册；严格Schema、兼容旧快照、未知kind安全general回退、不执行代码、不联网；资源同§7；指标按kind统计不记内容；新增/移除通过所有模板contract tests，旧版本不删读适配。
+- MCP适配 open（owner agent_processing）：host-side allowlist/固定工具和URL验证、公开术语出站、超时/预算/缓存scope、证据核对；provider不得自带写库权；版本与卸载有回退contract tests。
+- 科目目录 closed 为当前已配置/预设合同，新增学段另批；五主题迁移 deferred；独立错题排期 deferred。
+- Red/反例必须包含跨题引用、伪造candidate ID、重键/缺键、正文注入、null/空串、坐标变换、签名不同条件、重复上传/并发确认、旧客户端未知字段。新结构以JSON Schema + Pydantic/JS adapter合约夹具验证，不把参考包的所有字段原封不动暴露客户端。

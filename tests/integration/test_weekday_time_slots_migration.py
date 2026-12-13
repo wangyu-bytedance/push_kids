@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime, time
 from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.config import Config
 from push_kids.platform.config import Settings
@@ -129,8 +130,12 @@ def test_weekday_slot_migration_backfills_uniform_parents_and_downgrades(tmp_pat
     engine.dispose()
 
 
-def test_local_schema_upgrade_backfills_existing_activity_slots(tmp_path, monkeypatch) -> None:
-    url = f"sqlite:///{tmp_path / 'local-weekday-slots.db'}"
+@pytest.mark.parametrize("versioned", [True, False])
+def test_local_schema_upgrade_backfills_existing_activity_slots(
+    tmp_path, monkeypatch, versioned
+) -> None:
+    path = tmp_path / "local-weekday-slots.db"
+    url = f"sqlite:///{path}"
     monkeypatch.setenv("PUSH_KIDS_DATABASE_URL", url)
     command.upgrade(_config(url), BASE_REVISION)
     engine = create_engine(url)
@@ -194,11 +199,29 @@ def test_local_schema_upgrade_backfills_existing_activity_slots(tmp_path, monkey
             PUSH_KIDS_RUN_WORKER=False,
         )
     )
+    if versioned:
+        before = path.read_bytes()
+        with pytest.raises(RuntimeError, match="explicit migration"):
+            database.create_schema()
+        database.engine.dispose()
+        assert path.read_bytes() == before
+        command.upgrade(_config(url), TARGET_REVISION)
+        command.upgrade(_config(url), "head")
+    else:
+        # A separate tmp_path simulates local installations without Alembic.
+        with engine.begin() as conn:
+            conn.exec_driver_sql("DROP TABLE alembic_version")
+        engine.dispose()
     database.create_schema()
     database.create_schema()
     metadata = MetaData()
     metadata.reflect(database.engine)
     with database.engine.connect() as connection:
+        if versioned:
+            assert (
+                connection.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one()
+                == Database.expected_cloud_revision
+            )
         rows = (
             connection.execute(
                 select(metadata.tables["activity_schedule_slots"]).order_by(

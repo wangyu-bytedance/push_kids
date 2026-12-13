@@ -46,6 +46,17 @@ _FRAMES = {
 }
 
 
+_TWO_PART_OBSERVATION = re.compile(
+    r"(?:数的分与合[：:])?(?:把|将)?(?:10|[1-9])(?:[、和与](?:10|[1-9])){0,9}"
+    r"(?:分别)?(?:拆|分)成两部分(?:并|再|然后)(?:合回|重新组成)原数"
+)
+
+
+def describes_two_part_method(text: str) -> bool:
+    """Accept complete observations with a bounded number, arity and inverse action."""
+    return _TWO_PART_OBSERVATION.fullmatch(text.strip()) is not None
+
+
 def is_grammar_task(name: str, category: str, evidence: str, goal: str = "") -> bool:
     """Never let a vocabulary label turn an inflection task into a word sense."""
     return any(_GRAMMAR.search(value) for value in (name, category, evidence, goal))
@@ -66,6 +77,24 @@ def definition_signature(definition: CanonicalDefinition) -> str:
 
 def canonical_identity_key(definition: CanonicalDefinition) -> str:
     return "cn:" + definition_signature(definition)
+
+
+def is_canonical_identity(key: str) -> bool:
+    """Shape check for read projections only. A key alone never authorizes a write."""
+    return re.fullmatch(r"cn2?:[0-9a-f]{64}", key) is not None
+
+
+def education_signature(scope_key: str, semantic_key: str) -> str:
+    if not re.fullmatch(r"public|family:[0-9a-f]{64}", scope_key):
+        raise ValueError("invalid definition scope")
+    if not re.fullmatch(r"[0-9a-f]{64}", semantic_key):
+        raise ValueError("invalid semantic key")
+    material = json.dumps(["edu-def-2", scope_key, semantic_key], separators=(",", ":"))
+    return hashlib.sha256(material.encode()).hexdigest()
+
+
+def education_identity_key(scope_key: str, semantic_key: str) -> str:
+    return "cn2:" + education_signature(scope_key, semantic_key)
 
 
 def family_catalog_scope(family_id: str) -> str:
@@ -203,6 +232,29 @@ def resolve_targets(scope: KnowledgeScope, targets: tuple[IdentityTarget, ...]) 
     return ResolutionBatch(
         ready=tuple(ready), unresolved=tuple(unresolved), remaining_count=remaining
     )
+
+
+def registered_point_order(scope: KnowledgeScope, target: ResolvedTarget) -> ResolvedTarget:
+    """Restore catalogue order without adding or dropping a single observation."""
+    if target.definition.scope_key != "public" or len(target.points) < 2:
+        return target
+    verified = _definition(
+        scope,
+        IdentityTarget(
+            kind=target.definition.kind,
+            structured_identity=target.definition.structured_identity,
+            source_index=target.source_index,
+            evidence=target.evidence,
+        ),
+    )
+    if (
+        verified
+        and len(verified[1]) == len(target.points)
+        and set(verified[1]) == set(target.points)
+    ):
+        return target.model_copy(update={"points": verified[1]})
+    # The normal commit verifier rejects unsupported or changed content.
+    return target
 
 
 def confirmed_scope(target: ResolvedTarget, index: int) -> ResolvedTarget:

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "reason"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "marked",
+        "single",
+        "unknown"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

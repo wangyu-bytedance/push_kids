@@ -308,6 +308,7 @@ def main() -> None:
     parser.add_argument("--approved-digest")
     args = parser.parse_args()
     database = _database(args.production_admin_dotenv)
+    database.create_schema(verify_only=True)
     with database.session_factory() as db:
         clusters, unresolved = _plan(db)
         digest = _digest(clusters)

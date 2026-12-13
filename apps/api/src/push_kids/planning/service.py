@@ -10,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from push_kids.children.service import ChildrenService
+from push_kids.knowledge.identity import is_canonical_identity
 from push_kids.knowledge.observed_queries import decorate_cards
 from push_kids.persistence.models import (
     Child,
@@ -423,7 +424,7 @@ class PlanningService:
                 "review_id": review.id,
                 "knowledge_id": knowledge.id,
                 "canonical_identity": str(knowledge.identity_key)
-                if str(knowledge.identity_key).startswith("cn:")
+                if is_canonical_identity(str(knowledge.identity_key))
                 else None,
                 "observed_scope_revision": int(knowledge.observed_scope_revision or 0),
                 "knowledge_name": knowledge.name,
@@ -886,7 +887,7 @@ class PlanningService:
         for group in groups:
             for card in group["items"]:
                 identity, revision = identities[str(card["knowledge_id"])]
-                card["canonical_identity"] = identity if identity.startswith("cn:") else None
+                card["canonical_identity"] = identity if is_canonical_identity(identity) else None
                 card["observed_scope_revision"] = revision
         if include_observed:
             decorate_cards(

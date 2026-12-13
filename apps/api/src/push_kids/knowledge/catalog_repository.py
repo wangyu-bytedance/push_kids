@@ -27,11 +27,16 @@ from push_kids.knowledge.identity import (
     CATALOG_REVISION,
     canonical_identity_key,
     definition_signature,
+    education_identity_key,
     family_catalog_scope,
     is_grammar_task,
     resolve_targets,
 )
-from push_kids.knowledge.identity_models import ExamPointDefinition, KnowledgeConceptDefinition
+from push_kids.knowledge.identity_models import (
+    DefinitionMap,
+    ExamPointDefinition,
+    KnowledgeConceptDefinition,
+)
 from push_kids.knowledge.math_concepts import DECOMPOSITION_EXCLUDED_CATEGORIES
 from push_kids.knowledge.private_observations import (
     private_observations,
@@ -616,3 +621,95 @@ def resolve_proposal_points(
         unresolved=tuple(unresolved),
         remaining_count=max(0, len(ready) - offset - 20),
     )
+
+
+def verified_mapping_key(mapping: DefinitionMap, row: KnowledgeConceptDefinition) -> str | None:
+    """Verify the original signature as well as the scoped, reviewed crosswalk."""
+    if (
+        not mapping.reviewed
+        or mapping.concept_id != row.id
+        or mapping.scope_key != row.scope_key
+        or mapping.subject_name != row.subject_name
+        or mapping.original_signature != row.definition_signature
+        or not re.fullmatch("[0-9a-f]{64}", str(mapping.semantic_key))
+    ):
+        return None
+    try:
+        if mapping.signature_version == 2:
+            key = education_identity_key(str(row.scope_key), str(mapping.semantic_key))
+        elif mapping.signature_version == 1:
+            original = CanonicalDefinition.model_validate(
+                {
+                    "scope_key": row.scope_key,
+                    "family_id": row.family_id,
+                    "subject_name": row.subject_name,
+                    "kind": row.target_kind,
+                    "code": row.concept_code,
+                    "name": row.name,
+                    "structured_identity": json.loads(str(row.structured_identity_json)),
+                    "source_kind": row.source_kind,
+                    "source_reference": row.source_reference,
+                    "revision": row.catalog_revision,
+                }
+            )
+            key = canonical_identity_key(original)
+        else:
+            return None
+    except ValueError:
+        return None
+    return key if key.split(":", 1)[1] == row.definition_signature else None
+
+
+def reviewed_identities(
+    db: Session,
+    scope: KnowledgeScope,
+    semantic_keys: Sequence[str],
+    *,
+    lock: bool = False,
+) -> dict[str, tuple[str, str, str, str]]:
+    """A conflict or unverifiable binding cannot authorize a merge or a new definition."""
+    if db.info.get("education_schema_ready") is False:
+        return {}
+    requested = set(semantic_keys)
+    if not 1 <= len(semantic_keys) <= 100 or any(
+        not re.fullmatch("[0-9a-f]{64}", key) for key in requested
+    ):
+        raise ValueError("invalid mapping request")
+    validate_scope(db, scope)
+    private = family_catalog_scope(scope.family_id)
+    concept = KnowledgeConceptDefinition
+    stmt = (
+        select(DefinitionMap, concept)
+        .join(concept, concept.id == DefinitionMap.concept_id)
+        .where(
+            DefinitionMap.scope_key.in_(("public", private)),
+            DefinitionMap.subject_name == scope.subject_name,
+            DefinitionMap.semantic_key.in_(requested),
+        )
+        .order_by(DefinitionMap.id)
+        .limit(4 * len(requested) + 1)
+        .execution_options(populate_existing=True)
+    )
+    rows = db.execute(stmt.with_for_update() if lock else stmt).all()
+    if len(rows) > 4 * len(requested):
+        return {}
+    verified: dict[str, tuple[str, str, str, str]] = {}
+    seen: set[str] = set()
+    for mapping, row in rows:
+        semantic = str(mapping.semantic_key)
+        key = verified_mapping_key(mapping, row)
+        expected_scope = "public" if row.family_id is None else private
+        if (
+            semantic in seen
+            or semantic not in requested
+            or key is None
+            or not row.active
+            or row.family_id not in (None, scope.family_id)
+            or row.scope_key != expected_scope
+            or row.subject_name != scope.subject_name
+        ):
+            verified.pop(semantic, None)
+        else:
+            verified[semantic] = (str(row.id), key, str(row.name), str(row.target_kind))
+        seen.add(semantic)
+    return verified

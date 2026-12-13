@@ -1,0 +1,88 @@
+{
+  "scope": "UI05 isolated 59 path implementation; not Education integration",
+  "baseline": "25412ff2605562e52ea65b0aff6e299669c12f8b",
+  "checks": [
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "result": "560 PASS / 0 FAIL / 0 SKIP",
+      "log": "frontend-final.log",
+      "log_sha256": "178e99bb1772d11fb00195bdfa6421d182974f825729e2b0d1da4dcfa94add74"
+    },
+    {
+      "command": "uv run pytest tests/unit tests/integration tests/contract -q",
+      "exit_code": 0,
+      "result": "1954 PASS / 194 SKIP / 208 warnings; 648.18s; actual exit awaited",
+      "log": "backend-final.log",
+      "log_sha256": "909754790f3bb6f1ab0202b5d13454e2520a8880e03f01062f8f832ad296ee7e"
+    },
+    {
+      "command": "npx eslint apps/miniprogram tests/frontend and affected native tools",
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "eslint-final.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "npx eslint tools/theme_native.js",
+      "exit_code": 0,
+      "result": "PASS after final fixture-only change",
+      "log": "tools-eslint-final.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "result": "PASS",
+      "log": "ruff-final.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": "uv run ruff format --check .",
+      "exit_code": 0,
+      "result": "1571 files already formatted",
+      "log": "format-final.log",
+      "log_sha256": "7821141e2f560a7066bc9f466c7847f116499a271d0870dafc70dc6dde9e9093"
+    },
+    {
+      "command": "uv run mypy apps/api/src",
+      "exit_code": 0,
+      "result": "255 source files; existing annotation-unchecked note",
+      "log": "mypy-final.log",
+      "log_sha256": "d0284583d30c4fd317fc5f48be402ace465932467d4a146df27e2d96593cfc9e"
+    },
+    {
+      "command": "uv run python tools/check_architecture.py",
+      "exit_code": 0,
+      "result": "5 policies / 255 modules",
+      "log": "architecture-final.log",
+      "log_sha256": "3fa176397037535d8f2549a5aecc999ee52e5037e1acc0dd36c7238dc4178ab5"
+    },
+    {
+      "command": "node tools/check_themes.js",
+      "exit_code": 0,
+      "result": "6 themes; 1498959 source bytes; 141499 theme assets; 1771 net growth",
+      "log": "themes-final.log",
+      "log_sha256": "c40b2d73e9e59e37d86b7e909f2f6d73a2fedec0c0c4cf0135fd791fce02c37e"
+    },
+    {
+      "command": "uv run python tools/validate_design_evidence.py --check-current-policy",
+      "exit_code": 0,
+      "result": "DESIGN_EVIDENCE_VALID",
+      "log": "design-final.log",
+      "log_sha256": "3e7f019679cf8134faaed27cdec14279f3c58e06fb577fa0bc01f09ec761668a"
+    },
+    {
+      "command": "node --test tests/frontend/automatic-intake.test.js tests/frontend/api-error.test.js",
+      "exit_code": 0,
+      "result": "20 PASS after true Red 17 PASS / 3 FAIL",
+      "log": "disabled-green.log",
+      "log_sha256": "9f78509d742ba7668c2aee253bad18f5ced7759d5ff899e7277fd1430f1d3f20"
+    }
+  ],
+  "native_summary": "ui-interaction-05-native-final/summary.json",
+  "source_binding": "ui-interaction-05-native-final/source-binding.json",
+  "source_bytes": 1498959,
+  "budget_remaining": 1041,
+  "skipped": "194 backend environment-dependent cases, plus physical-device/system/private-cloud acceptance listed in EVD"
+}

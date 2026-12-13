@@ -1,0 +1,2892 @@
+{
+  "browser": "147.0.7727.15",
+  "source": "2e69ecbaa7424ad2df4b52c1d5567db85de9ee70ee1b3087d81b2bcd96d04221",
+  "states": 129,
+  "groups": 258,
+  "screenshots": 297,
+  "paths": {
+    "390": 9,
+    "430": 9
+  },
+  "errors": [],
+  "network": [],
+  "checks": [
+    {
+      "state": "input",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "photos",
+      "width": 390,
+      "tops": [
+        0,
+        17
+      ],
+      "issues": [],
+      "controls": 18,
+      "height": 676,
+      "range": 17
+    },
+    {
+      "state": "assisted",
+      "width": 390,
+      "tops": [
+        0,
+        39
+      ],
+      "issues": [],
+      "controls": 18,
+      "height": 676,
+      "range": 39
+    },
+    {
+      "state": "off",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "denied",
+      "width": 390,
+      "tops": [
+        0,
+        55
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 676,
+      "range": 55
+    },
+    {
+      "state": "nine",
+      "width": 390,
+      "tops": [
+        0,
+        148
+      ],
+      "issues": [],
+      "controls": 23,
+      "height": 676,
+      "range": 148
+    },
+    {
+      "state": "crop",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 21,
+      "height": 243,
+      "range": 0
+    },
+    {
+      "state": "removed",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "manual",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "manualFail",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "manualDone",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "scope",
+      "width": 390,
+      "tops": [
+        0,
+        26
+      ],
+      "issues": [],
+      "controls": 15,
+      "height": 676,
+      "range": 26
+    },
+    {
+      "state": "scope2",
+      "width": 390,
+      "tops": [
+        0,
+        10
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 676,
+      "range": 10
+    },
+    {
+      "state": "region",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "whole",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 18,
+      "height": 25,
+      "range": 0
+    },
+    {
+      "state": "designated",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "switch",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 21,
+      "height": 25,
+      "range": 0
+    },
+    {
+      "state": "changed",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 5,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "upload",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "uploadFail",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "queued",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "processing",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "parallel",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "cancel",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "fail",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "none",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "batch",
+      "width": 390,
+      "tops": [
+        0,
+        158
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 676,
+      "range": 158
+    },
+    {
+      "state": "accepted",
+      "width": 390,
+      "tops": [
+        0,
+        219
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 676,
+      "range": 219
+    },
+    {
+      "state": "excluded",
+      "width": 390,
+      "tops": [
+        0,
+        219
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 676,
+      "range": 219
+    },
+    {
+      "state": "failed",
+      "width": 390,
+      "tops": [
+        0,
+        219
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 676,
+      "range": 219
+    },
+    {
+      "state": "retry",
+      "width": 390,
+      "tops": [
+        0,
+        161
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 676,
+      "range": 161
+    },
+    {
+      "state": "viewer",
+      "width": 390,
+      "tops": [
+        0,
+        99
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 676,
+      "range": 99
+    },
+    {
+      "state": "marked",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "split",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "more",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "zero",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "unclear",
+      "width": 390,
+      "tops": [
+        0,
+        23
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 676,
+      "range": 23
+    },
+    {
+      "state": "ambiguous",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "subject",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 16,
+      "height": 205,
+      "range": 0
+    },
+    {
+      "state": "geometry",
+      "width": 390,
+      "tops": [
+        0,
+        33
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 33
+    },
+    {
+      "state": "supplement",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "correct",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "reopen",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 25,
+      "range": 0
+    },
+    {
+      "state": "reopened",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "evidence",
+      "width": 390,
+      "tops": [
+        0,
+        322
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 322
+    },
+    {
+      "state": "inspect",
+      "width": 390,
+      "tops": [
+        0,
+        62
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 62
+    },
+    {
+      "state": "verified",
+      "width": 390,
+      "tops": [
+        0,
+        37
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 37
+    },
+    {
+      "state": "disagree",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "independentSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "overwritten",
+      "width": 390,
+      "tops": [
+        0,
+        2
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 2
+    },
+    {
+      "state": "subquestions",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "subsource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "lost",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "missing",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "temporary",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "source",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "cnRead",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "geoRead",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "enRead",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "readerSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "zoom",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "cnSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "enSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "geoSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "expired",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "loadingSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "invalidSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "edit",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "keyboard",
+      "width": 390,
+      "tops": [
+        0,
+        18
+      ],
+      "issues": [],
+      "controls": 5,
+      "height": 494,
+      "range": 18
+    },
+    {
+      "state": "conflict",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "saving",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "timeout",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "edited",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "learn",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 256,
+      "range": 0
+    },
+    {
+      "state": "chosen",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 256,
+      "range": 0
+    },
+    {
+      "state": "learned",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "partialStudy",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "learnRetry",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "deferred",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "withdraw",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 74,
+      "range": 0
+    },
+    {
+      "state": "withdrawn",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "groups",
+      "width": 390,
+      "tops": [
+        0,
+        6
+      ],
+      "issues": [],
+      "controls": 15,
+      "height": 676,
+      "range": 6
+    },
+    {
+      "state": "next",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "time",
+      "width": 390,
+      "tops": [
+        0,
+        171
+      ],
+      "issues": [],
+      "controls": 15,
+      "height": 676,
+      "range": 171
+    },
+    {
+      "state": "timeNext",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "pageError",
+      "width": 390,
+      "tops": [
+        0,
+        79
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 676,
+      "range": 79
+    },
+    {
+      "state": "stale",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "offline",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "filter",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 26,
+      "height": 352,
+      "range": 0
+    },
+    {
+      "state": "drill",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "end",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "unmatched",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "empty",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "nochild",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "filtered",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "firstError",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "deniedRead",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "archived",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "loading",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "read",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 676,
+      "range": 0
+    },
+    {
+      "state": "detail",
+      "width": 390,
+      "tops": [
+        0,
+        586
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 780,
+      "range": 586
+    },
+    {
+      "state": "detailLearn",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 256,
+      "range": 0
+    },
+    {
+      "state": "detailLearned",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "before",
+      "width": 390,
+      "tops": [
+        0,
+        612
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 780,
+      "range": 612
+    },
+    {
+      "state": "mark",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 50,
+      "range": 0
+    },
+    {
+      "state": "markedDone",
+      "width": 390,
+      "tops": [
+        0,
+        647
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 780,
+      "range": 647
+    },
+    {
+      "state": "readonly",
+      "width": 390,
+      "tops": [
+        0,
+        428
+      ],
+      "issues": [],
+      "controls": 4,
+      "height": 780,
+      "range": 428
+    },
+    {
+      "state": "readSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "bookSource",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "history",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 4,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "historyRead",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "previous",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "again",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "note",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "similar",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "noWork",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "unknown",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "match",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "word",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "poem",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "sentence",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "long",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "firstPage",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "secondPage",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "fallback",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "formula",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "gone",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "detailError",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "detailLoad",
+      "width": 390,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 780,
+      "range": 0
+    },
+    {
+      "state": "input",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "photos",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 18,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "assisted",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 18,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "off",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "denied",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "nine",
+      "width": 430,
+      "tops": [
+        0,
+        81
+      ],
+      "issues": [],
+      "controls": 23,
+      "height": 764,
+      "range": 81
+    },
+    {
+      "state": "crop",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 21,
+      "height": 264,
+      "range": 0
+    },
+    {
+      "state": "removed",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "manual",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "manualFail",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "manualDone",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "scope",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 15,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "scope2",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "region",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "whole",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 18,
+      "height": 25,
+      "range": 0
+    },
+    {
+      "state": "designated",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "switch",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 21,
+      "height": 25,
+      "range": 0
+    },
+    {
+      "state": "changed",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 5,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "upload",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "uploadFail",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "queued",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "processing",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "parallel",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "cancel",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "fail",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "none",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "batch",
+      "width": 430,
+      "tops": [
+        0,
+        70
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 764,
+      "range": 70
+    },
+    {
+      "state": "accepted",
+      "width": 430,
+      "tops": [
+        0,
+        131
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 764,
+      "range": 131
+    },
+    {
+      "state": "excluded",
+      "width": 430,
+      "tops": [
+        0,
+        131
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 764,
+      "range": 131
+    },
+    {
+      "state": "failed",
+      "width": 430,
+      "tops": [
+        0,
+        131
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 764,
+      "range": 131
+    },
+    {
+      "state": "retry",
+      "width": 430,
+      "tops": [
+        0,
+        73
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 764,
+      "range": 73
+    },
+    {
+      "state": "viewer",
+      "width": 430,
+      "tops": [
+        0,
+        11
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 764,
+      "range": 11
+    },
+    {
+      "state": "marked",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "split",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "more",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "zero",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "unclear",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "ambiguous",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "subject",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 16,
+      "height": 205,
+      "range": 0
+    },
+    {
+      "state": "geometry",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "supplement",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "correct",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "reopen",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 25,
+      "range": 0
+    },
+    {
+      "state": "reopened",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "evidence",
+      "width": 430,
+      "tops": [
+        0,
+        234
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 234
+    },
+    {
+      "state": "inspect",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "verified",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "disagree",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "independentSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "overwritten",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "subquestions",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "subsource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "lost",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "missing",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "temporary",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "source",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "cnRead",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "geoRead",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "enRead",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "readerSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "zoom",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "cnSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "enSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "geoSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "expired",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "loadingSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "invalidSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "edit",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "keyboard",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 5,
+      "height": 582,
+      "range": 0
+    },
+    {
+      "state": "conflict",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "saving",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "timeout",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "edited",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "learn",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 256,
+      "range": 0
+    },
+    {
+      "state": "chosen",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 256,
+      "range": 0
+    },
+    {
+      "state": "learned",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "partialStudy",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "learnRetry",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "deferred",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "withdraw",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 50,
+      "range": 0
+    },
+    {
+      "state": "withdrawn",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "groups",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 15,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "next",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 13,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "time",
+      "width": 430,
+      "tops": [
+        0,
+        83
+      ],
+      "issues": [],
+      "controls": 15,
+      "height": 764,
+      "range": 83
+    },
+    {
+      "state": "timeNext",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 12,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "pageError",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 14,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "stale",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "offline",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "filter",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 26,
+      "height": 352,
+      "range": 0
+    },
+    {
+      "state": "drill",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "end",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 8,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "unmatched",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 9,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "empty",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "nochild",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "filtered",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "firstError",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "deniedRead",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "archived",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "loading",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "read",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 764,
+      "range": 0
+    },
+    {
+      "state": "detail",
+      "width": 430,
+      "tops": [
+        0,
+        498
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 868,
+      "range": 498
+    },
+    {
+      "state": "detailLearn",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 11,
+      "height": 256,
+      "range": 0
+    },
+    {
+      "state": "detailLearned",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "before",
+      "width": 430,
+      "tops": [
+        0,
+        524
+      ],
+      "issues": [],
+      "controls": 7,
+      "height": 868,
+      "range": 524
+    },
+    {
+      "state": "mark",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 10,
+      "height": 50,
+      "range": 0
+    },
+    {
+      "state": "markedDone",
+      "width": 430,
+      "tops": [
+        0,
+        559
+      ],
+      "issues": [],
+      "controls": 6,
+      "height": 868,
+      "range": 559
+    },
+    {
+      "state": "readonly",
+      "width": 430,
+      "tops": [
+        0,
+        340
+      ],
+      "issues": [],
+      "controls": 4,
+      "height": 868,
+      "range": 340
+    },
+    {
+      "state": "readSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "bookSource",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "history",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 4,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "historyRead",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "previous",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "again",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "note",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "similar",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "noWork",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "unknown",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "match",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "word",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "poem",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "sentence",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "long",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "firstPage",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "secondPage",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 3,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "fallback",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "formula",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "gone",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "detailError",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 2,
+      "height": 868,
+      "range": 0
+    },
+    {
+      "state": "detailLoad",
+      "width": 430,
+      "tops": [
+        0
+      ],
+      "issues": [],
+      "controls": 1,
+      "height": 868,
+      "range": 0
+    }
+  ]
+}

@@ -82,22 +82,10 @@
       </view>
     </view>
 
-    <view class="pk-hero guide mt3" wx:else aria-hidden="{{showLearningSheet || scheduleOverlay}}">
-      <text class="hero-eyebrow">陪伴，从一条记录开始</text>
-      <text class="hero-line">记下今天学到的</text>
-      <text class="hero-note">拍照或写几句都可以，AI 只出草稿。</text>
-      <view class="steps">
-        <view class="step"><text class="sn">1</text><text class="sc">拍一张作业照片，或写一句今天学了什么</text></view>
-        <view class="step"><text class="sn">2</text><text class="sc">AI 整理成草稿，你确认后才生效</text></view>
-        <view class="step"><text class="sn">3</text><text class="sc">确认之后复习日期自动排好，出现在这一页</text></view>
-      </view>
-      <view class="mt4"><view class="btn" aria-role="button" aria-label="记录学习" bindtap="recordLearning"><theme-icon class="ico  sm" name="camera" tone="inverse" size="sm"></theme-icon><text>记录学习</text></view></view>
-    </view>
-
     <today-learning id="today-learning" child-id="{{childId}}" can-write="{{canWrite}}" blocked="{{loading || scheduleOverlay || gradeConfirmationVisible || showChildSheet || showSourceSheet || showRenewalGuide || deleteTarget || deleting}}" bindmodal="learningModal" bindrecorded="learningRecorded"></today-learning>
 
     <view class="sec" aria-hidden="{{showLearningSheet || scheduleOverlay}}">
-      <view class="sec-bar" aria-role="button" aria-label="展开或收起复习安排" data-section="review" bindtap="toggleSection">
+      <view class="sec-bar" aria-role="button" aria-label="展开或收起复习安排" aria-expanded="{{sections.review}}" data-section="review" bindtap="toggleSection">
         <text class="s-t">复习安排</text><text class="s-m">{{sectionMeta.review}}</text>
         <view class="chev {{sections.review ? 'up' : ''}}"></view>
       </view>
@@ -157,26 +145,6 @@
       </view>
     </view>
 
-    <view class="sec" aria-hidden="{{showLearningSheet || scheduleOverlay}}">
-      <view class="sec-bar" aria-role="button" aria-label="展开或收起今天记录的学习" data-section="learning" bindtap="toggleSection">
-        <text class="s-t">今天记录的学习</text><text class="s-m">{{sectionMeta.learning}}</text>
-        <view class="chev {{sections.learning ? 'up' : ''}}"></view>
-      </view>
-      <view class="sec-rule"></view>
-      <view class="sec-body" wx:if="{{sections.learning}}">
-        <view class="rowlist" wx:if="{{dashboard.daily_summary.record_count}}">
-          <view class="rowitem" wx:for="{{dashboard.daily_summary.subjects}}" wx:key="subject_id" aria-role="button" aria-label="查看这门科目的记录" data-id="{{item.subject_id}}" bindtap="openLearningHistory">
-            <view class="sub-mark {{item.subject_class}}">{{item.subject_mark}}</view>
-            <view class="grow"><text class="r-t">{{item.subject_name}}</text><text class="r-s">{{item.summary_text}}</text></view>
-            <view class="chev right"></view>
-          </view>
-        </view>
-        <view class="pk-empty inline" wx:else>
-          <text class="et">今天还没有已确认的学习记录</text>
-          <text class="ec">记一条并确认后，这里会显示今天学了什么。</text>
-        </view>
-      </view>
-    </view>
 
   </block>
 </view>

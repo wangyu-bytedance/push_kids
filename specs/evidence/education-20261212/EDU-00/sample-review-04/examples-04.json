@@ -1,0 +1,441 @@
+{
+  "status": "DRAFT",
+  "pass": [
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 20
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 1
+      }
+    ],
+    [
+      "ReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "name": "晴"
+          }
+        ]
+      }
+    ],
+    [
+      "ReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "items": []
+      }
+    ],
+    [
+      "StoredReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 9,
+        "anchor": 6,
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    ],
+    [
+      "StoredReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 0,
+        "anchor": null,
+        "items": []
+      }
+    ]
+  ],
+  "fail": [
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 0
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 21
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": false
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 1.2
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": "1"
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": null
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 20,
+        "anchor": 2
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 20,
+        "member_ids": [
+          "M"
+        ]
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "limit": 20,
+        "actor_id": "A"
+      }
+    ],
+    [
+      "ReviewSampleRequest",
+      {
+        "snapshot": "bad",
+        "limit": 20
+      }
+    ],
+    [
+      "ReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "name": "晴"
+          }
+        ]
+      }
+    ],
+    [
+      "ReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    ],
+    [
+      "ReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "items": [
+          {
+            "canonical_id": "k0",
+            "content_id": "C",
+            "first_confirmed_order": 1,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k1",
+            "content_id": "C",
+            "first_confirmed_order": 2,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k2",
+            "content_id": "C",
+            "first_confirmed_order": 3,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k3",
+            "content_id": "C",
+            "first_confirmed_order": 4,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k4",
+            "content_id": "C",
+            "first_confirmed_order": 5,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k5",
+            "content_id": "C",
+            "first_confirmed_order": 6,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k6",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k7",
+            "content_id": "C",
+            "first_confirmed_order": 8,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k8",
+            "content_id": "C",
+            "first_confirmed_order": 9,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k9",
+            "content_id": "C",
+            "first_confirmed_order": 10,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k10",
+            "content_id": "C",
+            "first_confirmed_order": 11,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k11",
+            "content_id": "C",
+            "first_confirmed_order": 12,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k12",
+            "content_id": "C",
+            "first_confirmed_order": 13,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k13",
+            "content_id": "C",
+            "first_confirmed_order": 14,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k14",
+            "content_id": "C",
+            "first_confirmed_order": 15,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k15",
+            "content_id": "C",
+            "first_confirmed_order": 16,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k16",
+            "content_id": "C",
+            "first_confirmed_order": 17,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k17",
+            "content_id": "C",
+            "first_confirmed_order": 18,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k18",
+            "content_id": "C",
+            "first_confirmed_order": 19,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k19",
+            "content_id": "C",
+            "first_confirmed_order": 20,
+            "name": "晴"
+          },
+          {
+            "canonical_id": "k20",
+            "content_id": "C",
+            "first_confirmed_order": 21,
+            "name": "晴"
+          }
+        ]
+      }
+    ],
+    [
+      "StoredReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 9,
+        "anchor": 6,
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "name": "晴"
+          }
+        ]
+      }
+    ],
+    [
+      "StoredReviewSample",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 9,
+        "anchor": 0,
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    ]
+  ],
+  "semantic_reject": [
+    [
+      "anchor>upper",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 9,
+        "anchor": 10,
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    ],
+    [
+      "missing anchor",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 9,
+        "anchor": null,
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    ],
+    [
+      "member repeated",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 9,
+        "anchor": 6,
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 9,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    ],
+    [
+      "order below anchor",
+      {
+        "list_id": "L",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "upper": 9,
+        "anchor": 8,
+        "items": [
+          {
+            "canonical_id": "K",
+            "content_id": "C",
+            "first_confirmed_order": 7,
+            "member_id": "M",
+            "entry_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    ]
+  ]
+}

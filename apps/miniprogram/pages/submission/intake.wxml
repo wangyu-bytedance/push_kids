@@ -21,7 +21,7 @@
     <block wx:if="{{intakeManual}}">
       <view class="card intake-card">
         <template is="intake-subject" data="{{subjects: intakeSubjects, index: intakeSubjectIndex, name: intakeSubjectName, busy: intakeBusy, canWrite}}" />
-        <view class="pk-field" wx:if="{{!submission}}">
+        <view class="pk-field" wx:if="{{!submission && !intakeCurrent}}">
           <text class="lbl">学习日期</text>
           <picker mode="date" value="{{intakeDate}}" disabled="{{intakeBusy || !canWrite}}" data-field="intakeDate" bindchange="intakeField" aria-label="学习日期"><view class="pk-picker">{{intakeDate}}</view></picker>
         </view>

@@ -68,6 +68,7 @@ def app(tmp_path, monkeypatch):
         )
     )
 
+    application.state.database.verify_cloud_schema()
     yield application
     application.state.database.engine.dispose()
     with server.begin() as db:

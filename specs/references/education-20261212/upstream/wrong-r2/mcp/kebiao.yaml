@@ -1,0 +1,4 @@
+servers:
+  - name: kebiao
+    url: https://www.kebiao.org/mcp
+    tools: [find_textbook_chapter, search_standards, get_standard, list_standards, get_textbook_links]

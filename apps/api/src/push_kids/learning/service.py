@@ -76,6 +76,7 @@ from push_kids.learning.schemas import (
     SubmissionView,
     UpdatedReview,
 )
+from push_kids.material_analysis.service import has_education_input
 from push_kids.media.store import (
     ALLOWED_IMAGE_TYPES,
     LocalMediaStore,
@@ -103,6 +104,7 @@ from push_kids.planning.service import PlanningService
 from push_kids.platform.context import RequestContext
 from push_kids.platform.database import begin_sqlite_write
 from push_kids.platform.errors import (
+    ClientUpgradeRequiredError,
     ConflictError,
     ConsentRequiredError,
     ForbiddenError,
@@ -368,6 +370,7 @@ class LearningService:
         *,
         for_update: bool = False,
         media_context: RequestContext | None = None,
+        history_read: bool = False,
     ) -> LearningSubmission:
         query = select(LearningSubmission).where(
             LearningSubmission.id == submission_id, LearningSubmission.family_id == family_id
@@ -379,8 +382,15 @@ class LearningService:
             if media_context is None or item.intake_actor != (media_context.member_id or "local"):
                 raise NotFoundError("没有找到这条学习记录")
             ChildrenService.require_active_child(db, family_id, str(item.child_id))
-        if item is None:
+        if item is None or (item.family_id, item.id) != (family_id, submission_id):
             raise NotFoundError("没有找到这条学习记录")
+        if (
+            not history_read
+            and media_context is None
+            and db.info.get("education_schema_ready") is not False
+            and db.scalar(select(has_education_input(submission_id, family_id, str(item.child_id))))
+        ):
+            raise ClientUpgradeRequiredError("请使用新版学习批次入口")
         return item
 
     @staticmethod
@@ -997,7 +1007,7 @@ class LearningService:
 
     @classmethod
     def get_view(cls, db: Session, family_id: str, submission_id: str) -> SubmissionDetailView:
-        submission = cls._submission(db, family_id, submission_id)
+        submission = cls._submission(db, family_id, submission_id, history_read=True)
         media_count = (
             db.scalar(
                 select(func.count(SubmissionMedia.id)).where(
@@ -1401,6 +1411,15 @@ class LearningService:
             LearningSubmission.intake_kind == "learning",
             LearningSubmission.state == SubmissionState.pending_confirmation.value,
         )
+        if db.info.get("education_schema_ready") is not False:
+            submission_columns = LearningSubmission.__table__.c
+            query = query.where(
+                ~has_education_input(
+                    submission_columns.id,
+                    submission_columns.family_id,
+                    submission_columns.child_id,
+                )
+            )
         if family_id is not None:
             query = query.where(LearningSubmission.family_id == family_id)
         if requested:

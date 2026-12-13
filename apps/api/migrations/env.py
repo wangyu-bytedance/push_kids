@@ -4,18 +4,25 @@ from logging.config import fileConfig
 
 from alembic import context
 from push_kids.children import curriculum_models  # noqa: F401 - ORM registration
+from push_kids.curriculum_progress import models as progress_models  # noqa: F401
 from push_kids.footprints import (
     models as footprint_models,  # noqa: F401 - explicit ORM registration
 )
-from push_kids.knowledge import (
+from push_kids.knowledge import (  # noqa: F401
+    content_models,
+    education_targets,
     historical_models,  # noqa: F401 - ORM registration
     identity_models,  # noqa: F401 - ORM registration
     learning_context,  # noqa: F401 - ORM registration
     review_models,  # noqa: F401 - ORM registration
 )
+from push_kids.learning import education_models as learning_education_models  # noqa: F401
 from push_kids.learning import intake_models  # noqa: F401 - ORM registration
 from push_kids.learning_suggestions import models as suggestion_models  # noqa: F401
+from push_kids.material_analysis import models as material_models  # noqa: F401
+from push_kids.mistakes import education_models as mistake_education_models  # noqa: F401
 from push_kids.mistakes import models as mistake_models  # noqa: F401 - ORM registration
+from push_kids.persistence import education_operations  # noqa: F401
 from push_kids.persistence.models import Base
 from push_kids.platform.config import Settings
 from push_kids.review_worksheets import models as worksheet_models  # noqa: F401

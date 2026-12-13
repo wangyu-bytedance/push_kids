@@ -1,0 +1,99 @@
+{
+  "revision": "EDU-DOC-CHECKS-01",
+  "result": "failed",
+  "specs": 11,
+  "authored_documents": 15,
+  "relative_links_checked": 158,
+  "source_archive_files": 43,
+  "imported_files": 24,
+  "manifest_files": 43,
+  "new_markdown_diff_checks": [
+    {
+      "path": "specs/EDUCATION-MINIPROGRAM-20261212.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/education/EDU-CONTRACTS-01.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/references/education-20261212/README.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-00-CONTRACTS-AND-DATA.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-01-QUESTION-SEGMENTATION.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-03-CURRICULUM-RESOLUTION.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md",
+      "exit_code": 3
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-EDUCATION-SPECS-01.md",
+      "exit_code": 3
+    }
+  ],
+  "indexes_diff_check_exit_code": 0,
+  "errors": [
+    "diff-check EDUCATION-MINIPROGRAM-20261212.md: /Users/bytedance/Documents/push_kids/specs/EDUCATION-MINIPROGRAM-20261212.md:185: new blank line at EOF.\n",
+    "diff-check EDU-CONTRACTS-01.md: /Users/bytedance/Documents/push_kids/specs/education/EDU-CONTRACTS-01.md:157: new blank line at EOF.\n",
+    "diff-check README.md: /Users/bytedance/Documents/push_kids/specs/references/education-20261212/README.md:11: new blank line at EOF.\n",
+    "diff-check EDU-00-CONTRACTS-AND-DATA.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-00-CONTRACTS-AND-DATA.md:226: new blank line at EOF.\n",
+    "diff-check EDU-01-QUESTION-SEGMENTATION.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-01-QUESTION-SEGMENTATION.md:227: new blank line at EOF.\n",
+    "diff-check EDU-02-TYPED-KNOWLEDGE-CONTENT.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md:229: new blank line at EOF.\n",
+    "diff-check EDU-03-CURRICULUM-RESOLUTION.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-03-CURRICULUM-RESOLUTION.md:228: new blank line at EOF.\n",
+    "diff-check EDU-04-AGGREGATION-AND-CONFIRMATION.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md:229: new blank line at EOF.\n",
+    "diff-check EDU-05-MULTI-SUBJECT-MISTAKES.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md:230: new blank line at EOF.\n",
+    "diff-check EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md:228: new blank line at EOF.\n",
+    "diff-check EDU-07-LEARNING-MINIPROGRAM-UI.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md:230: new blank line at EOF.\n",
+    "diff-check EDU-08-MISTAKE-MINIPROGRAM-UI.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md:229: new blank line at EOF.\n",
+    "diff-check EDU-09-MISTAKE-REVIEW-POLICY.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md:220: new blank line at EOF.\n",
+    "diff-check EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md: /Users/bytedance/Documents/push_kids/specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md:236: new blank line at EOF.\n",
+    "unresolved/bad token NEEDS_VERIFICATION: EVD-20261212-EDUCATION-SPECS-01.md",
+    "diff-check EVD-20261212-EDUCATION-SPECS-01.md: /Users/bytedance/Documents/push_kids/specs/evidence/EVD-20261212-EDUCATION-SPECS-01.md:51: new blank line at EOF.\n"
+  ],
+  "not_run": [
+    "product tests",
+    "new APIs/models",
+    "MCP/model live evaluation",
+    "DB/native/device/a11y",
+    "independent implementation review",
+    "cloud delivery"
+  ]
+}

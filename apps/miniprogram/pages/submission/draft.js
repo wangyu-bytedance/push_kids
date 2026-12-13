@@ -16,9 +16,9 @@ function emptyPoint() {
 }
 
 const ITEM_KIND_VIEW = {
-  new: { label: "新知识", tone: "new", effect: "新增知识，并按规则安排下次复习" },
-  today_review: { label: "今日复习", tone: "today", effect: "完成今天对应的复习，并更新下次复习时间" },
-  history_item: { label: "历史复习", tone: "history", effect: "沿用以前的知识，记录这次复习并更新下次复习时间" }
+  new: { kind_label: "新知识", kind_tone: "new", kind_effect: "新增知识，并按规则安排下次复习" },
+  today_review: { kind_label: "今日复习", kind_tone: "today", kind_effect: "完成今天对应的复习，并更新下次复习时间" },
+  history_item: { kind_label: "历史复习", kind_tone: "history", kind_effect: "沿用以前的知识，记录这次复习并更新下次复习时间" }
 };
 
 function itemKindView(kind) {
@@ -30,16 +30,13 @@ function itemKindView(kind) {
 /* WXML 不支持方法调用，草稿里的展示字段都在这里算好。 */
 function pointView(point) {
   const conf = ui.confidence(point.confidence);
-  const kind = itemKindView(point.kind);
   const evidenceLabels = (point.direct_evidence || []).map(
     (evidence) => `${evidence.source === "image" ? "照片 " + evidence.image_index : "家长文字"}：${evidence.detail}`
   );
   return {
     ...point,
     kind: "new",
-    kind_label: kind.label,
-    kind_tone: kind.tone,
-    kind_effect: kind.effect,
+    ...itemKindView(point.kind),
     subject_name: point.subject_name || "",
     confidence_label: conf ? conf.label : "请核对",
     confidence_tone: conf ? conf.tone : "",
@@ -50,15 +47,8 @@ function pointView(point) {
   };
 }
 
-function reviewMatchView(match) {
-  const kind = itemKindView(match.match_kind);
-  return {
-    ...match,
-    kind_label: kind.label,
-    kind_tone: kind.tone,
-    kind_effect: kind.effect,
-    classified: match.match_kind === "today_review" || match.match_kind === "history_item"
-  };
+function resetPoint(point) {
+  return curriculum.refreshPointNote(pointView({ ...point, kind: "new", existing_knowledge_id: null }));
 }
 
 /* 科目选择项 = 已在学的科目 + 草稿里出现过但还没配置的科目 + 「写一个新科目」。 */
@@ -181,7 +171,7 @@ module.exports = {
           const row = pointView({ ...point, subject_name: point.subject_name || initial.subject_name || "" });
           return !manual && submission.review_materials_enabled === true ? reviewMaterial.linkDraftPoint(row, index) : row;
         });
-      const matches = (initial.todo_matches || []).map(reviewMatchView);
+      const matches = (initial.todo_matches || []).map(match => ({ ...match, ...itemKindView(match.match_kind) }));
       if (!manual && submission.curriculum_notes && submission.curriculum_notes.length) {
         curriculum.attachPointNotes(points, submission.curriculum_notes);
         curriculum.attachReviewNotes(matches, submission.curriculum_notes);
@@ -208,15 +198,12 @@ module.exports = {
       if (this.data.saving) return;
       this.setData({ [`proposal.${event.currentTarget.dataset.field}`]: event.detail.value });
     },
-    clearAssociations(points) {
-      return points.map((point) => pointView({ ...point, kind: "new", existing_knowledge_id: null }));
-    },
     unlinkPoint(event) {
       if (this.data.saving) return;
       const index = Number(event.currentTarget.dataset.index);
       const point = this.data.proposal.knowledge_points[index];
       if (!point) return;
-      const next = reviewMaterial.unlinkDraftPoint(curriculum.refreshPointNote(pointView({ ...point, kind: "new", existing_knowledge_id: null })));
+      const next = reviewMaterial.unlinkDraftPoint(resetPoint(point));
       this.setData({ [`proposal.knowledge_points[${index}]`]: next });
     },
     setPoint(event) {
@@ -227,31 +214,24 @@ module.exports = {
       const value = field === "estimated_minutes" ? Number(event.detail.value) : event.detail.value;
       let point = { ...current, [field]: value };
       if (field === "name" || field === "category") {
-        point = curriculum.refreshPointNote(pointView({ ...point, kind: "new", existing_knowledge_id: null }));
+        point = resetPoint(point);
       }
       this.setData({ [`proposal.knowledge_points[${index}]`]: point });
       if (field === "name") this.refreshGroups();
     },
     /* 换科目会断开与已有知识点的关联：换了科目就不再是同一条复习进度。 */
-    async movePointSubject(event) {
-      if (this.data.saving) return;
-      const index = Number(event.currentTarget.dataset.index);
-      const name = await this.pickedSubjectName(Number(event.detail.value));
-      if (!name || this.data.saving) return;
-      const points = this.data.proposal.knowledge_points.map((point, position) => (
-        position === index ? curriculum.refreshPointNote(pointView({ ...point, kind: "new", subject_name: name, existing_knowledge_id: null })) : point
-      ));
-      this.setData({ "proposal.knowledge_points": points });
-      this.refreshGroups();
+    movePointSubject(event) {
+      return this.moveSubjects(event, [Number(event.currentTarget.dataset.index)]);
     },
-    /* 整组换科目：识别出的新科目如果其实就是已有科目，一次点掉就好。 */
-    async moveGroupSubject(event) {
+    moveGroupSubject(event) {
+      return this.moveSubjects(event, this.data.groups[Number(event.currentTarget.dataset.group)]?.indexes);
+    },
+    async moveSubjects(event, indexes) {
       if (this.data.saving) return;
-      const group = this.data.groups[Number(event.currentTarget.dataset.group)];
       const name = await this.pickedSubjectName(Number(event.detail.value));
-      if (!name || !group || this.data.saving) return;
+      if (!name || !indexes || this.data.saving) return;
       const points = this.data.proposal.knowledge_points.map((point, position) => (
-        group.indexes.includes(position) ? curriculum.refreshPointNote(pointView({ ...point, kind: "new", subject_name: name, existing_knowledge_id: null })) : point
+        indexes.includes(position) ? resetPoint({ ...point, subject_name: name }) : point
       ));
       this.setData({ "proposal.knowledge_points": points });
       this.refreshGroups();
@@ -298,12 +278,6 @@ module.exports = {
       this.setData({ "proposal.knowledge_points": points.length ? points : [pointView(emptyPoint())] });
       this.refreshGroups();
     },
-    removeTodoMatch(event) {
-      if (this.data.saving) return;
-      const matches = this.data.proposal.todo_matches.slice();
-      matches.splice(Number(event.currentTarget.dataset.index), 1);
-      this.setData({ "proposal.todo_matches": matches, hasReviewMatches: !!matches.length });
-    },
     /* 取消复习关联后保留本次识别内容，改为新知识交给家长继续编辑；
        下次复习日期仍只由服务端在确认事务中计算。 */
     unlinkReviewMatch(event) {
@@ -318,11 +292,9 @@ module.exports = {
       }
       matches.splice(index, 1);
       const points = this.data.proposal.knowledge_points.concat([pointView({
+        ...emptyPoint(),
         name: match.knowledge_name,
         subject_name: match.subject_name || this.data.proposal.subject_name || "",
-        category: "知识点",
-        review_method: "口头回顾",
-        estimated_minutes: 3,
         existing_knowledge_id: null,
         kind: "new",
         confidence: "medium",

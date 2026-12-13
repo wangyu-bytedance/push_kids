@@ -1,0 +1,308 @@
+{
+  "task": "UI-INTERACTION-SPEC-05",
+  "architecture": "UI-INTERACTION-ARCH-02",
+  "design": "DREV-20261212-UI-INTERACTION-05",
+  "date": "2026-12-12",
+  "baseline": "25412ff2605562e52ea65b0aff6e299669c12f8b",
+  "spec": {
+    "status": "APPROVED",
+    "implementation_state": "LOCAL_VERIFIED / DELIVERY_PENDING",
+    "path": "specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md"
+  },
+  "review": {
+    "decision": "APPROVE",
+    "report": "specs/evidence/REVIEW-20261212-UI-INTERACTION-05-FRONTEND-03.md",
+    "target_snapshot": "specs/evidence/ui-interaction-05-review-snapshot03.json",
+    "target_sha256": "ac550bda981bdf11d1e0e56ef9b6020ea95da77847af5e462a9d2876eb6d6422",
+    "fixed_findings": [
+      "UI05-R1-01",
+      "UI05-R1-02",
+      "UI05-R1-03",
+      "UI05-R2-01"
+    ],
+    "unresolved_findings": 0,
+    "post_review_scope": "R0 only: save exact report, fill actual result/lifecycle/handoff metadata, and hash closure; no production/tests/tools/design contract changes; explicitly accepted in round-3 report"
+  },
+  "final_receipt_checks": {
+    "frozen_paths": 59,
+    "isolated_mismatches": [],
+    "shared_differences": [],
+    "links_checked": 1157,
+    "missing_links": [],
+    "isolated_miniprogram_bytes": 1498959,
+    "budget_remaining": 1041,
+    "review_snapshot03_sha256": "ac550bda981bdf11d1e0e56ef9b6020ea95da77847af5e462a9d2876eb6d6422",
+    "copied_receipt_docs": 15,
+    "example_images": [
+      [
+        "original--record-mistake-empty.png",
+        true
+      ],
+      [
+        "original--record-mistake-detail.png",
+        true
+      ]
+    ],
+    "shared_git_diff_check": "PASS exit0",
+    "isolated_git_diff_check": "PASS exit0",
+    "broad_tests_rerun_after_receipt": false,
+    "reason": "Only R0 documentation receipts changed; prior tests remain bound to unchanged 59-path implementation."
+  },
+  "validation": {
+    "scope": "UI05 isolated 59 path implementation; not Education integration",
+    "baseline": "25412ff2605562e52ea65b0aff6e299669c12f8b",
+    "checks": [
+      {
+        "command": "npm test",
+        "exit_code": 0,
+        "result": "560 PASS / 0 FAIL / 0 SKIP",
+        "log": "frontend-final.log",
+        "log_sha256": "178e99bb1772d11fb00195bdfa6421d182974f825729e2b0d1da4dcfa94add74"
+      },
+      {
+        "command": "uv run pytest tests/unit tests/integration tests/contract -q",
+        "exit_code": 0,
+        "result": "1954 PASS / 194 SKIP / 208 warnings; 648.18s; actual exit awaited",
+        "log": "backend-final.log",
+        "log_sha256": "909754790f3bb6f1ab0202b5d13454e2520a8880e03f01062f8f832ad296ee7e"
+      },
+      {
+        "command": "npx eslint apps/miniprogram tests/frontend and affected native tools",
+        "exit_code": 0,
+        "result": "PASS",
+        "log": "eslint-final.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "npx eslint tools/theme_native.js",
+        "exit_code": 0,
+        "result": "PASS after final fixture-only change",
+        "log": "tools-eslint-final.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "uv run ruff check .",
+        "exit_code": 0,
+        "result": "PASS",
+        "log": "ruff-final.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "command": "uv run ruff format --check .",
+        "exit_code": 0,
+        "result": "1571 files already formatted",
+        "log": "format-final.log",
+        "log_sha256": "7821141e2f560a7066bc9f466c7847f116499a271d0870dafc70dc6dde9e9093"
+      },
+      {
+        "command": "uv run mypy apps/api/src",
+        "exit_code": 0,
+        "result": "255 source files; existing annotation-unchecked note",
+        "log": "mypy-final.log",
+        "log_sha256": "d0284583d30c4fd317fc5f48be402ace465932467d4a146df27e2d96593cfc9e"
+      },
+      {
+        "command": "uv run python tools/check_architecture.py",
+        "exit_code": 0,
+        "result": "5 policies / 255 modules",
+        "log": "architecture-final.log",
+        "log_sha256": "3fa176397037535d8f2549a5aecc999ee52e5037e1acc0dd36c7238dc4178ab5"
+      },
+      {
+        "command": "node tools/check_themes.js",
+        "exit_code": 0,
+        "result": "6 themes; 1498959 source bytes; 141499 theme assets; 1771 net growth",
+        "log": "themes-final.log",
+        "log_sha256": "c40b2d73e9e59e37d86b7e909f2f6d73a2fedec0c0c4cf0135fd791fce02c37e"
+      },
+      {
+        "command": "uv run python tools/validate_design_evidence.py --check-current-policy",
+        "exit_code": 0,
+        "result": "DESIGN_EVIDENCE_VALID",
+        "log": "design-final.log",
+        "log_sha256": "3e7f019679cf8134faaed27cdec14279f3c58e06fb577fa0bc01f09ec761668a"
+      },
+      {
+        "command": "node --test tests/frontend/automatic-intake.test.js tests/frontend/api-error.test.js",
+        "exit_code": 0,
+        "result": "20 PASS after true Red 17 PASS / 3 FAIL",
+        "log": "disabled-green.log",
+        "log_sha256": "9f78509d742ba7668c2aee253bad18f5ced7759d5ff899e7277fd1430f1d3f20"
+      }
+    ],
+    "native_summary": "ui-interaction-05-native-final/summary.json",
+    "source_binding": "ui-interaction-05-native-final/source-binding.json",
+    "source_bytes": 1498959,
+    "budget_remaining": 1041,
+    "skipped": "194 backend environment-dependent cases, plus physical-device/system/private-cloud acceptance listed in EVD"
+  },
+  "delivery": {
+    "cloud_delivery": false,
+    "upload": false,
+    "commit": false,
+    "push": false,
+    "spec_moved_to_completed": false,
+    "reason": "No matching cloud delivery for UI05; no release authorization in this task."
+  },
+  "handoff": {
+    "path": "specs/evidence/UI05-EDUCATION-HANDOFF-20261212.md",
+    "shared_paths_released": true,
+    "native_ports_released": [
+      9756,
+      9757,
+      9758,
+      9759,
+      9760,
+      9761,
+      9762
+    ],
+    "ui05_isolated_miniprogram_bytes": 1498959,
+    "remaining_budget_bytes": 1041,
+    "education_merged_package_covered": false,
+    "no_whole_file_copy_over_education": true
+  },
+  "not_run": [
+    "physical devices",
+    "real system picker/image viewer/removal confirmation",
+    "real camera/album/crop/cloud media and model quality",
+    "live HTTP loss and concurrency",
+    "screen reader and focus",
+    "actual system keyboard and large fonts",
+    "real MySQL",
+    "cloud delivery"
+  ],
+  "partial": [
+    "approved export exact-pixel inheritance:430 midnight S09 intermittent difference retained"
+  ],
+  "execution_costs": {
+    "primary_model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "runtime_speed": "NOT_MEASURED",
+    "uncached_input_tokens": "NOT_MEASURED",
+    "cached_input_tokens": "NOT_MEASURED",
+    "output_tokens": "NOT_MEASURED",
+    "comparable_cost_benefit": "NOT_MEASURED"
+  },
+  "files": [
+    {
+      "path": "specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md",
+      "sha256": "72e84f2432982397226ea03186a8c9f8f8f3013032cae023958705d953ec046c",
+      "bytes": 72337
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-UI-INTERACTION-05.md",
+      "sha256": "e5392e5247e4b1c28461c3c7840811463896edef2dcb3fb894fbfe105cb0c76e",
+      "bytes": 11404
+    },
+    {
+      "path": "specs/README.md",
+      "sha256": "db29e54bdfec5998e4e0f3ad52d2ddde7c5c3b43965bbc0a29494a2d1e617449",
+      "bytes": 39822
+    },
+    {
+      "path": "specs/STATUS.md",
+      "sha256": "3a8f0cf3ca5f19c974692d8f5d999e214ae1c53e3cb062e231994fe40a77df64",
+      "bytes": 56536
+    },
+    {
+      "path": "docs/quality/issues/ISS-20261212-UI05-NATIVE-AND-RECOVERY.md",
+      "sha256": "a4d9ce01dec8f293403b23d433380bf858921cb25605ddb30ed370c56972ded7",
+      "bytes": 6624
+    },
+    {
+      "path": "docs/quality/issues/README.md",
+      "sha256": "0365f3a1c1b1447aadb86bbc49b41a758333fbdabc81c5974d11f1497829e50a",
+      "bytes": 9941
+    },
+    {
+      "path": "specs/evidence/UI05-EDUCATION-HANDOFF-20261212.md",
+      "sha256": "3a1cf221eddd28ab96a1d21a9152bce452b3c7741262a6b0b15614711e7bfdf6",
+      "bytes": 4920
+    },
+    {
+      "path": "docs/domain/features/FEAT-001-push-kids-mvp.md",
+      "sha256": "6544b9998b34a63b8564d01cc799fe5e10e9a22a5814eb6d42a60ca67d12b0e8",
+      "bytes": 114205
+    },
+    {
+      "path": "docs/domain/features/FEAT-005-multi-child-profiles.md",
+      "sha256": "0914f4391613d9fce5336eddfc432def445d19ddbb89c8af6e2c1cd86ce0523d",
+      "bytes": 25662
+    },
+    {
+      "path": "docs/domain/features/FEAT-010-daily-tasks.md",
+      "sha256": "6355cd713711a8aa25f59431991aa5e42b0c8aa64a201cc7f7be0f1cd3f280b7",
+      "bytes": 8082
+    },
+    {
+      "path": "docs/domain/features/FEAT-017-mistake-notebook.md",
+      "sha256": "b9789f5db50a038da53155c74b35e4bbb219768bae3217cc07598108f0db508b",
+      "bytes": 7538
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-019-mistake-notebook.md",
+      "sha256": "9fb9e14b7b267829dd72fa9657bea8e197a3b86d13337f2210f155d7fa4ab4a6",
+      "bytes": 5515
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "sha256": "0990db3ac37f12adad8904982908d68e3015a34f6afd2e03fc01bb3b2b00582d",
+      "bytes": 96238
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-UI-INTERACTION-05-AUTO-DISABLED.md",
+      "sha256": "81ed6c8a88a09c6a7b62c8f889f309cbab2687e9475bdbd2080e7ced8386f89a",
+      "bytes": 5847
+    },
+    {
+      "path": "specs/evidence/REVIEW-20261212-UI-INTERACTION-05-FRONTEND-03.md",
+      "sha256": "8bf7ffc3a79d64002b8ed1d5e25301f40fb6e586a2749a470347ad8cec600088",
+      "bytes": 7061
+    },
+    {
+      "path": "docs/domain/BEHAVIOR-CATALOG.md",
+      "sha256": "8b200b94baa8f2953175e9e89ce831bd49fa64ff3ea70adc599c49577ae7bcd7",
+      "bytes": 67192
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-001-parent-miniapp.md",
+      "sha256": "164422a0c9c52ccd5932ec39ff709db6a368a0bbfe78cb1d0e145107eadf3219",
+      "bytes": 92746
+    },
+    {
+      "path": "docs/domain/features/FEAT-004-daily-learning-suggestions.md",
+      "sha256": "4dd639671afeafe01ae9f26dc4b9fdf06ba4051319da0a763a608fc41f4bf85f",
+      "bytes": 7916
+    },
+    {
+      "path": "docs/design/frontend/FRONTEND-DESIGN.md",
+      "sha256": "c0b7d35135f04e56d745dc2ad5bbcb150754bf93b5bf3d2e86cd22495507c24e",
+      "bytes": 44924
+    },
+    {
+      "path": "specs/evidence/ui-interaction-05-code-paths.json",
+      "sha256": "d1a8c57d0c097d349c700da1487dcbd43dfb249a5c90cd8af1184354672f1c6e",
+      "bytes": 10648
+    },
+    {
+      "path": "specs/evidence/ui-interaction-05-final-checks.json",
+      "sha256": "8c239c787ec8d93f68a67ffd668b701106f483fe0a55ddf45b7048cf43c0f8e3",
+      "bytes": 3473
+    },
+    {
+      "path": "specs/evidence/ui-interaction-05-native-final/summary.json",
+      "sha256": "cd0584638fa75932b6fe8a4d7351315c7ae8b73ea93ece3c814bfad9c166b3d5",
+      "bytes": 1209
+    },
+    {
+      "path": "specs/evidence/ui-interaction-05-native-final/source-binding.json",
+      "sha256": "b5707915e8516552f78ff36f70b03ec18417f6bcef0f4669e77d552cec9a99cd",
+      "bytes": 685
+    },
+    {
+      "path": "specs/evidence/ui-interaction-05-review-snapshot03.json",
+      "sha256": "ac550bda981bdf11d1e0e56ef9b6020ea95da77847af5e462a9d2876eb6d6422",
+      "bytes": 1077368
+    }
+  ]
+}

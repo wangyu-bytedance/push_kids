@@ -1,0 +1,43 @@
+{
+  "head": "25412ff2605562e52ea65b0aff6e299669c12f8b",
+  "branch": "codex/feat-001-kebiao-mcp",
+  "head_sha256": {
+    "apps/miniprogram/assets/illustrations/record-camera.webp": "b3696d9cab9096c0c7a943e9783386a185fbc5862452998d59024bece5344bd6",
+    "apps/miniprogram/pages/mistakes/actions.js": "5a3d68238851e4681b4d2d85e45fb5ced91b9f272f7f307553510bca5359b932",
+    "apps/miniprogram/pages/mistakes/detail.js": "449ee36127adb26fc741c298d7483d8e32a2ca2b613dcef63d08b0f5ce8d0350",
+    "apps/miniprogram/pages/mistakes/detail.json": "55a7976dd149f57a13d9d9a5ca1aa69bb44c63083a133488e7e911a4b638d567",
+    "apps/miniprogram/pages/mistakes/detail.wxml": "4fa7ac347dd36a12e73f108ff20bef597d40e55b4f10fbe2cdaa865b88db2204",
+    "apps/miniprogram/pages/mistakes/detail.wxss": "c02934b41c31a6c88ff5e5ba5c51a572ec5076f8abc76062a36e6fc7090d49ce",
+    "apps/miniprogram/pages/mistakes/index.js": "bd579158f22ba4ff0c2f0ca8068f8cb99520ae732086faed4c576cef2af2d1f5",
+    "apps/miniprogram/pages/mistakes/index.json": "a926f4da96ba9b48fc893d06702bb23eaa6e03942c2df8e62d809bc7ab4e8416",
+    "apps/miniprogram/pages/mistakes/index.wxml": "3322efaf45d9f0a0b8f97ef22794c654d7d01f9b4323352121a5507f969accfb",
+    "apps/miniprogram/pages/mistakes/index.wxss": "e71a9c187979e90cf991d4ce94cf1cd0730425a92d130b592f1fce4efb56c0b6",
+    "apps/miniprogram/pages/records/history.js": "da6c67d51ce9e8c366b04060eb97484c434d70654b36ba32e989b68d0e735ab4",
+    "apps/miniprogram/pages/records/history.wxml": "748e98dc369f3f96c2fa0ff93a7dca64b759523ccdc61da4d15c7c2a0ad09603",
+    "apps/miniprogram/pages/records/history.wxss": "60dbb6037b1f6862613cc566b174a5e53a5e662ab3480e6d6689687a5e9050d8",
+    "apps/miniprogram/pages/records/index.js": "6bfc6feaf7ba7db49c221791f0afc62057c927c81c978af3083bede5428e4aa1",
+    "apps/miniprogram/pages/records/index.json": "cfa0411ce0d5f2fd61df3cb62dbc8fe35c2df0c2860713b5a6ad476535f3e800",
+    "apps/miniprogram/pages/records/index.wxml": "00dccf2fdb32edca2b447722caa3f593e973af51167d7632892968f122b8b670",
+    "apps/miniprogram/pages/records/index.wxss": "5de466056e5d9f062a738cd18d178153008718b8d0afb306f6ddb1c79b077280",
+    "apps/miniprogram/pages/records/intake.js": "585343da66ecdb48d4316fb2b7109d9b341a3b6ef406fbfe05b781ee26c646f0",
+    "apps/miniprogram/pages/records/mistakes.js": "91d01caad7b094d6cb764320a76e3b34157966499c89437e4a88728a7f1eeaa9",
+    "apps/miniprogram/pages/records/mistakes.wxml": "76b34c91e6ce8f2b803110c02e5d3c04bd5bc4bd298f97a260e06362b5449ddb",
+    "apps/miniprogram/pages/records/voice-input.js": "1c4c283cde1154db848e61b5609dfa7e5636109fb67d8c0fea0ff4511aced873",
+    "apps/miniprogram/presentation/theme/glyphs.js": "fd74f8a9df1d411b51974d12a8109f021b999da533ec421aa03a25483a1f8d34",
+    "apps/miniprogram/presentation/theme/registry.js": "ae3865b18d096d2ac3f40410317d8bb1cf15fad35ac80e337962705259be4e3d",
+    "tests/frontend/ai-mistake-check.test.js": "7e2b72768a5451098ab7a15033df72801473ab3c242b0eee7eb61477e715ec24",
+    "tests/frontend/harness.js": "b1a3639333d79c3c1171d477fa3a197b3ceda32f7be454963aad1fbf8b57a874",
+    "tests/frontend/mistake-notebook.test.js": "d10066dad7a95d6274067ae5d62068f431e575e6c4ccaa779630534b12dea187"
+  },
+  "initial_worktree_overrides": {
+    "tests/frontend/ai-mistake-check.test.js": "eb106ce66474fe34b4cafcb4b092bb07af5a318d83d215c4c31b4230390e1dd1"
+  },
+  "inputs_before_evidence_link": {
+    "docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-05/index.html": "bdb266651b5b613d6bb461546b51a08edc35c09a6c4dd545aa5392c780d72056",
+    "docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-04/index.html": "dd2dacb9f7aea7c287c86c1e0bf9947943b0b328c613cc663d9a671a4eb777e8",
+    "specs/evidence/education-20261212/EDU-07/SHARED-UI-01.md": "4b3fab2a03e30da6e24159266006ebf8b1ebe65b78e6c80b43489dd0ba0ccae6",
+    "specs/education/EDU-CONTRACTS-01.md": "0280c880466f9d162b5eb5c29d4ebc03e82565162a682a2f4e9f555e0a923586",
+    "specs/education/EDU-CORE-SKILL-TEST-PLAN-01.md": "b9aab71760b8538ecfe5eb5cf91010e724a7ca9234fd1b4d34bf055434933a07",
+    "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md": "24237d4539ed4ddd8775f41e11266e66d01522df3745c3bf338ff9f8254f9bd9"
+  }
+}

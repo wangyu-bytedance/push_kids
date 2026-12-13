@@ -1,0 +1,123 @@
+<import src="./photos.wxml" />
+<view class="{{theme.classes}} theme-page" style="{{theme.style}}">
+<view aria-hidden="{{gradeConfirmationVisible || m.learnOpen || !!m.focus}}">
+<primary-nav></primary-nav>
+<view class="page record-heading theme-header theme-header--overlay">
+  <include src="../../presentation/theme/header-art.wxml" />
+  <view class="record-heading-content theme-header-content">
+  <view class="theme-heading-row">
+  <view class="theme-heading-title"><text class="pg-title">记录</text></view>
+  <picker class="theme-heading-picker {{saving ? 'is-disabled' : ''}}" wx:if="{{children.length}}" range="{{children}}" range-key="name" value="{{childIndex}}" bindchange="changeChild" disabled="{{saving || m.busy}}" aria-label="切换孩子，当前{{children[childIndex].name}}">
+    <view class="child-chip"><view class="ava" aria-hidden="{{true}}">{{children[childIndex].avatar}}</view><text class="chip-nm trunc">{{children[childIndex].name}}</text><view wx:if="{{children.length > 1}}" class="chev" aria-hidden="{{true}}"></view></view>
+  </picker>
+  </view>
+  </view>
+</view>
+<view class="page record-page {{canWrite && children.length ? 'sticky-cta' : ''}}">
+
+  <view class="pk-notice err" wx:if="{{error}}">
+    <theme-icon class="ico  sm" name="cloud-off" tone="danger" size="sm"></theme-icon>
+    <text class="n-txt">{{error}}</text>
+    <view class="theme-icon-action" aria-role="button" aria-label="重新读取" bindtap="load"><theme-icon name="refresh" tone="danger" size="sm"></theme-icon></view>
+  </view>
+
+  <block wx:if="{{loading && !children.length}}">
+    <view class="sk h20 mt3"></view>
+    <view class="sk card-sk"></view>
+    <view class="sk card-sk"></view>
+  </block>
+
+  <view class="pk-empty" wx:if="{{!loading && !children.length}}">
+    <view class="em"><theme-icon class="ico  lg" name="family" tone="primary" size="lg"></theme-icon></view>
+    <text class="et">还没有学习档案</text>
+    <text class="ec">学习档案由家庭管理员配置，配置好后就能在这里记录学习内容。</text>
+  </view>
+
+  <block wx:if="{{children.length}}">
+    <view class="seg n2 mt2 m-switch">
+      <button class="{{!mistakeMode ? 'on' : ''}}" aria-pressed="{{!mistakeMode}}" data-mode="learning" bindtap="switchRecord">学习内容</button>
+      <button class="{{mistakeMode ? 'on' : ''}}" aria-pressed="{{mistakeMode}}" data-mode="mistake" bindtap="switchRecord">错题</button>
+    </view>
+    <block wx:if="{{mistakeMode}}"><include src="./mistakes.wxml" /></block>
+    <block wx:elif="{{canWrite}}">
+      <view class="pk-notice mt3" wx:if="{{pendingCount}}" aria-role="button" aria-label="查看待处理记录" bindtap="openHistoryPending">
+        <theme-icon class="ico  sm" name="sparkle" tone="attention" size="sm"></theme-icon>
+        <text class="n-txt">有 {{pendingCount}} 条待处理 · 查看</text>
+        <view class="chev right"></view>
+      </view>
+      <view class="pk-notice quiet mt3" wx:if="{{submittedId}}" aria-role="button" aria-label="查看刚提交的这条记录" bindtap="openSubmitted">
+        <theme-icon class="ico  sm" name="clock" tone="ink" size="sm"></theme-icon>
+        <text class="n-txt" aria-live="polite">{{resultTitle}} · 查看结果</text>
+        <view class="btn sm neutral" aria-role="button" catchtap="newLearning">再记一条</view>
+        <view class="chev right"></view>
+      </view>
+
+      <view wx:if="{{submitError}}" class="pk-notice err mt3" aria-live="polite"><text class="n-txt">{{submitError}} · 材料已保留，可重试或直接填写。</text></view>
+      <button wx:if="{{submitError}}" class="btn neutral mt2" disabled="{{saving}}" bindtap="manualEntry">直接填写学习</button>
+      <template is="record-photos" data="{{photos, saving, theme, uploadArtFailed, uploadProgress, photoTitle:'学习照片'}}" />
+
+      <view class="pk-field mt4">
+        <text class="lbl">学习内容</text>
+        <view class="voice-input-shell state-{{voiceState}}">
+          <textarea class="pk-textarea text-input" value="{{text}}" data-field="text" bindinput="setField" maxlength="4000"
+            disabled="{{voiceBusy || saving}}" adjust-position="{{true}}" placeholder="写下今天学了什么…" placeholder-class="pk-ph"></textarea>
+          <text class="counter tnum text-counter">{{text.length}} / 4000</text>
+          <view class="voice-status" wx:if="{{voiceState !== 'idle'}}">
+            <text wx:if="{{voiceState === 'requesting_permission'}}">正在准备麦克风…</text>
+            <text wx:elif="{{voiceState === 'holding'}}">松开，转成文字</text>
+            <text wx:elif="{{voiceState === 'cancel_armed'}}">松开，取消本次</text>
+            <text wx:elif="{{voiceState === 'recognizing'}}">正在转成文字…</text>
+          </view>
+          <view class="voice-touch {{voiceBusy && voiceState !== 'holding' && voiceState !== 'cancel_armed' ? 'is-disabled' : ''}}"
+            aria-role="button" aria-label="按住录音，松开转成文字，上滑取消"
+            catchtouchstart="voiceTouchStart" catchtouchmove="voiceTouchMove"
+            catchtouchend="voiceTouchEnd" catchtouchcancel="voiceTouchCancel">
+            <view class="voice-face"><theme-icon class="ico" name="mic" tone="primary" size=""></theme-icon></view>
+          </view>
+        </view>
+        <view class="voice-overflow" wx:if="{{voiceOverflowOpen}}">
+          <text class="t-sub-m">待加入的语音文字</text>
+          <text class="t-cap c-ink-3 overflow-help">原内容未改变，请精简后再加入。</text>
+          <textarea class="pk-textarea overflow-input" value="{{voiceOverflowText}}" bindinput="setVoiceOverflow" maxlength="4000"
+            adjust-position="{{true}}" placeholder="编辑待加入文字" placeholder-class="pk-ph"></textarea>
+          <view class="btn-row mt2">
+            <view class="btn sm neutral" aria-role="button" aria-label="放弃待加入的语音文字" bindtap="discardVoiceOverflow">放弃</view>
+            <view class="btn sm" aria-role="button" aria-label="加入精简后的语音文字" bindtap="applyVoiceOverflow">加入文字</view>
+          </view>
+        </view>
+      </view>
+
+      <label class="flex between mt3" wx:if="{{autoEnabled && submittedId}}">
+        同一天的相同材料，另记一次学习
+        <switch checked="{{anotherEvent}}" disabled="{{saving}}" bindchange="changeEvent" />
+      </label>
+    </block>
+
+    <view class="pk-notice quiet mt3" wx:if="{{!canWrite && !mistakeMode}}" aria-role="button" aria-label="到报表查看历史记录" bindtap="openHistoryInReports">
+      <theme-icon class="ico  sm" name="clock" tone="ink" size="sm"></theme-icon>
+      <text class="n-txt">历史记录已放在报表中 · 前往查看</text>
+      <view class="chev right"></view>
+    </view>
+  </block>
+</view>
+
+<view class="pk-cta-bar record-cta m-form" wx:if="{{mistakeMode && children.length && canWrite && !m.busy && !m.focus && (!m.receipt || (!m.receipt.entries.length && m.receipt.phase!=='saved' && m.receipt.phase!=='cancelled'))}}">
+  <button class="btn" disabled="{{!m.subjects.length || (!m.photos.length && !(m.mode==='manual' && m.question))}}" bindtap="submitMistake">录入</button>
+  <text class="help center">{{m.mode==='manual'?'确认后保存这道错题，不创建学习或复习计划。':m.assisted?'录入即授权识别错标并核对未标记作答。明确错误直接收录，不确定的由你核对。':'仅识别已有错标，未找到时由家长指定。'}}</text>
+</view>
+<view class="pk-cta-bar record-cta" wx:if="{{!mistakeMode && children.length && canWrite}}">
+  <view class="action-row submit-row">
+    <view class="btn {{saving || (!hasText && !photos.length) ? 'is-disabled' : ''}}" aria-role="button" aria-disabled="{{saving || (!hasText && !photos.length)}}" bindtap="save">
+      <theme-icon class="ico  sm" wx:if="{{!saving}}" name="sparkle" tone="inverse" size="sm"></theme-icon>
+      <text>{{saving ? (photos.length ? '上传中 ' + uploadProgress + '%' : '正在提交…') : '录入'}}</text>
+    </view>
+  </view>
+  <text class="help center">{{autoEnabled ? '识别后自动保存明确的知识点并加入复习，待补充的内容由你处理。' : '提交后会先生成待确认的草稿，确认后才进入学习档案。'}}</text>
+</view>
+
+</view>
+<grade-confirmation id="grade-confirmation" view="{{gradeConfirmation}}" blocked="{{loading || saving || hasText || photos.length || voiceBusy || voiceOverflowOpen}}" bindaction="onGradeConfirmation"></grade-confirmation>
+<include src="./mistake-detail.wxml" />
+<include src="./learn.wxml" />
+
+</view>

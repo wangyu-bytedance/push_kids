@@ -1,0 +1,92 @@
+<view class="{{theme.classes}} theme-page" style="{{theme.style}}">
+<view aria-hidden="{{gradeConfirmationVisible || !!draft}}">
+<primary-nav></primary-nav>
+<view class="page notebook">
+  <view class="theme-header theme-header--overlay">
+  <include src="../../presentation/theme/header-art.wxml" />
+  <view class="pg-head theme-header-content"><view class="flex">
+    <view class="grow"><text class="pg-title">错题集</text></view>
+    <picker wx:if="{{children.length}}" range="{{children}}" range-key="name" value="{{childIndex}}" bindchange="changeChild" aria-label="切换孩子">
+      <view class="child-chip"><text class="trunc">{{children[childIndex].name}}</text><view class="chev" /></view>
+    </picker>
+  </view>
+  </view></view>
+  <view wx:if="{{childId && !canWrite}}" class="t-sub c-ink-2">只读 · 可查看题目和作答</view>
+  <view class="flex" wx:if="{{rows.length || filtered}}">
+    <view class="grow"><text class="t-display">{{total}}</text> 道题</view>
+    <button wx:if="{{canWrite}}" class="btn sm" bindtap="add">＋ 添加错题</button>
+  </view>
+  <block wx:if="{{education && (rows.length || filtered)}}">
+    <view class="seg n2">
+      <button class="{{groupBy==='knowledge'?'on':''}}" aria-pressed="{{groupBy==='knowledge'}}" data-group="knowledge" bindtap="group">按知识点</button>
+      <button class="{{groupBy==='time'?'on':''}}" aria-pressed="{{groupBy==='time'}}" data-group="time" bindtap="group">按时间</button>
+    </view>
+    <view class="flex">
+      <text class="grow t-sub c-ink-2">{{filters[0].label}} · {{filters[2].label}}</text>
+      <button class="btn sm neutral" disabled="{{loading}}" bindtap="openFilters">筛选</button>
+    </view>
+  </block>
+  <block wx:elif="{{rows.length || filtered}}">
+  <view class="filters">
+    <picker wx:for="{{filters}}" wx:key="key" range="{{item.items}}" range-key="name" data-i="{{index}}" bindchange="filter" aria-label="筛选{{item.name}}">
+      <view class="pk-picker"><text class="trunc">{{item.label}}</text><view class="chev" /></view>
+    </picker>
+  </view>
+  <button wx:if="{{after}}" class="btn neutral" bindtap="moreConcepts">下一组知识点</button>
+  <button wx:if="{{filtered}}" class="btn neutral" bindtap="reset">清除筛选</button>
+  </block>
+  <block wx:for="{{rows}}" wx:key="key">
+  <view class="t-h3" wx:if="{{item.heading}}">{{item.heading}} · {{item.count}} 题</view>
+  <view class="pk-card tight">
+    <view class="flex t-cap c-ink-2"><text class="grow">{{item.subject}} · {{item.date}}</text><text>{{item.status}} · {{education?item.correction:item.attempts+' 次'}}</text></view>
+    <view class="flex">
+      <button wx:if="{{item.photo}}" class="btn sm secondary" data-id="{{item.photo}}" catchtap="preview" aria-label="预览原题照片">题图</button>
+      <view class="grow question t-body-m" aria-role="button" data-id="{{item.id}}" data-attempt="{{item.attempt}}" bindtap="view">{{item.text}}</view>
+      <view class="chev right" aria-hidden="{{true}}" />
+    </view>
+    <view wx:if="{{item.tag}}" class="t-sub c-pri">{{item.tag.name}} {{item.tag.point || ''}}</view>
+  </view>
+  </block>
+  <view wx:if="{{loading}}" aria-live="polite">正在加载错题…</view>
+  <block wx:elif="{{error}}">
+    <view class="pk-notice err" aria-live="polite">{{error}}</view>
+    <button class="btn neutral" bindtap="retry">{{cursor && !stale ? '重新加载下一页' : '重新加载'}}</button>
+  </block>
+  <view class="pk-empty" wx:elif="{{!rows.length}}">
+    <view class="em"><theme-icon name="book" tone="primary" size="lg" /></view>
+    <text class="et">{{!childId ? '还没有学习档案' : filtered ? '没有符合条件的错题' : '还没有错题'}}</text>
+    <text class="ec" wx:if="{{childId}}">{{filtered ? '换个科目或状态看看。' : '从一张有批改标记的照片开始，也可以手动记下题目。'}}</text>
+    <button wx:if="{{childId && canWrite && !filtered}}" class="btn mt3" bindtap="add">添加错题</button>
+  </view>
+  <button wx:elif="{{cursor}}" class="btn neutral" bindtap="next">{{rows.length >= 100 ? '查看下一组' : '加载更多'}}</button>
+</view>
+</view>
+<block wx:if="{{draft}}">
+  <view class="pk-mask" bindtap="dismiss" />
+  <view class="pk-sheet plain" aria-role="dialog" aria-modal="{{true}}" aria-label="筛选错题">
+    <view class="handle" />
+    <view class="sheet-head"><text class="sheet-title grow">筛选错题</text><button class="btn sm neutral" bindtap="dismiss">关闭</button></view>
+    <scroll-view scroll-y class="sheet-body">
+      <block wx:for="{{filters}}" wx:key="key">
+      <view wx:if="{{index!==2}}" class="pk-field">
+        <view class="lbl">{{item.name}}</view>
+        <picker range="{{item.items}}" range-key="name" data-i="{{index}}" bindchange="filter" aria-label="筛选{{item.name}}">
+          <view class="pk-picker"><text class="trunc">{{draft.labels[index]}}</text><view class="chev" /></view>
+        </picker>
+      </view>
+      </block>
+      <button wx:if="{{after}}" class="btn neutral" bindtap="moreConcepts">下一组知识点</button>
+      <view class="t-h3 mt3">发生时间</view>
+      <view class="filters mt2">
+        <button wx:for="{{periods}}" wx:key="*this" class="btn {{draft.days===item?'':'secondary'}}" aria-pressed="{{draft.days===item}}" data-i="{{3}}" data-value="{{item}}" bindtap="filter">{{item?'近 '+item+' 天':'全部'}}</button>
+      </view>
+      <view class="t-h3 mt3">复习状态</view>
+      <view class="filters mt2">
+        <button wx:for="{{filters[2].items}}" wx:key="id" class="btn {{draft.state===item.id?'':'secondary'}}" aria-pressed="{{draft.state===item.id}}" data-i="{{2}}" data-value="{{index}}" bindtap="filter">{{index?item.name:'全部'}}</button>
+      </view>
+    </scroll-view>
+    <view class="sheet-foot flex"><button class="btn secondary grow" bindtap="reset">清除筛选</button><button class="btn grow" bindtap="apply">应用筛选</button></view>
+  </view>
+</block>
+<grade-confirmation id="grade-confirmation" view="{{gradeConfirmation}}" blocked="{{loading || !!draft}}" bindaction="onGradeConfirmation"></grade-confirmation>
+</view>

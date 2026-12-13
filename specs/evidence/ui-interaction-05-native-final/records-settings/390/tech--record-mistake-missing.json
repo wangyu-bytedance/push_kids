@@ -1,0 +1,242 @@
+{
+  "route": "pages/records/index",
+  "theme": "tech",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 784.6796875,
+      "bottom": 833.6796875,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 843.6796875,
+      "bottom": 892.6796875,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 532,
+      "bottom": 581,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 581,
+      "bottom": 630,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 630,
+      "bottom": 679,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 691,
+      "bottom": 740,
+      "width": 354,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".icon-btn",
+      "left": 328,
+      "right": 372,
+      "top": 431.203125,
+      "bottom": 475.203125,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 35,
+      "right": 355,
+      "top": 486.4921875,
+      "bottom": 553.5390625,
+      "width": 320,
+      "height": 67.046875
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 35,
+      "right": 355,
+      "top": 553.5390625,
+      "bottom": 621.5859375,
+      "width": 320,
+      "height": 68.046875
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 35,
+      "right": 355,
+      "top": 621.5859375,
+      "bottom": 689.6328125,
+      "width": 320,
+      "height": 68.046875
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 35,
+      "right": 355,
+      "top": 689.6328125,
+      "bottom": 757.6796875,
+      "width": 320,
+      "height": 68.046875
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 301,
+      "right": 372,
+      "top": 107,
+      "bottom": 151,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".m-detail-close",
+      "left": 328,
+      "right": 372,
+      "top": 431.203125,
+      "bottom": 475.203125,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 238.5,
+      "width": 390,
+      "height": 151.5
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 238.5,
+      "bottom": 1121.6796875,
+      "width": 390,
+      "height": 883.1796875
+    },
+    {
+      "host": "page",
+      "selector": ".pk-sheet",
+      "left": 0,
+      "right": 390,
+      "top": 409.203125,
+      "bottom": 844,
+      "width": 390,
+      "height": 434.796875
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 18,
+      "right": 372,
+      "top": 323.5,
+      "bottom": 892.6796875,
+      "width": 354,
+      "height": 569.1796875
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 18,
+      "right": 372,
+      "top": 323.5,
+      "bottom": 447.4921875,
+      "width": 354,
+      "height": 123.9921875
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 18,
+      "right": 372,
+      "top": 487.203125,
+      "bottom": 679,
+      "width": 354,
+      "height": 191.796875
+    },
+    {
+      "host": "page",
+      "selector": ".m-switch",
+      "left": 18,
+      "right": 372,
+      "top": 259.5,
+      "bottom": 309.5,
+      "width": 354,
+      "height": 50
+    },
+    {
+      "host": "page",
+      "selector": ".m-detail-sheet",
+      "left": 0,
+      "right": 390,
+      "top": 409.203125,
+      "bottom": 844,
+      "width": 390,
+      "height": 434.796875
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "tech--record-mistake-missing.png",
+  "screenshot_sha256": "ae7ca6077b0448973e4131ac2007c3688a4bc2595832764a82678677f75ac28b",
+  "fixture": "record-mistake-missing",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {},
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

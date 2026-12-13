@@ -17,7 +17,11 @@ def test_curriculum_preferences_versioned_partial_update_and_replay(
     url = f"/api/v1/children/{child['id']}/curriculum-preferences"
     empty = client.get(url, headers=family_headers)
     assert empty.status_code == 200
-    assert empty.json() == {"revision": 0, "items": [], "total_count": 0}
+    assert empty.json()["revision"] == 0
+    assert empty.json()["items"] == []
+    assert empty.json()["total_count"] == 0
+    assert empty.json()["effective_items"] == []
+    assert empty.json()["academic_context"]["as_of"]
     body = {
         "subject_id": subject,
         "expected_revision": 0,

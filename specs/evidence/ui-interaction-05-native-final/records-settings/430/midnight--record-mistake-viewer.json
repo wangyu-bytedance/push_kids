@@ -1,0 +1,102 @@
+{
+  "route": "pages/records/index",
+  "theme": "midnight",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.5859375,
+      "width": 430,
+      "height": 167.5859375
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 261.5859375,
+      "bottom": 429.5859375,
+      "width": 430,
+      "height": 168
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 350.5859375,
+      "bottom": 402.5859375,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "host": "page",
+      "selector": ".pk-notice",
+      "left": 20,
+      "right": 410,
+      "top": 350.5859375,
+      "bottom": 402.5859375,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "host": "page",
+      "selector": ".m-switch",
+      "left": 20,
+      "right": 410,
+      "top": 284.5859375,
+      "bottom": 334.5859375,
+      "width": 390,
+      "height": 50
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "midnight--record-mistake-viewer.png",
+  "screenshot_sha256": "28239e965bdbb4777068010951681700478b0e292fa9a73974d141c41022978b",
+  "fixture": "record-mistake-viewer",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {},
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

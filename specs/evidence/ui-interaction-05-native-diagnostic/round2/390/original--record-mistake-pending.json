@@ -1,0 +1,142 @@
+{
+  "route": "pages/records/index",
+  "theme": "original",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 374.3828125,
+      "bottom": 423.3828125,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 433.3828125,
+      "bottom": 482.3828125,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 492.3828125,
+      "bottom": 541.3828125,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 551.3828125,
+      "bottom": 600.3828125,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 301,
+      "right": 372,
+      "top": 107,
+      "bottom": 151,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 166,
+      "width": 390,
+      "height": 79
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 166,
+      "bottom": 846.3828125,
+      "width": 390,
+      "height": 680.3828125
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 18,
+      "right": 372,
+      "top": 251,
+      "bottom": 617.3828125,
+      "width": 354,
+      "height": 366.3828125
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 18,
+      "right": 372,
+      "top": 251,
+      "bottom": 617.3828125,
+      "width": 354,
+      "height": 366.3828125
+    },
+    {
+      "host": "page",
+      "selector": ".m-switch",
+      "left": 18,
+      "right": 372,
+      "top": 187,
+      "bottom": 237,
+      "width": 354,
+      "height": 50
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 390,
+      "top": 754,
+      "bottom": 844,
+      "width": 390,
+      "height": 90
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "original--record-mistake-pending.png",
+  "screenshot_sha256": "981dd16fe8ca5d8481d8c2b39df4822bb010a697890b7282d08d126cf670ccff",
+  "fixture": "record-mistake-pending",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {},
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

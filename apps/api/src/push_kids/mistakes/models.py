@@ -1,6 +1,16 @@
 """A question can have several independently sourced attempts."""
 
-from sqlalchemy import Column, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    Column,
+    FetchedValue,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import deferred
 
 from push_kids.persistence.models import Base, new_id
 from push_kids.persistence.types import UTCDateTime
@@ -146,13 +156,16 @@ class MistakeLearningLink(ChildOwned, Base):
 
 class MistakeInput(ChildOwned, Base):
     __tablename__ = "mistake_inputs"
+    # Old installations have no version column. Legacy INSERT must not RETURNING it.
+    __mapper_args__ = {"eager_defaults": False}
     __table_args__ = (
         Index("ix_mistake_input_scope", "family_id", "child_id", "phase", "created_at", "id"),
     )
     id = Column(
         String(36), ForeignKey("learning_submissions.id", ondelete="CASCADE"), primary_key=True
     )
-    subject_id = Column(String(36), nullable=False)
+    subject_id = Column(String(36), nullable=True)
+    contract_version = deferred(Column(String(12), nullable=True, server_default=FetchedValue()))
     actor_id = Column(String(36), nullable=False)
     expected_count = Column(Integer, nullable=False)
     revision = Column(Integer, nullable=False, default=1)

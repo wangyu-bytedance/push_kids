@@ -1,0 +1,18 @@
+before specs/evidence/education-20261212/EDU-07/host-03/app.sha256 0
+before specs/evidence/education-20261212/EDU-07/host-03/final.sha256 0
+before specs/evidence/education-20261212/EDU-07/host-03/inputs.sha256 0
+static 1
+MINIPROGRAM_INVALID: source package exceeds 1.5 MiB budget: 1532387
+themes 1
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.0
+lint 0
+diff 0
+after specs/evidence/education-20261212/EDU-07/host-03/app.sha256 0
+after specs/evidence/education-20261212/EDU-07/host-03/final.sha256 0
+after specs/evidence/education-20261212/EDU-07/host-03/inputs.sha256 0

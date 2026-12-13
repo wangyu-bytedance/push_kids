@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quotes"
+  ],
+  "properties": {
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segment_id",
+          "scope_quote"
+        ],
+        "properties": {
+          "segment_id": {
+            "type": "string"
+          },
+          "scope_quote": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

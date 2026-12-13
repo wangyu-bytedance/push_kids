@@ -1,0 +1,270 @@
+{
+  "revision": "EDU-SOURCE-01",
+  "source_directory": "/Users/bytedance/.codex/visualizations/2026/12/12/01a26948-cb3e-74e2-ad41-41ccfc636861/Education",
+  "archive_sha256": "16be1df224143969889027204815c4817d35e3967eabdf0f39ba29120d4f45b1",
+  "upstream_versions": {
+    "production": "main 4a2a631; reference only",
+    "knowledge-r2": "SPEC-155 r2; validation branch",
+    "wrong-r2": "SPEC-149 r2; validation branch a0d4c14"
+  },
+  "files": [
+    {
+      "path": "MIGRATION.md",
+      "sha256": "65973b6104bc4102af9500816e3551d8d558450249504a2b2386a9ce4ce4afc3",
+      "bytes": 7791,
+      "imported": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "048765b2b38fef390b512d23dd533e278dee70d93bbc4b2c000fa35633adccd8",
+      "bytes": 3002,
+      "imported": false
+    },
+    {
+      "path": "Skills.md",
+      "sha256": "3bc849b6817ffd5cc48d725c209ee914df20e0de94735907bab567b04b4b8821",
+      "bytes": 39165,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/knowledge/project-guide.md",
+      "sha256": "55d4b3b855f523dac6523070542256d425e056f4c2e20d55c40f31e6ee7a3a1d",
+      "bytes": 606,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/mcp/kebiao.yaml",
+      "sha256": "e391978cda5c1a92550c16c0b1fbf950f465de9d3f5e232a6002dd2de6ff4718",
+      "bytes": 165,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/prompts/system.md",
+      "sha256": "7751a33b9da92bb38003d68457cdeb5840b366d576a9acf48b75960a31e43441",
+      "bytes": 3060,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/schemas/identify-knowledge/align.json",
+      "sha256": "2fb6e1124982d52eecb1b22c23c56e449d8446766128b58ad94f970d7a6283e0",
+      "bytes": 1456,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/schemas/identify-knowledge/directory.json",
+      "sha256": "05182da0803c3f37f76e7e981069f49e9d5185ba8e5f495022e2de6bb6bac761",
+      "bytes": 501,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/schemas/identify-knowledge/indicator.json",
+      "sha256": "05182da0803c3f37f76e7e981069f49e9d5185ba8e5f495022e2de6bb6bac761",
+      "bytes": 501,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/schemas/identify-knowledge/scope_quote_correction.json",
+      "sha256": "5a7dc13d97f8ef2637ebc9001896c095bd15e2f0f858a7ce7af4ec2ceb309d96",
+      "bytes": 499,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/schemas/identify-knowledge/targets.json",
+      "sha256": "b5654337881f4c4cddaa81ff2f8e8b8adafe975f773203da45aa8b3b6b9f2acb",
+      "bytes": 2631,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/skills/identify-knowledge/SKILL.md",
+      "sha256": "700eadf630657045dd3200ad8e6f93c5897be174c66df0893a88ab67a0ff65d7",
+      "bytes": 7308,
+      "imported": true
+    },
+    {
+      "path": "knowledge-r2/stages.json",
+      "sha256": "1e32a0695e0ed919996fe01a113e8faf5bd8b360525319592cf83c73b81d8692",
+      "bytes": 709,
+      "imported": true
+    },
+    {
+      "path": "preview/01-knowledge.html",
+      "sha256": "0c21cf85f410c6ad51ae50c5940d0d3252604a9bef609e9adf0df83f8101a3e5",
+      "bytes": 505924,
+      "imported": false
+    },
+    {
+      "path": "preview/03-book.html",
+      "sha256": "07b67c398e8dc3867bbfc77137d4305e2ca7bc98ce1acdd6155783689f0a36cc",
+      "bytes": 16698,
+      "imported": false
+    },
+    {
+      "path": "preview/04-check.html",
+      "sha256": "c7433c477654d7dcdfa77e576496d093ecb1565baff2a48ef54efeb0a62d8e92",
+      "bytes": 31181,
+      "imported": false
+    },
+    {
+      "path": "production/knowledge/project-guide.md",
+      "sha256": "55d4b3b855f523dac6523070542256d425e056f4c2e20d55c40f31e6ee7a3a1d",
+      "bytes": 606,
+      "imported": false
+    },
+    {
+      "path": "production/mcp/kebiao.yaml",
+      "sha256": "e391978cda5c1a92550c16c0b1fbf950f465de9d3f5e232a6002dd2de6ff4718",
+      "bytes": 165,
+      "imported": false
+    },
+    {
+      "path": "production/prompts/system.md",
+      "sha256": "7751a33b9da92bb38003d68457cdeb5840b366d576a9acf48b75960a31e43441",
+      "bytes": 3060,
+      "imported": false
+    },
+    {
+      "path": "production/schemas/grade-homework/grade.json",
+      "sha256": "064f4980611ce1bf3b5a64cadce955bc4867a93de8e69c7194859defa97528f8",
+      "bytes": 1821,
+      "imported": false
+    },
+    {
+      "path": "production/schemas/grade-homework/locate.json",
+      "sha256": "03887ca8ade664218bdc8e7880715a80411e2bcfe79deb027f1a20a0378c74d8",
+      "bytes": 1642,
+      "imported": false
+    },
+    {
+      "path": "production/schemas/identify-knowledge/align.json",
+      "sha256": "2fb6e1124982d52eecb1b22c23c56e449d8446766128b58ad94f970d7a6283e0",
+      "bytes": 1456,
+      "imported": false
+    },
+    {
+      "path": "production/schemas/identify-knowledge/scope_quote_correction.json",
+      "sha256": "5a7dc13d97f8ef2637ebc9001896c095bd15e2f0f858a7ce7af4ec2ceb309d96",
+      "bytes": 499,
+      "imported": false
+    },
+    {
+      "path": "production/schemas/identify-knowledge/targets.json",
+      "sha256": "b5654337881f4c4cddaa81ff2f8e8b8adafe975f773203da45aa8b3b6b9f2acb",
+      "bytes": 2631,
+      "imported": false
+    },
+    {
+      "path": "production/skills/grade-homework/SKILL.md",
+      "sha256": "b2cba1e4aab95ab4952234ba924f2009d6e8c7d2caa821c55711959920973fc5",
+      "bytes": 4431,
+      "imported": false
+    },
+    {
+      "path": "production/skills/identify-knowledge/SKILL.md",
+      "sha256": "7e38afbb6a29b15d30424350bf6dc160bfc2398a4de875180f14b904aae8d1bc",
+      "bytes": 5998,
+      "imported": false
+    },
+    {
+      "path": "production/stages.json",
+      "sha256": "70b2a0289a9f65995d980e8126a6005da96fb74c51104b265d6a7cd94a69abe4",
+      "bytes": 708,
+      "imported": false
+    },
+    {
+      "path": "screens/01-knowledge.png",
+      "sha256": "4ac1d0a4b22b80a1ada901e45945f843f59a624238eb81a12ea4d5989e2aef9e",
+      "bytes": 271619,
+      "imported": false
+    },
+    {
+      "path": "screens/02-intake.png",
+      "sha256": "a5fbecae82439d1a4ca2036588ec6510b39f251f01d6ba80af9df4dee5fc9cff",
+      "bytes": 46344,
+      "imported": false
+    },
+    {
+      "path": "screens/03-book.png",
+      "sha256": "1c4e220df45e215b2eb028ce15834a41148c1c0a075326a234fb45c11bfbc563",
+      "bytes": 205177,
+      "imported": false
+    },
+    {
+      "path": "screens/04-check.png",
+      "sha256": "75c6e88c638b397b748fa836ac8c2822ebb81504dae9fdec32066c5b24167e9f",
+      "bytes": 139478,
+      "imported": false
+    },
+    {
+      "path": "wrong-r2/knowledge/project-guide.md",
+      "sha256": "55d4b3b855f523dac6523070542256d425e056f4c2e20d55c40f31e6ee7a3a1d",
+      "bytes": 606,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/mcp/kebiao.yaml",
+      "sha256": "e391978cda5c1a92550c16c0b1fbf950f465de9d3f5e232a6002dd2de6ff4718",
+      "bytes": 165,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/prompts/system.md",
+      "sha256": "821818121b276d369c2fa6ec3901cb2037e5b1f3918888996a26d111b069adda",
+      "bytes": 3186,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/schemas/analyze-wrong-questions/analyze.json",
+      "sha256": "d637c1e8d918a648e7211eba44a5d4f140d1e5e90979ff718e256ae1788191ca",
+      "bytes": 7725,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/schemas/analyze-wrong-questions/check.json",
+      "sha256": "72ac76f5f38081eb3ec9cfca2b1e19c5d766e17c4a79b584ec98b0d2bd3b8bb0",
+      "bytes": 2170,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/schemas/analyze-wrong-questions/classify.json",
+      "sha256": "7e47943c05665784ecf79fe22ead6cc66f5488f54a741f73c7320122a405b784",
+      "bytes": 297,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/schemas/analyze-wrong-questions/locate.json",
+      "sha256": "027708fb314c09c03506a8fcbc623acbabbb9b8e79940c975d859b441045037c",
+      "bytes": 2273,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/schemas/grade-homework/grade.json",
+      "sha256": "064f4980611ce1bf3b5a64cadce955bc4867a93de8e69c7194859defa97528f8",
+      "bytes": 1821,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/schemas/grade-homework/locate.json",
+      "sha256": "03887ca8ade664218bdc8e7880715a80411e2bcfe79deb027f1a20a0378c74d8",
+      "bytes": 1642,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/skills/analyze-wrong-questions/SKILL.md",
+      "sha256": "aab6009eb5c199f1f2666bb99bec8b9382a9cb96aa82df01d14cb6a72976019b",
+      "bytes": 9160,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/skills/grade-homework/SKILL.md",
+      "sha256": "05e6c80cb1ebd9defa024af8c677f350084eed216be0d7d257e73aff0b36047d",
+      "bytes": 4530,
+      "imported": true
+    },
+    {
+      "path": "wrong-r2/stages.json",
+      "sha256": "bd8a77761f125e1dc39528fa9bc2053cd3091f25efe47ad197b41bbd0b77a2ca",
+      "bytes": 809,
+      "imported": true
+    }
+  ]
+}

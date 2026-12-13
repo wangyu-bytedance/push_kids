@@ -1,0 +1,3 @@
+# V R2 · 原稿旧引用的补充限定
+
+随[主体](CONTENT-READ-01-R2.md)合审，DRAFT。当前 G 被编辑后仍可有独立的原始内容依据，不能将旧参数换成当前编辑的版本或借 viewer 的编辑菜单。为避免同一 C 在多个已失效原始目标出现后丢失原稿引用，原 readContent 另允许互斥的 `view=original_v1&batch_id=B&revision=R&proposal_revision=P&target_id=T&part=1`，双 03 头。B/T 为 Id，R/P 为正版本，part 规则同原文。T 来自 02/03 原 readMembers 的 Member.target_id，不由客户端合成；在有权看原提案时即能取得。依据 01 的原输入、版本和发布状态、03 的精确原始目标、04 的现存已发布成员绑定见证。按 S、T 和 P 的唯一键取所属 G，04 核 G 的原 input、同提案、同科目和真实归属，不能仅因 G 有新编辑就拒绝该独立原稿；不能从 G 的 summary 或 patch 取替代 C。03 original_content_target 的 OriginalBinding 只含这个已核 T。由同一授权回调增加 OriginalRead 严格分支，origin 只准 original，正文 C 必须是最初目标真实绑定，编辑后的另一个 C、原稿已失效、未发布或伪造 T 都拒绝。只给原稿 ContentView，不给隐藏的 G、编辑摘要、成员页、题源或新编辑版本。与 G 当前读和裸读互不重试，不另加路由、权限、字段或消费者。按 G 的 ≤12 条预算验旧目标 T 合法而未决 G 不可见、相同 C 长失效前缀和伪造版次，撤销原稿后仍须另循有效正式见证。

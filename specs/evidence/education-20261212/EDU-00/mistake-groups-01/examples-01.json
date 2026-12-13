@@ -1,0 +1,218 @@
+{
+  "pass": [
+    [
+      "MistakeGroupPage",
+      {
+        "snapshot": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "items": [
+          {
+            "concept_id": "c1",
+            "name": "进位加法",
+            "subject_id": "math",
+            "subject_name": "数学",
+            "group_count": 51,
+            "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "concept_id": null,
+            "name": "未匹配知识点",
+            "subject_id": null,
+            "subject_name": null,
+            "group_count": 2,
+            "member_snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "next_cursor": null,
+        "total_questions": 53
+      }
+    ],
+    [
+      "MistakeGroupPage",
+      {
+        "snapshot": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "items": [],
+        "next_cursor": null,
+        "total_questions": 0
+      }
+    ],
+    [
+      "MistakeCard",
+      {
+        "mistake_id": "q2",
+        "attempt_id": "a2",
+        "subject_id": "math",
+        "summary": "合成算式",
+        "occurred_at": "2026-12-12T16:30:00Z",
+        "review_state": "recorded",
+        "corrected": false,
+        "group_id": "2026-12-13",
+        "group_name": "12 月 13 日",
+        "group_count": 3,
+        "attempt_revision": 1,
+        "question_revision": 1
+      }
+    ]
+  ],
+  "fail": [
+    [
+      "MistakeGroup",
+      {
+        "concept_id": "c1",
+        "name": "进位加法",
+        "subject_id": "math",
+        "subject_name": "数学",
+        "group_count": 0,
+        "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    [
+      "MistakeGroup",
+      {
+        "concept_id": "c1",
+        "name": "进位加法",
+        "subject_id": null,
+        "subject_name": "数学",
+        "group_count": 51,
+        "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    [
+      "MistakeGroup",
+      {
+        "concept_id": "c1",
+        "name": "进位加法",
+        "subject_id": "math",
+        "subject_name": "数学",
+        "group_count": 51,
+        "member_snapshot": "x"
+      }
+    ],
+    [
+      "MistakeGroup",
+      {
+        "concept_id": "c1",
+        "name": " ",
+        "subject_id": "math",
+        "subject_name": "数学",
+        "group_count": 51,
+        "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    [
+      "MistakeGroup",
+      {
+        "concept_id": "c1",
+        "name": "进位加法",
+        "subject_id": "math",
+        "subject_name": "数学",
+        "group_count": true,
+        "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    [
+      "MistakeGroup",
+      {
+        "concept_id": "c1",
+        "name": "进位加法",
+        "subject_id": "math",
+        "subject_name": "数学",
+        "group_count": 51,
+        "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "question_id": "q1"
+      }
+    ],
+    [
+      "MistakeGroup",
+      {
+        "concept_id": null,
+        "name": "",
+        "subject_id": null,
+        "subject_name": null,
+        "group_count": 2,
+        "member_snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    [
+      "MistakeGroup",
+      {
+        "concept_id": "!",
+        "name": "未匹配知识点",
+        "subject_id": null,
+        "subject_name": null,
+        "group_count": 2,
+        "member_snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ]
+  ],
+  "semantic_fail": [
+    [
+      "MistakeCard",
+      {
+        "mistake_id": "q2",
+        "attempt_id": "a2",
+        "subject_id": "math",
+        "summary": "合成算式",
+        "occurred_at": "2026-12-12T16:30:00Z",
+        "review_state": "recorded",
+        "corrected": false,
+        "group_id": "2026-12-12",
+        "group_name": "12 月 13 日",
+        "group_count": 3,
+        "attempt_revision": 1,
+        "question_revision": 1
+      }
+    ],
+    [
+      "MistakeGroupPage",
+      {
+        "snapshot": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "items": [
+          {
+            "concept_id": "c1",
+            "name": "进位加法",
+            "subject_id": "math",
+            "subject_name": "数学",
+            "group_count": 51,
+            "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "concept_id": "c1",
+            "name": "进位加法",
+            "subject_id": "math",
+            "subject_name": "数学",
+            "group_count": 51,
+            "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "next_cursor": null,
+        "total_questions": 53
+      }
+    ],
+    [
+      "MistakeGroupPage",
+      {
+        "snapshot": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "items": [
+          {
+            "concept_id": "c1",
+            "name": "进位加法",
+            "subject_id": "math",
+            "subject_name": "数学",
+            "group_count": 51,
+            "member_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "concept_id": null,
+            "name": "未匹配知识点",
+            "subject_id": null,
+            "subject_name": null,
+            "group_count": 2,
+            "member_snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "next_cursor": null,
+        "total_questions": 50
+      }
+    ]
+  ]
+}

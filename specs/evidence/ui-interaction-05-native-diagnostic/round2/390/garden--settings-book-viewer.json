@@ -1,0 +1,292 @@
+{
+  "route": "pages/settings/index",
+  "theme": "garden",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 18,
+      "right": 372,
+      "top": 692,
+      "bottom": 740,
+      "width": 354,
+      "height": 48
+    },
+    {
+      "host": "page",
+      "selector": ".icon-btn",
+      "left": 328,
+      "right": 372,
+      "top": 148.6015625,
+      "bottom": 192.6015625,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 288,
+      "right": 372,
+      "top": 107,
+      "bottom": 151,
+      "width": 84,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 297,
+      "right": 353,
+      "top": 389.2578125,
+      "bottom": 433.2578125,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 297,
+      "right": 353,
+      "top": 450.296875,
+      "bottom": 494.296875,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 297,
+      "right": 353,
+      "top": 511.3359375,
+      "bottom": 555.3359375,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 297,
+      "right": 353,
+      "top": 572.375,
+      "bottom": 616.375,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-close",
+      "left": 328,
+      "right": 372,
+      "top": 148.6015625,
+      "bottom": 192.6015625,
+      "width": 44,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-picker",
+      "left": 18,
+      "right": 372,
+      "top": 391.796875,
+      "bottom": 449.796875,
+      "width": 354,
+      "height": 58
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-sheet .curriculum-action",
+      "left": 18,
+      "right": 372,
+      "top": 692,
+      "bottom": 740,
+      "width": 354,
+      "height": 48
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 1684,
+      "width": 390,
+      "height": 1597
+    },
+    {
+      "host": "page",
+      "selector": ".pk-sheet",
+      "left": 0,
+      "right": 390,
+      "top": 126.6015625,
+      "bottom": 844,
+      "width": 390,
+      "height": 717.3984375
+    },
+    {
+      "host": "page",
+      "selector": ".pk-notice",
+      "left": 18,
+      "right": 372,
+      "top": 248,
+      "bottom": 313.59375,
+      "width": 354,
+      "height": 65.59375
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-note",
+      "left": 18,
+      "right": 372,
+      "top": 212.6015625,
+      "bottom": 235,
+      "width": 354,
+      "height": 22.3984375
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-note",
+      "left": 18,
+      "right": 372,
+      "top": 247,
+      "bottom": 269.3984375,
+      "width": 354,
+      "height": 22.3984375
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-note",
+      "left": 18,
+      "right": 372,
+      "top": 457.796875,
+      "bottom": 480.1953125,
+      "width": 354,
+      "height": 22.3984375
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-note",
+      "left": 18,
+      "right": 372,
+      "top": 492.1953125,
+      "bottom": 514.59375,
+      "width": 354,
+      "height": 22.3984375
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-latest",
+      "left": 18,
+      "right": 372,
+      "top": 281.3984375,
+      "bottom": 352.796875,
+      "width": 354,
+      "height": 71.3984375
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list",
+      "left": 33,
+      "right": 357,
+      "top": 381.2421875,
+      "bottom": 624.3984375,
+      "width": 324,
+      "height": 243.15625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 381.2421875,
+      "bottom": 441.28125,
+      "width": 324,
+      "height": 60.0390625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 441.28125,
+      "bottom": 502.3203125,
+      "width": 324,
+      "height": 61.0390625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 502.3203125,
+      "bottom": 563.359375,
+      "width": 324,
+      "height": 61.0390625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 563.359375,
+      "bottom": 624.3984375,
+      "width": 324,
+      "height": 61.0390625
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-sheet",
+      "left": 0,
+      "right": 390,
+      "top": 126.6015625,
+      "bottom": 844,
+      "width": 390,
+      "height": 717.3984375
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-foot .curriculum-action",
+      "left": 18,
+      "right": 372,
+      "top": 692,
+      "bottom": 740,
+      "width": 354,
+      "height": 48
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "garden--settings-book-viewer.png",
+  "screenshot_sha256": "07c38310f8dfa8da4874bb86a079a8348cea26822e5250ee7bf4d6a359975f2c",
+  "fixture": "settings-book-viewer",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {
+    ".curriculum-note": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "22.4px",
+      "color": "rgb(93, 108, 75)"
+    }
+  },
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

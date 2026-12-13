@@ -1,9 +1,15 @@
 # Spec 开发状态与独立验收清单 — 2026-12-12
 
+Education 迁移的[首轮交接](evidence/education-20261212/EDU-10/HANDOFF.md)和[审阅包](evidence/education-20261212/EDU-10/REVIEW-PACKAGE-01.md)保留当时状态。五项方案及合同 03 对应接线已批。双库 HTTP 通过了部分合成用例，评审发现的误收和不完整自动保存仍阻断启用，见[集成记录](evidence/education-20261212/EDU-10/INTEGRATION-04.md)。
+
+2026-12-12 [Education 迁移总方案](EDUCATION-MINIPROGRAM-20261212.md) · [11 个并行会话](education/EDU-SESSION-REGISTRY-01.json) · [研发授权和落点](education/EDU-SESSION-EXECUTION-20261212.md)。EDU-MP-PLAN-02 / ARCH-01，00/10-SPEC-03、01…08-SPEC-02 主范围获批，09-SPEC-01 仅延期。合同 02 与 [03 增量](evidence/education-20261212/EDU-00/FROZEN-03.sha256)已冻结，07/08 两份原始风格设计与共享提案已批准。[UI05 已交接](evidence/UI05-EDUCATION-HANDOFF-20261212.md)，客户端沿用现有宿主，分域接线和联验进行中。[设计核对 R1](evidence/education-20261212/REVIEW-CONTRACTS-02-R1.md) 仍待闭环。66 图人工金标、实际评测、原生及独立实现评审尚未完成。未云交付，均留 active。
+
 [产品重构计划](PRODUCT-REFACTOR-20261212.md)的第 6 项已批准 Spec、架构和 DREV，用户指定先实施 6A。第 5 项也已获批并[在本地接入日程](evidence/EVD-20261212-TODAY-SCHEDULES-01.md)，6B 已基于第 2、3、5 项本地实现。未上传。第 1、2、4 项已另行批准，第 3 项已获批并在本地实现。[6A 执行记录](evidence/EVD-20261212-NAVIGATION-01.md) · [初稿检查](evidence/EVD-20261212-PRODUCT-REFACTOR-SPECS-01.md)。
 
 | 新增Spec | revision | 状态 |
 |---|---|---|
+| [今日提示与日程操作顺序](active/UI-20261212-FUTURE-REVIEW-NOTICE.md) | UI-INTERACTION-SPEC-06 | DRAFT / 设计06 AWAITING_APPROVAL；日期提示删除与添加/折叠交换合并，当前仅改离线稿；生产顺序待批准后实现 |
+| [今日、记录与科目设置交互优化（合并）](active/UI-20261212-INTERACTION-SIMPLIFICATION.md) | UI-INTERACTION-SPEC-05 / ARCH-02 | APPROVED / LOCAL_VERIFIED / DELIVERY_PENDING · 560前端、1954后端/194SKIP、708组原生PASS；独立第三轮APPROVE、四个稳定发现均fixed。无云交付，留active |
 | [保留家长编辑的草稿](active/FEAT-001-KEEP-EDITED-DRAFT.md) | KEEP-EDITED-DRAFT-SPEC-01 | IMPLEMENTING · 服务端可读写编辑副本，确认页和历史详情待设计批准后接入 |
 | [按教材按需匹配与 AI 补充](active/FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md) | TEXTBOOK-MCP-KNOWLEDGE-SPEC-01 | IMPLEMENTING · [后端联调](evidence/EVD-20261212-LEARNING-3456-01.md)，两个新开关默认关闭，待设计批准 |
 | [规范知识身份与去重](active/FEAT-001-CANONICAL-KNOWLEDGE-INTAKE.md) | CANONICAL-KNOWLEDGE-SPEC-01 | VERIFYING · [本地联调](evidence/EVD-20261212-INTAKE-01.md) |

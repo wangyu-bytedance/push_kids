@@ -1,0 +1,526 @@
+TAP version 13
+# Subtest: assisted capability, bounded scope and manual fallback on old service
+ok 1 - assisted capability, bounded scope and manual fallback on old service
+  ---
+  duration_ms: 48.746125
+  type: 'test'
+  ...
+# Subtest: only a versioned parent decision is sent, repeated taps cannot save twice
+ok 2 - only a versioned parent decision is sent, repeated taps cannot save twice
+  ---
+  duration_ms: 13.994333
+  type: 'test'
+  ...
+# Subtest: saved items load only the selected attempt inside the current recording page
+ok 3 - saved items load only the selected attempt inside the current recording page
+  ---
+  duration_ms: 15.060708
+  type: 'test'
+  ...
+# Subtest: late saved question details cannot follow a changed family into the inline result
+ok 4 - late saved question details cannot follow a changed family into the inline result
+  ---
+  duration_ms: 12.93275
+  type: 'test'
+  ...
+# Subtest: inline correction targets the loaded attempt and keeps its batch receipt
+ok 5 - inline correction targets the loaded attempt and keeps its batch receipt
+  ---
+  duration_ms: 13.244417
+  type: 'test'
+  ...
+# Subtest: inline learning is a separate default-unchecked confirmation and never navigates
+ok 6 - inline learning is a separate default-unchecked confirmation and never navigates
+  ---
+  duration_ms: 12.151959
+  type: 'test'
+  ...
+# Subtest: learning sheet synchronizes its own Tab visibility on close, success and leave
+ok 7 - learning sheet synchronizes its own Tab visibility on close, success and leave
+  ---
+  duration_ms: 10.3655
+  type: 'test'
+  ...
+# Subtest: failed model processing still accepts a manually confirmed photo with unknown answer
+ok 8 - failed model processing still accepts a manually confirmed photo with unknown answer
+  ---
+  duration_ms: 10.447083
+  type: 'test'
+  ...
+# Subtest: partial failed receipts retry only the original unresolved input
+ok 9 - partial failed receipts retry only the original unresolved input
+  ---
+  duration_ms: 12.577125
+  type: 'test'
+  ...
+# Subtest: photo mistake uses the first explicit submission instant and keeps it after midnight retry
+ok 10 - photo mistake uses the first explicit submission instant and keeps it after midnight retry
+  ---
+  duration_ms: 6.765708
+  type: 'test'
+  ...
+# Subtest: conflict retains evidence until refresh, viewer and switched child cannot decide
+ok 11 - conflict retains evidence until refresh, viewer and switched child cannot decide
+  ---
+  duration_ms: 7.929875
+  type: 'test'
+  ...
+# Subtest: history labels match the source of each attempt
+ok 12 - history labels match the source of each attempt
+  ---
+  duration_ms: 3.013125
+  type: 'test'
+  ...
+# Subtest: correction has a confirmation and targets just the selected attempt
+ok 13 - correction has a confirmation and targets just the selected attempt
+  ---
+  duration_ms: 3.292667
+  type: 'test'
+  ...
+# Subtest: only the explicit enabled CTA authorizes the batch and success requires evidence
+ok 14 - only the explicit enabled CTA authorizes the batch and success requires evidence
+  ---
+  duration_ms: 38.397666
+  type: 'test'
+  ...
+# Subtest: old servers still require confirmation and viewers cannot post
+ok 15 - old servers still require confirmation and viewers cannot post
+  ---
+  duration_ms: 12.895417
+  type: 'test'
+  ...
+# Subtest: restores scoped partial receipts and discards obsolete child responses
+ok 16 - restores scoped partial receipts and discards obsolete child responses
+  ---
+  duration_ms: 40.2055
+  type: 'test'
+  ...
+# Subtest: timeout keeps the form and its idempotency key
+ok 17 - timeout keeps the form and its idempotency key
+  ---
+  duration_ms: 13.579208
+  type: 'test'
+  ...
+# Subtest: a newly entered batch takes its actual submission instant after a Shanghai midnight
+ok 18 - a newly entered batch takes its actual submission instant after a Shanghai midnight
+  ---
+  duration_ms: 16.701708
+  type: 'test'
+  ...
+# Subtest: an ambiguous failed submission keeps its original instant and key across midnight
+ok 19 - an ambiguous failed submission keeps its original instant and key across midnight
+  ---
+  duration_ms: 10.74925
+  type: 'test'
+  ...
+# Subtest: a local failure exposes standalone manual input before any submission request
+ok 20 - a local failure exposes standalone manual input before any submission request
+  ---
+  duration_ms: 16.984917
+  type: 'test'
+  ...
+# Subtest: lost accepted text response recovers the original key before manual takeover
+ok 21 - lost accepted text response recovers the original key before manual takeover
+  ---
+  duration_ms: 13.638167
+  type: 'test'
+  ...
+# Subtest: lost accepted photo response replays the same photo key without a second batch
+ok 22 - lost accepted photo response replays the same photo key without a second batch
+  ---
+  duration_ms: 7.49325
+  type: 'test'
+  ...
+# Subtest: unknown original submission blocks new batches and standalone manual writes
+ok 23 - unknown original submission blocks new batches and standalone manual writes
+  ---
+  duration_ms: 6.165959
+  type: 'test'
+  ...
+# Subtest: scope change during original recovery prevents takeover and stale navigation
+ok 24 - scope change during original recovery prevents takeover and stale navigation
+  ---
+  duration_ms: 6.731042
+  type: 'test'
+  ...
+# Subtest: capability latest and a changed permission cannot replace an unknown original batch
+ok 25 - capability latest and a changed permission cannot replace an unknown original batch
+  ---
+  duration_ms: 6.797292
+  type: 'test'
+  ...
+# Subtest: retry freezes the original authorization even if capabilities refresh
+ok 26 - retry freezes the original authorization even if capabilities refresh
+  ---
+  duration_ms: 7.529583
+  type: 'test'
+  ...
+# Subtest: unavailable material does not freeze a batch or issue a learning request
+ok 27 - unavailable material does not freeze a batch or issue a learning request
+  ---
+  duration_ms: 5.927958
+  type: 'test'
+  ...
+# Subtest: partial receipts retain saved items and unresolved identities without inventing success
+ok 28 - partial receipts retain saved items and unresolved identities without inventing success
+  ---
+  duration_ms: 0.888458
+  type: 'test'
+  ...
+# Subtest: private supplement identities use concrete objects and boundaries without generated public claims
+ok 29 - private supplement identities use concrete objects and boundaries without generated public claims
+  ---
+  duration_ms: 0.707833
+  type: 'test'
+  ...
+# Subtest: manual entry creates only the manual endpoint and requires an explicit single-character type
+ok 30 - manual entry creates only the manual endpoint and requires an explicit single-character type
+  ---
+  duration_ms: 5.198291
+  type: 'test'
+  ...
+# Subtest: recoverable save failure preserves the form and reuses its idempotency key
+ok 31 - recoverable save failure preserves the form and reuses its idempotency key
+  ---
+  duration_ms: 1.589125
+  type: 'test'
+  ...
+# Subtest: double taps are blocked and a completed save resumes truthfully after hiding
+ok 32 - double taps are blocked and a completed save resumes truthfully after hiding
+  ---
+  duration_ms: 0.622792
+  type: 'test'
+  ...
+# Subtest: a family permission failure clears private results and blocks further writes
+ok 33 - a family permission failure clears private results and blocks further writes
+  ---
+  duration_ms: 0.576417
+  type: 'test'
+  ...
+# Subtest: new learning photos wait for batch confirmation and upload the chosen version in order
+ok 34 - new learning photos wait for batch confirmation and upload the chosen version in order
+  ---
+  duration_ms: 30.093917
+  type: 'test'
+  ...
+# Subtest: resuming awaits confirmation and uses only the selected files on the original draft
+ok 35 - resuming awaits confirmation and uses only the selected files on the original draft
+  ---
+  duration_ms: 12.429167
+  type: 'test'
+  ...
+# Subtest: cloud supplement claims the cropped file using the existing batch ticket and draft
+ok 36 - cloud supplement claims the cropped file using the existing batch ticket and draft
+  ---
+  duration_ms: 13.77975
+  type: 'test'
+  ...
+# Subtest: cancelling or switching a child discards the new batch without touching the existing form
+ok 37 - cancelling or switching a child discards the new batch without touching the existing form
+  ---
+  duration_ms: 18.384292
+  type: 'test'
+  ...
+# Subtest: an expired crop asks for reselection and leaves text and upload untouched
+ok 38 - an expired crop asks for reselection and leaves text and upload untouched
+  ---
+  duration_ms: 10.420041
+  type: 'test'
+  ...
+# Subtest: supplement retry reuses the same unacknowledged crop
+ok 39 - supplement retry reuses the same unacknowledged crop
+  ---
+  duration_ms: 11.426959
+  type: 'test'
+  ...
+# Subtest: supplement retry refreshes a changed draft without guessing
+ok 40 - supplement retry refreshes a changed draft without guessing
+  ---
+  duration_ms: 10.68925
+  type: 'test'
+  ...
+# Subtest: free crop maps long portrait selections to pixels and clamps corners inside the image
+ok 41 - free crop maps long portrait selections to pixels and clamps corners inside the image
+  ---
+  duration_ms: 0.251125
+  type: 'test'
+  ...
+# Subtest: touches on the native canvas drag the visible corner in local coordinates
+ok 42 - touches on the native canvas drag the visible corner in local coordinates
+  ---
+  duration_ms: 9.174333
+  type: 'test'
+  ...
+# Subtest: export failure preserves the current selection and only successful paths leave the editor
+ok 43 - export failure preserves the current selection and only successful paths leave the editor
+  ---
+  duration_ms: 8.463917
+  type: 'test'
+  ...
+# Subtest: leaving during export cleans the late file and cancels the whole batch
+ok 44 - leaving during export cleans the late file and cancels the whole batch
+  ---
+  duration_ms: 6.225334
+  type: 'test'
+  ...
+# Subtest: record switch keeps the learning draft separate and submits manual mistakes without AI
+ok 45 - record switch keeps the learning draft separate and submits manual mistakes without AI
+  ---
+  duration_ms: 39.034
+  type: 'test'
+  ...
+# Subtest: a marked sheet with no visible mark offers number selection, never an automatic all command
+ok 46 - a marked sheet with no visible mark offers number selection, never an automatic all command
+  ---
+  duration_ms: 16.665917
+  type: 'test'
+  ...
+# Subtest: record region uses bounded fractions and is discarded when changing child
+ok 47 - record region uses bounded fractions and is discarded when changing child
+  ---
+  duration_ms: 25.607833
+  type: 'test'
+  ...
+# Subtest: failed next page retains 100 rows, successful next group replaces them and filters reset
+ok 48 - failed next page retains 100 rows, successful next group replaces them and filters reset
+  ---
+  duration_ms: 6.7435
+  type: 'test'
+  ...
+# Subtest: detail conflict keeps the parent's local edits, reapply uses the newest revision
+ok 49 - detail conflict keeps the parent's local edits, reapply uses the newest revision
+  ---
+  duration_ms: 3.663
+  type: 'test'
+  ...
+# Subtest: no confirmed write after dismissal or family switch
+ok 50 - no confirmed write after dismissal or family switch
+  ---
+  duration_ms: 6.301542
+  type: 'test'
+  ...
+# Subtest: switching children confirms an unsaved mistake once and never prompts for a saved receipt
+ok 51 - switching children confirms an unsaved mistake once and never prompts for a saved receipt
+  ---
+  duration_ms: 26.06275
+  type: 'test'
+  ...
+# Subtest: 6B registers the mistake tab while retaining the calendar compatibility route
+ok 52 - 6B registers the mistake tab while retaining the calendar compatibility route
+  ---
+  duration_ms: 14.250959
+  type: 'test'
+  ...
+# Subtest: calendar forwards only a bounded schedule intent without any request or write
+ok 53 - calendar forwards only a bounded schedule intent without any request or write
+  ---
+  duration_ms: 15.460792
+  type: 'test'
+  ...
+# Subtest: invalid legacy links fall back to Today without forwarding an edit intent
+ok 54 - invalid legacy links fall back to Today without forwarding an edit intent
+  ---
+  duration_ms: 7.331208
+  type: 'test'
+  ...
+# Subtest: opening notebook uses switchTab, while a detail retains the current tab stack
+ok 55 - opening notebook uses switchTab, while a detail retains the current tab stack
+  ---
+  duration_ms: 2.701167
+  type: 'test'
+  ...
+# Subtest: mistake entry refuses an unscoped or stale intent and protects existing learning input
+ok 56 - mistake entry refuses an unscoped or stale intent and protects existing learning input
+  ---
+  duration_ms: 31.932541
+  type: 'test'
+  ...
+# Subtest: confirmed scoped entry preserves learning input and initialises the mistake form once
+ok 57 - confirmed scoped entry preserves learning input and initialises the mistake form once
+  ---
+  duration_ms: 13.631
+  type: 'test'
+  ...
+# Subtest: viewer, busy, expired and other-child entry intents cannot change the active form
+ok 58 - viewer, busy, expired and other-child entry intents cannot change the active form
+  ---
+  duration_ms: 43.168
+  type: 'test'
+  ...
+# Subtest: a failed calendar handoff clears the shared intent and retry keeps the original date
+ok 59 - a failed calendar handoff clears the shared intent and retry keeps the original date
+  ---
+  duration_ms: 1.793666
+  type: 'test'
+  ...
+# Subtest: explicit learning entry restores the learning form without erasing a mistake draft
+ok 60 - explicit learning entry restores the learning form without erasing a mistake draft
+  ---
+  duration_ms: 37.732041
+  type: 'test'
+  ...
+# Subtest: reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+ok 61 - reselecting the record tab keeps its mode, a scoped new learning intent switches even after receipt
+  ---
+  duration_ms: 6.936625
+  type: 'test'
+  ...
+# Subtest: learning intent is consumed once and ignores busy or late confirmations across owners
+ok 62 - learning intent is consumed once and ignores busy or late confirmations across owners
+  ---
+  duration_ms: 27.419542
+  type: 'test'
+  ...
+# Subtest: custom tab selection comes from its pagePath and stale calendar badges do not move
+ok 63 - custom tab selection comes from its pagePath and stale calendar badges do not move
+  ---
+  duration_ms: 1.611166
+  type: 'test'
+  ...
+# Subtest: confirmation derives readable low-confidence and evidence labels
+ok 64 - confirmation derives readable low-confidence and evidence labels
+  ---
+  duration_ms: 35.438542
+  type: 'test'
+  ...
+# Subtest: cloud resume uploads and claims into the existing draft before finalizing
+ok 65 - cloud resume uploads and claims into the existing draft before finalizing
+  ---
+  duration_ms: 1.429084
+  type: 'test'
+  ...
+# Subtest: recordLearning uses the real entry, learning load and intent consumption without mounting the diary
+ok 66 - recordLearning uses the real entry, learning load and intent consumption without mounting the diary
+  ---
+  duration_ms: 60.928584
+  type: 'test'
+  ...
+# Subtest: goRecord uses the real entry, learning load and intent consumption without mounting the diary
+ok 67 - goRecord uses the real entry, learning load and intent consumption without mounting the diary
+  ---
+  duration_ms: 20.592041
+  type: 'test'
+  ...
+# Subtest: leaving the records tab preserves the unsent form, cancels voice and resumes scroll
+ok 68 - leaving the records tab preserves the unsent form, cancels voice and resumes scroll
+  ---
+  duration_ms: 11.875
+  type: 'test'
+  ...
+# Subtest: late learning responses and polling stop on tab departure, refresh stays on learning
+ok 69 - late learning responses and polling stop on tab departure, refresh stays on learning
+  ---
+  duration_ms: 9.723708
+  type: 'test'
+  ...
+# Subtest: independent footprints page releases playback timers and owns its own state
+ok 70 - independent footprints page releases playback timers and owns its own state
+  ---
+  duration_ms: 19.260125
+  type: 'test'
+  ...
+# Subtest: detaching travel while import creation waits prevents late upload
+ok 71 - detaching travel while import creation waits prevents late upload
+  ---
+  duration_ms: 7.318708
+  type: 'test'
+  ...
+# Subtest: selecting an older archived profile keeps the visible picker aligned to that child
+ok 72 - selecting an older archived profile keeps the visible picker aligned to that child
+  ---
+  duration_ms: 6.710834
+  type: 'test'
+  ...
+# Subtest: an upload remains protected across backgrounding until its outstanding request terminates
+ok 73 - an upload remains protected across backgrounding until its outstanding request terminates
+  ---
+  duration_ms: 9.960834
+  type: 'test'
+  ...
+# Subtest: authorized hold starts one 60-second Mandarin recognition and appends only final text
+ok 74 - authorized hold starts one 60-second Mandarin recognition and appends only final text
+  ---
+  duration_ms: 3.302458
+  type: 'test'
+  ...
+# Subtest: first microphone authorization completes without auto-start and requires a new hold
+ok 75 - first microphone authorization completes without auto-start and requires a new hold
+  ---
+  duration_ms: 1.542791
+  type: 'test'
+  ...
+# Subtest: privacy and microphone prompts can complete together but never start the released gesture
+ok 76 - privacy and microphone prompts can complete together but never start the released gesture
+  ---
+  duration_ms: 0.974833
+  type: 'test'
+  ...
+# Subtest: an ended gesture cannot start recording when the asynchronous setting check returns
+ok 77 - an ended gesture cannot start recording when the asynchronous setting check returns
+  ---
+  duration_ms: 0.229667
+  type: 'test'
+  ...
+# Subtest: permission denial exposes only safe copy and leaves manual input available
+ok 78 - permission denial exposes only safe copy and leaves manual input available
+  ---
+  duration_ms: 0.36925
+  type: 'test'
+  ...
+# Subtest: duplicate gestures are rejected while a recording or cancelled stop is draining
+ok 79 - duplicate gestures are rejected while a recording or cancelled stop is draining
+  ---
+  duration_ms: 0.295625
+  type: 'test'
+  ...
+# Subtest: cancel, context changes, disposal, empty speech and plugin errors never leak transcript data
+ok 80 - cancel, context changes, disposal, empty speech and plugin errors never leak transcript data
+  ---
+  duration_ms: 0.654416
+  type: 'test'
+  ...
+# Subtest: hiding during recognition discards the result without issuing a duplicate stop
+ok 81 - hiding during recognition discards the result without issuing a duplicate stop
+  ---
+  duration_ms: 0.203208
+  type: 'test'
+  ...
+# Subtest: record page appends transcript once, preserves existing text and protects the 4000-character boundary
+ok 82 - record page appends transcript once, preserves existing text and protects the 4000-character boundary
+  ---
+  duration_ms: 24.422791
+  type: 'test'
+  ...
+# Subtest: record page ignores a transcript for another child and blocks submit while voice work is active
+ok 83 - record page ignores a transcript for another child and blocks submit while voice work is active
+  ---
+  duration_ms: 16.727708
+  type: 'test'
+  ...
+# Subtest: record page cancels voice work when the child context disappears
+ok 84 - record page cancels voice work when the child context disappears
+  ---
+  duration_ms: 16.272625
+  type: 'test'
+  ...
+# Subtest: record page wires hold, upward cancel threshold, release and plugin callback end to end
+ok 85 - record page wires hold, upward cancel threshold, release and plugin callback end to end
+  ---
+  duration_ms: 14.415167
+  type: 'test'
+  ...
+# Subtest: record page keeps the mic inside the compact input and declares only the approved plugin
+ok 86 - record page keeps the mic inside the compact input and declares only the approved plugin
+  ---
+  duration_ms: 1.146542
+  type: 'test'
+  ...
+1..86
+# tests 86
+# suites 0
+# pass 86
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.723416

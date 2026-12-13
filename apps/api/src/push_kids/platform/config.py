@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -44,6 +45,38 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("COS_REGION", "WECHAT_STORAGE_REGION"),
     )
     actor_hmac_key: SecretStr | None = Field(None, alias="PUSH_KIDS_ACTOR_HMAC_KEY")
+    education_selection_keys: SecretStr | None = Field(
+        None, alias="PUSH_KIDS_EDUCATION_SELECTION_KEYS", repr=False
+    )
+
+    @field_validator("education_selection_keys")
+    @classmethod
+    def validate_selection_keys(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is None:
+            return None
+        raw = value.get_secret_value()
+        try:
+            bundle = json.loads(raw, object_pairs_hook=_unique_object) if len(raw) <= 4096 else None
+            if (
+                isinstance(bundle, dict)
+                and set(bundle) == {"active", "keys"}
+                and isinstance(keys := bundle["keys"], dict)
+                and 1 <= len(keys) <= 16
+                and isinstance(bundle["active"], str)
+                and bundle["active"] in keys
+                and all(
+                    re.fullmatch(r"[a-zA-Z0-9._:-]{1,36}", version)
+                    and isinstance(secret, str)
+                    and re.fullmatch(r"[a-f0-9]{64}", secret)
+                    for version, secret in keys.items()
+                )
+                and len(set(keys.values())) == len(keys)
+            ):
+                return value
+        except (ValueError, RecursionError):
+            pass
+        raise ValueError("invalid education selection key configuration")
+
     ai_provider: Literal["ark", "test"] = Field("ark", alias="PUSH_KIDS_AI_PROVIDER")
     coverage_enabled: bool = Field(True, alias="PUSH_KIDS_COVERAGE_ENABLED")
     empty_day_early_review_enabled: bool = Field(

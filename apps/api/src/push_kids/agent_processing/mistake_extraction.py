@@ -1,10 +1,13 @@
 """Bounded transcription and explicitly enabled, isolated mistake verification."""
 
+import hashlib
 import json
 import logging
+import re
 from pathlib import Path
 from time import monotonic
 from typing import Any, Protocol, TypeVar
+from unicodedata import normalize
 
 from pydantic import BaseModel
 
@@ -14,11 +17,21 @@ from push_kids.agent_processing.mistake_evidence import (
     Comparisons,
     ExtractedItem,
     ExtractedSheet,
+    Reading,
     Readings,
     Solutions,
 )
 from push_kids.agent_processing.mistake_verification import candidates, verify
 from push_kids.agent_processing.providers import ArkAnalysisProvider
+from push_kids.agent_processing.question_validation import rejected_keys
+from push_kids.material_analysis.contracts import (
+    ImageRef,
+    InputBinding,
+    QuestionKey,
+    SourceRef,
+    StageBinding,
+)
+from push_kids.material_analysis.evidence import QuestionEvidence, validate_fields
 from push_kids.platform.config import Settings
 from push_kids.platform.errors import DependencyError
 
@@ -34,9 +47,179 @@ __all__ = [
 _Response = TypeVar("_Response", bound=BaseModel)
 _LOG = logging.getLogger(__name__)
 
+# A missing image field cannot establish that an explicit visual reference is satisfied.
+_VISUAL_REFERENCE = re.compile(
+    r"[如上下左右附此该本这看读按]图(?!书)|图示|图(?:形|片|画)?[中里上]|"
+    r"(?:观察|根据|参照|对照|如下|下列|下面|上面|右边|左边)(?:的|所给的?)?(?:图(?!书)|插图|示意图)|"
+    r"^(?:数一数[,:]?)?(?:下面|这里)?(?:一共|共)?有?(?:多少|几)个"
+    r"(?:三角形|正方形|长方形|圆形|图形)[?。]?$|"
+    r"(?:diagram|picture|figure|illustration)(?:below|above|shows|shown|[0-9])|"
+    r"(?:in|from|lookat|using)(?:the|this)(?:diagram|picture|figure|illustration)"
+)
+
+
+def _requires_diagram(statement: str, sources: list[SourceRef]) -> bool:
+    # Include verbatim instructions and authorized parent stems, never answers or marks.
+    prompts = [statement, *(r.quote or "" for r in sources if r.role in ("stem", "instruction"))]
+    return any(
+        _VISUAL_REFERENCE.search("".join(normalize("NFKC", text).casefold().split()))
+        for text in prompts
+    )
+
 
 class MistakeExtractor(Protocol):
     def __call__(self, paths: list[Path], selection: dict) -> ExtractedSheet: ...
+
+
+def prepare_question_checks(
+    batch: InputBinding,
+    stage: StageBinding,
+    evidence: dict[str, QuestionEvidence],
+    transcriptions: list[tuple[QuestionKey, Reading]],
+    *,
+    page_count: int,
+    assisted_enabled: bool = False,
+    shared: dict[str, list[SourceRef]] | None = None,
+) -> tuple[dict[str, AssistedItem], list[Reading]]:
+    """Bind the independent transcription to the host's already authorized question shard.
+
+    The short alias is only for the existing solver and comparison schemas. It is
+    never a question identity, receipt key, or authority to read another page.
+    Missing result keys remain unresolved for the caller, never silently excluded.
+    """
+    if (
+        batch.kind != "mistake"
+        or stage.skill != "analyze-wrong-questions"
+        or stage.stage != "check"
+        or not 1 <= page_count <= 9
+        or (batch.authorization == "assisted" and not assisted_enabled)
+        or len({key.question_id for key in stage.keys}) != len(stage.keys)
+        or any((k.batch_id, k.revision) != (batch.batch_id, batch.revision) for k in stage.keys)
+    ):
+        raise ValueError("invalid_evidence")
+    rejected = rejected_keys(stage, (key for key, _ in transcriptions))
+    received = {key.item_key: (key, row) for key, row in transcriptions}
+    aliases: dict[str, str] = {}
+    rows = []
+    for key in stage.keys:
+        node = evidence.get(key.question_id)
+        if key.item_key in rejected or not node:
+            continue
+        returned, row = received[key.item_key]
+        inherited = (shared or {}).get(key.question_id, [])
+        if set(returned.source_ids) != set(key.source_ids) or not _matches(
+            key, node, row, inherited
+        ):
+            continue
+        if (
+            batch.authorization == "assisted"
+            and row.teacher == "none"
+            and not row.diagram
+            and _requires_diagram(node[0].statement or "", node[1] + inherited)
+        ):
+            continue
+        alias = hashlib.sha256(key.model_dump_json().encode()).hexdigest()[:16]
+        if alias in aliases:
+            raise ValueError("invalid_evidence")
+        aliases[alias] = key.question_id
+        question = node[0]
+        readable = question.transcription_status == "readable" and question.issue is None
+        rows.append(
+            row.model_copy(
+                update={
+                    "number": alias,
+                    "legible": row.legible and readable and question.subject_id is not None,
+                }
+            )
+        )
+    result, eligible = candidates(Readings(items=rows, more=False), page_count)
+    if batch.authorization != "assisted":
+        eligible = []
+    return {aliases[item.number]: item for item in result.items}, eligible
+
+
+def _matches(
+    key: QuestionKey, node: QuestionEvidence, row: Reading, shared: list[SourceRef]
+) -> bool:
+    question, refs, fields = node
+    by_id = {ref.source_id: ref for ref in refs}
+    if (
+        (question.batch_id, question.revision, question.question_id)
+        != (key.batch_id, key.revision, key.question_id)
+        or any(ref.question_id != key.question_id for ref in refs)
+        or [r.source_id for r in shared] != question.shared_source_ids
+        or any(
+            r.question_id != question.parent_question_id
+            or r.question_id == question.question_id
+            or r.role not in ("stem", "diagram")
+            or r.source_id in by_id
+            for r in shared
+        )
+        or len(by_id) != len(refs)
+        or question.source_count != len(refs)
+        or set(key.source_ids) != set(by_id) | set(question.shared_source_ids)
+        or set(question.field_roles) != {field.role for field in fields}
+        or set(row.pages)
+        != {ref.page_ordinal for ref in refs + shared if isinstance(ref, ImageRef)}
+        or not any(ref.role in ("stem", "diagram", "instruction") for ref in refs)
+        and not question.shared_source_ids
+        or row.stem != question.statement
+    ):
+        return False
+    try:
+        validate_fields(fields, by_id)
+    except ValueError:
+        return False
+    observed = {str(field.role): field.value for field in fields}
+    diagrams = [r for r in refs if r.role == "diagram"]
+    shared_diagrams = [r for r in shared if r.role == "diagram"]
+    diagram = next((f for f in fields if f.role == "diagram"), None)
+    if (
+        diagram
+        and diagram.value.status in ("uncertain", "legacy_unknown")
+        or diagrams
+        and (
+            not diagram
+            or diagram.author != "material"
+            or diagram.value.status != "present"
+            or set(diagram.source_ids) != {r.source_id for r in diagrams}
+        )
+        or any(not r.quote for r in shared_diagrams)
+    ):
+        return False
+    visible = [diagram.value.text] if diagram and diagram.value.status == "present" else []
+    visible.extend(r.quote or "" for r in shared_diagrams)
+    if "".join(visible) != (row.diagram or ""):
+        return False
+    for role, value in (
+        ("student_answer", row.answer),
+        ("reference_answer", row.reference_answer),
+    ):
+        observed_value = observed.get(role)
+        if (
+            observed_value.text if observed_value and observed_value.status == "present" else None
+        ) != (value or None):
+            return False
+    annotation = observed.get("teacher_annotation")
+    marks = [ref for ref in refs if ref.role == "annotation"]
+    field = next((f for f in fields if f.role == "teacher_annotation"), None)
+    if marks and (not field or set(field.source_ids) != {r.source_id for r in marks}):
+        return False
+    if not annotation or annotation.status in ("uncertain", "legacy_unknown"):
+        return row.teacher == "conflict"
+    if annotation.status == "not_present":
+        return bool(
+            field
+            and field.author == "material"
+            and all(isinstance(r, ImageRef) and r.quote is None for r in marks)
+            and row.teacher == "none"
+            and not row.mark
+        )
+    if row.teacher == "wrong":
+        return bool(row.mark and annotation.text == row.mark)
+    return row.teacher == "conflict" or (
+        row.teacher == "correct" and annotation.text in ("√", "✓", "✔", "对", "正确")
+    )
 
 
 class ArkMistakeExtractor:

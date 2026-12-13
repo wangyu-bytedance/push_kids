@@ -1,14 +1,16 @@
 # FEAT-010 — 每日任务与今日默认折叠
 
+2026-12-12 · `FEAT-010-STATE-20261212-UI-INTERACTION-05-LOCAL` · [Spec05 / Architecture02](../../../specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md)及[DREV05](../../design/frontend/prototypes/DREV-20261212-UI-INTERACTION-05/FRONTEND-SPEC.md)已批准，本地验证完成，未上传；今日300组、全任务708组六主题双视口原生呈现及全局检查通过，独立第三轮APPROVE，见[整合证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05.md)；真实系统/设备未验。
+
 2026-12-12 · `FEAT-STATE-20261212-TODAY-SCHEDULES-01` · 每日任务排在日程区之后。日程选日独立，完成和撤销始终针对上海当日。[第 5 项 Spec](../../../specs/active/FEAT-001-TODAY-SCHEDULES.md) · [本地验证，未上传](../../../specs/evidence/EVD-20261212-TODAY-SCHEDULES-01.md)
 
 2026-10-26开发归档：已交付037后端/0.1.16客户端所覆盖的需求按用户批准规则标记开发DONE，验收缺项独立保留；后续BUG-035和旅行导入精简尚未交付，继续active。当前归档和待验入口见[Spec状态清单](../../../specs/STATUS.md)，依据为[治理Spec](../../../specs/completed/GOV-002-CLOUD-DELIVERY-DEVELOPMENT-COMPLETION.md)。本轮不改产品合同、测试结论、设计或发布阶段。
 
-- Status: `DEVELOPMENT_DONE / CLIENT_0.1.16_DEVELOPMENT_UPLOADED / BACKEND_037_DEPLOYED / SCHEMA_0025 / DEVICE_ACCEPTANCE_PENDING`
-- 2026-10-13设置最新增量：SPEC-20261013-SETTINGS-CONSISTENCY-01 / DREV-20261013-SETTINGS-CONSISTENCY-01批准并实现；每日任务仍在活动下方，独立书本/时钟装饰、整行编辑、底部候选半屏，阅读20/跳绳10/练字20/户外运动20分钟仅预填并需保存。取代常驻预设/独立编辑/内联表单；API、校验和权限不变。239项测试、静态与430原生八态通过；源码5837d59随0.1.15开发上传成功，未体验/提审/正式发布；320/390原生、完整截图及真机待验收。证据docs/quality/evidence/SETTINGS-CONSISTENCY-20261013.md。
-- Current-state revision: `FEAT-STATE-20261026-DAILY-TASKS-DEVELOPMENT-DONE-03`
-- Last verified: 2026-10-15按钮增量243项前端测试、lint、静态/架构/设计校验通过，430宽原生五态部分验证，完整原生和真机待验收；证据ACTION-PAGER-CONSISTENCY-20261015.md。2026-10-13历史后端510通过、19跳过及生产0019/030、13项读取200证据保持有效但未在本轮重跑；后续0.1.16已包含本轮样式开发上传，后端037/0025已交付；本次未重跑产品验收。
-- Approved Spec / Design / Architecture: `SPEC-20261012-DAILY-TASKS-01` / `DREV-20261012-DAILY-TASKS-01` / `ARCH-20261012-DAILY-TASKS-01`
+- Status: `SPEC05_LOCAL_IMPLEMENTING / NOT_UPLOADED / NATIVE_INTEGRATION_PENDING`；原已交付范围仍为`CLIENT_0.1.16_DEVELOPMENT_UPLOADED / BACKEND_037_DEPLOYED / SCHEMA_0025 / DEVICE_ACCEPTANCE_PENDING`。
+- 2026-10-13历史设置增量：SPEC-20261013-SETTINGS-CONSISTENCY-01 / DREV-20261013-SETTINGS-CONSISTENCY-01批准并实现；每日任务当时在活动下方，独立书本/时钟装饰、整行编辑、底部候选半屏，阅读20/跳绳10/练字20/户外运动20分钟仅预填并需保存。取代常驻预设/独立编辑/内联表单；API、校验和权限不变。239项测试、静态与430原生八态通过；源码5837d59随0.1.15开发上传成功，未体验/提审/正式发布；320/390原生、完整截图及真机待验收。证据docs/quality/evidence/SETTINGS-CONSISTENCY-20261013.md。当前三折叠呈现以上方Spec05及下文当前行为为准。
+- Current-state revision: `FEAT-010-STATE-20261212-UI-INTERACTION-05-LOCAL`
+- Last verified: 本轮defaultSections/独立toggle与原完成/撤销调用代码核对完成，原生及完整整合证据由主会话继续登记；不将以前的243项测试扩大为本轮通过。原2026-10-15按钮增量243项前端、430宽五态部分原生及2026-10-13后端510通过/19跳过保留为历史事实，见ACTION-PAGER-CONSISTENCY-20261015.md。旧0.1.16/037交付不覆盖Spec05增量。
+- Approved Spec / Design / Architecture: `UI-INTERACTION-SPEC-05` / `DREV-20261212-UI-INTERACTION-05` / `UI-INTERACTION-ARCH-02`；每日任务领域/API原批准`SPEC-20261012-DAILY-TASKS-01`继续保留。
 - Source: `apps/api/src/push_kids/daily_tasks/`；设置与今日原生页面。
 - Evidence: `docs/quality/evidence/DAILY-TASKS-20261012.md`。
 - Change reference: `specs/completed/FEAT-010-DAILY-TASKS.md`，开发DONE、验收待补；前端已开发上传，后端030与0019已发布。发布修订见`specs/completed/BUG-20261013-DAILY-TASK-RELEASE-COMPATIBILITY.md`，实际阶段见`docs/deploy/releases/20261013-fullstack-diff.md`。
@@ -30,8 +32,8 @@ DREV-20261021-HERO-ARC-REMOVAL-01已批准；验证边界见[本轮证据](../..
 不计时、不记录实际耗时。日期由服务端Asia/Shanghai确定，次日重新开始，历史未完成不形成债务。
 当天修改配置影响当前展示，已完成事实保留当时名称和分钟快照；软删除移除今日条目，保留完成历史。
 
-复习、每日任务、今天记录的学习三个折叠区块以完整服务端数据确定默认状态。日程单独展示，活动不再单列。
-复习/每日任务有未完成条目展开，空或全完成收起；学习记录非空展开、空收起。
+今日保留复习、日程、每日任务三个独立折叠区，今天记录的学习摘要分区已删除。每日任务标题复用复习/日程的行内标题、数量、独立aria-expanded与fold交互；折叠切换不请求服务、不修改完成事实，也不影响其他区。[UI05-R1-03正文复核](../../quality/issues/ISS-20261212-UI05-NATIVE-AND-RECOVERY.md)修正旧“学习分区/日程常驻”描述，不改变本域API或完成/撤销合同；最终复评、原生与交付另记。
+复习/每日任务有未完成条目展开，空或全完成收起；每日任务严格消费完整服务端daily_tasks.remaining_count>0，不按total_count或截取后的可见数判断。全部完成后仍可手动展开并按原合同撤销；viewer不显示写按钮。
 复习使用稳定当日计划剩余数，不能按首页前三条或预算外积压判断；未来安排不会强制展开今天。
 活动必须有当天实际活动记录才算已记录，时间已过不算完成，候选建议仍未完成。
 本次浏览手动展开/收起保留到离开、刷新、切孩子/家庭/跨日；不再读取持久化todaySections旧偏好。

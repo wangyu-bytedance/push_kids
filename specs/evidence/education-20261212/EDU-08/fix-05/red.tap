@@ -1,0 +1,358 @@
+TAP version 13
+# Subtest: 08-TP-02/04 roles retain distinct material, correction and independent reference
+ok 1 - 08-TP-02/04 roles retain distinct material, correction and independent reference
+  ---
+  duration_ms: 1.228125
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 only continuous original working on the same question and source can show first error
+ok 2 - 08-TP-02 only continuous original working on the same question and source can show first error
+  ---
+  duration_ms: 0.184542
+  type: 'test'
+  ...
+# Subtest: 08-TP-02/05 late, mismatched and undeclared roles stay out of the next view
+ok 3 - 08-TP-02/05 late, mismatched and undeclared roles stay out of the next view
+  ---
+  duration_ms: 0.140958
+  type: 'test'
+  ...
+# Subtest: 08-TP-01 receipt uses four server counts, not just loaded rows, and binds repeated locators by id
+ok 4 - 08-TP-01 receipt uses four server counts, not just loaded rows, and binds repeated locators by id
+  ---
+  duration_ms: 0.189791
+  type: 'test'
+  ...
+# Subtest: 08-TP-01/05 ambiguous subject requires a choice to save and a stale edit cannot target a new batch
+ok 5 - 08-TP-01/05 ambiguous subject requires a choice to save and a stale edit cannot target a new batch
+  ---
+  duration_ms: 0.064459
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 group headings span pages and counts stay server-owned across shared questions
+ok 6 - 08-TP-03 group headings span pages and counts stay server-owned across shared questions
+  ---
+  duration_ms: 0.150167
+  type: 'test'
+  ...
+# Subtest: 08-TP-03/05 duplicate clicks, stale scopes, failed next page and late retries preserve rows
+ok 7 - 08-TP-03/05 duplicate clicks, stale scopes, failed next page and late retries preserve rows
+  ---
+  duration_ms: 0.129417
+  type: 'test'
+  ...
+# Subtest: 08-TP-01 subject hints cannot silently resolve an ambiguous item, exclusion can be reopened
+ok 8 - 08-TP-01 subject hints cannot silently resolve an ambiguous item, exclusion can be reopened
+  ---
+  duration_ms: 0.069958
+  type: 'test'
+  ...
+# Subtest: 08-TP-02/04 unknown legacy facts and unsaved reviews do not turn into formal states
+ok 9 - 08-TP-02/04 unknown legacy facts and unsaved reviews do not turn into formal states
+  ---
+  duration_ms: 0.234334
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 conflicting or substituted working cannot be used as original evidence
+ok 10 - 08-TP-02 conflicting or substituted working cannot be used as original evidence
+  ---
+  duration_ms: 0.311
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 time groups follow server labels and the active filter stays fixed across a retry
+ok 11 - 08-TP-03 time groups follow server labels and the active filter stays fixed across a retry
+  ---
+  duration_ms: 0.219958
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 a new window starts with its own group heading and stays bounded
+ok 12 - 08-TP-03 a new window starts with its own group heading and stays bounded
+  ---
+  duration_ms: 0.396375
+  type: 'test'
+  ...
+# Subtest: 08-TP-03/05 only the active book supplies the cursor and page size
+ok 13 - 08-TP-03/05 only the active book supplies the cursor and page size
+  ---
+  duration_ms: 0.058834
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 conflicting absence of process suppresses the alleged first error
+ok 14 - 08-TP-02 conflicting absence of process suppresses the alleged first error
+  ---
+  duration_ms: 0.034708
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 original visible snapshot maps to exactly the approved four cancel versions
+ok 15 - 08-TP-05 C01 original visible snapshot maps to exactly the approved four cancel versions
+  ---
+  duration_ms: 0.963041
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 same input with any changed clock needs a new visible view
+ok 16 - 08-TP-05 C01 same input with any changed clock needs a new visible view
+  ---
+  duration_ms: 0.148667
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 scope replacement or permission loss invalidates a visible cancellation
+ok 17 - 08-TP-05 C01 scope replacement or permission loss invalidates a visible cancellation
+  ---
+  duration_ms: 0.051542
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 no command Batch, learning batch, terminal state or invalid clock can cancel
+ok 18 - 08-TP-05 C01 no command Batch, learning batch, terminal state or invalid clock can cancel
+  ---
+  duration_ms: 0.068083
+  type: 'test'
+  ...
+# Subtest: 08-R1 archived child cannot lend a window, filters or cursor to the new selection
+not ok 19 - 08-R1 archived child cannot lend a window, filters or cursor to the new selection
+  ---
+  duration_ms: 9.155417
+  type: 'test'
+  location: 'tests/frontend/education-mistakes.test.js:267:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    1 !== 0
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/education-mistakes.test.js:286:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 08-R1 returning from a corrected history entry revalidates the original revision
+not ok 20 - 08-R1 returning from a corrected history entry revalidates the original revision
+  ---
+  duration_ms: 3.91475
+  type: 'test'
+  location: 'tests/frontend/education-mistakes.test.js:320:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    '尚未标记' !== '已订正'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '已订正'
+  actual: '尚未标记'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/education-mistakes.test.js:328:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 08-R1 a manual repeat must never present or submit its predecessor's observation
+not ok 21 - 08-R1 a manual repeat must never present or submit its predecessor's observation
+  ---
+  duration_ms: 3.281459
+  type: 'test'
+  location: 'tests/frontend/education-mistakes.test.js:333:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + [
+    +   {
+    +     action: 'mark_corrected',
+    +     confirmed: true,
+    +     expected_revision: 4,
+    +     path: '/mistakes/m1/attempts/a2/actions'
+    +   }
+    + ]
+    - []
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      path: '/mistakes/m1/attempts/a2/actions'
+      action: 'mark_corrected'
+      expected_revision: 4
+      confirmed: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/education-mistakes.test.js:343:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 08-R1 history, detail and list show the same Shanghai day abroad
+not ok 22 - 08-R1 history, detail and list show the same Shanghai day abroad
+  ---
+  duration_ms: 5.739542
+  type: 'test'
+  location: 'tests/frontend/education-mistakes.test.js:349:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        '2026-12-13',
+    +   '2026-12-12',
+    +   '2026-12-12',
+    +   '2026-12-12'
+    -   '2026-12-13',
+    -   '2026-12-13',
+    -   '2026-12-13'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '2026-12-13'
+    1: '2026-12-13'
+    2: '2026-12-13'
+    3: '2026-12-13'
+  actual:
+    0: '2026-12-13'
+    1: '2026-12-12'
+    2: '2026-12-12'
+    3: '2026-12-12'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/education-mistakes.test.js:360:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 08-R1 both observed hosts render the collection basis and separate verdicts
+not ok 23 - 08-R1 both observed hosts render the collection basis and separate verdicts
+  ---
+  duration_ms: 0.828125
+  type: 'test'
+  location: 'tests/frontend/education-mistakes.test.js:363:1'
+  failureType: 'testCodeFailure'
+  error: 'basis'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/education-mistakes.test.js:369:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 08-R1 teacher evidence and absent process never imply an independent AI verdict
+not ok 24 - 08-R1 teacher evidence and absent process never imply an independent AI verdict
+  ---
+  duration_ms: 0.12725
+  type: 'test'
+  location: 'tests/frontend/education-mistakes.test.js:371:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - '老师错标'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '老师错标'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/frontend/education-mistakes.test.js:374:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 08-TP-03 host negotiates once, uses server counts and opens the exact attempt
+ok 25 - 08-TP-03 host negotiates once, uses server counts and opens the exact attempt
+  ---
+  duration_ms: 3.528708
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 filtered results reject a delayed page belonging to a previous child
+ok 26 - 08-TP-03 filtered results reject a delayed page belonging to a previous child
+  ---
+  duration_ms: 2.627834
+  type: 'test'
+  ...
+# Subtest: 08-TP-04 host reads role fields for one attempt and a correction never completes review
+ok 27 - 08-TP-04 host reads role fields for one attempt and a correction never completes review
+  ---
+  duration_ms: 2.724583
+  type: 'test'
+  ...
+# Subtest: 08-TP-01/02 saved evidence stays on the record sheet and checks the learning scope separately
+ok 28 - 08-TP-01/02 saved evidence stays on the record sheet and checks the learning scope separately
+  ---
+  duration_ms: 9.567875
+  type: 'test'
+  ...
+# Subtest: 08-TP-04/05 an inconsistent correction receipt stays unconfirmed, retries reuse the original key
+ok 29 - 08-TP-04/05 an inconsistent correction receipt stays unconfirmed, retries reuse the original key
+  ---
+  duration_ms: 2.903875
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 capability off keeps the old path and a denied read never falls back to it
+ok 30 - 08-TP-05 capability off keeps the old path and a denied read never falls back to it
+  ---
+  duration_ms: 7.00225
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 returning from a detail keeps the loaded window if the same server snapshot is still valid
+ok 31 - 08-TP-03 returning from a detail keeps the loaded window if the same server snapshot is still valid
+  ---
+  duration_ms: 2.785208
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 a Shanghai day has an exclusive next-day bound across a year change
+ok 32 - 08-TP-03 a Shanghai day has an exclusive next-day bound across a year change
+  ---
+  duration_ms: 2.796917
+  type: 'test'
+  ...
+# Subtest: 08-TP-04/05 a migrated historical attempt is read only on revoked write access
+ok 33 - 08-TP-04/05 a migrated historical attempt is read only on revoked write access
+  ---
+  duration_ms: 2.727375
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 a supplement keeps the old receipt and discards a crop completed after a switch
+ok 34 - 08-TP-05 a supplement keeps the old receipt and discards a crop completed after a switch
+  ---
+  duration_ms: 5.028791
+  type: 'test'
+  ...
+# Subtest: 08-TP-04 a pending correction cannot be posted to a different child
+ok 35 - 08-TP-04 a pending correction cannot be posted to a different child
+  ---
+  duration_ms: 2.851666
+  type: 'test'
+  ...
+# Subtest: 08-TP-01 saved attempt with a mismatched learning grant stays on the detail sheet
+ok 36 - 08-TP-01 saved attempt with a mismatched learning grant stays on the detail sheet
+  ---
+  duration_ms: 4.639666
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 30
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.020334

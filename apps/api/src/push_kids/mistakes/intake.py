@@ -5,7 +5,7 @@ import logging
 from collections import Counter
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, undefer
 
 from push_kids.agent_processing import mistake_jobs
 from push_kids.agent_processing.mistake_extraction import (
@@ -18,30 +18,64 @@ from push_kids.learning import mistake_commands as inputs
 from push_kids.learning.intake import require_author
 from push_kids.mistakes import assisted
 from push_kids.mistakes.domain import canonical, decisions_allowed, digest, material_key
+from push_kids.mistakes.education_checks import (
+    InvalidRange as InvalidRange,
+)
+from push_kids.mistakes.education_checks import (
+    publish_checks as publish_checks,
+)
+from push_kids.mistakes.education_intake import (
+    Snapshots as Snapshots,
+)
+from push_kids.mistakes.education_intake import (
+    cancel_pending as cancel_pending,
+)
+from push_kids.mistakes.education_intake import (
+    decide_education as decide_education,
+)
+from push_kids.mistakes.education_intake import (
+    invalidate as invalidate,
+)
+from push_kids.mistakes.education_intake import (
+    recognize_education as recognize_education,
+)
+from push_kids.mistakes.education_intake import (
+    retry_mistake as retry_mistake,
+)
+from push_kids.mistakes.education_intake import (
+    start_education as start_education,
+)
 from push_kids.mistakes.models import MistakeInput, MistakeSource
 from push_kids.mistakes.ownership import bump, lock_scope, remember, replay, request_key
 from push_kids.mistakes.review_queries import saved_items
 from push_kids.mistakes.schemas import Decision, Draft, Selection
-from push_kids.mistakes.service import store_attempt, subject
+from push_kids.mistakes.service import (
+    store_attempt,
+    subject,
+)
 from push_kids.mistakes.sources import retire_cloud
 from push_kids.persistence.models import LearningSubmission
 from push_kids.platform.context import RequestContext
 from push_kids.platform.database import begin_sqlite_write
-from push_kids.platform.errors import AppError, ConflictError, NotFoundError
-
-
-class InvalidRange(AppError):
-    status_code = 422
-    code = "invalid_range"
+from push_kids.platform.errors import (
+    ClientUpgradeRequiredError,
+    ConflictError,
+    NotFoundError,
+)
 
 
 def lookup(db: Session, family: str, sid: str, lock: bool = False) -> MistakeInput:
     stmt = select(MistakeInput).where(MistakeInput.family_id == family, MistakeInput.id == sid)
+    expanded = db.info.get("education_schema_ready") is True
+    if expanded:
+        stmt = stmt.options(undefer(MistakeInput.contract_version))
     if lock:
         stmt = stmt.with_for_update().execution_options(populate_existing=True)
     row = db.scalar(stmt)
     if not row:
         raise NotFoundError("错题输入不存在")
+    if (expanded and row.contract_version is not None) or not row.subject_id:
+        raise ClientUpgradeRequiredError("请在新版错题核对入口处理此批材料")
     return row
 
 

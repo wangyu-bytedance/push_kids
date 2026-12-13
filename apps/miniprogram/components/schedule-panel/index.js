@@ -59,7 +59,7 @@ Component(withThemeComponent({
   observers: { context(value) { this.updateContext(value); } },
   data: {
     loading: true, error: "", childId: "", canWrite: false, todayKey: "", selectedDay: "", monthLabel: "", weekKicker: "", dayTitle: "",
-    itemCount: 0, conflictCount: 0, weekEmpty: false, week: [], items: [], suggestions: [], workdayWarning: "",
+    itemCount: 0, countKnown: false, expanded: false, summary: "正在加载", conflictCount: 0, weekEmpty: false, week: [], items: [], suggestions: [], workdayWarning: "",
     showEditor: false, editingId: "", eventName: "", eventKind: "class", eventDate: "", startTime: "18:00", endTime: "19:00",
     repeatWeekly: true, workdayOnly: false, saving: false, eventKey: "", endError: "", eventError: "", editorNotice: ""
   },
@@ -81,6 +81,7 @@ Component(withThemeComponent({
       const resumed = !this.active;
       const today = validDay(context.today) ? context.today : shanghaiDay();
       const dayChanged = !!this.data.todayKey && today !== this.data.todayKey;
+      if (changed || resumed || dayChanged || context.revision !== this.revision) this.foldOverride = null;
       let refresh = changed || resumed || context.revision !== this.revision;
       const correctDefault = dayChanged && !refresh && !this.explicitDay && !this.data.showEditor;
       this.active = true; this.identity = identity; this.revision = context.revision;
@@ -88,7 +89,7 @@ Component(withThemeComponent({
       if (changed) {
         this.cache = {}; this.intentKey = ""; this.pendingIntent = null; this.explicitDay = false;
         this.editorVersion = (this.editorVersion || 0) + 1;
-        this.setData({ selectedDay: today, items: [], itemCount: 0, conflictCount: 0, workdayWarning: "", showEditor: false,
+        this.setData({ selectedDay: today, items: [], itemCount: 0, countKnown: false, expanded: false, conflictCount: 0, workdayWarning: "", showEditor: false,
           editingId: "", eventName: "", eventError: "", editorNotice: "", saving: false });
       } else if (dayChanged) {
         if (correctDefault || (refresh && this.data.selectedDay === this.data.todayKey)) {
@@ -101,6 +102,7 @@ Component(withThemeComponent({
       const intent = context.intent;
       if (intent && JSON.stringify(intent) !== this.intentKey) {
         this.intentKey = JSON.stringify(intent); this.pendingIntent = intent;
+        this.foldOverride = true; this.setData({ expanded: true });
         this.explicitDay = validDay(intent.day);
         if (validDay(intent.day) && intent.day !== this.data.selectedDay) { this.setData({ selectedDay: intent.day }); refresh = true; }
       }
@@ -118,6 +120,17 @@ Component(withThemeComponent({
     current(generation) { return this.active && generation === this.loadGeneration && this.identity === authority(this.data.childId, this.data.canWrite); },
     overlay(open) { this.triggerEvent("overlay", { open: !!open }); },
     resetCache() { this.cache = {}; },
+    toggleExpanded() {
+      if (!this.active || this.data.showEditor || this.data.saving) return;
+      this.foldOverride = !this.data.expanded;
+      this.setData({ expanded: this.foldOverride });
+    },
+    updateSummary() {
+      const day = this.data.selectedDay === this.data.todayKey ? "今天" : ui.monthDay(this.data.selectedDay);
+      const count = this.data.countKnown ? `${this.data.itemCount} 项${this.data.error ? " · 更新失败" : ""}`
+        : this.data.loading ? "加载中" : this.data.error ? "加载失败" : "待加载";
+      this.setData({ summary: `${day} ${count}` });
+    },
     renderDay(selectedDay) {
       const week = weekFor(selectedDay, {}, this.data.todayKey);
       const keys = week.map((day) => day.key);
@@ -136,8 +149,8 @@ Component(withThemeComponent({
       this.renderDay(selectedDay);
       const cached = this.cache[selectedDay];
       this.setData({ loading: !options.silent && !(options.reuse && cached), error: "" });
-      if (cached) this.publishItems(cached.items, cached.warning);
-      else this.publishItems([], "");
+      if (cached) this.publishItems(cached.items, cached.warning, true);
+      else this.publishItems([], "", false);
       if (options.reuse && cached) {
         this.publishWeek(selectedDay);
         this.consumeIntent();
@@ -147,13 +160,14 @@ Component(withThemeComponent({
         const schedule = await readSchedule(`/children/${encodeURIComponent(this.data.childId)}/schedule?day=${selectedDay}`, () => this.current(generation));
         if (!schedule || !this.current(generation)) return;
         this.remember(selectedDay, schedule);
-        this.publishItems(this.cache[selectedDay].items, this.cache[selectedDay].warning);
+        this.publishItems(this.cache[selectedDay].items, this.cache[selectedDay].warning, true);
         this.setData({ loading: false });
+        this.updateSummary();
         this.publishWeek(selectedDay);
         this.consumeIntent();
         this.fillWeek(this.data.childId, selectedDay, generation);
       } catch (error) {
-        if (this.current(generation)) this.setData({ loading: false, error: error.message });
+        if (this.current(generation)) { this.setData({ loading: false, error: error.message }); this.updateSummary(); }
       }
     },
     remember(day, schedule) {
@@ -164,15 +178,18 @@ Component(withThemeComponent({
       }).sort((left, right) => left.start_time.localeCompare(right.start_time) || String(left.id).localeCompare(String(right.id)) || String(left.source).localeCompare(String(right.source)));
       this.cache[day] = { items, warning: schedule.workday_calendar_warning ? "工作日安排待更新" : "" };
     },
-    publishItems(items, warning = this.data.workdayWarning) {
+    publishItems(items, warning = this.data.workdayWarning, known = this.data.countKnown) {
       this.rawItems = items;
       const context = this.hostContext || {};
       const decorated = items.map((item) => decorateItem(item, this.data.selectedDay, this.data.todayKey, this.data.canWrite, context.completed || []));
       const scheduled = new Set(items.map((item) => item.subject_id).filter(Boolean));
       const suggestions = this.data.canWrite && this.data.selectedDay === this.data.todayKey
         ? (context.suggestions || []).filter((item) => item.subject_id && !scheduled.has(item.subject_id)) : [];
-      this.setData({ items: decorated, itemCount: decorated.length, conflictCount: decorated.filter((item) => item.has_conflict).length,
+      const expanded = this.data.showEditor ? this.data.expanded : this.foldOverride === null
+        ? (known ? decorated.length > 0 : this.data.expanded) : this.foldOverride;
+      this.setData({ items: decorated, itemCount: decorated.length, countKnown: known, expanded, conflictCount: decorated.filter((item) => item.has_conflict).length,
         workdayWarning: warning, suggestions });
+      this.updateSummary();
     },
     async fillWeek(childId, selectedDay, generation) {
       const pending = this.data.week.map((day) => day.key).filter((key) => !this.cache[key]);
@@ -199,7 +216,9 @@ Component(withThemeComponent({
     },
     chooseDay(event) {
       const day = event.currentTarget.dataset.day;
-      if (!this.active || this.data.showEditor || !validDay(day) || day === this.data.selectedDay) return;
+      if (!this.active || this.data.showEditor || !validDay(day)) return;
+      this.foldOverride = true; this.setData({ expanded: true });
+      if (day === this.data.selectedDay) return;
       this.explicitDay = day !== this.data.todayKey;
       this.pendingIntent = null;
       this.setData({ selectedDay: day }); return this.load({ silent: !!this.cache[day] });

@@ -1,10 +1,14 @@
 # FEAT-005 — 一家庭多孩子档案管理与切换
 
-2026-12-12 · `FEAT-005-20261212-3456-01` · [本地后端证据](../../../specs/evidence/EVD-20261212-LEARNING-3456-01.md)，未交付。
+2026-12-12 · `FEAT-005-STATE-20261212-UI-INTERACTION-05` · [Spec05](../../../specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md)和[DREV05组合包](../../design/frontend/prototypes/DREV-20261212-UI-INTERACTION-05/FRONTEND-SPEC.md)已获用户具名批准，Architecture02原批准保持。公开教材目录后端及设置逐科下拉已本地实现；设置43项定向通过，后端[独立评审R2](../../../specs/evidence/REVIEW-20261212-UI-INTERACTION-04-BACKEND-R2.md)APPROVE仅覆盖其冻结后端与文档。最终560前端、1954后端/194SKIP及708组原生呈现通过，独立第三轮APPROVE；真实系统/设备与本增量云交付NOT_RUN，见[整合证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05.md)。[后端证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-04-BACKEND.md) · [设置证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05-SETTINGS.md)。
 
-按家庭、孩子和在学科目读取教材偏好。上传时将版本、册次、正式年级和本批覆盖冻结入本次上下文。设置中的「出版社 / 版本」与「出版修订 / 课程体系」分别核验，英语起始年级参与区分。单科材料可读取旧版原有的本批版本或册次，多科须明确归属。换孩子和后续改版不覆盖在途批次。未确认或历史年份缺信息时不得推定本册。
+按家庭、孩子和在学科目读取教材偏好。新版目录接口仅向kebiao公开教材目录发送预置科目和已确认的小学年级，返回真实版本选项；保存按目录版本和选项身份由服务端解析，不把选择版本当成内容已命中。出版社/版本、明确出版修订及英语起始年级分别保留，缺失元数据为空。原手填PUT及原偏好读取仍兼容。
 
-2026-12-12 · `FEAT-005-STATE-20261212-CURRICULUM-01` · 设置中的在学科目可逐科录入教材版本、年级、册次等信息。当前仅支持家长提供的未核验信息。按家庭、孩子和科目读取，写入需要编辑权限、幂等键和配置版本。版本冲突时保留草稿供核对，取消不写。提交时冻结教材上下文，本批覆盖不回写长期偏好。切换档案丢弃过期响应。[本地证据](../../../specs/evidence/EVD-20261212-INTAKE-SCHEMA-01.md)，未交付。
+偏好读取额外返回上海日期的学期和有效教材上下文，不联网、不写偏好：9月1日至次年1月31日上学期，2月1日至8月31日下学期；不自动升年级。缓存有完整上下册或明确全一册证据时才确定当前册，否则待核对。新学习批次按实际发生日冻结有效上下文；旧客户端明确的本批覆盖仍独立保留，已冻结历史与在途批次不重建。未确认或历史年份缺信息时不得推定本册。
+
+当前小程序的设置「在学科目」逐行显示已存版本、服务端学期及可靠册次；未配置不自动代选。教材按钮与科目管理独立，仅打开当前科的系统版本picker，删除原出版社、修订、起点、年级、册次和学期自由填写。普通设置加载只加一次偏好GET；打开某科先读选项、再读有效偏好，不为每行拉取公开目录。正式年级待确认、无覆盖、旧自由值未匹配和源失败均明确显示，已存值保留；读取失败不伪装空配置，未配置不阻止学习录入。来源版本或英语起点不同的选项分别保留。
+
+选择仅改草稿，保存携带目录选项身份、源修订、配置revision及原幂等键；失败可用原键重试，冲突先读最新，失效选项须重选，取消零写。viewer只读，家庭/成员/孩子/弹层代际隔离迟到结果，保存中阻止重复提交及关闭。偏好GET零外部I/O、零写入；目录I/O前释放事务，完成后重验家庭、绑定、成员角色、孩子和配置版本，原成功幂等回执先于目录有效性检查。旧端明确本批覆盖不回写长期偏好；本地新记录页的本批教材入口已移除，既有历史及旧端合同保持。管理弹层使用标准加入/移出/取消按钮，移出仍确认保留历史；教材与管理关闭均为局部固定44×44圆形触区。前台及上海午夜刷新服务端摘要，不在客户端推学期或升年级。原自由填写实现为[历史CURRICULUM-01](../../../specs/evidence/EVD-20261212-INTAKE-SCHEMA-01.md)，不再描述当前新界面。
 
 2026-11-06当前交付revision `FEAT-RELEASE-20261106-ARCHIVE-05`：[040/0.1.18](../../deploy/releases/20261106-fullstack-040-client-0.1.18.md)交付已批准归档UI，BUG033 DONE/completed。三视口21组节点/PNG保持，320/390/430原生确认框视觉与实际取消均完成；设备/可访问性/真实归档业务仍按原缺项保留。
 
@@ -19,12 +23,12 @@
 - 2026-10-18本地增量revision `FEAT-STATE-20261018-FOOTPRINTS-ARCHIVE-01`：足迹页单独提供“查看已归档孩子”，可继续既有批次的核对/确认/删除和预分配槽位上传，不接受新导入/手填。168h仍从原上传成功时算。deleting冻结优先，学习草稿入口不改。相关[Spec04](../../../specs/completed/FEAT-012-CHILD-PHOTO-FOOTPRINTS.md)、[验证证据](../../quality/evidence/CHILD-FOOTPRINTS-IMPLEMENTATION-20261018.md)，仅本地实现，原生验收待补。
 
 - Feature ID: `FEAT-005`
-- Status: `CLOUD_DELIVERED / ARCHIVE_UI_0.1.18_UPLOADED / VERIFICATION_PENDING`
-- Current-state revision: `FEAT-STATE-20261124-CHILD-PATCH-01`（档案 API 修复随 048 交付）
+- Status: `BASE_CLOUD_DELIVERED / UI_INTERACTION_05_LOCAL_IMPLEMENTED / VERIFICATION_PENDING`
+- Current-state revision: `FEAT-005-STATE-20261212-UI-INTERACTION-05`（目录/设置本地增量未交付；档案PATCH的048交付事实保持）
 - Owner: 产品负责人（用户 王宇）
-- Last verified: 2026-11-24（本地档案 PATCH 回归。[验证证据](../../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)）
+- Last verified: 2026-12-12（设置43项定向PASS，后端独立评审APPROVE；全局/原生检查进行中，云端增量NOT_RUN。档案PATCH仍绑定[原证据](../../../specs/evidence/EVD-20261124-CORE-REVIEW-IMPLEMENTATION.md)）
 - Authoritative implementation: `apps/api/src/push_kids/children/`、`apps/api/migrations/versions/20260906_0005_child_profile_lifecycle.py`、
-  `apps/miniprogram/utils/child-context.js`、`apps/miniprogram/pages/child-edit/`
+  `apps/miniprogram/utils/child-context.js`、`apps/miniprogram/pages/child-edit/`、`apps/miniprogram/pages/settings/curriculum.*`
 - Applied Spec: `specs/completed/FEAT-005-MULTI-CHILD-PROFILE-MANAGEMENT.md` revision `SPEC-20260906-MULTI-CHILD-01`；
   归档写入边界见 `specs/completed/BUG-014-ARCHIVED-CHILD-WRITE-BOUNDARY.md` revision `BUG-SPEC-20260906-17`
 
@@ -76,6 +80,7 @@
 
 | Capability | Current status | Evidence |
 |---|---|---|
+| 逐科真实教材目录、单picker与服务端学期/可靠册次摘要 | implemented locally / verification pending | [设置43项定向](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05-SETTINGS.md)、[后端独立评审](../../../specs/evidence/REVIEW-20261212-UI-INTERACTION-04-BACKEND-R2.md)；原生/全局进行中，本增量云端NOT_RUN |
 | 多个在用档案并行且数据隔离 | implemented locally | `tests/integration/test_multi_child_profiles.py::test_family_can_hold_several_children_with_separate_data` |
 | 在用档案上限 5 | implemented locally | `test_active_child_limit_is_enforced` |
 | 在用档案名字唯一、归档释放名字 | implemented locally | `test_duplicate_active_child_name_is_rejected_but_archived_name_is_reusable` |
@@ -109,6 +114,9 @@ archived --restore--> active（受上限与在用重名校验约束）
 
 | Endpoint | Change | Notes |
 |---|---|---|
+| `GET /api/v1/children/{child_id}/curriculum-options?subject_id=...` | 当前科目及已确认正式年级的公开目录选项，含`status/source_revision/option_id` | 无覆盖或年级待确认不猜测；源故障503，最多100项/64KiB |
+| `GET /api/v1/children/{child_id}/curriculum-preferences` | 原stored items/revision之外增加`academic_context/effective_items` | 最多20项，零网络/零写，未知册次为null |
+| `PUT /api/v1/children/{child_id}/curriculum-preferences` | 可选`catalog_option_id/catalog_revision`成对提交，服务端解析规范字段 | 原expected_revision/幂等和旧PUT兼容；新目录保存清除旧手选grade/volume/term，不改其他科或历史 |
 | `GET /api/v1/children` | 新增 `include_archived` 查询参数，响应新增 `active` | 默认只返回在用档案 |
 | `POST /api/v1/children` | 请求新增可选 `subject_names` | 409 覆盖上限与重名 |
 | `PATCH /api/v1/children/{child_id}` | 重命名走在用重名校验。省略字段保持原值；显式将 `name` 或 `daily_budget_minutes` 设为 `null` 返回 422；`grade` 可按[现行年级合同](FEAT-013-annual-grade-promotion.md)清空 | 048 交付，真实微信写入待验 |
@@ -130,6 +138,7 @@ archived --restore--> active（受上限与在用重名校验约束）
 
 ## Architecture mapping
 
+- `children/term_policy.py`是学期与分册解释的纯政策owner；`children/curriculum_options.py`拥有授权科目/年级、有效偏好，`agent_processing/curriculum_options.py`持有固定kebiao公开目录传输合同，由bootstrap应用级注入。设置只消费结果，learning冻结新批发生日上下文，children不反向依赖learning/families。
 - `children` 模块是孩子档案生命周期规则的唯一 owner：上限、重名、归档/恢复、初始科目预置与
   `require_active_child` 门禁都在 `children/service.py`。
 - `learning`、`activities` 通过 `require_active_child` 复用该门禁，不各自实现归档判断。
@@ -141,12 +150,15 @@ archived --restore--> active（受上限与在用重名校验约束）
 
 ## Frontend UI current-state mapping
 
+- 设置逐科教材/管理弹层为Spec05+DREV05明确继承04的本地实现；[UI-001](../../design/frontend/ui/UI-001-parent-miniapp.md)与[设置证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05-SETTINGS.md)区分实现、原生验收和未交付状态。当前例行视口为390×844/430×932，历史320证据不替代本轮。
 - `UI-015-child-profile` 是本 Feature 的当前状态文档（档案管理区与 `pages/child-edit`）。
 - `UI-001-parent-miniapp` 的档案切换弹层与设置页受影响：弹层底部新增「添加孩子」入口。
 - 实施依据 `SPEC-20260906-MULTI-CHILD-01`；当前设计证据按 `GOV-SPEC-LOCAL-DESIGN-EVIDENCE-20260913-01`
-  使用仓库内可编辑 SVG/HTML、视口/状态导出和匹配 SHA-256 审批清单。320×568 / 390×844 / 430×932 三视口原生节点几何证据仍须补齐。
+  使用仓库内可编辑 SVG/HTML、视口/状态导出和匹配 SHA-256 审批清单。档案管理的历史原生结果与缺项见各自EVD；本轮设置按当前390×844/430×932矩阵另验，不沿用历史320结果抵扣。
 
 ## Current quality and operations
+
+2026-12-12目录/设置增量仅设置定向43PASS；后端独立评审R2 APPROVE仅覆盖其冻结后端与文档，真实MySQL与云交付限制见原报告。前端独立评审、原生六主题双视口与最终全局/包预算检查由主会话进行中，未在此宣称通过。本增量无Schema或依赖变更、无云端交付。
 
 2026-11-05归档UI本地验证为42项定向/349项前端、ESLint/小程序/架构/设计政策通过；三视口21组原生几何PASS，原21组PNG和三视口确认框视觉/取消现已补齐；设备/可访问性与其余Review缺项保持，本增量已随0.1.18上传，详见[本轮EVD](../../../specs/evidence/EVD-20261105-BUG033-IMPLEMENTATION.md)。以下命令结果为2026-09-06历史基线，不抵扣本轮或其他增量。
 
@@ -172,13 +184,15 @@ archived --restore--> active（受上限与在用重名校验约束）
 ## Source index
 
 - Applied Spec: `specs/completed/FEAT-005-MULTI-CHILD-PROFILE-MANAGEMENT.md`
-- Behavior catalog: `docs/domain/BEHAVIOR-CATALOG.md`（`BHV-022`、`BHV-023`）
+- Current local increment: `specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md` revision `UI-INTERACTION-SPEC-05` / `UI-INTERACTION-ARCH-02`
+- Behavior catalog: `docs/domain/BEHAVIOR-CATALOG.md`（`BHV-016`、`BHV-022`、`BHV-023`）
 - Current architecture: `docs/architecture/ARCHITECTURE.md`
 - UI current state: `docs/design/frontend/ui/UI-015-child-profile.md`
 - Related features: `docs/domain/features/FEAT-001-push-kids-mvp.md`、`docs/domain/features/FEAT-002-family-collaboration.md`
 
 ## Change References
 
+- 2026-12-12 — [UI-INTERACTION-SPEC-05](../../../specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md) / Architecture02 / DREV05具名获批；公开目录后端与设置单科picker、摘要和弹层已本地实施。替换原自由教材表单当前描述，旧PUT/历史明确覆盖保持；[设置证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05-SETTINGS.md)、[后端独立评审](../../../specs/evidence/REVIEW-20261212-UI-INTERACTION-04-BACKEND-R2.md)。
 - 2026-11-05 — [BUG-033 Spec01](../../../specs/completed/BUG-033-CHILD-ARCHIVE-UI.md) / DREV01获批准后本地精简归档/恢复卡和文案，旧危险区样式删除；[验证及差异边界](../../../specs/evidence/EVD-20261105-BUG033-IMPLEMENTATION.md)保留原生截图、设备、独立Review及云交付缺项。
 
 - 2026-10-13 — [DOC-SPEC-20261013-02-01](../../../specs/completed/DOC-002-MARKDOWN-STATE-RECONCILIATION.md)：删除失效外部设计工具门禁，统一仓库原生设计证据；实现/发布状态和原生/真机验收要求不变。

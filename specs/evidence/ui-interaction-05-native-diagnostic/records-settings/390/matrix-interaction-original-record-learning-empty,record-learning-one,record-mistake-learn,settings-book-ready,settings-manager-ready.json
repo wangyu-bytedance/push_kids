@@ -1,0 +1,70 @@
+{
+  "width": 390,
+  "themes": [
+    "original"
+  ],
+  "groups": 5,
+  "elapsed_ms": 7014,
+  "results": [
+    {
+      "name": "original--record-learning-empty",
+      "route": "pages/records/index",
+      "category": "interaction",
+      "nodes": 10,
+      "horizontal_overflow": [],
+      "validation_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "3969ab7c1bb22f3f70db364e1f713a75284261c550b13cf6454d9efc0b4d4ad5"
+    },
+    {
+      "name": "original--record-learning-one",
+      "route": "pages/records/index",
+      "category": "interaction",
+      "nodes": 13,
+      "horizontal_overflow": [],
+      "validation_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "7de6c948d6c7b4b61cff93cfd141b62285cd6782f0003f2e52d5676859c55c48"
+    },
+    {
+      "name": "original--record-mistake-learn",
+      "route": "pages/records/index",
+      "category": "interaction",
+      "nodes": 20,
+      "horizontal_overflow": [],
+      "validation_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "0e19f20676cad1708382392fe9af099b02ad9caf86eaa918632ef9602c5f6c12"
+    },
+    {
+      "name": "original--settings-book-ready",
+      "route": "pages/settings/index",
+      "category": "interaction",
+      "nodes": 22,
+      "horizontal_overflow": [],
+      "validation_errors": [
+        "Expected .curriculum-sheet picker=1, got 0",
+        "Expected .curriculum-foot button=2, got 0",
+        "Expected .curriculum-sheet button=3, got 0"
+      ],
+      "screenshot_errors": [],
+      "screenshot_sha256": "a17baeb05c8cfbef3fcfdceeadc9ce9998bb0a211c276e9e16a16479d556d311"
+    },
+    {
+      "name": "original--settings-manager-ready",
+      "route": "pages/settings/index",
+      "category": "interaction",
+      "nodes": 18,
+      "horizontal_overflow": [],
+      "validation_errors": [
+        "Expected .subject-foot button=2, got 0",
+        "Expected .subject-sheet button=3, got 0"
+      ],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ab5bb246e6691251d1dd29f95f022a76303a702ab89a0fec06b94603c7073ecd"
+    }
+  ],
+  "failures": [],
+  "navigation_diagnostics": [],
+  "source_manifest_sha256": "d37ab1357504230fc3fcfe700399108415090b909ecb96caa38af1c33bcb0375"
+}

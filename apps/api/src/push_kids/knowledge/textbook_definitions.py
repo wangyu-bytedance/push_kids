@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Mapping
 from typing import Any
 
 from pydantic import Field
@@ -30,19 +31,43 @@ from push_kids.knowledge.catalog_repository import (
     _ensure_definition,
     _fragments,
     _register_definition,
+    reviewed_identities,
     validate_scope,
 )
+from push_kids.knowledge.content_contracts import (
+    ContentView,
+    DefinitionKey,
+    Hanzi,
+    Math,
+    Sentence,
+    SummaryFallback,
+    TargetProposal,
+    Word,
+)
+from push_kids.knowledge.content_templates import (
+    content_parts,
+    same_observed_points,
+    semantic_key,
+    target_supported,
+)
+from push_kids.knowledge.curriculum_directory_contracts import Resolution
 from push_kids.knowledge.identity import (
     CATALOG_REVISION,
     canonical_identity_key,
     definition_signature,
+    education_signature,
     family_catalog_scope,
     is_grammar_task,
     resolve_targets,
 )
-from push_kids.knowledge.identity_models import KnowledgeConceptDefinition
+from push_kids.knowledge.identity_models import DefinitionMap, KnowledgeConceptDefinition
+from push_kids.knowledge.ordered_collections import read_complete_content
 from push_kids.knowledge.private_observations import normalized_description, private_observations
-from push_kids.platform.errors import ConflictError, ConsentRequiredError
+from push_kids.platform.errors import (
+    ClientUpgradeRequiredError,
+    ConflictError,
+    ConsentRequiredError,
+)
 
 
 class PrivateDefinitionSuggestion(CatalogueValue):
@@ -241,6 +266,10 @@ def prepare_textbook_definition(
         return TextbookDefinitionPlan(
             reason="history_incomplete", supplement=draft, evidence=fragments
         )
+    # A v2 semantic digest cannot be losslessly turned into a legacy goal and
+    # boundary. Keep the item unresolved without offering a duplicate v1 write.
+    if any(row.catalog_revision == "edu-def-2" for row in rows):
+        return TextbookDefinitionPlan(reason="client_upgrade_required", evidence=fragments)
     try:
         definitions = [_registered(row) for row in rows]
     except ValueError:
@@ -352,6 +381,8 @@ def confirm_textbook_definition(
         raise ConflictError("历史查询暂不可用，请重试核对后再确认") from exc
     if len(rows) > 20:
         raise ConflictError("历史候选不完整，请先核对已有知识")
+    if any(row.catalog_revision == "edu-def-2" for row in rows):
+        raise ClientUpgradeRequiredError("已有新版知识定义，请升级后重新核对")
     exact = [row for row in rows if row.definition_signature == definition_signature(definition)]
     if exact:
         try:
@@ -384,3 +415,228 @@ def merge_textbook_targets(prior: ResolvedTarget, target: ResolvedTarget) -> Res
     return prior.model_copy(
         update={"evidence": evidence, "points": points, "point_evidence": support}
     )
+
+
+def _definition_facts(
+    db: Session,
+    scope: KnowledgeScope,
+    target: TargetProposal,
+    view: ContentView,
+    *,
+    lock: bool,
+    target_sources: Mapping[str, tuple[str, str]] | None,
+    word_sources: Mapping[str, tuple[str, str]] | None,
+) -> tuple[DefinitionKey, str]:
+    """Use immutable 02 content and 04's reviewed bindings, never a display-name match."""
+    validate_scope(db, scope)
+    if (
+        scope.subject_id != target.subject_id
+        or target.content_id != view.content_id
+        or view.issue
+        or view.read_only
+        or view.part != 1
+        or isinstance(view.content, SummaryFallback)
+        or target.kind != view.content.kind
+        or not same_observed_points(view.observed_points, target.focus)
+    ):
+        raise ConflictError("请重新核对目标和当前内容")
+    stored, value = read_complete_content(db, scope.family_id, scope.child_id, target.content_id)
+    if (
+        not same_observed_points(stored.observed_points, view.observed_points)
+        or stored.model_copy(update={"observed_points": view.observed_points}) != view
+    ):
+        raise ConflictError("内容或考点已变化")
+    # Only the command owner can reload and authorize the physical source edges.
+    # Never infer an absent quote from the target, including for old pending proposals.
+    if word_sources is not None:
+        if target_sources is not None or not isinstance(value, Word):
+            raise ConflictError("请重新核对目标来源")
+        target_sources = word_sources
+    if not isinstance(target_sources, Mapping) or not target_sources:
+        raise ConflictError("请提供每道题的直接依据")
+    if not target_supported(value, target, target_sources):
+        raise ConflictError("目标与题目任务不符，请重新核对")
+    try:
+        content_parts(
+            value,
+            content_id=view.content_id,
+            revision=view.content_revision,
+            source_ids=target.source_ids,
+            points=target.focus,
+            unknown_fields=view.unknown_fields,
+            unasked_fields=view.unasked_fields,
+        )
+        key = semantic_key(
+            scope.subject_name, value, target=target, unknown_fields=view.unknown_fields
+        )
+    except ValueError:
+        raise ConflictError("目标与内容依据不一致") from None
+    if not key:
+        raise ConflictError("知识定义缺少区分条件")
+    if isinstance(value, Hanzi):
+        name = value.character
+    elif isinstance(value, Word):
+        name = value.lemma
+    elif isinstance(value, Sentence):
+        name = value.function
+    elif isinstance(value, Math):
+        name = value.problem_family
+    else:
+        name = value.title
+    mapped = reviewed_identities(db, scope, [key], lock=lock).get(key)
+    if mapped:
+        if mapped[3] != value.kind:
+            raise ConflictError("知识类型存在冲突")
+        return DefinitionKey(
+            kind=value.kind,
+            semantic_key=key,
+            signature_version=2 if mapped[1].startswith("cn2:") else 1,
+            canonical_id=mapped[0],
+        ), name
+    # A missing reviewed result can also mean ambiguity, a revoked binding or corrupt data.
+    check = (
+        select(DefinitionMap.id)
+        .where(
+            DefinitionMap.scope_key.in_(("public", family_catalog_scope(scope.family_id))),
+            DefinitionMap.subject_name == scope.subject_name,
+            DefinitionMap.semantic_key == key,
+        )
+        .limit(1)
+    )
+    if db.scalar(check.with_for_update() if lock else check) is not None:
+        raise ConflictError("已有定义映射需要复核")
+    return DefinitionKey(
+        kind=value.kind, signature_version=2, semantic_key=key, canonical_id=None
+    ), name
+
+
+def prepare_education_definition(
+    db: Session,
+    scope: KnowledgeScope,
+    target: TargetProposal,
+    content: ContentView,
+    *,
+    target_sources: Mapping[str, tuple[str, str]] | None = None,
+    word_sources: Mapping[str, tuple[str, str]] | None = None,
+) -> DefinitionKey:
+    """Inspect a current, server-owned target. This neither registers nor confirms it."""
+    return _definition_facts(
+        db,
+        scope,
+        target,
+        content,
+        lock=False,
+        target_sources=target_sources,
+        word_sources=word_sources,
+    )[0]
+
+
+def confirm_education_definition(
+    db: Session,
+    scope: KnowledgeScope,
+    target: TargetProposal,
+    content: ContentView,
+    *,
+    result: Resolution,
+    confirmed: bool,
+    independent_from: str | None = None,
+    target_sources: Mapping[str, tuple[str, str]] | None = None,
+    word_sources: Mapping[str, tuple[str, str]] | None = None,
+) -> DefinitionKey:
+    """First private confirmation only, inside the caller's locked, versioned command.
+
+    The command owner reloads the authorized target, evidence and decision before
+    invoking this service and owns replay, commit and rollback. No learning writes.
+    """
+    if confirmed is not True:
+        raise ConsentRequiredError("请先确认本条新知识定义")
+    if (
+        target.target_id != result.target_id
+        or set(target.question_ids) != set(result.question_ids)
+        or result.resolution != "needs_definition_confirmation"
+        or result.identity_state != "needs_confirmation"
+        or result.canonical_id is not None
+        or result.coverage_eligible
+        or result.origin.citations
+        or result.origin.kind not in ("ai_personal", "parent_manual")
+        or result.origin.lookup in ("ambiguous", "missing_material", "verified")
+        or (
+            independent_from is not None
+            and (not independent_from.strip() or len(independent_from) > 300)
+        )
+    ):
+        raise ConflictError("请重新核对当前目标的定义与来源")
+    definition, name = _definition_facts(
+        db,
+        scope,
+        target,
+        content,
+        lock=True,
+        target_sources=target_sources,
+        word_sources=word_sources,
+    )
+    if definition.canonical_id:
+        raise ConflictError("已存在等价定义，请重新核对候选")
+    private = family_catalog_scope(scope.family_id)
+    signature = education_signature(private, definition.semantic_key)
+    concept = KnowledgeConceptDefinition
+    matches = db.scalars(
+        select(concept.id)
+        .where(
+            concept.scope_key.in_(("public", private)),
+            concept.subject_name == scope.subject_name,
+            concept.name == name,
+            concept.active.is_(True),
+        )
+        .order_by(concept.id)
+        .limit(21)
+        .with_for_update()
+    ).all()
+    if len(matches) > 20:
+        raise ConflictError("候选过多，请进一步核对")
+    if (matches or result.candidates) and not independent_from:
+        raise ConsentRequiredError("请说明与相近知识的区别")
+    if (
+        db.scalar(
+            select(concept.id)
+            .where(
+                concept.scope_key == private,
+                concept.subject_name == scope.subject_name,
+                concept.definition_signature == signature,
+            )
+            .limit(1)
+            .with_for_update()
+        )
+        is not None
+    ):
+        raise ConflictError("已有定义需要重新核对")
+    row = KnowledgeConceptDefinition(
+        scope_key=private,
+        family_id=scope.family_id,
+        subject_name=scope.subject_name,
+        target_kind=definition.kind,
+        concept_code="edu2:" + signature,
+        definition_signature=signature,
+        name=name,
+        catalog_revision="edu-def-2",
+        structured_identity_json=json.dumps(
+            {"semantic_key": definition.semantic_key}, separators=(",", ":")
+        ),
+        source_kind="parent_private",
+        source_reference=independent_from or "家长确认个人知识定义",
+    )
+    db.add(row)
+    db.flush()
+    db.add(
+        DefinitionMap(
+            scope_key=private,
+            subject_name=scope.subject_name,
+            signature_version=2,
+            semantic_key=definition.semantic_key,
+            concept_id=row.id,
+            original_signature=signature,
+            reviewed=True,
+        )
+    )
+    db.flush()
+    return definition.model_copy(update={"canonical_id": str(row.id)})

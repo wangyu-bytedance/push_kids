@@ -1,0 +1,8 @@
+2026-12-12, combined pending UI06 action-order draft
+Command: python3 docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/render.py
+Result: exit 1 before writing final combined checks/manifest.
+Failure: Locator.click strict mode violation for [data-act="close"].
+Matched both .close aria-label="关闭日程编辑" and .secondary text="取消".
+Cause: new offline verifier used a non-unique selector; existing draft dialog deliberately has both close controls.
+Correction: select first() to exercise the explicit close icon. No product logic change or acceptance weakening.
+Scope: diagnostic only, not a successful design/native acceptance receipt.

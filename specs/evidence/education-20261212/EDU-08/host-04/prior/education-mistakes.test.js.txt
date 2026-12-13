@@ -1,0 +1,255 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { observation, receipt, decision, cancelForView } = require("../../apps/miniprogram/pages/mistakes/detail.observation");
+const { mistakeBook } = require("../../apps/miniprogram/pages/mistakes/index.groups");
+
+const saved = {
+  subject_id:"math", subject_resolution:"resolved", question_id:"q1", item_id:"one",
+  display_locator:"第 2 题", outcome:"saved", issue:null, mistake_id:"m1", attempt_id:"a1",
+  attempt_revision:4, review_state:"pending_review", scope_deferred:false,
+  question_revision:2, decision_revision:3
+};
+const pending = { ...saved, subject_id:"cn", question_id:"q2", item_id:"two", outcome:"needs_review",
+  issue:"answer_uncertain", mistake_id:null, attempt_id:null, attempt_revision:null, review_state:null };
+const batch = {
+  revision:7, snapshot:"a".repeat(64), next_cursor:"more",
+  items:[saved, pending], counts:{ saved:1, needs_review:1, missing_material:1, excluded:1 }
+};
+const attempt = {
+  ...saved, source_mode:"assisted", batch_id:"batch", revision:7, legacy:false, content_ids:[],
+  corrected_at:"2026-12-12T17:00:00+08:00", answer_verdict:"incorrect", process_verdict:"incorrect",
+  first_error:{ question_id:"q1", source_id:"s1", quote:"8 − 6", rule:"两袋糖的数量应相加。" },
+  inherited_from:null, error_kind:"method",
+  field_roles:["student_answer","working","teacher_annotation","correction","reference_answer","ai_reference"]
+};
+function load(role, text, owner=attempt, status="present") {
+  return { owner, role, field:{ role, value:{ status, text }, source_ids:["s1"],
+    author:role === "ai_reference" ? "verified_reference" : "material" } };
+}
+const work = load("working","8 − 6 = 2");
+test("08-TP-02/04 roles retain distinct material, correction and independent reference", () => {
+  const view = observation(attempt,[load("ai_reference","8 + 8 = 16"), load("student_answer","2"),
+    load("teacher_annotation","未核清"), work, load("reference_answer","",attempt,"not_present"),
+    load("correction","16")]);
+  assert.deepEqual(view.fields.map(f=>[f.label,f.text]),[
+    ["孩子原答","2"], ["原过程","8 − 6 = 2"], ["教师批注","未核清"], ["图上订正","16"],
+    ["卷面答案","未印出"], ["AI 独立参考","8 + 8 = 16"]
+  ]);
+  assert.deepEqual(view.firstError,attempt.first_error);
+  assert.equal(view.correction,"已订正");
+  assert.equal(view.review,"待复习");
+  const other = { ...attempt, corrected_at:null, review_state:"recorded" };
+  const before = observation(other,[load("correction","16",other)]);
+  assert.equal(before.correction,"尚未标记");
+  assert.equal(before.review,"录入");
+});
+test("08-TP-02 only continuous original working on the same question and source can show first error", () => {
+  for (const fields of [[], [load("working","8 + 8 = 16")], [load("working",null,attempt,"uncertain")],
+    [load("working","8 − 6",{ ...attempt })], [{ ...work,field:{ ...work.field,source_ids:["s2"] } }],
+    [load("correction","8 − 6")], [{ ...work,role:"student_answer" }]]) {
+    assert.equal(observation(attempt,fields).firstError,null);
+  }
+  for (const change of [{ inherited_from:"q0" },{ first_error:{ ...attempt.first_error,question_id:"q2" } }]) {
+    const owner = { ...attempt,...change };
+    assert.equal(observation(owner,[{ ...work,owner }]).firstError,null);
+  }
+});
+test("08-TP-02/05 late, mismatched and undeclared roles stay out of the next view", () => {
+  const fields = [work,{ ...work,role:"student_answer" },load("parent_note","旧注"),
+    load("working","上一题",{ ...attempt,question_id:"q2" }),load("student_answer",null,attempt,"uncertain"),
+    load("reference_answer","",attempt,"not_present"),load("correction",null,attempt,"legacy_unknown")];
+  assert.deepEqual(observation(attempt,fields).fields.map(f=>f.text),["待核对","8 − 6 = 2","未知","未印出"]);
+});
+test("08-TP-01 receipt uses four server counts, not just loaded rows, and binds repeated locators by id", () => {
+  const result = receipt(batch);
+  assert.deepEqual(result.counts.map(c=>[c.label,c.count]),[["已收录",1],["待核对",1],["待补图",1],["未收录",1]]);
+  assert.deepEqual(result.rows.map(r=>[r.item_id,r.subject_id,r.label]),[["one","math","已收录"],["two","cn","待核对"]]);
+  assert.deepEqual(decision(batch,pending,"correct"),{
+    expected_input_revision:7,expected_revision:3,question_id:"q2",decision:"correct",subject_id:"cn"
+  });
+  assert.equal(decision(batch,saved,"wrong"),null);
+  assert.equal(decision(batch,{ ...pending },"wrong"),null);
+});
+test("08-TP-01/05 ambiguous subject requires a choice to save and a stale edit cannot target a new batch", () => {
+  const ambiguous = { ...pending,subject_id:null,subject_resolution:"ambiguous",issue:"subject_ambiguous" };
+  const current = { ...batch,items:[ambiguous] };
+  assert.equal(decision(current,ambiguous,"wrong"),null);
+  assert.equal(decision(current,ambiguous,"wrong","math").subject_id,"math");
+  assert.equal(decision(current,pending,"correct"),null);
+  assert.equal(decision(current,ambiguous,"withdraw"),null);
+});
+
+const card = { mistake_id:"m1", attempt_id:"a1", subject_id:"math", summary:"还剩多少颗？",
+  occurred_at:"2026-12-12T12:00:00+08:00", review_state:"pending_review", corrected:true,
+  group_id:"g1", group_name:"加法", group_count:2, attempt_revision:4, question_revision:2 };
+const next = { ...card,mistake_id:"m2",attempt_id:"a2" };
+const page = { snapshot:"b".repeat(64),items:[card],next_cursor:"page2",total_questions:3 };
+test("08-TP-03 group headings span pages and counts stay server-owned across shared questions", () => {
+  const book = mistakeBook("knowledge");
+  book.finish(book.start(),page);
+  const req = book.start();
+  assert.equal(req.cursor,"page2");
+  book.finish(req,{ ...page, next_cursor:null, items:[next,
+    { ...card,group_id:"g2",group_name:"加法",group_count:1 },
+    { ...next,mistake_id:"m3",attempt_id:"a3",group_id:null,group_name:null,group_count:1 }] });
+  assert.equal(book.rows.length,4);
+  assert.equal(book.total,3);
+  assert.deepEqual(book.rows.map(r=>r.heading),["加法",null,"加法","未匹配"]);
+  assert.equal(book.start(),null);
+});
+test("08-TP-03/05 duplicate clicks, stale scopes, failed next page and late retries preserve rows", () => {
+  const book = mistakeBook("time");
+  const first = book.start();
+  assert.equal(book.start(),null);
+  assert.equal(book.finish(mistakeBook("time").start(),page),false);
+  book.finish(first,page);
+  const old = book.start();
+  assert.equal(book.finish(old,null),false);
+  const retry = book.start();
+  assert.equal(retry.cursor,"page2");
+  assert.equal(book.finish(old,page),false);
+  assert.equal(book.finish(retry,{ ...page,snapshot:"c".repeat(64),items:[next] }),false);
+  assert.deepEqual(book.rows.map(r=>r.mistake_id),["m1"]);
+  assert.equal(book.total,3);
+  assert.equal(book.finish(book.start(),{ ...page,items:[next],next_cursor:null }),true);
+});
+
+test("08-TP-01 subject hints cannot silently resolve an ambiguous item, exclusion can be reopened", () => {
+  const hint = { ...pending,subject_resolution:"ambiguous",issue:"subject_ambiguous" };
+  const skipped = { ...pending,question_id:"q3",item_id:"three",outcome:"excluded",issue:"verified_correct" };
+  const missing = { ...pending,question_id:"q4",item_id:"four",outcome:"missing_material",issue:"missing_material" };
+  const current = { ...batch,items:[saved,hint,skipped,missing],next_cursor:null };
+  assert.equal(decision(current,hint,"wrong"),null);
+  assert.equal(decision(current,hint,"wrong","math").subject_id,"math");
+  assert.equal(decision(current,skipped,"wrong").question_id,"q3");
+  assert.equal(decision(current,missing,"wrong"),null);
+  assert.deepEqual(receipt(current).rows.map(r=>r.label),["已收录","待核对","未收录","待补图"]);
+});
+
+test("08-TP-02/04 unknown legacy facts and unsaved reviews do not turn into formal states", () => {
+  const legacy = { ...attempt,legacy:true,corrected_at:null,first_error:null,field_roles:[],
+    question_id:null,item_id:null,batch_id:null,revision:null,decision_revision:null,question_revision:null };
+  assert.equal(observation(legacy,[]).correction,"未知");
+  const unconfirmed = { ...attempt,...pending,corrected_at:null,first_error:null,
+    answer_verdict:"correct",process_verdict:"incorrect",issue:"process_conflict" };
+  const view = observation(unconfirmed,[]);
+  assert.equal(view.correction,null);
+  assert.equal(view.review,null);
+  assert.equal(view.answer,"correct");
+  assert.equal(view.process,"incorrect");
+  assert.equal(unconfirmed.outcome,"needs_review");
+});
+
+test("08-TP-02 conflicting or substituted working cannot be used as original evidence", () => {
+  assert.equal(observation(attempt,[work,work]).firstError,null);
+  const parent = { ...work,field:{ ...work.field,author:"parent" } };
+  const view = observation(attempt,[parent]);
+  assert.equal(view.fields[0].author,"parent");
+  assert.equal(view.firstError,null);
+});
+
+test("08-TP-03 time groups follow server labels and the active filter stays fixed across a retry", () => {
+  const filters = { subject_id:"math",unmatched:true,review_state:"pending_review" };
+  const book = mistakeBook("time",filters);
+  const dated = { ...card,group_name:"12 月 12 日",group_id:"2026-12-12" };
+  const read = book.start();
+  assert.deepEqual(read,{ ...filters,limit:20,group_by:"time" });
+  filters.subject_id = "cn";
+  book.finish(read,{ ...page,items:[dated] });
+  assert.equal(book.rows[0].heading,dated.group_name);
+  const ticket = book.start();
+  assert.equal(ticket.subject_id,"math");
+  assert.equal(book.finish(ticket,{ ...page,next_cursor:null,total_questions:4 }),false);
+  assert.equal(book.finish(book.start(),{ ...page,items:[dated],next_cursor:null }),false);
+  assert.equal(book.rows.length,1);
+  assert.equal(mistakeBook("knowledge",{ ...filters,concept_id:"c1" }).start(),null);
+});
+
+test("08-TP-03 a new window starts with its own group heading and stays bounded", () => {
+  const book = mistakeBook("knowledge");
+  for (let i=0;i<6;i++) {
+    const items = Array.from({length:20},(_,j)=>({ ...card,mistake_id:"m"+(20*i+j),
+      attempt_id:"a"+(20*i+j),group_count:120 }));
+    assert.equal(book.finish(book.start(),{ ...page,items,total_questions:120,next_cursor:"cursor"+i }),true);
+    assert.ok(book.rows.length <= 100);
+    assert.equal(book.rows[0].heading,"加法");
+  }
+  assert.equal(book.rows.at(-1).attempt_id,"a119");
+  assert.equal(book.total,120);
+});
+
+test("08-TP-03/05 only the active book supplies the cursor and page size", () => {
+  const filters = { subject_id:"math",from:"2026-12-01T00:00:00+08:00",to:"2027-01-01T00:00:00+08:00" };
+  const book = mistakeBook("knowledge",{ ...filters,cursor:"stale",limit:200,internal:"draft" });
+  const request = book.start();
+  assert.deepEqual(request,{ ...filters,group_by:"knowledge",limit:20 });
+  book.finish(request,page);
+  assert.equal(book.finish(book.start(),{ ...page,items:[next] }),false);
+  assert.equal(book.rows.length,1);
+});
+
+test("08-TP-02 conflicting absence of process suppresses the alleged first error", () => {
+  const owner = { ...attempt,process_verdict:"not_present" };
+  assert.equal(observation(owner,[{ ...work,owner }]).firstError,null);
+});
+
+const caps = { contract_revision:"EDU-CONTRACTS-03", mistake:true, writable:true,
+  learning:false, progress:false, assisted:false, auto_save:false, content_versions:[] };
+const snapshot = {
+  batch_id:"batch",intake_kind:"mistake",phase:"partial",revision:1,proposal_revision:2,
+  decision_revision:0,cancel_revision:3,occurred_at:card.occurred_at,created_at:card.occurred_at,
+  pages:[{ media_id:"sheet",page_ordinal:1,width:800,height:900,transform_version:1,page_revision:1 }],
+  has_text:false,question_count:2,target_count:0,remaining:1,processed_units:2,shared_parent_count:0,
+  issue:null,continuation:null
+};
+
+test("08-TP-05 C01 original visible snapshot maps to exactly the approved four cancel versions", () => {
+  const examples = require("../../specs/evidence/education-20261212/EDU-00/examples-03.json");
+  const [,expected] = examples.pass.find(([name])=>name === "CancelPending");
+  const confirm = cancelForView(snapshot,"v1",caps);
+  const body = confirm(snapshot,"v1",caps);
+  assert.deepEqual(body,expected);
+  assert.ok(Object.isFrozen(body));
+  assert.deepEqual(confirm(snapshot,"v1",caps),expected);
+  const initial = { ...snapshot,phase:"uploading",proposal_revision:0,cancel_revision:0 };
+  assert.equal(cancelForView(initial,"v2",caps)(initial,"v2",caps).expected_cancel_revision,0);
+});
+
+test("08-TP-05 C01 same input with any changed clock needs a new visible view", () => {
+  for (const key of ["revision","proposal_revision","decision_revision","cancel_revision"]) {
+    const current = { ...snapshot };
+    const confirm = cancelForView(current,"v1",caps);
+    current[key]++;
+    assert.equal(confirm(current,"v1",caps),null,key);
+    const again = cancelForView(current,"v2",caps);
+    assert.equal(again(current,"v2",caps)["expected_"+key],current[key]);
+  }
+});
+
+test("08-TP-05 C01 scope replacement or permission loss invalidates a visible cancellation", () => {
+  const confirm = cancelForView(snapshot,"v1",caps);
+  for (const invalid of ["",null,true,1]) assert.equal(cancelForView(snapshot,invalid,caps),null);
+  assert.equal(confirm(snapshot,"v2",caps),null);
+  assert.equal(confirm({ ...snapshot,batch_id:"other" },"v1",caps),null);
+  assert.equal(confirm(null,"v1",caps),null);
+  for (const disabled of [null, { ...caps,writable:false },{ ...caps,mistake:false },
+    { ...caps,contract_revision:undefined }]) {
+    assert.equal(cancelForView(snapshot,"v1",disabled),null);
+    assert.equal(confirm(snapshot,"v1",disabled),null);
+  }
+});
+
+test("08-TP-05 C01 no command Batch, learning batch, terminal state or invalid clock can cancel", () => {
+  const { cancel_revision, ...commandReply } = snapshot;
+  assert.equal(cancel_revision,3);
+  for (const invalid of [commandReply,{ ...snapshot,intake_kind:"learning" },{ ...snapshot,revision:0 },
+    { ...snapshot,decision_revision:null },{ ...snapshot,proposal_revision:"2" },
+    { ...snapshot,cancel_revision:-1 },{ ...snapshot,cancel_revision:2147483647 }]) {
+    assert.equal(cancelForView(invalid,"v1",caps),null);
+  }
+  for (const phase of ["failed","stale","committed","cancelled"]) {
+    const closed = { ...snapshot,phase,remaining:0 };
+    assert.equal(cancelForView(closed,"v1",caps),null);
+    assert.equal(cancelForView(snapshot,"v1",caps)(closed,"v1",caps),null);
+  }
+});

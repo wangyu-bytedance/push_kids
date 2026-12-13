@@ -1,0 +1,162 @@
+{
+  "route": "pages/records/index",
+  "theme": "garden",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 20,
+      "right": 410,
+      "top": 832.765625,
+      "bottom": 887.765625,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 20,
+      "right": 410,
+      "top": 898.765625,
+      "bottom": 953.765625,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 39,
+      "right": 391,
+      "top": 523.578125,
+      "bottom": 592.625,
+      "width": 352,
+      "height": 69.046875
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 39,
+      "right": 391,
+      "top": 592.625,
+      "bottom": 662.671875,
+      "width": 352,
+      "height": 70.046875
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 39,
+      "right": 391,
+      "top": 662.671875,
+      "bottom": 732.71875,
+      "width": 352,
+      "height": 70.046875
+    },
+    {
+      "host": "page",
+      "selector": ".m-check",
+      "left": 39,
+      "right": 391,
+      "top": 732.71875,
+      "bottom": 802.765625,
+      "width": 352,
+      "height": 70.046875
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 261.5859375,
+      "width": 430,
+      "height": 167.5859375
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 261.5859375,
+      "bottom": 1202.765625,
+      "width": 430,
+      "height": 941.1796875
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 350.5859375,
+      "bottom": 953.765625,
+      "width": 390,
+      "height": 603.1796875
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 350.5859375,
+      "bottom": 480.578125,
+      "width": 390,
+      "height": 129.9921875
+    },
+    {
+      "host": "page",
+      "selector": ".m-switch",
+      "left": 20,
+      "right": 410,
+      "top": 284.5859375,
+      "bottom": 334.5859375,
+      "width": 390,
+      "height": 50
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "garden--record-mistake-receipt.png",
+  "screenshot_sha256": "5e6451d94aa554fb0c4b2036505691df72f905afb56d3b668779c49f9eab2c16",
+  "fixture": "record-mistake-receipt",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {},
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

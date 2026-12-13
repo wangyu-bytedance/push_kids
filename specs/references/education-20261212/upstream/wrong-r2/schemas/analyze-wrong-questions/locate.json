@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "too_many",
+    "items"
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "locator",
+        "quote",
+        "region"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "region": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "too_many": {
+      "type": "boolean"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statement",
+          "source",
+          "related_sources",
+          "answer",
+          "working",
+          "needs_material",
+          "teacher_mark",
+          "mark_text",
+          "mark_source"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "related_sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/source"
+            }
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "working": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "needs_material": {
+            "type": "boolean"
+          },
+          "teacher_mark": {
+            "type": "string",
+            "enum": [
+              "wrong",
+              "partial",
+              "right",
+              "none",
+              "unclear"
+            ]
+          },
+          "mark_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mark_source": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

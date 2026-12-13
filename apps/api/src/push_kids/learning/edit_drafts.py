@@ -3,10 +3,16 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, insert, select, update
 from sqlalchemy.orm import Session
 
+from push_kids.knowledge.batch_aggregation import SupportedTarget
+from push_kids.knowledge.catalog_contracts import KnowledgeScope
+from push_kids.knowledge.content_contracts import Poem
+from push_kids.knowledge.content_templates import same_observed_points, semantic_key
+from push_kids.knowledge.ordered_collections import read_complete_content, store_content
 from push_kids.learning import intake
 from push_kids.learning.curriculum import stored_curriculum
 from push_kids.learning.draft_contracts import (
@@ -15,12 +21,15 @@ from push_kids.learning.draft_contracts import (
     PendingEdits,
     SaveDraft,
 )
+from push_kids.learning.education_contracts import AggregateDetail, DraftChange, EditDraft
+from push_kids.learning.education_models import AggregateEdit, AggregateMember, AggregateRow
 from push_kids.learning.intake_models import (
     EditedDraft,
     LearningIntakeRequest,
     LearningIntent,
     ResolutionSlot,
 )
+from push_kids.material_analysis.contracts import ActorScope
 from push_kids.persistence.models import LearningSubmission, Subject
 from push_kids.platform.errors import ConflictError
 from push_kids.platform.time import utcnow
@@ -258,3 +267,168 @@ def after_segment(
         or content.manual_hanzi
     )
     row.content_json = content.model_dump_json() if keep else "null"
+
+
+def edited_member(
+    db: Session,
+    scope: KnowledgeScope,
+    member: SupportedTarget,
+    detail: AggregateDetail,
+    edit: EditDraft,
+    *,
+    create: bool,
+) -> SupportedTarget:
+    """Overlay parent text on the original target, retaining its immutable question edges."""
+    original = member.target
+    if (
+        edit.subject_id != scope.subject_id
+        or edit.content.kind != original.kind
+        or not same_observed_points(original.focus, edit.focus)
+        or member.result.origin.kind not in {"ai_personal", "parent_manual"}
+        or member.result.resolution != "needs_definition_confirmation"
+        or member.result.canonical_id
+        or member.result.coverage_eligible
+    ):
+        raise ConflictError("请重新核对科目、考点和来源")
+    previous, stored = read_complete_content(db, scope.family_id, scope.child_id, detail.content_id)
+    if previous.content_revision != detail.content_revision:
+        raise ConflictError(CHANGED)
+    if create:
+        cid = store_content(
+            db,
+            scope,
+            edit.content,
+            source_ids=original.source_ids,
+            revision=detail.content_revision + 1,
+            points=original.focus,
+            unknown_fields=[
+                f for f in previous.unknown_fields if getattr(edit.content, f) in (None, [])
+            ],
+            unasked_fields=[
+                f for f in previous.unasked_fields if getattr(edit.content, f) in (None, [])
+            ],
+        )
+        previous, stored = read_complete_content(db, scope.family_id, scope.child_id, cid)
+    elif (detail.name, detail.goal, detail.boundary) != (edit.name, edit.goal, edit.boundary):
+        raise ConflictError(CHANGED)
+    if stored != edit.content or not same_observed_points(previous.observed_points, original.focus):
+        raise ConflictError(CHANGED)
+    target = original.model_copy(
+        update={
+            "object": edit.name,
+            "goal": edit.goal,
+            "boundary": edit.boundary,
+            "content_id": previous.content_id,
+        }
+    )
+    key = semantic_key(
+        scope.subject_name, stored, target=target, unknown_fields=previous.unknown_fields
+    )
+    if not key or previous.issue:
+        raise ConflictError("请补充必要条件")
+    return replace(
+        member,
+        target=target,
+        semantic=key,
+        content_revision=previous.content_revision,
+        poem=stored if isinstance(stored, Poem) else None,
+    )
+
+
+def split_members(
+    db: Session,
+    actor: ActorScope,
+    row: AggregateRow,
+    change: DraftChange,
+    retained: SupportedTarget,
+    detached: SupportedTarget,
+    detail: AggregateDetail,
+) -> None:
+    """Move only the requested members. Both sides must now require explicit consent."""
+    edit = change.edit
+    if edit.action != "split":
+        raise ConflictError(CHANGED)
+    row.first_order = retained.order[0] * 401 + retained.ordinal
+    db.flush()
+    tenant = dict(family_id=actor.family_id, child_id=actor.child_id)
+    child_detail = detail.model_copy(update={"state": "edited", "draft_revision": 1})
+    db.execute(
+        insert(AggregateRow),
+        [
+            dict(
+                **tenant,
+                id=detail.aggregate_id,
+                input_id=row.input_id,
+                proposal_revision=row.proposal_revision,
+                first_order=detached.order[0] * 401 + detached.ordinal,
+                subject_id=row.subject_id,
+                semantic_key=detached.semantic,
+                concept_id=detail.canonical_id,
+                state="edited",
+                summary=child_detail.model_dump_json(),
+            )
+        ],
+    )
+    db.execute(
+        update(AggregateMember)
+        .filter_by(**tenant, aggregate_id=row.id, proposal_revision=row.proposal_revision)
+        .where(AggregateMember.target_id.in_(edit.target_ids))
+        .values(aggregate_id=detail.aggregate_id)
+    )
+    db.execute(
+        insert(AggregateEdit),
+        [
+            dict(
+                **tenant,
+                aggregate_id=detail.aggregate_id,
+                revision=1,
+                actor_id=actor.actor_id,
+                expected_input=change.expected_revision,
+                expected_proposal=row.proposal_revision,
+                patch=change.model_dump_json(),
+                state="edited",
+            )
+        ],
+    )
+
+
+def merge_members(
+    db: Session,
+    actor: ActorScope,
+    row: AggregateRow,
+    others: list[AggregateRow],
+    first: SupportedTarget,
+) -> None:
+    """Preserve absorbed rows for command history, outside the active ordering range."""
+    from sqlalchemy import func
+
+    tenant = dict(family_id=actor.family_id, child_id=actor.child_id)
+    tail = max(
+        40500,
+        db.scalar(
+            select(func.max(AggregateRow.first_order)).filter_by(
+                **tenant, input_id=row.input_id, proposal_revision=row.proposal_revision
+            )
+        )
+        or 0,
+    )
+    for offset, sibling in enumerate(others, 1):
+        old = AggregateDetail.model_validate_json(sibling.summary)
+        sibling.first_order = tail + offset
+        sibling.state = "stale"
+        sibling.summary = old.model_copy(update={"state": "stale"}).model_dump_json()
+    src = [s.id for s in others]
+    db.flush()
+    db.execute(
+        update(AggregateEdit)
+        .filter_by(**tenant)
+        .where(AggregateEdit.aggregate_id.in_(src))
+        .values(state="stale")
+    )
+    db.execute(
+        update(AggregateMember)
+        .filter_by(**tenant, proposal_revision=row.proposal_revision)
+        .where(AggregateMember.aggregate_id.in_(src))
+        .values(aggregate_id=row.id)
+    )
+    row.first_order = first.order[0] * 401 + first.ordinal

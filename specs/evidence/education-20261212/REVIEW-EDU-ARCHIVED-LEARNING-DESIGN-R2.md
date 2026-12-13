@@ -1,0 +1,7 @@
+# EXISTING-LEARNING-SPEC-01-R2 — independent design review
+
+Independent `/root/education_contract_review`, gpt-6.3-astra/high, read-only,2026-12-13; primary transcription. **APPROVE for user presentation:0 confirmed design issues, high confidence.** ARC-R1-01 resolved at design level.
+
+R2 explicitly puts the first photo finalizeLearning active/nondeleting exact-scope guard after original-key replay and before snapshots under the same original child lock/transaction. Failure rolls back registration. Frozen input, enqueue and receipt must have committed together before archived existing-work completion; unverifiable old batches cannot receive proof.04/10 test paths cover dual-database archive-wins/freeze-wins, rollback after snapshot/enqueue, revoked authority and other child. No new HTTP or ER.
+
+Base25412ff2605562e52ea65b0aff6e299669c12f8b; R2 manifest `28dcd856338fa5dbdd15363c880c2241f1bfea60946d2eec5e2c23a7d3b06eaa`3/3, R1 originals2/2. Baseline19/21 current; education_intake.py and test_education_confirmation.py changed. Current require_active_child call differs mechanically from the named R2 authorize call; final implementation review must verify actual lock/read semantics rather than assume identical protection. Runtime TP, dual-database races, implementation Review and delivery NOT_RUN. DRAFT approval still required; this report neither authorizes implementation nor closes the runtime finding.

@@ -1,0 +1,1711 @@
+{
+  "width": 390,
+  "height": 844,
+  "themes": [
+    "original",
+    "garden",
+    "space",
+    "midnight",
+    "ocean",
+    "tech"
+  ],
+  "spec_revision": "UI-INTERACTION-SPEC-05",
+  "design_revision": "DREV-20261212-UI-INTERACTION-05",
+  "expected_groups": 150,
+  "groups": 150,
+  "results": [
+    {
+      "name": "original--today",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ed34a0c26dc696168d15c9648f2b0fe9b37af20c52a7dd3d6169b6febf62068d",
+      "unverified": []
+    },
+    {
+      "name": "garden--today",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "15f42e519d5f4b16a057e6e4c53932898171910a6a98fe77df6aef6877bfb436",
+      "unverified": []
+    },
+    {
+      "name": "space--today",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "e462ffcaf77d1dbd7ff871a3552035e3f60370e621f2b297fdbd2a5c2470552e",
+      "unverified": []
+    },
+    {
+      "name": "midnight--today",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "33b1e955090676779185519243b86a4df8092e3f6ff78b7e0c47d713683bf801",
+      "unverified": []
+    },
+    {
+      "name": "ocean--today",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "da8608d856d9cfac54cfcf90e33266ae4f95f336099923b41862329fa1804134",
+      "unverified": []
+    },
+    {
+      "name": "tech--today",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4f820b72bc70182f2dbd7432bc14e880ffe39756f091d76751dde646c3e72559",
+      "unverified": []
+    },
+    {
+      "name": "original--future",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c5a5cd554477eaea3bb3c991cf5cca866e606d2e6f39d4b2f144288d1d14df69",
+      "unverified": []
+    },
+    {
+      "name": "garden--future",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b85377ca542d6af4b9291f809b8082fe7f8ff085f2a5cb57a22e227c6df611d2",
+      "unverified": []
+    },
+    {
+      "name": "space--future",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "416f27dd8b207ba1cf569168a3a02c53e61d1c88861879ccd4423876c38071f7",
+      "unverified": []
+    },
+    {
+      "name": "midnight--future",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c3a041ec5a92b8a901ceff44766a12e31a578bc05a0a041d45ca4b98def916a2",
+      "unverified": []
+    },
+    {
+      "name": "ocean--future",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4710a421fc042696a63471911855b5ddfe50f82976a1c5ffd98576fdb212ca8c",
+      "unverified": []
+    },
+    {
+      "name": "tech--future",
+      "route": "pages/today/index",
+      "nodes": 45,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "0b9290d0b143b0e627115823626be49cd8765dacbe54a4f92f9475a5e92b3312",
+      "unverified": []
+    },
+    {
+      "name": "original--past",
+      "route": "pages/today/index",
+      "nodes": 46,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "7ad6e9a23aec21daaa0fba03bfe897ad6fc3d15716c5cee3cdbf862e5c8d0ce7",
+      "unverified": []
+    },
+    {
+      "name": "garden--past",
+      "route": "pages/today/index",
+      "nodes": 46,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "d8fad2d75bce3e35bcca415037c59fbdef95dc2eb7b4a9bc81dcb9635bb71d6a",
+      "unverified": []
+    },
+    {
+      "name": "space--past",
+      "route": "pages/today/index",
+      "nodes": 46,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "7e610b9943ff565c6ddc70a3e475551d6023cb9cb826ec9ed0e88aa92c36d90e",
+      "unverified": []
+    },
+    {
+      "name": "midnight--past",
+      "route": "pages/today/index",
+      "nodes": 46,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ae4ac99d46b2a35aac702fb9571142487aa1ab55f12bed029de81fd709374c6f",
+      "unverified": []
+    },
+    {
+      "name": "ocean--past",
+      "route": "pages/today/index",
+      "nodes": 46,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "5927f23ce0b3ec63e20edec7203ee0453b3a35b92b352914ba622344777854bd",
+      "unverified": []
+    },
+    {
+      "name": "tech--past",
+      "route": "pages/today/index",
+      "nodes": 46,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ae18e1572e0526bebbcfd686a1b4aaadefcda2fed07eb36e87ecfaee8f1fcfdd",
+      "unverified": []
+    },
+    {
+      "name": "original--empty",
+      "route": "pages/today/index",
+      "nodes": 34,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "0f7a1bf558074711360f609354f4ca3b54a34ba58dc1be6cbc2a93ab6c30deb0",
+      "unverified": []
+    },
+    {
+      "name": "garden--empty",
+      "route": "pages/today/index",
+      "nodes": 34,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "6e7b732c72567ea17ed168f4fe65b36e27c5a812f53a58aa367e9ad96f280534",
+      "unverified": []
+    },
+    {
+      "name": "space--empty",
+      "route": "pages/today/index",
+      "nodes": 34,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "05935159d96b01cc70cf7c758b37c9bf59de7e68362c7d1d6f3a42a8ca476230",
+      "unverified": []
+    },
+    {
+      "name": "midnight--empty",
+      "route": "pages/today/index",
+      "nodes": 34,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4e8f6cca39475be0f467f94030be544ded99b6162eb506ad214b5b77887beb88",
+      "unverified": []
+    },
+    {
+      "name": "ocean--empty",
+      "route": "pages/today/index",
+      "nodes": 34,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "d3d96443f7c3e15847484ff70f71eb44396a67733d2e3d64b7ac029deb2bc4d7",
+      "unverified": []
+    },
+    {
+      "name": "tech--empty",
+      "route": "pages/today/index",
+      "nodes": 34,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "dfd1cd8ed30a66ea6d3643660f37b338b12588ccef8949ac87086065e6473f3f",
+      "unverified": []
+    },
+    {
+      "name": "original--clash",
+      "route": "pages/today/index",
+      "nodes": 53,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c3c70bf8f61860eab606e114c65bff953bfc817e411986ef480614d25253b63b",
+      "unverified": []
+    },
+    {
+      "name": "garden--clash",
+      "route": "pages/today/index",
+      "nodes": 53,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "fe00a98dd1ae2cb25fc4bcdd8e7c4c9c53a2665dd142dc62784dc0fd4ba5a4c4",
+      "unverified": []
+    },
+    {
+      "name": "space--clash",
+      "route": "pages/today/index",
+      "nodes": 53,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "5c06d93171ff5871223b2998d6b2dfa2e1eb44d4a489bdeafb9d5c30dba1374d",
+      "unverified": []
+    },
+    {
+      "name": "midnight--clash",
+      "route": "pages/today/index",
+      "nodes": 53,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "f2be1cee578759060b7ff073471ee09fc4d856ab0d7ab0bdd9920c07ce4fe99c",
+      "unverified": []
+    },
+    {
+      "name": "ocean--clash",
+      "route": "pages/today/index",
+      "nodes": 53,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c44220d82843452f3bf3e6280515222327ef0b1eae3039240ee2e46c2bd145c1",
+      "unverified": []
+    },
+    {
+      "name": "tech--clash",
+      "route": "pages/today/index",
+      "nodes": 53,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "f5135e45a49bdbbf634fe8ba7ce261179dec6f953f4a37eb977377351454631e",
+      "unverified": []
+    },
+    {
+      "name": "original--warning",
+      "route": "pages/today/index",
+      "nodes": 52,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ddf6d57e8640d25c56d4aa22b7efb24d9c938706f0fe92d56c08aa6cad12978b",
+      "unverified": []
+    },
+    {
+      "name": "garden--warning",
+      "route": "pages/today/index",
+      "nodes": 52,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "45479947224a2695902c872137937159d186cdfc41058ca1337105eb54bba43a",
+      "unverified": []
+    },
+    {
+      "name": "space--warning",
+      "route": "pages/today/index",
+      "nodes": 52,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4ffa7530c6c66b8caf99b9a299f6a41506b75e3fa09edff8caffce9fe61e7f2a",
+      "unverified": []
+    },
+    {
+      "name": "midnight--warning",
+      "route": "pages/today/index",
+      "nodes": 52,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "155e273d1c49bfae5c1e5b1a29c19096e44bdfb95e7669943af4e317cb4d0d84",
+      "unverified": []
+    },
+    {
+      "name": "ocean--warning",
+      "route": "pages/today/index",
+      "nodes": 52,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4f275a4ece73d28df09fe6293e02862414734d8f5fe1cad839d7515d35a9bf7d",
+      "unverified": []
+    },
+    {
+      "name": "tech--warning",
+      "route": "pages/today/index",
+      "nodes": 52,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ebfa6ab4429ca832cde7354c92e80cce08b304083e664e9bed9fba5920edb05b",
+      "unverified": []
+    },
+    {
+      "name": "original--load",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "29309db9a5702d537a145c4dd220b165b1fd0fda27d75925c6b71801b285e645",
+      "unverified": []
+    },
+    {
+      "name": "garden--load",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "82a91e3a26692cd7cd5b3117a863846a57a94e89e4d2cf5339e2fd4f9b865ef9",
+      "unverified": []
+    },
+    {
+      "name": "space--load",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "fe445cc687c52dfa6330937f618c02148123d2968c7616fef49879731047b55e",
+      "unverified": []
+    },
+    {
+      "name": "midnight--load",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "01667a5e6aef9c32df921504302356e8e4a9a726e0bdac0ed433763dcbb5f93b",
+      "unverified": []
+    },
+    {
+      "name": "ocean--load",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "cfea263f20b3974bb104031c5d017abdc656e85a2638963d99c45cd256347da2",
+      "unverified": []
+    },
+    {
+      "name": "tech--load",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c541fa5d62629817e8aa3de339cadbef343f23f5c856d84f309c2d347a41aa7b",
+      "unverified": []
+    },
+    {
+      "name": "original--error",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c42d40fcb2ac27915e826982df858ca1ed3e0af7366a338f292ba887a1ca13f7",
+      "unverified": []
+    },
+    {
+      "name": "garden--error",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "1a3303249b8d31de99c2a2d9ed36a7903dc447892f13caf059e23e6851b075ca",
+      "unverified": []
+    },
+    {
+      "name": "space--error",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "645816ca29c8c703eb29ebf2629a3d01c82e8803a6390fad4f071175b89ef052",
+      "unverified": []
+    },
+    {
+      "name": "midnight--error",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "3e595f99e4c78c70f7bab140cc222b29e4d95f78888baa7f71b81531b8d18d71",
+      "unverified": []
+    },
+    {
+      "name": "ocean--error",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4fc9d84c0835a55642a065f46294fd17da07a919649f811928c9bd1d29033ca8",
+      "unverified": []
+    },
+    {
+      "name": "tech--error",
+      "route": "pages/today/index",
+      "nodes": 35,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c86feaf72c664e2279fa1d723ea9c2633a96cf9475fe3c67e83e3c4a86da98f1",
+      "unverified": []
+    },
+    {
+      "name": "original--review",
+      "route": "pages/today/index",
+      "nodes": 51,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "253385c0492db1932d7ff562638840cc6d33cae1c55a997a3bef2153fe3de8ff",
+      "unverified": []
+    },
+    {
+      "name": "garden--review",
+      "route": "pages/today/index",
+      "nodes": 51,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "a9be04ad450c5392a7ef674bfac84ac8d7ff30f1b4e2b8bb96e067079feff467",
+      "unverified": []
+    },
+    {
+      "name": "space--review",
+      "route": "pages/today/index",
+      "nodes": 51,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "34c6c15da5a9bb87103bef00d181eb1eb7a4ec9b9e94462a2b4f9131ef8fe0f0",
+      "unverified": []
+    },
+    {
+      "name": "midnight--review",
+      "route": "pages/today/index",
+      "nodes": 51,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "7f8cd50ccae731f5d77b116c3594ab5068eacf9273e83409579e7f40b8688706",
+      "unverified": []
+    },
+    {
+      "name": "ocean--review",
+      "route": "pages/today/index",
+      "nodes": 51,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "0fcbdc0d04ef54176266725aad3cd3c3a96e5a540f069b1c9d165da7c08e89c8",
+      "unverified": []
+    },
+    {
+      "name": "tech--review",
+      "route": "pages/today/index",
+      "nodes": 51,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "5ad9507f022d7762087f72316e73ca6aaeeaf13d0b064ecf981582ee8eeefa1e",
+      "unverified": []
+    },
+    {
+      "name": "original--viewer",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "7026dbfeb9a341eccd1117cecf782ae1524093c8a44786e3206f59b885408469",
+      "unverified": []
+    },
+    {
+      "name": "garden--viewer",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "9a0b700689bbb2e114a476853dadecca965cbe091d8a7dc620f4f3cfc032a69e",
+      "unverified": []
+    },
+    {
+      "name": "space--viewer",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ee7fd2bfe5bc34704ec92d778cbd4c57d405c07b3bcab25cbd18af63a1c7c615",
+      "unverified": []
+    },
+    {
+      "name": "midnight--viewer",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "216d0f1cc45d61509b7dfb4d8c0f7bbee649733f3fe58db098ed96953c5048c8",
+      "unverified": []
+    },
+    {
+      "name": "ocean--viewer",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "719a616a31d63fc45857082a0a100c54f2257d1c36accf379c60a9309ed710ce",
+      "unverified": []
+    },
+    {
+      "name": "tech--viewer",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "9400258455ccdd5ae765d5d8c7a0ee0ebede638d4b4bc4d1516172edb4f1df51",
+      "unverified": []
+    },
+    {
+      "name": "original--long",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "bd5c3f60030bcc3f5495c753d34d2dcd31b238a2e20980b81e4c374a9efb21cf",
+      "unverified": []
+    },
+    {
+      "name": "garden--long",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "63faf7aa03a6b0381c9434c80e3f714ad93c0037f44fa762a0d82d84c92c96f9",
+      "unverified": []
+    },
+    {
+      "name": "space--long",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "671d9131e049691dae2d539661f8371d65c45e04c4a15afcf963971045408221",
+      "unverified": []
+    },
+    {
+      "name": "midnight--long",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "5aa87c11c2629c4dcdc6212b8e2640c812dd1a67add2700d64c7ad5083d97bad",
+      "unverified": []
+    },
+    {
+      "name": "ocean--long",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "47558523c1e9d9b2815a65d9935ab56c0bcb0aa8e15b9395dde5e1ab2570f098",
+      "unverified": []
+    },
+    {
+      "name": "tech--long",
+      "route": "pages/today/index",
+      "nodes": 50,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "2b37f8aaa6c5b9ef22e6afedd5ba36f3932ac9ee0f6286cb39ec63babf1a5bb2",
+      "unverified": []
+    },
+    {
+      "name": "original--create",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "9816e2b828c729dff42c807254a01c5f8e2548cf8d0f034eaa496ac0b6e5433e",
+      "unverified": []
+    },
+    {
+      "name": "garden--create",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "111faffd8a5c8013d04ea4b7592f2e5132811b52bb4e6d02a477d30b7a685f1d",
+      "unverified": []
+    },
+    {
+      "name": "space--create",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "eb9095caf6dbf1ebe21dcc680ace47587ec438d522a7c6d51d9a088285364b6c",
+      "unverified": []
+    },
+    {
+      "name": "midnight--create",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b8dba570055b7150e1ad270f9d89f8df7aed2e4a883294b855c93865ab63b662",
+      "unverified": []
+    },
+    {
+      "name": "ocean--create",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "451961b364b7bff33cda0b444089c8289b7a1c669e8bd0e396a2b5fe46c9b692",
+      "unverified": []
+    },
+    {
+      "name": "tech--create",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "364a8b78da2dae5dadc6007296d7671ff46c4d100e5aa4ab14b6eaf72f31b277",
+      "unverified": []
+    },
+    {
+      "name": "original--edit",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "a11c96f9f9fa503f6249e917ddeabfaca76ebcd8c9bed38957490a91a6a3ec01",
+      "unverified": []
+    },
+    {
+      "name": "garden--edit",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "85a3a40a2a3df7f5d511cee132bf56158fe4dbd978c0529a4b5a6cce2cdcd4b7",
+      "unverified": []
+    },
+    {
+      "name": "space--edit",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "6d69e489dd59b200d73a542e4ae7c52902ecdfa04e1abd3422313dd88b37ffb1",
+      "unverified": []
+    },
+    {
+      "name": "midnight--edit",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "2809a6ea4ba79ac05a4261635661244cf708536a40561f434c99d578283ee9ca",
+      "unverified": []
+    },
+    {
+      "name": "ocean--edit",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b682a2a4cc8a15aa106a84a1d7f93d9a9af38579234a0c51e82dd94716867ac9",
+      "unverified": []
+    },
+    {
+      "name": "tech--edit",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "19f06e4ecc559c2922d202093d4d09969214a860123060af26aad12c544806fd",
+      "unverified": []
+    },
+    {
+      "name": "original--work",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "33eab83a68a0a634a113c1f6c2f572fcb0cf9d8bb5f3b0cb21707639191d4d95",
+      "unverified": []
+    },
+    {
+      "name": "garden--work",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "05010f230871e50ff730c0efbd38380a1164109887478bd93d48cc9e0be42aed",
+      "unverified": []
+    },
+    {
+      "name": "space--work",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "20e0cd4705835a88df99116693b70eeb184678b63e8d95fd71e85b9aa10fa810",
+      "unverified": []
+    },
+    {
+      "name": "midnight--work",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "e46b9375b2b194d05a345392e2cadd6f68315a147948c62abc519ad47bd66b23",
+      "unverified": []
+    },
+    {
+      "name": "ocean--work",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "983c3765332bf3dbdab77e87579ab86ccb83bf08afe7f356bf9c787b4a39f50c",
+      "unverified": []
+    },
+    {
+      "name": "tech--work",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "bf627cdf28fc178c4c7845fa3d24b423289719969a9f05fb59b52235a6ff6362",
+      "unverified": []
+    },
+    {
+      "name": "original--remove",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "6b47112f57a136940b5b461a5129844fb62114543d100d85b69b6eaf9bf9e612",
+      "unverified": [
+        "NOT_RUN: native delete confirmation and cancel; capture shows the repeated-series editor"
+      ]
+    },
+    {
+      "name": "garden--remove",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4aa12f79065c0fa1efb0f60f9ebbf84ca5ccfac8a26b09e9d4d4fcde3ccfbeeb",
+      "unverified": [
+        "NOT_RUN: native delete confirmation and cancel; capture shows the repeated-series editor"
+      ]
+    },
+    {
+      "name": "space--remove",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "387c8acf4c71addb24048935066606ee662c038a5adcbdf81408750c14cfc7b3",
+      "unverified": [
+        "NOT_RUN: native delete confirmation and cancel; capture shows the repeated-series editor"
+      ]
+    },
+    {
+      "name": "midnight--remove",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c4e7727d55805776fd978ce7aaa4b2bceb646c0ebe105d5c0a89bf6650bd94cf",
+      "unverified": [
+        "NOT_RUN: native delete confirmation and cancel; capture shows the repeated-series editor"
+      ]
+    },
+    {
+      "name": "ocean--remove",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "6ab3d799446719f41b42e913635d57d45102b92a3ebfcdb951d27a567a56f19c",
+      "unverified": [
+        "NOT_RUN: native delete confirmation and cancel; capture shows the repeated-series editor"
+      ]
+    },
+    {
+      "name": "tech--remove",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "daee5fb98e6871adcbfcd311547608c0b1ecb9d89a7f9b60981ca8ccb426c8fc",
+      "unverified": [
+        "NOT_RUN: native delete confirmation and cancel; capture shows the repeated-series editor"
+      ]
+    },
+    {
+      "name": "original--saving",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "99ba08cd864486eacacbdf8dd419e21cfe69285218602c7c40d6ecb70c5e6f86",
+      "unverified": []
+    },
+    {
+      "name": "garden--saving",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "bf8830011ec2881734e6951583d44d2ffe46c5ee8105f5d95861a4e91c504768",
+      "unverified": []
+    },
+    {
+      "name": "space--saving",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "d86de901f8d6f524eb1e9943b67fa4aa3f4f035c9c4a9cb504864a3be10237b5",
+      "unverified": []
+    },
+    {
+      "name": "midnight--saving",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "e3da3e09cb7547af0b255336d61248828a8187cd0858f95cc1b688058a985527",
+      "unverified": []
+    },
+    {
+      "name": "ocean--saving",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "cfdadeecc8ff2465249eead69c0f013323a739b86a4bcb65e6b147ba820eb481",
+      "unverified": []
+    },
+    {
+      "name": "tech--saving",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "66020adfef9cd7289bc22d477e5a6100e6c1e02fde9c8b6f53f9fddbba03d0fe",
+      "unverified": []
+    },
+    {
+      "name": "original--failed",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "62075cf6f5f73072c499d5c4dcfd46ed414dcf56de8cf345cdd3708d70095a8e",
+      "unverified": []
+    },
+    {
+      "name": "garden--failed",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b71e57686133aa2926e85ed9dcda62361a44116999af00bfe50ed8c3f12db515",
+      "unverified": []
+    },
+    {
+      "name": "space--failed",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "67b13eb553be85cf933881d070e32b2a7b2d58d2b39337f1423d687051b0ce55",
+      "unverified": []
+    },
+    {
+      "name": "midnight--failed",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b693c9d8cd1143cd1d77e67cfb29f17215b386f19637b19246068041e2ccdea7",
+      "unverified": []
+    },
+    {
+      "name": "ocean--failed",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "6c393d7913d6eb6befad08a78852ba393556eeead1399c00f1d85b13aa83e346",
+      "unverified": []
+    },
+    {
+      "name": "tech--failed",
+      "route": "pages/today/index",
+      "nodes": 68,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "585cda114e5b691d3a6f1b4cacb936e3232ff6addcb08696937f196d363e0c5e",
+      "unverified": []
+    },
+    {
+      "name": "original--keyboard",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "6921fc5f87bc9d910910279d3bacbf268ab6493c17b453d3f21633daf3f6018f",
+      "unverified": [
+        "NOT_RUN: actual native keyboard, focus and keyboard avoidance; capture shows the input editor"
+      ]
+    },
+    {
+      "name": "garden--keyboard",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b82242d00b84c3728630ce31b5edc05e593eb1163acdc1d03914bbd0c54cfa69",
+      "unverified": [
+        "NOT_RUN: actual native keyboard, focus and keyboard avoidance; capture shows the input editor"
+      ]
+    },
+    {
+      "name": "space--keyboard",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4092c0e899e6e2f6084421ff24b4813fdcf820a1d6422ee7cf0c586ba0802933",
+      "unverified": [
+        "NOT_RUN: actual native keyboard, focus and keyboard avoidance; capture shows the input editor"
+      ]
+    },
+    {
+      "name": "midnight--keyboard",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "52ddf7eebb7a9b939fb04f8c3e0cd3061768b078537e5d6dad1caf87243b9af1",
+      "unverified": [
+        "NOT_RUN: actual native keyboard, focus and keyboard avoidance; capture shows the input editor"
+      ]
+    },
+    {
+      "name": "ocean--keyboard",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "a643662022aafa9fb701cee7604e7b96209087a578a4b69eed5b8b88b2b19eca",
+      "unverified": [
+        "NOT_RUN: actual native keyboard, focus and keyboard avoidance; capture shows the input editor"
+      ]
+    },
+    {
+      "name": "tech--keyboard",
+      "route": "pages/today/index",
+      "nodes": 67,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "2d970f6b64c66304c320be32ccfbc4ded41bd3793b4bd8cb78018d8934f83632",
+      "unverified": [
+        "NOT_RUN: actual native keyboard, focus and keyboard avoidance; capture shows the input editor"
+      ]
+    },
+    {
+      "name": "original--midnight",
+      "route": "pages/today/index",
+      "nodes": 69,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "f837db4e15be4f696125773994b6420591c0d7837799ad1dbc855c558aa1609b",
+      "unverified": [
+        "NOT_RUN: actual clock transition; cross-day notice and preserved draft are injected"
+      ]
+    },
+    {
+      "name": "garden--midnight",
+      "route": "pages/today/index",
+      "nodes": 69,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "8e146895948d03ab4d9987fb6c02a2e89c6809faa233530723d13020893dd831",
+      "unverified": [
+        "NOT_RUN: actual clock transition; cross-day notice and preserved draft are injected"
+      ]
+    },
+    {
+      "name": "space--midnight",
+      "route": "pages/today/index",
+      "nodes": 69,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b4003df751171b11312ccff8696de5cb2f466295eb27737bd72c80bbd08127d0",
+      "unverified": [
+        "NOT_RUN: actual clock transition; cross-day notice and preserved draft are injected"
+      ]
+    },
+    {
+      "name": "midnight--midnight",
+      "route": "pages/today/index",
+      "nodes": 69,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "9e29d3769606c713fffdb5a9167989a59472345ed61aa20a8699855e092cc61d",
+      "unverified": [
+        "NOT_RUN: actual clock transition; cross-day notice and preserved draft are injected"
+      ]
+    },
+    {
+      "name": "ocean--midnight",
+      "route": "pages/today/index",
+      "nodes": 69,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "d0cda1aa0f87fab8e05d033e5d331b4368d27e7c8f77475adc5cef825b59bdff",
+      "unverified": [
+        "NOT_RUN: actual clock transition; cross-day notice and preserved draft are injected"
+      ]
+    },
+    {
+      "name": "tech--midnight",
+      "route": "pages/today/index",
+      "nodes": 69,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "07c1328370d4af64d6cf09c3fd58085da919aca5cfbffd19840961f2c32e2a5b",
+      "unverified": [
+        "NOT_RUN: actual clock transition; cross-day notice and preserved draft are injected"
+      ]
+    },
+    {
+      "name": "original--folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "9a2f9076c0c14516b2439e71f3fbf1b2db0f1396d575fdc754f57b28d9b40c45",
+      "unverified": []
+    },
+    {
+      "name": "garden--folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "48e4212612d85206b04e4dae3d4a80a0f9b146f45dcad64ac6ca928a9dc43bac",
+      "unverified": []
+    },
+    {
+      "name": "space--folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "e6643bdaa6682be5d9ba111e65da5a83654d3f2ea3f897fdbf2c898a79b7dc85",
+      "unverified": []
+    },
+    {
+      "name": "midnight--folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "992273150d2ad597c372c59815914a1044dfd7b615c41e48560b1bab03afe63a",
+      "unverified": []
+    },
+    {
+      "name": "ocean--folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4e9f053afb47035e6d4f7e089873a876812c69b0792d5bfce58002f4b7b04364",
+      "unverified": []
+    },
+    {
+      "name": "tech--folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "548b6f38f1698d7e483974b33b52cf3030265b619908040db338a6c05e705688",
+      "unverified": []
+    },
+    {
+      "name": "original--unknown",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "41b1833c48354065c2ff62ad11b190a890c1b4df7b15515cbb63b75f387c9f89",
+      "unverified": []
+    },
+    {
+      "name": "garden--unknown",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "aa8a00c790a586782dbc571507a8fe1a9b079e8fed3bf3da1f0c264aaf5ac112",
+      "unverified": []
+    },
+    {
+      "name": "space--unknown",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "3f22b3a1b64ef37650db172b1cd98658f46589203d3626bd53446cd9402d7e96",
+      "unverified": []
+    },
+    {
+      "name": "midnight--unknown",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "1482413d398bc991c138670b7907aa85b680add87ceb322019d411ef61d7a52a",
+      "unverified": []
+    },
+    {
+      "name": "ocean--unknown",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "ace0c8b11f22d716767c02cf7a8626c7682875af2712ce07f1e8401bf3dbf677",
+      "unverified": []
+    },
+    {
+      "name": "tech--unknown",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "cd6053ba25e956c0b71542889a17d0af48fa0d3a766c17cb1035147b502363d0",
+      "unverified": []
+    },
+    {
+      "name": "original--guide-removed",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "565aef956d54c6fb164cccd20854af8844f5df1114f6ce7ac5abbdc1ddcc7062",
+      "unverified": []
+    },
+    {
+      "name": "garden--guide-removed",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "94911479cc98b1ff83156bfc4efe6226db29c2680b6dd82b052d941ffe95191a",
+      "unverified": []
+    },
+    {
+      "name": "space--guide-removed",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "322a2e3899e03463266b93bd642c680fd5b24816f2978a9d76dae25c0ea26e2d",
+      "unverified": []
+    },
+    {
+      "name": "midnight--guide-removed",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "07cb8b1e4b875995a25363171a2759b40fc42e52d5557abca339166b28c98169",
+      "unverified": []
+    },
+    {
+      "name": "ocean--guide-removed",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "63b7430fd265afbfa397d960b6d9bf9282f2b04ae4b9317bff65933bd1b13a0c",
+      "unverified": []
+    },
+    {
+      "name": "tech--guide-removed",
+      "route": "pages/today/index",
+      "nodes": 48,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "0d547ada6873acba24062ab12a98b1de61c6286ae102b743b2f92faf9341d05b",
+      "unverified": []
+    },
+    {
+      "name": "original--daily-open",
+      "route": "pages/today/index",
+      "nodes": 22,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "d17aaecc5008cf450cf9e1f1bfdd002e332d2d11fe35a7361f97c21796bae5be",
+      "unverified": []
+    },
+    {
+      "name": "garden--daily-open",
+      "route": "pages/today/index",
+      "nodes": 22,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "b3bd232f75fad22748dccecbf02b617274ec973dbcf224627585a9fb661eb229",
+      "unverified": []
+    },
+    {
+      "name": "space--daily-open",
+      "route": "pages/today/index",
+      "nodes": 22,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "1e4c8088738546dcb5e227eef8086299540f88c7409d7b970df6cce8e65ec96b",
+      "unverified": []
+    },
+    {
+      "name": "midnight--daily-open",
+      "route": "pages/today/index",
+      "nodes": 22,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "eee878fd5b39a1075b637c3d85819a2b5b000910213da1614728cfe4eba47fcf",
+      "unverified": []
+    },
+    {
+      "name": "ocean--daily-open",
+      "route": "pages/today/index",
+      "nodes": 22,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "bba384fc3e06ff6ba5b02fb9013f7dd9b42bf8045578e49f6ebec382829a475d",
+      "unverified": []
+    },
+    {
+      "name": "tech--daily-open",
+      "route": "pages/today/index",
+      "nodes": 22,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "a681eda560275657a8860c254880740d6b9bf534b5498505ef387ef932be9d87",
+      "unverified": []
+    },
+    {
+      "name": "original--daily-complete",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "edbf8abc1734bfdebed30e44fcd4dc3f65ba0781a547550108f8e02226f9a28f",
+      "unverified": []
+    },
+    {
+      "name": "garden--daily-complete",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c235986976706f7b84d4b92f9a9c079e07d4f9a9d2fb0004c28d222db71dd223",
+      "unverified": []
+    },
+    {
+      "name": "space--daily-complete",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "fd631d6f7aa239d30b45865b69d482eebfe8f9920ec76367d3037294a3148355",
+      "unverified": []
+    },
+    {
+      "name": "midnight--daily-complete",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "f2a38798d3596e000b8c2f3cd9a8fd0860f24e47b5b6ba5fa0f2d5c8209c675e",
+      "unverified": []
+    },
+    {
+      "name": "ocean--daily-complete",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "201aaa49592b95efb7ed9711e05720e8fff54e7f1194af6ccf9962c5ea9e13e6",
+      "unverified": []
+    },
+    {
+      "name": "tech--daily-complete",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "7bdedcd7393782cd3af7607490d7a92bd8743c1ed17fec5b13dbc1bf38b22249",
+      "unverified": []
+    },
+    {
+      "name": "original--daily-folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "32e38045bd6926e003b21fe501fcc01fab496e542b3fe8f5839ea1d1cbfe908c",
+      "unverified": []
+    },
+    {
+      "name": "garden--daily-folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "797e177c23ca5ce29261f3e27ad19447132b241a18330db18ea86ad7e1c124d1",
+      "unverified": []
+    },
+    {
+      "name": "space--daily-folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "c92e577b8028f335b91fa6451f7354d42e6dd34ec045704bf9580139480c8dd5",
+      "unverified": []
+    },
+    {
+      "name": "midnight--daily-folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "992273150d2ad597c372c59815914a1044dfd7b615c41e48560b1bab03afe63a",
+      "unverified": []
+    },
+    {
+      "name": "ocean--daily-folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "4453b91b57c2dd72da379290f9670ff4dddc01f30ac81bc019b445ad17ab0456",
+      "unverified": []
+    },
+    {
+      "name": "tech--daily-folded",
+      "route": "pages/today/index",
+      "nodes": 19,
+      "validation_errors": [],
+      "horizontal_overflow": [],
+      "touch_errors": [],
+      "screenshot_errors": [],
+      "screenshot_sha256": "548b6f38f1698d7e483974b33b52cf3030265b619908040db338a6c05e705688",
+      "unverified": []
+    }
+  ],
+  "failures": [],
+  "not_run": [],
+  "elapsed_ms": 133790,
+  "source_manifest_sha256": "72d8b753785bfe5d2b6cce30b937da132ebbd64237609262167ee82ef0704cd7",
+  "native_actions_status": "NOT_RUN",
+  "physical_device_status": "NOT_RUN",
+  "acceptance_scope": "synthetic native presentation; real keyboard/delete dialog/clock transitions, business E2E and physical devices require separate evidence"
+}

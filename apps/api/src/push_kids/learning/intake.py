@@ -38,6 +38,12 @@ from push_kids.platform.errors import ConflictError, ForbiddenError, NotFoundErr
 from push_kids.platform.time import local_date, utcnow
 
 
+class AutomaticIntakeDisabledError(ConflictError):
+    """The automatic command was declined before creating a submission or intent."""
+
+    code = "automatic_intake_disabled"
+
+
 def has_pending(db: Session, family_id: str, excluding_child_id: str) -> bool:
     return (
         db.scalar(
@@ -113,7 +119,11 @@ def _freeze_curriculum(
     db: Session, profile: Child, sub: LearningSubmission, options: IntakeOptions
 ) -> dict:
     family, child = str(profile.family_id), str(profile.id)
-    snapshot = CurriculumPreferences.snapshot(db, family, child).model_dump(mode="json")
+    snapshot = CurriculumPreferences.snapshot(
+        db, family, child, local_date(sub.occurred_at)
+    ).model_dump(mode="json")
+    # Stored preferences retain legacy text; only new batches consume date-derived context.
+    snapshot["items"] = snapshot["effective_items"]
     year = school_year(local_date(sub.occurred_at))
     historical = year != school_year(local_date())
     snapshot.update(
@@ -125,7 +135,7 @@ def _freeze_curriculum(
         school_year=year,
     )
     if historical:
-        snapshot.update(items=[], total_count=0, revision=0, grade_revision=0)
+        snapshot.update(items=[], effective_items=[], total_count=0, revision=0, grade_revision=0)
     override = options.curriculum_context
     ids = {item["subject_id"] for item in snapshot["items"]}
     if override and override.get("subject_id"):
@@ -290,7 +300,7 @@ def start(
             )
         ).scalar_one()
     if options.save_mode == "auto" and not enabled:
-        raise ConflictError("当前未启用识别并保存，请使用手动确认")
+        raise AutomaticIntakeDisabledError("当前未启用识别并保存，请使用手动确认")
     if db.scalar(
         select(SubmissionRequest.id).where(
             SubmissionRequest.family_id == family, SubmissionRequest.idempotency_key == key

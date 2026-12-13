@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "spec_revision": "UI-INTERACTION-SPEC-06",
+  "design_revision": "DREV-20261212-UI-INTERACTION-06",
+  "state": "AWAITING_APPROVAL",
+  "source_sha256": "0b44520e58dbdc915fdb4919349c205fcd7c519389e5630c7161758f25d9e3f5",
+  "generator_sha256": "18909aa010d6a750e94a2e6a765bccdd720719757da8ce05a5d05f9b9278aaaf",
+  "source05_unchanged": true,
+  "design_cases": 72,
+  "pngs_checked": 144,
+  "console_or_external_request_errors": 0,
+  "future_notice_cases": 12,
+  "schedule_header_contract": "title/count, Add (writer only), trailing fold arrow; DOM and geometry order match; all targets at least44px",
+  "production_files_read": [
+    {
+      "path": "apps/miniprogram/pages/today/index.wxml",
+      "sha256": "de1db71407d78e7fcd6fa6c356f76f1536e5cee5516ae0d2c1215b5993cf2821"
+    },
+    {
+      "path": "apps/miniprogram/pages/today/index.js",
+      "sha256": "1e03c3ef49cff9eca3835fe928144c8bb3e84f28ba6da48313aa0a53d3c1c50e"
+    },
+    {
+      "path": "apps/miniprogram/components/schedule-panel/index.wxml",
+      "sha256": "02b7e430d013437992ba5cda5fc98f65f3fa6e1f7a9398b1a2b5c0102a8d6f31"
+    },
+    {
+      "path": "apps/miniprogram/components/schedule-panel/index.wxss",
+      "sha256": "cf79120b2202a7ccad36b74a71c69d3b12c65f3bedb324b168f26495f64bf276"
+    }
+  ],
+  "production_writes_in_this_task": 0,
+  "production_status": "future banner already absent; schedule control order remains old until approved implementation",
+  "native_device_cloud_checks": "NOT_RUN",
+  "native_port_or_production_file_reservation": false,
+  "resource_coordination": "Current export completed exit0; no additional browser/native batches queued after load-coordination advice."
+}

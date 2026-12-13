@@ -1,0 +1,24 @@
+{
+  "identify-knowledge": {
+    "targets": {
+      "name": "education_knowledge_targets",
+      "schema": "schemas/identify-knowledge/targets.json"
+    },
+    "scope_quote_correction": {
+      "name": "education_knowledge_scope_quotes",
+      "schema": "schemas/identify-knowledge/scope_quote_correction.json"
+    },
+    "align": {
+      "name": "education_knowledge_align",
+      "schema": "schemas/identify-knowledge/align.json"
+    },
+    "directory": {
+      "name": "education_knowledge_discovery",
+      "schema": "schemas/identify-knowledge/directory.json"
+    },
+    "indicator": {
+      "name": "education_knowledge_discovery",
+      "schema": "schemas/identify-knowledge/indicator.json"
+    }
+  }
+}

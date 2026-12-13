@@ -34,6 +34,8 @@ def run_mistake(
     family, child, sid, jid = str(sub.family_id), str(sub.child_id), str(sub.id), str(job.id)
     attempt, lease = job.attempts, job.lease_until
     settings = json.loads(str(sub.input_text))
+    if "contract_version" in settings:
+        raise ConflictError("新版材料不能通过旧版任务处理")
     db.commit()
     checks = settings.pop("checks")
     if len(paths) != len(checks):

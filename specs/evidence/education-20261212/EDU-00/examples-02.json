@@ -1,0 +1,1955 @@
+{
+  "revision": "EDU-CONTRACTS-02",
+  "scope": "Synthetic, independent examples. Semantic scenarios are specifications only.",
+  "pass": [
+    {
+      "schema": "QuestionPage",
+      "data": {
+        "snapshot": "0000000000000000000000000000000000000000000000000000000000000000",
+        "items": [
+          {
+            "question_id": "q1",
+            "parent_question_id": null,
+            "display_locator": "1",
+            "reading_order": 1,
+            "subject_id": "chinese",
+            "subject_resolution": "resolved",
+            "transcription_status": "readable",
+            "summary": "写出清字",
+            "source_count": 1,
+            "issue": null
+          },
+          {
+            "question_id": "q2",
+            "parent_question_id": null,
+            "display_locator": "1",
+            "reading_order": 2,
+            "subject_id": "math",
+            "subject_resolution": "resolved",
+            "transcription_status": "readable",
+            "summary": "比较两个数",
+            "source_count": 1,
+            "issue": null
+          },
+          {
+            "question_id": "q3",
+            "parent_question_id": null,
+            "display_locator": "1",
+            "reading_order": 3,
+            "subject_id": "english",
+            "subject_resolution": "resolved",
+            "transcription_status": "readable",
+            "summary": "询问许可",
+            "source_count": 1,
+            "issue": null
+          }
+        ],
+        "next_cursor": null
+      }
+    },
+    {
+      "schema": "SourceRef",
+      "data": {
+        "source_id": "s1",
+        "question_id": "q1",
+        "role": "stem",
+        "quote": "写出清字",
+        "media_id": "m1",
+        "page_ordinal": 1,
+        "coordinate_space": "uploaded_1000",
+        "region": [
+          0,
+          2,
+          300,
+          440
+        ],
+        "transform_version": 1
+      }
+    },
+    {
+      "schema": "SourceRef",
+      "data": {
+        "source_id": "s2",
+        "question_id": "q2",
+        "role": "stem",
+        "quote": "比较两个数",
+        "media_id": "m1",
+        "page_ordinal": 1,
+        "coordinate_space": "uploaded_1000",
+        "region": [
+          300,
+          450,
+          600,
+          600
+        ],
+        "transform_version": 1
+      }
+    },
+    {
+      "schema": "SourceRef",
+      "data": {
+        "source_id": "s3",
+        "question_id": "q3",
+        "role": "stem",
+        "quote": "询问许可",
+        "media_id": "m1",
+        "page_ordinal": 1,
+        "coordinate_space": "uploaded_1000",
+        "region": [
+          300,
+          600,
+          900,
+          800
+        ],
+        "transform_version": 1
+      }
+    },
+    {
+      "schema": "SourceRef",
+      "data": {
+        "source_id": "s4",
+        "question_id": "q2",
+        "role": "stem",
+        "quote": "第二个数",
+        "media_id": "m2",
+        "page_ordinal": 2,
+        "coordinate_space": "uploaded_1000",
+        "region": [
+          0,
+          2,
+          300,
+          440
+        ],
+        "transform_version": 1
+      }
+    },
+    {
+      "schema": "SourceRef",
+      "data": {
+        "source_id": "s5",
+        "question_id": "q4",
+        "role": "instruction",
+        "quote": "认读",
+        "text_key": "text-1",
+        "start": 0,
+        "end": 2,
+        "media_id": null,
+        "page_ordinal": null,
+        "coordinate_space": "text",
+        "transform_version": null,
+        "region": []
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "hanzi",
+        "character": "清",
+        "pinyin": [
+          "qīng"
+        ],
+        "radical": "氵",
+        "words": [],
+        "observed_actions": [
+          "书写"
+        ],
+        "confusable_source_ids": [],
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "word",
+        "language": "en",
+        "lemma": "bank",
+        "sense": "river edge",
+        "proper_name": false,
+        "part_of_speech": "noun",
+        "pronunciation": null,
+        "collocations": [],
+        "example": null,
+        "translation": "河岸",
+        "unit": null,
+        "theme": null,
+        "order": null,
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "poem",
+        "title": "春日小诗",
+        "author": null,
+        "text_version": null,
+        "lines": [],
+        "excerpt": null,
+        "work_part": null,
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "sentence",
+        "language": "en",
+        "function": "请求许可",
+        "canonical_pattern": "Can I + 动作?",
+        "conditions": [],
+        "sentence": "Can I go?",
+        "segments": [
+          {
+            "text": "Can",
+            "role": "fixed"
+          },
+          {
+            "text": " ",
+            "role": "space"
+          },
+          {
+            "text": "I",
+            "role": "fixed"
+          },
+          {
+            "text": " ",
+            "role": "space"
+          },
+          {
+            "text": "go",
+            "role": "slot"
+          },
+          {
+            "text": "?",
+            "role": "punctuation"
+          }
+        ],
+        "examples": [],
+        "translation": null,
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "math",
+        "problem_family": "线段计数",
+        "objects": [
+          "端点"
+        ],
+        "relations": [
+          "共线"
+        ],
+        "conditions": [
+          "两端可辨"
+        ],
+        "representation": "图示",
+        "method_steps": [],
+        "diagram_source_ids": [],
+        "visible_edges": [],
+        "unknown_edges": [],
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "general",
+        "title": "按时间排序",
+        "goal": "按先后连句成段",
+        "boundary": "指定句段",
+        "rule": null,
+        "examples": [],
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "SummaryFallback",
+      "data": {
+        "kind": "summary_only",
+        "summary": "原有摘要"
+      }
+    },
+    {
+      "schema": "Resolution",
+      "data": {
+        "target_id": "t1",
+        "question_ids": [
+          "q1"
+        ],
+        "resolution": "needs_definition_confirmation",
+        "canonical_id": null,
+        "candidates": [],
+        "origin": {
+          "kind": "ai_personal",
+          "lookup": "lookup_unavailable",
+          "reason_code": "timeout",
+          "reason": "查询超时",
+          "citations": [],
+          "difference": null
+        },
+        "identity_state": "needs_confirmation",
+        "coverage_eligible": false,
+        "stage": "lookup"
+      }
+    },
+    {
+      "schema": "Resolution",
+      "data": {
+        "target_id": "t1",
+        "question_ids": [
+          "q1"
+        ],
+        "resolution": "needs_definition_confirmation",
+        "canonical_id": null,
+        "candidates": [],
+        "origin": {
+          "kind": "ai_personal",
+          "lookup": "no_reference_match",
+          "reason_code": "no_match",
+          "reason": "完整目录无匹配",
+          "citations": [],
+          "difference": null
+        },
+        "identity_state": "needs_confirmation",
+        "coverage_eligible": false,
+        "stage": "lookup"
+      }
+    },
+    {
+      "schema": "TargetProposal",
+      "data": {
+        "batch_id": "b",
+        "revision": 1,
+        "target_id": "t1",
+        "question_ids": [
+          "q1"
+        ],
+        "subject_id": "chinese",
+        "kind": "hanzi",
+        "object": "清",
+        "action": "书写",
+        "conditions": [],
+        "goal": "书写清",
+        "boundary": "单字",
+        "focus": [
+          {
+            "code": "write",
+            "name": "书写",
+            "rule": "写出清字",
+            "source_ids": [
+              "s1"
+            ],
+            "support_group": "set-1"
+          }
+        ],
+        "source_ids": [
+          "s1"
+        ],
+        "content_id": "ct1"
+      }
+    },
+    {
+      "schema": "FieldValue",
+      "data": {
+        "role": "student_answer",
+        "value": {
+          "status": "not_present",
+          "text": ""
+        },
+        "source_ids": [],
+        "author": "material"
+      }
+    },
+    {
+      "schema": "FieldValue",
+      "data": {
+        "role": "student_answer",
+        "value": {
+          "status": "legacy_unknown",
+          "text": null
+        },
+        "source_ids": [],
+        "author": "material"
+      }
+    },
+    {
+      "schema": "FieldValue",
+      "data": {
+        "role": "student_answer",
+        "value": {
+          "status": "uncertain",
+          "text": null
+        },
+        "source_ids": [],
+        "author": "material"
+      }
+    },
+    {
+      "schema": "FieldValue",
+      "data": {
+        "role": "student_answer",
+        "value": {
+          "status": "present",
+          "text": "4+4=9"
+        },
+        "source_ids": [
+          "sa"
+        ],
+        "author": "material"
+      }
+    },
+    {
+      "schema": "LearningStart",
+      "data": {
+        "occurred_at": "2026-12-10T16:00:00+08:00",
+        "input_text": "认读",
+        "expected_media_count": 0,
+        "save_mode": "manual_confirm",
+        "save_intent": false,
+        "input_revision": 1,
+        "record_another_event": false
+      }
+    },
+    {
+      "schema": "Recognize",
+      "data": {
+        "expected_revision": 1,
+        "mode": "numbers",
+        "numbers": [
+          {
+            "media_id": "m1",
+            "number": "1"
+          },
+          {
+            "media_id": "m2",
+            "number": "1"
+          }
+        ],
+        "regions": [],
+        "confirmed_all": false,
+        "record_another_event": false
+      }
+    },
+    {
+      "schema": "MistakeStart",
+      "data": {
+        "occurred_at": "2026-12-10T16:00:00+08:00",
+        "subject_hint_id": null,
+        "expected_media_count": 2
+      }
+    },
+    {
+      "schema": "LearningConfirm",
+      "data": {
+        "expected_revision": 1,
+        "expected_proposal_revision": 2,
+        "confirmed_learned": true,
+        "selections": [
+          {
+            "aggregate_id": "a1",
+            "expected_draft_revision": 0,
+            "definition_decision": {
+              "action": "confirm_new",
+              "confirmed": true,
+              "independent_from": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schema": "Select",
+      "data": {
+        "expected_revision": 2,
+        "snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scope": {
+          "mode": "all"
+        }
+      }
+    },
+    {
+      "schema": "BackfillConfirm",
+      "data": {
+        "expected_revision": 2,
+        "selection_token": "sssssssssssssssssssssssssssssssssssssssssss",
+        "range_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "confirmed_learned": true,
+        "occurred_at": "2026-12-10T16:00:00+08:00",
+        "expected_progress_revision": 2
+      }
+    },
+    {
+      "schema": "SaveReceipt",
+      "data": {
+        "operation_id": "example-101",
+        "revision": 6,
+        "payload_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "state": "partial",
+        "items": [
+          {
+            "item_id": "c1",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o1",
+            "knowledge_id": "k1",
+            "review_id": null
+          },
+          {
+            "item_id": "c2",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o2",
+            "knowledge_id": "k2",
+            "review_id": null
+          },
+          {
+            "item_id": "c3",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o3",
+            "knowledge_id": "k3",
+            "review_id": null
+          },
+          {
+            "item_id": "c4",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o4",
+            "knowledge_id": "k4",
+            "review_id": null
+          },
+          {
+            "item_id": "c5",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o5",
+            "knowledge_id": "k5",
+            "review_id": null
+          },
+          {
+            "item_id": "c6",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o6",
+            "knowledge_id": "k6",
+            "review_id": null
+          },
+          {
+            "item_id": "c7",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o7",
+            "knowledge_id": "k7",
+            "review_id": null
+          },
+          {
+            "item_id": "c8",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o8",
+            "knowledge_id": "k8",
+            "review_id": null
+          },
+          {
+            "item_id": "c9",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o9",
+            "knowledge_id": "k9",
+            "review_id": null
+          },
+          {
+            "item_id": "c10",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o10",
+            "knowledge_id": "k10",
+            "review_id": null
+          },
+          {
+            "item_id": "c11",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o11",
+            "knowledge_id": "k11",
+            "review_id": null
+          },
+          {
+            "item_id": "c12",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o12",
+            "knowledge_id": "k12",
+            "review_id": null
+          },
+          {
+            "item_id": "c13",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o13",
+            "knowledge_id": "k13",
+            "review_id": null
+          },
+          {
+            "item_id": "c14",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o14",
+            "knowledge_id": "k14",
+            "review_id": null
+          },
+          {
+            "item_id": "c15",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o15",
+            "knowledge_id": "k15",
+            "review_id": null
+          },
+          {
+            "item_id": "c16",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o16",
+            "knowledge_id": "k16",
+            "review_id": null
+          },
+          {
+            "item_id": "c17",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o17",
+            "knowledge_id": "k17",
+            "review_id": null
+          },
+          {
+            "item_id": "c18",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o18",
+            "knowledge_id": "k18",
+            "review_id": null
+          },
+          {
+            "item_id": "c19",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o19",
+            "knowledge_id": "k19",
+            "review_id": null
+          },
+          {
+            "item_id": "c20",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm1",
+            "record_id": "r1",
+            "occurrence_id": "o20",
+            "knowledge_id": "k20",
+            "review_id": null
+          },
+          {
+            "item_id": "c21",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o21",
+            "knowledge_id": "k21",
+            "review_id": null
+          },
+          {
+            "item_id": "c22",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o22",
+            "knowledge_id": "k22",
+            "review_id": null
+          },
+          {
+            "item_id": "c23",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o23",
+            "knowledge_id": "k23",
+            "review_id": null
+          },
+          {
+            "item_id": "c24",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o24",
+            "knowledge_id": "k24",
+            "review_id": null
+          },
+          {
+            "item_id": "c25",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o25",
+            "knowledge_id": "k25",
+            "review_id": null
+          },
+          {
+            "item_id": "c26",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o26",
+            "knowledge_id": "k26",
+            "review_id": null
+          },
+          {
+            "item_id": "c27",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o27",
+            "knowledge_id": "k27",
+            "review_id": null
+          },
+          {
+            "item_id": "c28",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o28",
+            "knowledge_id": "k28",
+            "review_id": null
+          },
+          {
+            "item_id": "c29",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o29",
+            "knowledge_id": "k29",
+            "review_id": null
+          },
+          {
+            "item_id": "c30",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o30",
+            "knowledge_id": "k30",
+            "review_id": null
+          },
+          {
+            "item_id": "c31",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o31",
+            "knowledge_id": "k31",
+            "review_id": null
+          },
+          {
+            "item_id": "c32",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o32",
+            "knowledge_id": "k32",
+            "review_id": null
+          },
+          {
+            "item_id": "c33",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o33",
+            "knowledge_id": "k33",
+            "review_id": null
+          },
+          {
+            "item_id": "c34",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o34",
+            "knowledge_id": "k34",
+            "review_id": null
+          },
+          {
+            "item_id": "c35",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o35",
+            "knowledge_id": "k35",
+            "review_id": null
+          },
+          {
+            "item_id": "c36",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o36",
+            "knowledge_id": "k36",
+            "review_id": null
+          },
+          {
+            "item_id": "c37",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o37",
+            "knowledge_id": "k37",
+            "review_id": null
+          },
+          {
+            "item_id": "c38",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o38",
+            "knowledge_id": "k38",
+            "review_id": null
+          },
+          {
+            "item_id": "c39",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o39",
+            "knowledge_id": "k39",
+            "review_id": null
+          },
+          {
+            "item_id": "c40",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm2",
+            "record_id": "r2",
+            "occurrence_id": "o40",
+            "knowledge_id": "k40",
+            "review_id": null
+          },
+          {
+            "item_id": "c41",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o41",
+            "knowledge_id": "k41",
+            "review_id": null
+          },
+          {
+            "item_id": "c42",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o42",
+            "knowledge_id": "k42",
+            "review_id": null
+          },
+          {
+            "item_id": "c43",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o43",
+            "knowledge_id": "k43",
+            "review_id": null
+          },
+          {
+            "item_id": "c44",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o44",
+            "knowledge_id": "k44",
+            "review_id": null
+          },
+          {
+            "item_id": "c45",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o45",
+            "knowledge_id": "k45",
+            "review_id": null
+          },
+          {
+            "item_id": "c46",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o46",
+            "knowledge_id": "k46",
+            "review_id": null
+          },
+          {
+            "item_id": "c47",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o47",
+            "knowledge_id": "k47",
+            "review_id": null
+          },
+          {
+            "item_id": "c48",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o48",
+            "knowledge_id": "k48",
+            "review_id": null
+          },
+          {
+            "item_id": "c49",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o49",
+            "knowledge_id": "k49",
+            "review_id": null
+          },
+          {
+            "item_id": "c50",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o50",
+            "knowledge_id": "k50",
+            "review_id": null
+          },
+          {
+            "item_id": "c51",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o51",
+            "knowledge_id": "k51",
+            "review_id": null
+          },
+          {
+            "item_id": "c52",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o52",
+            "knowledge_id": "k52",
+            "review_id": null
+          },
+          {
+            "item_id": "c53",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o53",
+            "knowledge_id": "k53",
+            "review_id": null
+          },
+          {
+            "item_id": "c54",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o54",
+            "knowledge_id": "k54",
+            "review_id": null
+          },
+          {
+            "item_id": "c55",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o55",
+            "knowledge_id": "k55",
+            "review_id": null
+          },
+          {
+            "item_id": "c56",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o56",
+            "knowledge_id": "k56",
+            "review_id": null
+          },
+          {
+            "item_id": "c57",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o57",
+            "knowledge_id": "k57",
+            "review_id": null
+          },
+          {
+            "item_id": "c58",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o58",
+            "knowledge_id": "k58",
+            "review_id": null
+          },
+          {
+            "item_id": "c59",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o59",
+            "knowledge_id": "k59",
+            "review_id": null
+          },
+          {
+            "item_id": "c60",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm3",
+            "record_id": "r3",
+            "occurrence_id": "o60",
+            "knowledge_id": "k60",
+            "review_id": null
+          },
+          {
+            "item_id": "c61",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o61",
+            "knowledge_id": "k61",
+            "review_id": null
+          },
+          {
+            "item_id": "c62",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o62",
+            "knowledge_id": "k62",
+            "review_id": null
+          },
+          {
+            "item_id": "c63",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o63",
+            "knowledge_id": "k63",
+            "review_id": null
+          },
+          {
+            "item_id": "c64",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o64",
+            "knowledge_id": "k64",
+            "review_id": null
+          },
+          {
+            "item_id": "c65",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o65",
+            "knowledge_id": "k65",
+            "review_id": null
+          },
+          {
+            "item_id": "c66",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o66",
+            "knowledge_id": "k66",
+            "review_id": null
+          },
+          {
+            "item_id": "c67",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o67",
+            "knowledge_id": "k67",
+            "review_id": null
+          },
+          {
+            "item_id": "c68",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o68",
+            "knowledge_id": "k68",
+            "review_id": null
+          },
+          {
+            "item_id": "c69",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o69",
+            "knowledge_id": "k69",
+            "review_id": null
+          },
+          {
+            "item_id": "c70",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o70",
+            "knowledge_id": "k70",
+            "review_id": null
+          },
+          {
+            "item_id": "c71",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o71",
+            "knowledge_id": "k71",
+            "review_id": null
+          },
+          {
+            "item_id": "c72",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o72",
+            "knowledge_id": "k72",
+            "review_id": null
+          },
+          {
+            "item_id": "c73",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o73",
+            "knowledge_id": "k73",
+            "review_id": null
+          },
+          {
+            "item_id": "c74",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o74",
+            "knowledge_id": "k74",
+            "review_id": null
+          },
+          {
+            "item_id": "c75",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o75",
+            "knowledge_id": "k75",
+            "review_id": null
+          },
+          {
+            "item_id": "c76",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o76",
+            "knowledge_id": "k76",
+            "review_id": null
+          },
+          {
+            "item_id": "c77",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o77",
+            "knowledge_id": "k77",
+            "review_id": null
+          },
+          {
+            "item_id": "c78",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o78",
+            "knowledge_id": "k78",
+            "review_id": null
+          },
+          {
+            "item_id": "c79",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o79",
+            "knowledge_id": "k79",
+            "review_id": null
+          },
+          {
+            "item_id": "c80",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm4",
+            "record_id": "r4",
+            "occurrence_id": "o80",
+            "knowledge_id": "k80",
+            "review_id": null
+          },
+          {
+            "item_id": "c81",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o81",
+            "knowledge_id": "k81",
+            "review_id": null
+          },
+          {
+            "item_id": "c82",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o82",
+            "knowledge_id": "k82",
+            "review_id": null
+          },
+          {
+            "item_id": "c83",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o83",
+            "knowledge_id": "k83",
+            "review_id": null
+          },
+          {
+            "item_id": "c84",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o84",
+            "knowledge_id": "k84",
+            "review_id": null
+          },
+          {
+            "item_id": "c85",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o85",
+            "knowledge_id": "k85",
+            "review_id": null
+          },
+          {
+            "item_id": "c86",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o86",
+            "knowledge_id": "k86",
+            "review_id": null
+          },
+          {
+            "item_id": "c87",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o87",
+            "knowledge_id": "k87",
+            "review_id": null
+          },
+          {
+            "item_id": "c88",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o88",
+            "knowledge_id": "k88",
+            "review_id": null
+          },
+          {
+            "item_id": "c89",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o89",
+            "knowledge_id": "k89",
+            "review_id": null
+          },
+          {
+            "item_id": "c90",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o90",
+            "knowledge_id": "k90",
+            "review_id": null
+          },
+          {
+            "item_id": "c91",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o91",
+            "knowledge_id": "k91",
+            "review_id": null
+          },
+          {
+            "item_id": "c92",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o92",
+            "knowledge_id": "k92",
+            "review_id": null
+          },
+          {
+            "item_id": "c93",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o93",
+            "knowledge_id": "k93",
+            "review_id": null
+          },
+          {
+            "item_id": "c94",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o94",
+            "knowledge_id": "k94",
+            "review_id": null
+          },
+          {
+            "item_id": "c95",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o95",
+            "knowledge_id": "k95",
+            "review_id": null
+          },
+          {
+            "item_id": "c96",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o96",
+            "knowledge_id": "k96",
+            "review_id": null
+          },
+          {
+            "item_id": "c97",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o97",
+            "knowledge_id": "k97",
+            "review_id": null
+          },
+          {
+            "item_id": "c98",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o98",
+            "knowledge_id": "k98",
+            "review_id": null
+          },
+          {
+            "item_id": "c99",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o99",
+            "knowledge_id": "k99",
+            "review_id": null
+          },
+          {
+            "item_id": "c100",
+            "state": "accepted",
+            "issue": null,
+            "commit_id": "cm5",
+            "record_id": "r5",
+            "occurrence_id": "o100",
+            "knowledge_id": "k100",
+            "review_id": null
+          }
+        ],
+        "remaining": 1,
+        "next_selection": {
+          "selection_token": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "range_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "expires_at": "2026-12-12T15:15:00+08:00",
+          "count": 1,
+          "next_count": 1,
+          "revision": 3,
+          "coverage_revision": 10,
+          "progress_revision": 2
+        }
+      }
+    }
+  ],
+  "fail": [
+    {
+      "schema": "SourceRef",
+      "data": {
+        "source_id": "s1",
+        "question_id": "q1",
+        "role": "stem",
+        "quote": "写出清字",
+        "media_id": "m1",
+        "page_ordinal": 1,
+        "coordinate_space": "uploaded_1000",
+        "region": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "transform_version": 1
+      }
+    },
+    {
+      "schema": "SourceRef",
+      "data": {
+        "source_id": "s1",
+        "question_id": "q1",
+        "role": "stem",
+        "quote": "写出清字",
+        "media_id": "m1",
+        "page_ordinal": 1,
+        "coordinate_space": "uploaded_1000",
+        "region": [
+          0,
+          1,
+          1001,
+          400
+        ],
+        "transform_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "hanzi",
+        "character": "A",
+        "pinyin": [
+          "qīng"
+        ],
+        "radical": "氵",
+        "words": [],
+        "observed_actions": [
+          "书写"
+        ],
+        "confusable_source_ids": [],
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "word",
+        "language": "en",
+        "lemma": "bank",
+        "sense": "river edge",
+        "proper_name": false,
+        "part_of_speech": "noun",
+        "pronunciation": null,
+        "collocations": [],
+        "example": null,
+        "translation": "河岸",
+        "unit": null,
+        "theme": null,
+        "order": null,
+        "template_version": 1,
+        "html": "<b>"
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "sentence",
+        "language": "en",
+        "function": "请求许可",
+        "canonical_pattern": "Can I + 动作?",
+        "conditions": [],
+        "sentence": "Can I go?",
+        "segments": [
+          {
+            "text": "Can",
+            "role": "fixed"
+          },
+          {
+            "text": " ",
+            "role": "space"
+          },
+          {
+            "text": "I",
+            "role": "fixed"
+          },
+          {
+            "text": " ",
+            "role": "space"
+          },
+          {
+            "text": "go",
+            "role": "slot"
+          },
+          {
+            "text": "?",
+            "role": "punctuation"
+          }
+        ],
+        "examples": [],
+        "translation": null,
+        "template_version": 2
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "poem",
+        "title": "春日小诗",
+        "author": "",
+        "text_version": null,
+        "lines": [],
+        "excerpt": null,
+        "work_part": null,
+        "template_version": 1
+      }
+    },
+    {
+      "schema": "Content",
+      "data": {
+        "kind": "summary_only",
+        "summary": "原有摘要"
+      }
+    },
+    {
+      "schema": "FieldValue",
+      "data": {
+        "role": "student_answer",
+        "value": {
+          "status": "not_present",
+          "text": null
+        },
+        "source_ids": [],
+        "author": "material"
+      }
+    },
+    {
+      "schema": "FieldValue",
+      "data": {
+        "role": "student_answer",
+        "value": {
+          "status": "uncertain",
+          "text": ""
+        },
+        "source_ids": [],
+        "author": "material"
+      }
+    },
+    {
+      "schema": "LearningStart",
+      "data": {
+        "occurred_at": "2026-12-10T16:00:00+08:00",
+        "input_text": "认读",
+        "expected_media_count": 0,
+        "save_mode": "auto",
+        "save_intent": false,
+        "input_revision": 1,
+        "record_another_event": false
+      }
+    },
+    {
+      "schema": "LearningStart",
+      "data": {
+        "occurred_at": "2026-12-10T16:00:00+08:00",
+        "input_text": "认读",
+        "expected_media_count": 10,
+        "save_mode": "manual_confirm",
+        "save_intent": false,
+        "input_revision": 1,
+        "record_another_event": false
+      }
+    },
+    {
+      "schema": "LearningStart",
+      "data": {
+        "occurred_at": "2026-12-10T16:00:00+08:00",
+        "input_text": null,
+        "expected_media_count": 0,
+        "save_mode": "manual_confirm",
+        "save_intent": false,
+        "input_revision": 1,
+        "record_another_event": false
+      }
+    },
+    {
+      "schema": "Recognize",
+      "data": {
+        "expected_revision": 1,
+        "mode": "assisted",
+        "numbers": [
+          {
+            "media_id": "m1",
+            "number": "1"
+          },
+          {
+            "media_id": "m2",
+            "number": "1"
+          }
+        ],
+        "regions": [],
+        "confirmed_all": false,
+        "record_another_event": false
+      }
+    },
+    {
+      "schema": "LearningConfirm",
+      "data": {
+        "expected_revision": 1,
+        "expected_proposal_revision": 2,
+        "confirmed_learned": false,
+        "selections": [
+          {
+            "aggregate_id": "a1",
+            "expected_draft_revision": 0,
+            "definition_decision": {
+              "action": "confirm_new",
+              "confirmed": true,
+              "independent_from": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schema": "LearningConfirm",
+      "data": {
+        "expected_revision": 1,
+        "expected_proposal_revision": 2,
+        "confirmed_learned": true,
+        "selections": [
+          {
+            "aggregate_id": "a1",
+            "expected_draft_revision": 0,
+            "definition_decision": {
+              "action": "confirm_new",
+              "confirmed": true,
+              "independent_from": null
+            }
+          },
+          {
+            "aggregate_id": "a1",
+            "expected_draft_revision": 0,
+            "definition_decision": {
+              "action": "confirm_new",
+              "confirmed": true,
+              "independent_from": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schema": "Select",
+      "data": {
+        "expected_revision": 2,
+        "snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scope": {
+          "mode": "items",
+          "candidate_ids": [
+            "c0",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c13",
+            "c14",
+            "c15",
+            "c16",
+            "c17",
+            "c18",
+            "c19",
+            "c20",
+            "c21",
+            "c22",
+            "c23",
+            "c24",
+            "c25",
+            "c26",
+            "c27",
+            "c28",
+            "c29",
+            "c30",
+            "c31",
+            "c32",
+            "c33",
+            "c34",
+            "c35",
+            "c36",
+            "c37",
+            "c38",
+            "c39",
+            "c40",
+            "c41",
+            "c42",
+            "c43",
+            "c44",
+            "c45",
+            "c46",
+            "c47",
+            "c48",
+            "c49",
+            "c50",
+            "c51",
+            "c52",
+            "c53",
+            "c54",
+            "c55",
+            "c56",
+            "c57",
+            "c58",
+            "c59",
+            "c60",
+            "c61",
+            "c62",
+            "c63",
+            "c64",
+            "c65",
+            "c66",
+            "c67",
+            "c68",
+            "c69",
+            "c70",
+            "c71",
+            "c72",
+            "c73",
+            "c74",
+            "c75",
+            "c76",
+            "c77",
+            "c78",
+            "c79",
+            "c80",
+            "c81",
+            "c82",
+            "c83",
+            "c84",
+            "c85",
+            "c86",
+            "c87",
+            "c88",
+            "c89",
+            "c90",
+            "c91",
+            "c92",
+            "c93",
+            "c94",
+            "c95",
+            "c96",
+            "c97",
+            "c98",
+            "c99",
+            "c100"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "BackfillConfirm",
+      "data": {
+        "expected_revision": 2,
+        "selection_token": "sssssssssssssssssssssssssssssssssssssssssss",
+        "range_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "confirmed_learned": true,
+        "occurred_at": "2026-12-10T16:00:00+08:00",
+        "review_opt_in": "false",
+        "expected_progress_revision": 2
+      }
+    },
+    {
+      "schema": "BackfillConfirm",
+      "data": {
+        "expected_revision": 2,
+        "selection_token": "sssssssssssssssssssssssssssssssssssssssssss",
+        "range_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "confirmed_learned": true,
+        "occurred_at": "2026-12-10",
+        "expected_progress_revision": 2
+      }
+    }
+  ],
+  "semantic": [
+    [
+      "同批同页三科均显示 1，第二页续 q2",
+      "不同 question_id，q2 有 s2、s4，不串题"
+    ],
+    [
+      "q1 的 t1 引用 s2 / 伪造 candidate_id / 键重复或缺失",
+      "受影响项 invalid_evidence，其余有效题保留"
+    ],
+    [
+      "同字先写后认或先认后写",
+      "一个身份，两组考点及各自来源，无交叉配对"
+    ],
+    [
+      "6、7 分合 vs 数位分解；bank 河岸 vs 银行；许可 vs 能力",
+      "前三者的各组不同能力不误并，单纯分合换例复用"
+    ],
+    [
+      "旧稿 20 槽和旧作答 null",
+      "旧授权与编辑版本保留，未明原答 legacy_unknown"
+    ],
+    [
+      "两个家长并发首确认；同键同内容；同键异内容",
+      "同事件同身份一条发生，重放同收据，异内容 409"
+    ],
+    [
+      "101 个候选全选，第一请求保存 100 个",
+      "5 个原子片，下一凭据仅剩 1 个，缺 Review 不补造，重放不再写"
+    ],
+    [
+      "续片前外部新增历史或换册",
+      "409，保留前片，需重选"
+    ],
+    [
+      "同题末答正确，过程错误",
+      "分列判定，交家长，不能只因过程自动收错"
+    ],
+    [
+      "私有题面注入任意 URL 或跨父项菜单",
+      "不执行不外发，拒绝该证据"
+    ],
+    [
+      "合法整数框左右颠倒；同题号不同媒体",
+      "前者语义拒绝，后者按页分别指定"
+    ],
+    [
+      "撤回已独立使用的补录片",
+      "409 in_use，无学习、反馈或排期变化"
+    ]
+  ]
+}

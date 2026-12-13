@@ -1,0 +1,89 @@
+# EDU02-PAGE n skew subject limit start items response_bytes selects peak_bytes elapsed_us
+EDU02-PAGE 1 False None 1 0 1 1753 3 218533 36475
+EDU02-PAGE 1 False None 1 1 1 1612 4 164656 15352
+EDU02-PAGE 1 False None 20 0 2 3081 3 67275 4806
+EDU02-PAGE 1 False None 50 0 2 3081 3 63563 4668
+EDU02-PAGE 1 False zh 1 0 1 1612 4 128726 11990
+EDU02-PAGE 1 False zh 20 0 1 1612 4 55297 5503
+EDU02-PAGE 1 False zh 50 0 1 1612 4 49602 5312
+EDU02-PAGE 100 False None 1 0 1 1753 3 135927 17319
+EDU02-PAGE 100 False None 1 1 1 1754 4 146051 17000
+EDU02-PAGE 100 False None 20 0 20 29683 3 327275 11151
+EDU02-PAGE 100 False None 20 20 20 29684 4 363885 16853
+EDU02-PAGE 100 False None 20 40 20 29684 4 328843 12831
+EDU02-PAGE 100 False None 20 60 20 29684 4 324922 12842
+EDU02-PAGE 100 False None 20 80 20 29684 4 322540 13803
+EDU02-PAGE 100 False None 20 100 1 1612 4 54865 8290
+EDU02-PAGE 100 False None 50 0 44 64963 3 736086 21276
+EDU02-PAGE 100 False None 50 44 44 64964 4 736105 22475
+EDU02-PAGE 100 False None 50 88 13 19252 4 217116 11470
+EDU02-PAGE 100 False zh 1 0 1 1754 4 122141 12143
+EDU02-PAGE 100 False zh 1 1 1 1754 5 142300 14703
+EDU02-PAGE 100 False zh 20 0 20 29684 4 323017 11047
+EDU02-PAGE 100 False zh 20 20 20 29684 5 363960 16261
+EDU02-PAGE 100 False zh 20 40 20 29684 5 329846 12814
+EDU02-PAGE 100 False zh 20 60 20 29684 5 322348 12289
+EDU02-PAGE 100 False zh 20 80 20 29542 5 313819 14143
+EDU02-PAGE 100 False zh 50 0 44 64964 4 727005 19371
+EDU02-PAGE 100 False zh 50 44 44 64964 5 737098 19630
+EDU02-PAGE 100 False zh 50 88 12 17782 5 203453 10097
+EDU02-PAGE 10000 False None 1 0 1 1753 3 126748 162799
+EDU02-PAGE 10000 False None 1 1 1 1754 4 143482 148026
+EDU02-PAGE 10000 False None 20 0 20 29683 3 321535 147784
+EDU02-PAGE 10000 False None 20 20 20 29684 4 362616 157261
+EDU02-PAGE 10000 False None 50 0 44 64963 3 735090 153235
+EDU02-PAGE 10000 False None 50 44 44 64964 4 737540 328823
+EDU02-PAGE 10000 False zh 1 0 1 1754 4 136987 42461
+EDU02-PAGE 10000 False zh 1 1 1 1754 5 145343 46318
+EDU02-PAGE 10000 False zh 20 0 20 29684 4 323445 20792
+EDU02-PAGE 10000 False zh 20 20 20 29684 5 363019 25949
+EDU02-PAGE 10000 False zh 50 0 44 64964 4 736466 27215
+EDU02-PAGE 10000 False zh 50 44 44 64964 5 737767 34342
+EDU02-PAGE 1 True None 1 0 1 1753 3 124885 21736
+EDU02-PAGE 1 True None 1 1 1 1612 4 136327 16258
+EDU02-PAGE 1 True None 20 0 2 3081 3 66262 5163
+EDU02-PAGE 1 True None 50 0 2 3081 3 61763 4728
+EDU02-PAGE 1 True zh 1 0 1 1612 4 117584 14377
+EDU02-PAGE 1 True zh 20 0 1 1612 4 53633 6234
+EDU02-PAGE 1 True zh 50 0 1 1612 4 48773 5946
+EDU02-PAGE 100 True None 1 0 1 1753 3 115980 11861
+EDU02-PAGE 100 True None 1 1 1 1755 4 126488 18767
+EDU02-PAGE 100 True None 1 2 1 1612 4 90956 12948
+EDU02-PAGE 100 True None 20 0 3 4552 3 77344 9307
+EDU02-PAGE 100 True None 50 0 3 4552 3 74352 8237
+EDU02-PAGE 100 True zh 1 0 1 1755 4 123195 13212
+EDU02-PAGE 100 True zh 1 1 1 1612 5 136680 19925
+EDU02-PAGE 100 True zh 20 0 2 3083 4 67235 10119
+EDU02-PAGE 100 True zh 50 0 2 3083 4 62373 7622
+EDU02-PAGE 10000 True None 1 0 1 1753 3 128201 102677
+EDU02-PAGE 10000 True None 1 1 1 1757 4 147111 99543
+EDU02-PAGE 10000 True None 1 2 1 1612 4 98566 116032
+EDU02-PAGE 10000 True None 20 0 3 4554 3 80437 93644
+EDU02-PAGE 10000 True None 50 0 3 4554 3 73964 90750
+EDU02-PAGE 10000 True zh 1 0 1 1757 4 126465 94181
+EDU02-PAGE 10000 True zh 1 1 1 1612 5 137889 101409
+EDU02-PAGE 10000 True zh 20 0 2 3085 4 67449 86576
+EDU02-PAGE 10000 True zh 50 0 2 3085 4 63151 91185
+# EDU02-PLAN n skew subject continuation actual_plan
+EDU02-PLAN 1 False None False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 2, None)], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index')]}
+EDU02-PLAN 1 False None True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 2, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using index condition; Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index')]}
+EDU02-PLAN 1 False zh False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_group', 1, None)], 'page': [('subjects', 'const', 'PRIMARY', 1, 'Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index')]}
+EDU02-PLAN 100 False None False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 101, None)], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index')]}
+EDU02-PLAN 100 False None True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 101, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using index condition; Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index')]}
+EDU02-PLAN 100 False zh False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_group', 100, None)], 'page': [('subjects', 'const', 'PRIMARY', 1, 'Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 100, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index')]}
+EDU02-PLAN 100 False zh True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_group', 100, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'const', 'PRIMARY', 1, None), ('edu_lists', 'range', 'uq_edu_lists_scope', 99, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 3, 'Using index')]}
+EDU02-PLAN 10000 False None False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, None)], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where')]}
+EDU02-PLAN 10000 False None True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using index condition; Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where')]}
+EDU02-PLAN 10000 False zh False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, 'Using where')], 'page': [('subjects', 'const', 'PRIMARY', 1, None), ('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where')]}
+EDU02-PLAN 10000 False zh True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, 'Using where')], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'const', 'PRIMARY', 1, None), ('edu_lists', 'range', 'uq_edu_lists_scope', 5100, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 102, 'Using where')]}
+EDU02-PLAN 1 True None False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 2, None)], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index')]}
+EDU02-PLAN 1 True None True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 2, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using index condition; Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index')]}
+EDU02-PLAN 1 True zh False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_group', 1, None)], 'page': [('subjects', 'const', 'PRIMARY', 1, 'Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 2, 'Using index')]}
+EDU02-PLAN 100 True None False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 101, None)], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index')]}
+EDU02-PLAN 100 True None True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 101, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using index condition; Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index')]}
+EDU02-PLAN 100 True zh False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_group', 100, None)], 'page': [('subjects', 'const', 'PRIMARY', 1, 'Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 100, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index')]}
+EDU02-PLAN 100 True zh True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_group', 100, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 50, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 50, 'Using index')], 'page': [('subjects', 'const', 'PRIMARY', 1, None), ('edu_lists', 'range', 'uq_edu_lists_scope', 99, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index'), ('edu_list_members', 'ref', 'ix_edu_list_members_page', 4, 'Using index')]}
+EDU02-PLAN 10000 True None False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, None)], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where')]}
+EDU02-PLAN 10000 True None True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, None)], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 1, 'Using where')], 'page': [('subjects', 'ref', 'uq_subject_name', 2, 'Using index condition; Using where; Using temporary; Using filesort'), ('edu_lists', 'ref', 'uq_edu_lists_group', 1, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where')]}
+EDU02-PLAN 10000 True zh False {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, 'Using where')], 'page': [('subjects', 'const', 'PRIMARY', 1, None), ('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where')]}
+EDU02-PLAN 10000 True zh True {'clock': [('edu_lists', 'ref', 'uq_edu_lists_scope', 5100, 'Using where')], 'anchor': [('edu_lists', 'const', 'PRIMARY', 1, None), ('subjects', 'const', 'PRIMARY', 1, None), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 8616, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 8616, 'Using where')], 'page': [('subjects', 'const', 'PRIMARY', 1, None), ('edu_lists', 'range', 'uq_edu_lists_scope', 5100, 'Using index condition; Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where'), ('edu_list_members', 'ref', 'uq_edu_list_members_item', 202, 'Using where')]}

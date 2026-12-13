@@ -1,0 +1,318 @@
+TAP version 13
+# Subtest: only the explicit enabled CTA authorizes the batch and success requires evidence
+ok 1 - only the explicit enabled CTA authorizes the batch and success requires evidence
+  ---
+  duration_ms: 23.966542
+  type: 'test'
+  ...
+# Subtest: old servers still require confirmation and viewers cannot post
+ok 2 - old servers still require confirmation and viewers cannot post
+  ---
+  duration_ms: 7.306375
+  type: 'test'
+  ...
+# Subtest: restores scoped partial receipts and discards obsolete child responses
+ok 3 - restores scoped partial receipts and discards obsolete child responses
+  ---
+  duration_ms: 30.049375
+  type: 'test'
+  ...
+# Subtest: timeout keeps the form and its idempotency key
+ok 4 - timeout keeps the form and its idempotency key
+  ---
+  duration_ms: 8.798125
+  type: 'test'
+  ...
+# Subtest: a newly entered batch takes its actual submission instant after a Shanghai midnight
+not ok 5 - a newly entered batch takes its actual submission instant after a Shanghai midnight
+  ---
+  duration_ms: 11.921334
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '2026-12-12T15:58:00.000Z'
+    - '2026-12-12T16:01:23.000Z'
+                   ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2026-12-12T16:01:23.000Z'
+  actual: '2026-12-12T15:58:00.000Z'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:91:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an ambiguous failed submission keeps its original instant and key across midnight
+not ok 6 - an ambiguous failed submission keeps its original instant and key across midnight
+  ---
+  duration_ms: 4.59925
+  type: 'test'
+  location: '/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '2026-12-12T15:59:00.000Z'
+    - '2026-12-12T15:59:12.000Z'
+                        ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2026-12-12T15:59:12.000Z'
+  actual: '2026-12-12T15:59:00.000Z'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/bytedance/Documents/push_kids/tests/frontend/automatic-intake.test.js:107:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a mixed photo batch splits into one group per configured subject
+ok 7 - a mixed photo batch splits into one group per configured subject
+  ---
+  duration_ms: 20.820458
+  type: 'test'
+  ...
+# Subtest: the confirmation draft presents new, today-review and history-review effects
+ok 8 - the confirmation draft presents new, today-review and history-review effects
+  ---
+  duration_ms: 7.927833
+  type: 'test'
+  ...
+# Subtest: unlinking a detected review keeps it as an editable new knowledge item
+ok 9 - unlinking a detected review keeps it as an editable new knowledge item
+  ---
+  duration_ms: 4.942708
+  type: 'test'
+  ...
+# Subtest: a review-only draft can be confirmed without inventing a new knowledge item
+ok 10 - a review-only draft can be confirmed without inventing a new knowledge item
+  ---
+  duration_ms: 8.934959
+  type: 'test'
+  ...
+# Subtest: confirmation sends one group per subject with positions that match the kept points
+ok 11 - confirmation sends one group per subject with positions that match the kept points
+  ---
+  duration_ms: 5.938875
+  type: 'test'
+  ...
+# Subtest: an unlisted subject is only created after the parent answers yes
+ok 12 - an unlisted subject is only created after the parent answers yes
+  ---
+  duration_ms: 8.654291
+  type: 'test'
+  ...
+# Subtest: declining the new subject writes nothing and keeps the draft editable
+ok 13 - declining the new subject writes nothing and keeps the draft editable
+  ---
+  duration_ms: 7.801083
+  type: 'test'
+  ...
+# Subtest: moving a whole group onto an existing subject drops the unlisted one
+ok 14 - moving a whole group onto an existing subject drops the unlisted one
+  ---
+  duration_ms: 13.390375
+  type: 'test'
+  ...
+# Subtest: a pending draft is editable in place on the record page without another hop
+ok 15 - a pending draft is editable in place on the record page without another hop
+  ---
+  duration_ms: 11.244583
+  type: 'test'
+  ...
+# Subtest: a viewer cannot edit the pending draft in place
+ok 16 - a viewer cannot edit the pending draft in place
+  ---
+  duration_ms: 11.882375
+  type: 'test'
+  ...
+# Subtest: partial receipts retain saved items and unresolved identities without inventing success
+ok 17 - partial receipts retain saved items and unresolved identities without inventing success
+  ---
+  duration_ms: 0.512959
+  type: 'test'
+  ...
+# Subtest: private supplement identities use concrete objects and boundaries without generated public claims
+ok 18 - private supplement identities use concrete objects and boundaries without generated public claims
+  ---
+  duration_ms: 0.877458
+  type: 'test'
+  ...
+# Subtest: manual entry creates only the manual endpoint and requires an explicit single-character type
+ok 19 - manual entry creates only the manual endpoint and requires an explicit single-character type
+  ---
+  duration_ms: 3.997542
+  type: 'test'
+  ...
+# Subtest: recoverable save failure preserves the form and reuses its idempotency key
+ok 20 - recoverable save failure preserves the form and reuses its idempotency key
+  ---
+  duration_ms: 1.66475
+  type: 'test'
+  ...
+# Subtest: double taps are blocked and a completed save resumes truthfully after hiding
+ok 21 - double taps are blocked and a completed save resumes truthfully after hiding
+  ---
+  duration_ms: 2.368375
+  type: 'test'
+  ...
+# Subtest: a family permission failure clears private results and blocks further writes
+ok 22 - a family permission failure clears private results and blocks further writes
+  ---
+  duration_ms: 1.245583
+  type: 'test'
+  ...
+# Subtest: new learning photos wait for batch confirmation and upload the chosen version in order
+ok 23 - new learning photos wait for batch confirmation and upload the chosen version in order
+  ---
+  duration_ms: 16.99875
+  type: 'test'
+  ...
+# Subtest: resuming awaits confirmation and uses only the selected files on the original draft
+ok 24 - resuming awaits confirmation and uses only the selected files on the original draft
+  ---
+  duration_ms: 8.636417
+  type: 'test'
+  ...
+# Subtest: cloud supplement claims the cropped file using the existing batch ticket and draft
+ok 25 - cloud supplement claims the cropped file using the existing batch ticket and draft
+  ---
+  duration_ms: 9.5595
+  type: 'test'
+  ...
+# Subtest: cancelling or switching a child discards the new batch without touching the existing form
+ok 26 - cancelling or switching a child discards the new batch without touching the existing form
+  ---
+  duration_ms: 10.44675
+  type: 'test'
+  ...
+# Subtest: an expired crop asks for reselection and leaves text and upload untouched
+ok 27 - an expired crop asks for reselection and leaves text and upload untouched
+  ---
+  duration_ms: 8.6745
+  type: 'test'
+  ...
+# Subtest: supplement retry reuses the same unacknowledged crop
+ok 28 - supplement retry reuses the same unacknowledged crop
+  ---
+  duration_ms: 4.138458
+  type: 'test'
+  ...
+# Subtest: supplement retry refreshes a changed draft without guessing
+ok 29 - supplement retry refreshes a changed draft without guessing
+  ---
+  duration_ms: 9.246708
+  type: 'test'
+  ...
+# Subtest: free crop maps long portrait selections to pixels and clamps corners inside the image
+ok 30 - free crop maps long portrait selections to pixels and clamps corners inside the image
+  ---
+  duration_ms: 0.323166
+  type: 'test'
+  ...
+# Subtest: touches on the native canvas drag the visible corner in local coordinates
+ok 31 - touches on the native canvas drag the visible corner in local coordinates
+  ---
+  duration_ms: 6.251625
+  type: 'test'
+  ...
+# Subtest: export failure preserves the current selection and only successful paths leave the editor
+ok 32 - export failure preserves the current selection and only successful paths leave the editor
+  ---
+  duration_ms: 5.402625
+  type: 'test'
+  ...
+# Subtest: leaving during export cleans the late file and cancels the whole batch
+ok 33 - leaving during export cleans the late file and cancels the whole batch
+  ---
+  duration_ms: 2.764166
+  type: 'test'
+  ...
+# Subtest: confirmation derives readable low-confidence and evidence labels
+ok 34 - confirmation derives readable low-confidence and evidence labels
+  ---
+  duration_ms: 20.086458
+  type: 'test'
+  ...
+# Subtest: cloud resume uploads and claims into the existing draft before finalizing
+ok 35 - cloud resume uploads and claims into the existing draft before finalizing
+  ---
+  duration_ms: 1.814542
+  type: 'test'
+  ...
+# Subtest: materials stay lazy, bound download concurrency and clean all temporary previews
+ok 36 - materials stay lazy, bound download concurrency and clean all temporary previews
+  ---
+  duration_ms: 6.458666
+  type: 'test'
+  ...
+# Subtest: late photo completion after leaving is deleted and cannot populate another view
+ok 37 - late photo completion after leaving is deleted and cannot populate another view
+  ---
+  duration_ms: 1.482625
+  type: 'test'
+  ...
+# Subtest: permission loss clears original material and preview URLs
+ok 38 - permission loss clears original material and preview URLs
+  ---
+  duration_ms: 0.633375
+  type: 'test'
+  ...
+# Subtest: embedded materials open and load immediately while keeping ordinary cards lazy
+ok 39 - embedded materials open and load immediately while keeping ordinary cards lazy
+  ---
+  duration_ms: 3.773833
+  type: 'test'
+  ...
+# Subtest: exact sources download and preview only the matching original index, including an unavailable predecessor
+ok 40 - exact sources download and preview only the matching original index, including an unavailable predecessor
+  ---
+  duration_ms: 1.324084
+  type: 'test'
+  ...
+# Subtest: unknown and invalid indices never load another image or mixed batch text
+ok 41 - unknown and invalid indices never load another image or mixed batch text
+  ---
+  duration_ms: 9.853125
+  type: 'test'
+  ...
+# Subtest: exact source preserves manual text and unavailable target without replacing it
+ok 42 - exact source preserves manual text and unavailable target without replacing it
+  ---
+  duration_ms: 0.928292
+  type: 'test'
+  ...
+# Subtest: changing index within a submission invalidates a late thumbnail
+ok 43 - changing index within a submission invalidates a late thumbnail
+  ---
+  duration_ms: 3.750458
+  type: 'test'
+  ...
+# Subtest: exact source errors never request a substitute photo and network failure can retry
+ok 44 - exact source errors never request a substitute photo and network failure can retry
+  ---
+  duration_ms: 2.97125
+  type: 'test'
+  ...
+# Subtest: hiding clears downloaded private media and ignores late platform preview failure
+ok 45 - hiding clears downloaded private media and ignores late platform preview failure
+  ---
+  duration_ms: 1.908125
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 43
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 195.276083

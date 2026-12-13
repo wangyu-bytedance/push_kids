@@ -1,0 +1,91 @@
+{
+  "phase": "BASELINE",
+  "route": "pages/records/index",
+  "selectors": [
+    ".time-card",
+    ".submit-row",
+    ".submit-row .btn",
+    ".add-photo-tile",
+    ".pk-picker"
+  ],
+  "nodes": [
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 372,
+        "top": 251,
+        "bottom": 330.59375,
+        "width": 354,
+        "height": 79.59375
+      }
+    ],
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 372,
+        "top": 581.609375,
+        "bottom": 679.609375,
+        "width": 354,
+        "height": 98
+      }
+    ],
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 372,
+        "top": 581.609375,
+        "bottom": 630.609375,
+        "width": 354,
+        "height": 49
+      },
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 372,
+        "top": 630.609375,
+        "bottom": 679.609375,
+        "width": 354,
+        "height": 49
+      }
+    ],
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 372,
+        "top": 439.4921875,
+        "bottom": 609.984375,
+        "width": 354,
+        "height": 170.4921875
+      }
+    ],
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 18,
+        "right": 372,
+        "top": 344.59375,
+        "bottom": 393.09375,
+        "width": 354,
+        "height": 48.5
+      }
+    ]
+  ],
+  "fixture": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 2
+  },
+  "screenshot_sha256": "2da9ab4f459bc47130fcbd70314e67dcb98520da7cdd75f010118d650d43eddb",
+  "source_manifest": "source-manifest.json"
+}

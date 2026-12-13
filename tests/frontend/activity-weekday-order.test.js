@@ -16,6 +16,7 @@ function setup(subjects, schedules) {
     }
     if (url.endsWith("/activity-schedules")) return { items: state.schedules };
     if (url.endsWith("/travel-arrangements")) return { items: [] };
+    if (url.endsWith("/curriculum-preferences")) return { revision: 0, items: [], effective_items: [] };
     return [];
   });
   return { ...loaded, state, calls };
@@ -34,7 +35,9 @@ test("activities follow Monday through Sunday and first-slot start time, with st
   await page.load();
   assert.deepEqual(ids(page), ["mon", "tue", "go", "tie", "piano", "thu", "fri", "sat", "sun"]);
   assert.equal(JSON.stringify({ subjects, schedules }), original);
-  assert.equal(calls.length, 6, "sorting adds no requests; settings also reads daily tasks");
+  assert.equal(calls.length, 7, "sorting adds no requests; settings reads daily tasks and one bounded textbook summary");
+  assert.equal(calls.filter(url => url.endsWith("/curriculum-preferences")).length, 1);
+  assert.ok(calls.every(url => !url.includes("curriculum-options")));
   page.openActivitySchedule({ currentTarget: { dataset: { index: 2 } } });
   assert.equal(page.data.scheduleSubject.id, "go");
   assert.equal(page.data.scheduleId, "schedule-go");

@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: six frozen content samples retain their own knowledge and observation roles
+ok 1 - six frozen content samples retain their own knowledge and observation roles
+  ---
+  duration_ms: 4.747667
+  type: 'test'
+  ...
+# Subtest: poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+ok 2 - poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+  ---
+  duration_ms: 0.438208
+  type: 'test'
+  ...
+# Subtest: sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+ok 3 - sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+  ---
+  duration_ms: 0.600417
+  type: 'test'
+  ...
+# Subtest: unknown, unasked and unsupported versions stay distinct and read-only
+ok 4 - unknown, unasked and unsupported versions stay distinct and read-only
+  ---
+  duration_ms: 0.429292
+  type: 'test'
+  ...
+# Subtest: a content refresh only emits current presentation intents with no child content
+ok 5 - a content refresh only emits current presentation intents with no child content
+  ---
+  duration_ms: 0.892916
+  type: 'test'
+  ...
+# Subtest: two pages of one question use uploaded coordinates, never the displayed number or a URL
+ok 6 - two pages of one question use uploaded coordinates, never the displayed number or a URL
+  ---
+  duration_ms: 1.723958
+  type: 'test'
+  ...
+# Subtest: text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+ok 7 - text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+  ---
+  duration_ms: 0.74075
+  type: 'test'
+  ...
+# Subtest: loading, missing, expired and forbidden replace the old quote and restrict retries
+ok 8 - loading, missing, expired and forbidden replace the old quote and restrict retries
+  ---
+  duration_ms: 0.563417
+  type: 'test'
+  ...
+# Subtest: reject inverted, noninteger, oversized and unknown coordinate spaces
+ok 9 - reject inverted, noninteger, oversized and unknown coordinate spaces
+  ---
+  duration_ms: 0.728167
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.621375

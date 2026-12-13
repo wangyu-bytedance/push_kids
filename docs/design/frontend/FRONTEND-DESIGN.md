@@ -1,5 +1,14 @@
 # Push Kids 前端设计基线
 
+2026-12-13 · `FRONTEND-DESIGN-EDU-20261212` · [集中审阅](../../../specs/evidence/education-20261212/EDU-10/REVIEW-PACKAGE-01.md)已于 12 月 12 日获批，覆盖 SHARED-UI-01 及以下两份原始风格设计，视口为 390×844 和 430×932。原有 UI05 继续用于能力关闭及旧批次。独立 3B 稿和 UI06 按各自审批状态执行。
+
+- [学习录入与教材补录](prototypes/DREV-20261212-EDU-LEARNING-01/index.html) · [批准清单](snapshots/UI-001/DREV-20261212-EDU-LEARNING-01/APPROVAL.md) · [UI-001 当前接线](ui/UI-001-parent-miniapp.md)。设计导出共 199 张。
+- [多科错题](prototypes/DREV-20261212-EDU-MISTAKES-01/index.html) · [批准清单](snapshots/UI-019/DREV-20261212-EDU-MISTAKES-01/APPROVAL.md) · [UI-019 当前接线](ui/UI-019-mistake-notebook.md)。设计导出共 297 张。[首轮实现评审](../../../specs/evidence/education-20261212/REVIEW-EDU-08-IMPLEMENTATION-R1.md)仍有未解决问题。两项 Education 设计都未完成原生和真机验收。
+
+2026-12-12 · `DREV-20261212-UI-INTERACTION-06` · AWAITING_APPROVAL。[Spec06](../../../specs/active/UI-20261212-FUTURE-REVIEW-NOTICE.md)合并删除「下次复习：…」提示及占位、日程右侧调整为「＋ 添加 → 最右折叠箭头」两条批注。[新预览](prototypes/DREV-20261212-UI-INTERACTION-06/index.html)默认打开S03-zero，标题仍可折叠，添加独立，viewer无添加。当前生产已无日期条、按钮仍为旧顺序；本轮仅改待确认设计，05固定证据及原批准保持。06源SHA、六主题双视口状态导出见其[设计说明](prototypes/DREV-20261212-UI-INTERACTION-06/FRONTEND-SPEC.md)，不把离线图当原生验收。
+
+2026-12-12 · `FRONTEND-DESIGN-20261212-UI-INTERACTION-05` · 用户明确批准[Spec05](../../../specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md)及[DREV05组合设计](prototypes/DREV-20261212-UI-INTERACTION-05/FRONTEND-SPEC.md)。[UI-001批准清单](snapshots/UI-001/DREV-20261212-UI-INTERACTION-05/APPROVAL.md)绑定05固定源及682张今日导出；记录/设置与UI-019未变区域按[继承清单](snapshots/UI-019/DREV-20261212-UI-INTERACTION-05/INHERITANCE.md)引用04固定源/导出，04自身未批准。当前本地实现今日三个独立折叠区、删除引导/学习摘要/未确认建议常驻卡、照片为主的单「录入」与本页错题结果、逐科教材目录下拉及统一弹层。仅此范围替代下述旧版本相冲突的时间卡、双主入口、本批教材与常驻日程呈现；独立3B稿仍待其原批准。六主题与390×844/430×932原生验证见[本轮EVD](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05.md)，不以设计导出代验，不追认历史上传覆盖新代码。
+
 2026-12-12 · `FRONTEND-DESIGN-20261212-3456-01` · AWAITING_APPROVAL。[按教材匹配与 AI 补充](prototypes/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/index.html)（[清单](snapshots/UI-001/DREV-20261212-TEXTBOOK-MCP-KNOWLEDGE-01/APPROVAL.md)）、[错题录入与待复习](prototypes/DREV-20261212-MISTAKE-REVIEW-01/index.html)（[清单](snapshots/UI-019/DREV-20261212-MISTAKE-REVIEW-01/APPROVAL.md)）、[保留家长编辑的草稿](prototypes/DREV-20261212-KEEP-EDITED-DRAFT-01/index.html)（[清单](snapshots/UI-001/DREV-20261212-KEEP-EDITED-DRAFT-01/APPROVAL.md)）。各 10 个状态、六主题、390×844 及 430×932，共 360 个设计导出。源稿可交互，未替换已批准基线。新页面未接入，小程序原生节点、截图和真机均待验。
 
 2026-12-12 · `FRONTEND-DESIGN-20261212-MISTAKES-02` · 本地验证中，未上传。[UI-019](ui/UI-019-mistake-notebook.md) · [交互稿](prototypes/DREV-20261212-MISTAKE-NOTEBOOK-01/index.html) · [批准清单](snapshots/UI-019/DREV-20261212-MISTAKE-NOTEBOOK-01/APPROVAL.md)。记录页切换、第二项错题集和独立详情已接入。另见[核对与纠正](prototypes/DREV-20261212-AI-MISTAKE-CHECK-01/index.html)及其[批准清单](snapshots/UI-019/DREV-20261212-AI-MISTAKE-CHECK-01/APPROVAL.md)。两张记录插画仅改变无损包格式。

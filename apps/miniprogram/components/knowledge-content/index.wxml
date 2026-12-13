@@ -1,0 +1,6 @@
+<view class="{{theme.classes}} t-body" style="{{theme.style}};word-break:break-all">
+  <view wx:for="{{rows}}" class="{{index ? 'mt2' : 't-h2'}}"><text class="t-sub c-ink-2">{{item[0]}} </text><text>{{item[1]}}</text></view>
+  <text wx:for="{{segments}}" class="{{item.role==='slot'?'t-h3':''}}" style="white-space:pre-wrap">{{item.text}}</text>
+  <slot wx:if="{{frame.expanded && actions.length}}"/>
+  <button wx:for="{{actions}}" wx:key="0" class="btn neutral mt2" data-stamp="{{frame.stamp}}" data-action="{{item[0]}}" bindtap="intent">{{item[1]}}</button>
+</view>

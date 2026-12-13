@@ -1,9 +1,13 @@
 <view class="{{theme.classes}} schedule-panel" style="{{theme.style}}">
-<view class="schedule-content pk-card" aria-hidden="{{showEditor}}">
-  <view class="schedule-heading">
-    <text class="schedule-title">日程安排</text>
-    <view class="add-schedule link-btn" wx:if="{{canWrite}}" aria-role="button" aria-label="添加日程" bindtap="openCreate"><theme-icon name="plus" tone="primary" size="sm"></theme-icon><text>添加</text></view>
+<view class="schedule-content sec" aria-hidden="{{showEditor}}">
+  <view class="schedule-heading sec-bar">
+    <view class="schedule-toggle" aria-role="button" aria-label="展开或收起日程安排，{{summary}}" aria-expanded="{{expanded}}" bindtap="toggleExpanded">
+      <text class="schedule-title">日程安排</text><text class="schedule-summary">{{summary}}</text><view class="chev {{expanded ? 'up' : ''}}"></view>
+    </view>
+    <view class="add-schedule link-btn" wx:if="{{canWrite}}" aria-role="button" aria-label="添加日程" catchtap="openCreate"><theme-icon name="plus" tone="primary" size="sm"></theme-icon><text>添加</text></view>
   </view>
+  <view class="sec-rule"></view>
+  <view class="sec-body" wx:if="{{expanded}}">
   <view class="pk-notice err" wx:if="{{error}}" aria-live="polite">
     <text class="n-txt">{{error}}。已经加载到的安排还能继续看。</text>
     <view class="schedule-retry link-btn" aria-role="button" aria-label="重试日程" bindtap="load">重试</view>
@@ -28,8 +32,8 @@
 
     <view class="day-bar">
       <text class="day-title">{{dayTitle}}</text>
-      <text class="day-count" wx:if="{{selectedDay === todayKey}}">{{itemCount}} 项安排</text>
-      <view class="back-today link-btn" wx:else aria-role="button" aria-label="回到今天的日程" bindtap="backToday">回到今天</view>
+      <text class="day-count" wx:if="{{selectedDay === todayKey && countKnown}}">{{itemCount}} 项安排</text>
+      <view class="back-today link-btn" wx:if="{{selectedDay !== todayKey}}" aria-role="button" aria-label="回到今天的日程" bindtap="backToday">回到今天</view>
     </view>
 
     <view class="calendar-conflict-summary" wx:if="{{conflictCount}}" aria-label="{{conflictCount}}项安排存在时间冲突">
@@ -85,6 +89,7 @@
       <view class="grow"><text class="suggestion-name">{{item.subject_name}}</text><text class="suggestion-message">{{item.message}}</text></view>
       <view class="practice-link link-btn" aria-role="button" aria-label="记录{{item.subject_name}}练习" data-subject-id="{{item.subject_id}}" catchtap="openActivity">记录练习</view>
     </view>
+  </view>
   </view>
 </view>
 <view class="pk-mask schedule-mask" wx:if="{{showEditor}}" bindtap="closeEditor" catchtouchmove="contain"></view>

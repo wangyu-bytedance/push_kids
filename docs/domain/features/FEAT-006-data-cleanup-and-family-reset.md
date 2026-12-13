@@ -1,5 +1,7 @@
 # FEAT-006 — 家庭资料清理与重新开始
 
+2026-12-12 · `FEAT-006-20261212-EDU-01` · [隔离联调](../../../specs/evidence/education-20261212/EDU-10/INTEGRATION-04.md)，仅本地。0036/0037 的 Education 输入、学习、错题、补录、知识及操作登记纳入原整档或整户删除事务。原申请和冻结范围保持有效，先清关系再清被引用对象。隔离双库已验证通知清理故障回滚、重试及其他档案保留。0035 不调用新表清理。下述单题媒体回收适用于原链路，Education 撤一次作答时保留仍由题源引用的页面。本轮未操作真实资料。
+
 2026-12-12 · `FEAT-006-20261212-3456-01` · [本地后端证据](../../../specs/evidence/EVD-20261212-LEARNING-3456-01.md)，未交付。
 
 0034 的草稿副本与保留请求随父提交外键级联清理。正式确认、取消、人工接管在原事务中处理副本与幂等记录，部分确认保留其余有效项。已验证单孩子删除不影响同家庭另一孩子、家庭删除无草稿或重试键残留。撤销错题关联不删除独立确认的学习。
@@ -24,7 +26,7 @@
 - Feature ID: `FEAT-006`
 - Release gate policy: `SPEC-20261011-RISK-BASED-RELEASE-GATES-01` 已批准；只有经真实 MySQL 5.7 和旧/新版合同验证的纯增量、无既有数据改写迁移可免本次新增备份。数据回填、改写、删除、收缩或证据不足仍须备份；这不改变已发生的删除验收或既有备份保留事实。
 - Status: `DEVELOPMENT_DONE / DEPLOYED / CLOUD_ACCEPTANCE_PENDING`
-- Current-state revision: `FEAT-STATE-20261207-DATA-CLEANUP-CATALOG-02`
+- Current-state revision: `FEAT-006-20261212-EDU-01`（本地），`FEAT-STATE-20261207-DATA-CLEANUP-CATALOG-02`（已交付）
 - Owner: 产品负责人（用户）
 - Last verified: 2026-12-07（限定学习清理/媒体及重建已验；整个孩子/家庭删除worker的独立验收仍待完成）
 - Authoritative implementation: `apps/api/src/push_kids/data_management/`、各 domain 的 `purge_data` 合同、Alembic `20260906_0007_durable_data_deletion` + `20260907_0009_notification_deletion_scope`、`apps/miniprogram/pages/data-cleanup/`

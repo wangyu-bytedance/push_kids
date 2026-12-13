@@ -1,0 +1,152 @@
+{
+  "route": "pages/settings/index",
+  "theme": "midnight",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 288,
+      "right": 372,
+      "top": 107,
+      "bottom": 151,
+      "width": 84,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 277,
+      "right": 333,
+      "top": 314.6640625,
+      "bottom": 358.6640625,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 277,
+      "right": 333,
+      "top": 375.703125,
+      "bottom": 419.703125,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 277,
+      "right": 333,
+      "top": 436.7421875,
+      "bottom": 480.7421875,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".curriculum-entry",
+      "left": 277,
+      "right": 333,
+      "top": 497.78125,
+      "bottom": 541.78125,
+      "width": 56,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 1903.75,
+      "width": 390,
+      "height": 1816.75
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list",
+      "left": 33,
+      "right": 357,
+      "top": 306.6484375,
+      "bottom": 549.8046875,
+      "width": 324,
+      "height": 243.15625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 306.6484375,
+      "bottom": 366.6875,
+      "width": 324,
+      "height": 60.0390625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 366.6875,
+      "bottom": 427.7265625,
+      "width": 324,
+      "height": 61.0390625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 427.7265625,
+      "bottom": 488.765625,
+      "width": 324,
+      "height": 61.0390625
+    },
+    {
+      "host": "page",
+      "selector": ".subject-list .act-row",
+      "left": 33,
+      "right": 357,
+      "top": 488.765625,
+      "bottom": 549.8046875,
+      "width": 324,
+      "height": 61.0390625
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 390,
+      "top": 754,
+      "bottom": 844,
+      "width": 390,
+      "height": 90
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "midnight--settings-configured.png",
+  "screenshot_sha256": "a530ab9a48e907c1ccce629a7ee57b3a90ba75c2efa6b0deea3765566602f517",
+  "fixture": "settings-configured",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {},
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

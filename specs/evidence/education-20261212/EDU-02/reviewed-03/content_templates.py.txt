@@ -1,0 +1,374 @@
+"""Knowledge template validation and comparison for EDU-CONTRACTS-02."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from collections.abc import Collection, Sequence
+
+from pydantic import TypeAdapter
+
+from push_kids.knowledge.content_contracts import (
+    Content,
+    ContentView,
+    General,
+    Hanzi,
+    Math,
+    Poem,
+    PoemLine,
+    Point,
+    Sentence,
+    SummaryFallback,
+    TargetProposal,
+    Word,
+    validate_plain_text,
+)
+from push_kids.knowledge.identity import is_grammar_task
+
+_CONTENT: TypeAdapter[Content] = TypeAdapter(Content)
+# A new DTO alone must not enable a new writer.
+_TEMPLATES = {
+    ("hanzi", 1): Hanzi,
+    ("word", 1): Word,
+    ("sentence", 1): Sentence,
+    ("math", 1): Math,
+    ("poem", 1): Poem,
+    ("general", 1): General,
+}
+MAX_PART_BYTES = 48 * 1024
+
+
+def _plain_text(value: object) -> None:
+    if isinstance(value, str):
+        validate_plain_text(value)
+    elif isinstance(value, list):
+        for item in value:
+            _plain_text(item)
+    elif isinstance(value, dict):
+        for item in value.values():
+            _plain_text(item)
+
+
+def _set(values: Sequence[str]) -> list[str]:
+    return sorted({unicodedata.normalize("NFC", v) for v in values}, key=str.encode)
+
+
+def validate_content(data: object) -> Content:
+    """Validate one complete, reassembled template before comparing or splitting it."""
+    # A frozen DTO can still contain mutable arrays. Check and detach their current values.
+    content = _CONTENT.validate_python(data.model_dump() if isinstance(data, Content) else data)
+    if type(content) is not _TEMPLATES.get((content.kind, content.template_version)):
+        raise ValueError("内容版本不支持")
+    _plain_text(content.model_dump())
+    if isinstance(content, Poem) and content.lines and content.lines[0].line_no != 1:
+        raise ValueError("诗行顺序不连续")
+    if isinstance(content, Math) and set(_set(content.visible_edges)).intersection(
+        _set(content.unknown_edges)
+    ):
+        raise ValueError("图形证据冲突")
+    return content
+
+
+def _math_ready(content: Math) -> bool:
+    if not content.objects or not content.relations or content.unknown_edges:
+        return False
+    if (
+        content.representation == "图示" or content.visible_edges or content.diagram_source_ids
+    ) and (not content.diagram_source_ids or not content.visible_edges):
+        return False
+    if content.problem_family in {"鸡兔同笼", "相遇", "相遇问题", "追及", "追及问题"}:
+        if not content.conditions:
+            return False
+        if content.problem_family == "鸡兔同笼" and len(_set(content.relations)) < 2:
+            return False
+    if content.problem_family in {"数三角形", "三角形计数", "数线段", "线段计数"}:
+        return bool(content.diagram_source_ids and content.visible_edges and content.conditions)
+    return True
+
+
+def same_observed_points(left: Sequence[Point], right: Sequence[Point]) -> bool:
+    """Compare actual support per registered point without reordering either input."""
+    if len(left) != len(right) or len(left) > 20:
+        return False
+
+    def index(points: Sequence[Point]):
+        facts = {}
+        for p in points:
+            key = (p.code, p.support_group)
+            sources = frozenset(p.source_ids)
+            if key in facts or not 1 <= len(sources) <= 20 or len(sources) != len(p.source_ids):
+                return None
+            facts[key] = (p.name, p.rule, sources)
+        return facts
+
+    registered = index(left)
+    return registered is not None and registered == index(right)
+
+
+def _word_task(content: Word, target: TargetProposal) -> bool:
+    if target.kind != "word" or unicodedata.normalize(
+        "NFC", target.object
+    ) != unicodedata.normalize("NFC", content.lemma):
+        return False
+    context = "\n".join(
+        [
+            target.boundary,
+            *target.conditions,
+            *(p.name for p in target.focus),
+            *(p.rule for p in target.focus),
+        ]
+    )
+    if is_grammar_task(target.object, target.action, context, target.goal):
+        return False
+    if any(term in target.action for term in ("例句", "句子", "整句")):
+        return False
+    return not any(
+        term in text
+        for term in ("造句", "组句", "句型", "句式")
+        for text in (target.action, target.goal)
+    )
+
+
+def word_target_supported(content: Word, target: TargetProposal, quotes: Sequence[str]) -> bool:
+    """Require an explicit sense and task in the same verified passage, never a nearby example."""
+    if (
+        not _word_task(content, target)
+        or content.sense is None
+        or content.proper_name is None
+        or isinstance(quotes, str)
+        or not 1 <= len(quotes) <= 20
+        or any(not isinstance(q, str) or is_grammar_task("", "", q) for q in quotes)
+    ):
+        return False
+    passage = unicodedata.normalize("NFC", target.goal)
+    if passage not in {unicodedata.normalize("NFC", q) for q in quotes}:
+        return False
+    lemma = re.escape(unicodedata.normalize("NFC", content.lemma))
+    if content.language == "en":
+        lemma = rf"(?<![A-Za-z]){lemma}(?![A-Za-z])"
+    return (
+        re.search(lemma, passage) is not None
+        and unicodedata.normalize("NFC", content.sense) in passage
+        and unicodedata.normalize("NFC", target.action) in passage
+        and all(unicodedata.normalize("NFC", term) in passage for term in target.conditions)
+    )
+
+
+def semantic_key(
+    subject_name: str,
+    content: Content,
+    *,
+    target: TargetProposal | None = None,
+    unknown_fields: Collection[str] = (),
+) -> str | None:
+    """Compare verified facts only. Authorization and definition binding stay with the caller."""
+    content = validate_content(content)
+    if target is not None and target.kind != content.kind:
+        raise ValueError("目标与内容类型不符")
+    unknown = set(unknown_fields)
+    parts: list[object]
+    if isinstance(content, Hanzi):
+        if subject_name != "语文":
+            return None
+        parts = [content.character]
+    elif isinstance(content, Word):
+        if (
+            content.sense is None
+            or content.proper_name is None
+            or (target is not None and not _word_task(content, target))
+            or "part_of_speech" in unknown
+            or subject_name != ("英语" if content.language == "en" else "语文")
+        ):
+            return None
+        parts = [
+            content.language,
+            content.lemma,
+            content.sense,
+            content.part_of_speech,
+            content.proper_name,
+        ]
+    elif isinstance(content, Poem):
+        if (
+            subject_name != "语文"
+            or content.author is None
+            or content.text_version is None
+            or "work_part" in unknown
+        ):
+            return None
+        parts = [content.title, content.author, content.work_part, content.text_version]
+    elif isinstance(content, Sentence):
+        if "conditions" in unknown or subject_name != (
+            "英语" if content.language == "en" else "语文"
+        ):
+            return None
+        parts = [
+            content.language,
+            content.function,
+            content.canonical_pattern,
+            _set(content.conditions),
+        ]
+    elif isinstance(content, Math):
+        if (
+            subject_name != "数学"
+            or target is None
+            or not _math_ready(content)
+            or unknown.intersection({"objects", "relations", "conditions", "unknown_edges"})
+        ):
+            return None
+        parts = [
+            content.problem_family,
+            _set(content.objects),
+            _set(content.relations),
+            _set(content.conditions),
+            target.action,
+        ]
+    else:
+        if target is None or "conditions" in unknown:
+            return None
+        if (target.goal, target.boundary) != (content.goal, content.boundary):
+            raise ValueError("目标与适用范围不一致")
+        parts = [
+            target.object,
+            target.action,
+            _set(target.conditions),
+            target.goal,
+            target.boundary,
+        ]
+    raw = json.dumps(
+        ["edu-sem-2", subject_name, content.kind, parts], ensure_ascii=False, separators=(",", ":")
+    )
+    return hashlib.sha256(unicodedata.normalize("NFC", raw).encode()).hexdigest()
+
+
+def content_parts(
+    content: Content,
+    *,
+    content_id: str,
+    revision: int,
+    source_ids: Collection[str],
+    points: Sequence[Point] = (),
+    unknown_fields: Sequence[str] = (),
+    unasked_fields: Sequence[str] = (),
+) -> tuple[ContentView, ...]:
+    """Make an immutable view from a server-validated menu of source IDs."""
+    content = validate_content(content)
+    if not source_ids or not 1 <= len(source_ids) <= 20:
+        raise ValueError("缺少可核对的来源")
+    for field in (*unknown_fields, *unasked_fields):
+        if field not in type(content).model_fields or getattr(content, field) not in (None, []):
+            raise ValueError("未决字段与内容不一致")
+    refs = {s for p in points for s in p.source_ids}
+    if isinstance(content, Hanzi):
+        refs.update(content.confusable_source_ids)
+    if isinstance(content, Poem):
+        refs.update(s for line in content.lines for s in line.source_ids)
+    if isinstance(content, Math):
+        refs.update(content.diagram_source_ids)
+    if not refs.issubset(source_ids):
+        raise ValueError("来源不属于当前目标")
+    if len(points) > 20 or len({(p.code, p.support_group) for p in points}) != len(points):
+        raise ValueError("考点超限或证据组重复")
+    envelope = dict(
+        content_id=content_id,
+        observed_points=[p.model_dump() for p in points],
+        content_revision=revision,
+        read_only=False,
+        issue="missing_material" if unknown_fields else None,
+        unknown_fields=list(unknown_fields),
+        unasked_fields=list(unasked_fields),
+    )
+    _plain_text(envelope)
+    if not isinstance(content, Poem) or not content.lines:
+        return (ContentView.model_validate(dict(envelope, content=content, part=1, part_count=1)),)
+
+    # Reserve two digits for the maximum legal part number and count. Never cut a line.
+    base = content.model_dump(exclude={"lines"})
+    empty = dict(envelope, content=dict(base, lines=[]), part=80, part_count=80)
+    budget = MAX_PART_BYTES - len(_encode(empty))
+    chunks: list[list[dict]] = [[]]
+    size = 0
+    for line in content.lines:
+        row = line.model_dump()
+        cost = len(_encode(row))
+        if cost > budget:
+            raise ValueError("needs_split")
+        if size + cost > budget:
+            chunks.append([])
+            size = 0
+        chunks[-1].append(row)
+        size += cost + 1
+    return tuple(
+        ContentView.model_validate(
+            dict(envelope, content=dict(base, lines=chunk), part=index, part_count=len(chunks))
+        )
+        for index, chunk in enumerate(chunks, 1)
+    )
+
+
+def _encode(data: object) -> bytes:
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def read_content_view(data: dict, *, safe_summary: str | None = None) -> ContentView:
+    """Only a separately verified summary may survive an unsupported version."""
+    raw = data.get("content")
+    if isinstance(raw, dict):
+        kind, version = raw.get("kind"), raw.get("template_version")
+        if kind == "summary_only" or (
+            isinstance(kind, str)
+            and type(version) is int
+            and version > 0
+            and (kind, version) not in _TEMPLATES
+        ):
+            _plain_text(safe_summary)
+            return ContentView.model_validate(
+                dict(
+                    content_id=data.get("content_id"),
+                    content_revision=data.get("content_revision"),
+                    content=SummaryFallback(kind="summary_only", summary=safe_summary),
+                    observed_points=[],
+                    read_only=True,
+                    issue="unsupported_scope",
+                    unknown_fields=[],
+                    unasked_fields=[],
+                    part=data.get("part"),
+                    part_count=data.get("part_count"),
+                )
+            )
+    view = ContentView.model_validate(data)
+    _plain_text(view.model_dump())
+    return view
+
+
+def reassemble_content(parts: Sequence[ContentView]) -> Content:
+    """Recheck ordered internal fragments without creating an oversized wire view."""
+    if not 1 <= len(parts) <= 80:
+        raise ValueError("内容片数量无效")
+    head = read_content_view(parts[0].model_dump())
+    if head.part != 1 or head.part_count != len(parts) or head.read_only:
+        raise ValueError("内容片不完整或只读")
+    if isinstance(head.content, SummaryFallback):
+        raise ValueError("摘要不支持完整读取")
+    if len(parts) == 1:
+        return validate_content(head.content)
+    if not isinstance(head.content, Poem):
+        raise ValueError("此类型不支持分片")
+    metadata = head.model_dump(exclude={"part", "content", "observed_points"})
+    work = head.content.model_dump(exclude={"lines"})
+    lines: list[PoemLine] = []
+    for number, item in enumerate(parts, 1):
+        current = head if number == 1 else read_content_view(item.model_dump())
+        if (
+            current.part != number
+            or current.model_dump(exclude={"part", "content", "observed_points"}) != metadata
+            or not same_observed_points(head.observed_points, current.observed_points)
+            or not isinstance(current.content, Poem)
+            or current.content.model_dump(exclude={"lines"}) != work
+            or not current.content.lines
+            or len(lines) + len(current.content.lines) > 80
+        ):
+            raise ValueError("内容片与原版本不一致")
+        lines.extend(current.content.lines)
+    return validate_content(dict(work, lines=lines))

@@ -1,0 +1,117 @@
+{
+  "revision": "EDU-DOC-CHECKS-03",
+  "result": "passed",
+  "specs": 11,
+  "authored_documents": 15,
+  "relative_links_checked": 158,
+  "source_archive_files": 43,
+  "imported_files": 24,
+  "manifest_files": 45,
+  "new_markdown_diff_checks": [
+    {
+      "path": "specs/EDUCATION-MINIPROGRAM-20261212.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/education/EDU-CONTRACTS-01.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/references/education-20261212/README.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-00-CONTRACTS-AND-DATA.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-01-QUESTION-SEGMENTATION.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-03-CURRICULUM-RESOLUTION.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-EDUCATION-SPECS-01.md",
+      "exit_code": 1,
+      "whitespace_diagnostics": "",
+      "check_passed": true
+    }
+  ],
+  "no_index_exit_semantics": "0/1 with no whitespace diagnostics is valid; >1 or diagnostics fails",
+  "indexes_diff_check_exit_code": 0,
+  "prior_attempts": [
+    "FINAL-CHECKS-ATTEMPT-01.json",
+    "FINAL-CHECKS-ATTEMPT-02.json"
+  ],
+  "errors": [],
+  "not_run": [
+    "product tests",
+    "new API/model implementation",
+    "live MCP/model",
+    "DB/native/device/a11y",
+    "independent implementation review",
+    "cloud delivery"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "spec": "UI-INTERACTION-SPEC-05",
+  "design": "DREV-20261212-UI-INTERACTION-05",
+  "groups": 708,
+  "result": "PASS/native_synthetic_presentation_only",
+  "matrices": [
+    {
+      "group": "today",
+      "viewport": "390x844",
+      "groups": 150,
+      "result": "PASS",
+      "png_sha_matches": 150,
+      "matrix": "today/390/matrix.json"
+    },
+    {
+      "group": "today",
+      "viewport": "430x932",
+      "groups": 150,
+      "result": "PASS",
+      "png_sha_matches": 150,
+      "matrix": "today/430/matrix.json"
+    },
+    {
+      "group": "records-settings",
+      "viewport": "390x844",
+      "groups": 204,
+      "result": "PASS",
+      "png_sha_matches": 204,
+      "matrix": "records-settings/390/matrix-interaction.json"
+    },
+    {
+      "group": "records-settings",
+      "viewport": "430x932",
+      "groups": 204,
+      "result": "PASS",
+      "png_sha_matches": 204,
+      "matrix": "records-settings/430/matrix-interaction.json"
+    }
+  ],
+  "not_run": [
+    "physical devices",
+    "screen reader/focus",
+    "system keyboard/large type",
+    "native original image viewer",
+    "system removal confirmation",
+    "real camera/album/crop/private cloud-media/model quality"
+  ]
+}

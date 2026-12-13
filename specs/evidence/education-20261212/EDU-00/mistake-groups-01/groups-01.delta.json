@@ -1,0 +1,155 @@
+{
+  "status": "DRAFT",
+  "version": "MISTAKE-GROUPS-01",
+  "base_frozen_sha256": "bb2e4e8f8c898dd5a10416fac82ccd67f030fb24666c9db548daa52e8bc303f6",
+  "add": {
+    "path": "/api/v1/children/{child_id}/education/mistake-groups",
+    "operationId": "listMistakeGroups",
+    "template": "listMistakes",
+    "omit_query": "group_by",
+    "response": "MistakeGroupPage"
+  },
+  "append_query": {
+    "name": "time_bucket",
+    "in": "query",
+    "required": false,
+    "schema": {
+      "type": "string",
+      "const": "shanghai_day"
+    }
+  },
+  "schemas": {
+    "MistakeGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id",
+        "name",
+        "subject_id",
+        "subject_name",
+        "group_count",
+        "member_snapshot"
+      ],
+      "properties": {
+        "concept_id": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "subject_id": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject_name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "group_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "member_snapshot": {
+          "$ref": "#/components/schemas/Digest"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "concept_id": {
+              "type": "null"
+            },
+            "name": {
+              "const": "未匹配知识点"
+            },
+            "subject_id": {
+              "type": "null"
+            },
+            "subject_name": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "concept_id": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "subject_id": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "subject_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
+    "MistakeGroupPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot",
+        "items",
+        "next_cursor",
+        "total_questions"
+      ],
+      "properties": {
+        "snapshot": {
+          "$ref": "#/components/schemas/Digest"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/components/schemas/MistakeGroup"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Cursor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_questions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    }
+  }
+}

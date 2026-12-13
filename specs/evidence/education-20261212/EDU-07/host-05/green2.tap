@@ -1,0 +1,616 @@
+TAP version 13
+# Subtest: six frozen content samples retain their own knowledge and observation roles
+ok 1 - six frozen content samples retain their own knowledge and observation roles
+  ---
+  duration_ms: 3.623875
+  type: 'test'
+  ...
+# Subtest: poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+ok 2 - poem preserves line breaks, excerpt, and observed focus without exposing source IDs
+  ---
+  duration_ms: 0.541958
+  type: 'test'
+  ...
+# Subtest: sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+ok 3 - sentence segments retain spaces and punctuation, mismatch never supplies a guessed sentence
+  ---
+  duration_ms: 0.685625
+  type: 'test'
+  ...
+# Subtest: unknown, unasked and unsupported versions stay distinct and read-only
+ok 4 - unknown, unasked and unsupported versions stay distinct and read-only
+  ---
+  duration_ms: 0.565458
+  type: 'test'
+  ...
+# Subtest: a content refresh only emits current presentation intents with no child content
+ok 5 - a content refresh only emits current presentation intents with no child content
+  ---
+  duration_ms: 0.627667
+  type: 'test'
+  ...
+# Subtest: two pages of one question use uploaded coordinates, never the displayed number or a URL
+ok 6 - two pages of one question use uploaded coordinates, never the displayed number or a URL
+  ---
+  duration_ms: 0.917417
+  type: 'test'
+  ...
+# Subtest: text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+ok 7 - text uses its exact quote, no image, and a stale media slot cannot follow the new frame
+  ---
+  duration_ms: 0.370292
+  type: 'test'
+  ...
+# Subtest: loading, missing, expired and forbidden replace the old quote and restrict retries
+ok 8 - loading, missing, expired and forbidden replace the old quote and restrict retries
+  ---
+  duration_ms: 0.417083
+  type: 'test'
+  ...
+# Subtest: reject inverted, noninteger, oversized and unknown coordinate spaces
+ok 9 - reject inverted, noninteger, oversized and unknown coordinate spaces
+  ---
+  duration_ms: 0.604
+  type: 'test'
+  ...
+# Subtest: invalid page and region metadata cannot anchor even a current downloaded image
+ok 10 - invalid page and region metadata cannot anchor even a current downloaded image
+  ---
+  duration_ms: 0.587208
+  type: 'test'
+  ...
+# Subtest: late callbacks and null payloads cannot restore previous state or emit an intent
+ok 11 - late callbacks and null payloads cannot restore previous state or emit an intent
+  ---
+  duration_ms: 0.760042
+  type: 'test'
+  ...
+# Subtest: long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+ok 12 - long math conditions, poem parts and Chinese sentence roles retain order and boundaries
+  ---
+  duration_ms: 0.464042
+  type: 'test'
+  ...
+# Subtest: parent text keeps its provenance without an image or an inferred original
+ok 13 - parent text keeps its provenance without an image or an inferred original
+  ---
+  duration_ms: 0.558209
+  type: 'test'
+  ...
+# Subtest: proper name and excerpt distinguish false, unknown and unasked
+ok 14 - proper name and excerpt distinguish false, unknown and unasked
+  ---
+  duration_ms: 0.524166
+  type: 'test'
+  ...
+# Subtest: 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+ok 15 - 03 C01 cancel captures the four displayed clocks once and never follows a refreshed batch
+  ---
+  duration_ms: 0.222584
+  type: 'test'
+  ...
+# Subtest: 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+ok 16 - 03 C01 disallow 02, missing or invalid clocks, wrong kind and stale write authority
+  ---
+  duration_ms: 0.104125
+  type: 'test'
+  ...
+# Subtest: 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+ok 17 - 03 C02 whole and chapter exclusions keep the approved wire shape, including zero exclusions
+  ---
+  duration_ms: 0.347833
+  type: 'test'
+  ...
+# Subtest: 03 C02 invalid choices never truncate, fall back to all, or change the edit
+ok 18 - 03 C02 invalid choices never truncate, fall back to all, or change the edit
+  ---
+  duration_ms: 0.111541
+  type: 'test'
+  ...
+# Subtest: 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+ok 19 - 03 C02 synthetic 124 minus first, middle or last uses 100 then 23 and only the signed remainder
+  ---
+  duration_ms: 0.242167
+  type: 'test'
+  ...
+# Subtest: 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+ok 20 - 03 C03 reopening without stored keys reads current batch, then rechecks only listed roots
+  ---
+  duration_ms: 0.23375
+  type: 'test'
+  ...
+# Subtest: 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+ok 21 - 03 C03 50/51, changed receipts and invalid pages never become save confirmations
+  ---
+  duration_ms: 0.22
+  type: 'test'
+  ...
+# Subtest: 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+ok 22 - 03 C03 superseded list, stale cursor and lost scope cannot restore a receipt or its authority
+  ---
+  duration_ms: 0.376583
+  type: 'test'
+  ...
+# Subtest: 03 C02 keep the three 02 branches while refusing to discard exclusions
+ok 23 - 03 C02 keep the three 02 branches while refusing to discard exclusions
+  ---
+  duration_ms: 0.058375
+  type: 'test'
+  ...
+# Subtest: 03 C02 equal counts never transfer consent to another frozen selection
+ok 24 - 03 C02 equal counts never transfer consent to another frozen selection
+  ---
+  duration_ms: 0.046209
+  type: 'test'
+  ...
+# Subtest: 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+ok 25 - 03 C03 stale detail rejection cannot replace current view and denied detail invalidates old authority
+  ---
+  duration_ms: 0.148833
+  type: 'test'
+  ...
+# Subtest: 03 C01 the route stays tied to the original batch even if the host object changes
+ok 26 - 03 C01 the route stays tied to the original batch even if the host object changes
+  ---
+  duration_ms: 0.033792
+  type: 'test'
+  ...
+# Subtest: 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+ok 27 - 03 C03 a refresh between transport and projection cannot reinstate obsolete roots
+  ---
+  duration_ms: 0.06675
+  type: 'test'
+  ...
+# Subtest: 03 C03 automatic intake requires discovery support and this batch's explicit consent
+ok 28 - 03 C03 automatic intake requires discovery support and this batch's explicit consent
+  ---
+  duration_ms: 0.046583
+  type: 'test'
+  ...
+# Subtest: records/index registers only shared components used in this host alongside UI05 controls
+ok 29 - records/index registers only shared components used in this host alongside UI05 controls
+  ---
+  duration_ms: 0.461833
+  type: 'test'
+  ...
+# Subtest: submission/confirm registers only shared components used in this host alongside UI05 controls
+ok 30 - submission/confirm registers only shared components used in this host alongside UI05 controls
+  ---
+  duration_ms: 2.11625
+  type: 'test'
+  ...
+# Subtest: 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+ok 31 - 03 host reads only the scoped batch, pages roots with opaque cursor and checks selected receipt
+  ---
+  duration_ms: 0.745875
+  type: 'test'
+  ...
+# Subtest: 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+ok 32 - 03 host does not retry through legacy API on disabled, stale, mismatched or denied reads
+  ---
+  duration_ms: 0.377209
+  type: 'test'
+  ...
+# Subtest: 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+ok 33 - 03 terminal views and exhausted clocks preserve read access without new cancellation authority
+  ---
+  duration_ms: 0.061334
+  type: 'test'
+  ...
+# Subtest: 03 incomplete root or detail payloads cannot grant actions or expose private data
+ok 34 - 03 incomplete root or detail payloads cannot grant actions or expose private data
+  ---
+  duration_ms: 0.078375
+  type: 'test'
+  ...
+# Subtest: records opens only the matched child learning batch and leaves disabled capability on legacy flow
+ok 35 - records opens only the matched child learning batch and leaves disabled capability on legacy flow
+  ---
+  duration_ms: 8.71975
+  type: 'test'
+  ...
+# Subtest: learning page separates definition from explicit learning, binds content and exact source, then checks receipt
+ok 36 - learning page separates definition from explicit learning, binds content and exact source, then checks receipt
+  ---
+  duration_ms: 6.621583
+  type: 'test'
+  ...
+# Subtest: actual receipt lookup and cancellation pin the four clocks; hidden page removes prior data
+ok 37 - actual receipt lookup and cancellation pin the four clocks; hidden page removes prior data
+  ---
+  duration_ms: 5.047416
+  type: 'test'
+  ...
+# Subtest: progress page excludes one across pages, no default opt in, requires a fresh second confirmation
+ok 38 - progress page excludes one across pages, no default opt in, requires a fresh second confirmation
+  ---
+  duration_ms: 7.234542
+  type: 'test'
+  ...
+# Subtest: learning template mounts both frame consumers and forwards events in the actual confirmation branch
+ok 39 - learning template mounts both frame consumers and forwards events in the actual confirmation branch
+  ---
+  duration_ms: 0.520292
+  type: 'test'
+  ...
+# Subtest: receipt partial action reuses its issued root revision and reports only complete record references
+ok 40 - receipt partial action reuses its issued root revision and reports only complete record references
+  ---
+  duration_ms: 4.861125
+  type: 'test'
+  ...
+# Subtest: an unconfirmed or mismatched receipt never becomes a successful save
+ok 41 - an unconfirmed or mismatched receipt never becomes a successful save
+  ---
+  duration_ms: 4.865375
+  type: 'test'
+  ...
+# Subtest: same command retry pins the payload, even on timeout, and permits no second tap
+ok 42 - same command retry pins the payload, even on timeout, and permits no second tap
+  ---
+  duration_ms: 4.844042
+  type: 'test'
+  ...
+# Subtest: official candidate reuse, access revoked and delayed response across children
+ok 43 - official candidate reuse, access revoked and delayed response across children
+  ---
+  duration_ms: 9.405125
+  type: 'test'
+  ...
+# Subtest: an editor's unsubmitted goal survives hiding for the same scope but a viewer cannot submit
+ok 44 - an editor's unsubmitted goal survives hiding for the same scope but a viewer cannot submit
+  ---
+  duration_ms: 10.908667
+  type: 'test'
+  ...
+# Subtest: occurrence keeps distinct point edges and uses server cursor even for repeated projections
+ok 45 - occurrence keeps distinct point edges and uses server cursor even for repeated projections
+  ---
+  duration_ms: 5.831
+  type: 'test'
+  ...
+# Subtest: preview expires, cleans up, and retries only against the same question and version
+ok 46 - preview expires, cleans up, and retries only against the same question and version
+  ---
+  duration_ms: 4.947917
+  type: 'test'
+  ...
+# Subtest: draft goal edit uses actual page PUT and the original proposal and content revisions
+ok 47 - draft goal edit uses actual page PUT and the original proposal and content revisions
+  ---
+  duration_ms: 5.578375
+  type: 'test'
+  ...
+# Subtest: question page reveals statement and original source without assuming question summary is the statement
+ok 48 - question page reveals statement and original source without assuming question summary is the statement
+  ---
+  duration_ms: 4.945542
+  type: 'test'
+  ...
+# Subtest: stale and unversioned controls cannot act on a later card or selection
+ok 49 - stale and unversioned controls cannot act on a later card or selection
+  ---
+  duration_ms: 5.548584
+  type: 'test'
+  ...
+# Subtest: R1-01 leaving edit then question image cleans exactly once on onHide
+ok 50 - R1-01 leaving edit then question image cleans exactly once on onHide
+  ---
+  duration_ms: 0.592083
+  type: 'test'
+  ...
+# Subtest: R1-01 leaving edit then question image cleans exactly once on onUnload
+ok 51 - R1-01 leaving edit then question image cleans exactly once on onUnload
+  ---
+  duration_ms: 0.444625
+  type: 'test'
+  ...
+# Subtest: R1-02 failed draft PUT 409 preserves comparison, different actor cannot recover
+ok 52 - R1-02 failed draft PUT 409 preserves comparison, different actor cannot recover
+  ---
+  duration_ms: 6.506292
+  type: 'test'
+  ...
+# Subtest: R1-02 failed draft PUT 422 preserves comparison, different actor cannot recover
+ok 53 - R1-02 failed draft PUT 422 preserves comparison, different actor cannot recover
+  ---
+  duration_ms: 6.444542
+  type: 'test'
+  ...
+# Subtest: R1-02 independent definition reason stays separate and permission loss purges it
+ok 54 - R1-02 independent definition reason stays separate and permission loss purges it
+  ---
+  duration_ms: 6.389625
+  type: 'test'
+  ...
+# Subtest: R1-03 backfill hidden on timeout first reads receipt then offers exact private replay only for 404
+ok 55 - R1-03 backfill hidden on timeout first reads receipt then offers exact private replay only for 404
+  ---
+  duration_ms: 5.587083
+  type: 'test'
+  ...
+# Subtest: R1-03 delayed backfill can recover accepted receipt without a new write
+ok 56 - R1-03 delayed backfill can recover accepted receipt without a new write
+  ---
+  duration_ms: 4.9815
+  type: 'test'
+  ...
+# Subtest: R1-04 selection for x cannot accept receipt for a even with same operation key
+ok 57 - R1-04 selection for x cannot accept receipt for a even with same operation key
+  ---
+  duration_ms: 6.557542
+  type: 'test'
+  ...
+# Subtest: R1-04 cancelled result keeps rejection cause and unknown count remains unknown
+ok 58 - R1-04 cancelled result keeps rejection cause and unknown count remains unknown
+  ---
+  duration_ms: 4.15775
+  type: 'test'
+  ...
+# Subtest: R1-04 successful learning refreshes authoritative batch phase and remainder
+ok 59 - R1-04 successful learning refreshes authoritative batch phase and remainder
+  ---
+  duration_ms: 4.136792
+  type: 'test'
+  ...
+# Subtest: R1-05 aggregate points are independent of first member content, one bounded page at a time
+ok 60 - R1-05 aggregate points are independent of first member content, one bounded page at a time
+  ---
+  duration_ms: 4.128
+  type: 'test'
+  ...
+# Subtest: R1-06 historical evidence on a different revision never asks current material for a preview
+ok 61 - R1-06 historical evidence on a different revision never asks current material for a preview
+  ---
+  duration_ms: 4.111708
+  type: 'test'
+  ...
+# Subtest: R1-07 viewer can open authorized learning result without an editor path
+ok 62 - R1-07 viewer can open authorized learning result without an editor path
+  ---
+  duration_ms: 4.255333
+  type: 'test'
+  ...
+# Subtest: R1-08 Shanghai dates separate occurrence from creation at the year boundary
+ok 63 - R1-08 Shanghai dates separate occurrence from creation at the year boundary
+  ---
+  duration_ms: 3.866125
+  type: 'test'
+  ...
+# Subtest: R1-01 cancel discard stays in edit, approve discard resets all fields and text source is also cleared
+ok 64 - R1-01 cancel discard stays in edit, approve discard resets all fields and text source is also cleared
+  ---
+  duration_ms: 4.782916
+  type: 'test'
+  ...
+# Subtest: R1-02 interrupted content continuation cannot lose reason or automatically consent when reloaded
+ok 65 - R1-02 interrupted content continuation cannot lose reason or automatically consent when reloaded
+  ---
+  duration_ms: 4.189708
+  type: 'test'
+  ...
+# Subtest: R1-03 partial first 20 verify before same-key continuation; remaining 23 still need separate consent
+ok 66 - R1-03 partial first 20 verify before same-key continuation; remaining 23 still need separate consent
+  ---
+  duration_ms: 4.777541
+  type: 'test'
+  ...
+# Subtest: R1-03 expired choice can restart without a stuck selection; viewer and changed actor cannot recover
+ok 67 - R1-03 expired choice can restart without a stuck selection; viewer and changed actor cannot recover
+  ---
+  duration_ms: 14.15575
+  type: 'test'
+  ...
+# Subtest: R1-04 impossible partial chunks and explicitly excluded items are never reported as saved
+ok 68 - R1-04 impossible partial chunks and explicitly excluded items are never reported as saved
+  ---
+  duration_ms: 8.226083
+  type: 'test'
+  ...
+# Subtest: R1-05 stale point cursor blocks confirmation until review, preserving duplicate support groups
+ok 69 - R1-05 stale point cursor blocks confirmation until review, preserving duplicate support groups
+  ---
+  duration_ms: 4.893084
+  type: 'test'
+  ...
+# Subtest: R1-04 all-except refuses any returned excluded candidate, even for a valid-sized receipt
+ok 70 - R1-04 all-except refuses any returned excluded candidate, even for a valid-sized receipt
+  ---
+  duration_ms: 4.321167
+  type: 'test'
+  ...
+# Subtest: R1-04 resumed lines must preserve original item identities before displaying their result
+ok 71 - R1-04 resumed lines must preserve original item identities before displaying their result
+  ---
+  duration_ms: 7.3785
+  type: 'test'
+  ...
+# Subtest: R1-05 exact 20 points keep original bindings for goal PUT, no duplicated first-member points
+ok 72 - R1-05 exact 20 points keep original bindings for goal PUT, no duplicated first-member points
+  ---
+  duration_ms: 5.591209
+  type: 'test'
+  ...
+# Subtest: R1-01 a late private preview is released when child changes while it downloads
+ok 73 - R1-01 a late private preview is released when child changes while it downloads
+  ---
+  duration_ms: 4.998125
+  type: 'test'
+  ...
+# Subtest: R2-02 goal comparison never appears on a different aggregate or after saving the replacement
+ok 74 - R2-02 goal comparison never appears on a different aggregate or after saving the replacement
+  ---
+  duration_ms: 6.686208
+  type: 'test'
+  ...
+# Subtest: R2-02 reason comparison never appears on a different aggregate or after saving the replacement
+ok 75 - R2-02 reason comparison never appears on a different aggregate or after saving the replacement
+  ---
+  duration_ms: 4.413
+  type: 'test'
+  ...
+# Subtest: R2-02 discard only the current comparison, then do not revive it after hiding
+ok 76 - R2-02 discard only the current comparison, then do not revive it after hiding
+  ---
+  duration_ms: 4.342708
+  type: 'test'
+  ...
+# Subtest: R2-02 member denial or invalid cursor clears prior edit and cached pages 404
+ok 77 - R2-02 member denial or invalid cursor clears prior edit and cached pages 404
+  ---
+  duration_ms: 4.190584
+  type: 'test'
+  ...
+# Subtest: R2-02 member denial or invalid cursor clears prior edit and cached pages 422
+ok 78 - R2-02 member denial or invalid cursor clears prior edit and cached pages 422
+  ---
+  duration_ms: 4.234959
+  type: 'test'
+  ...
+# Subtest: R2-02 old aggregate cursor 422 cannot retain the prior list
+ok 79 - R2-02 old aggregate cursor 422 cannot retain the prior list
+  ---
+  duration_ms: 3.909541
+  type: 'test'
+  ...
+# Subtest: R2-02 clear edits on lost capabilities before a failed second read
+ok 80 - R2-02 clear edits on lost capabilities before a failed second read
+  ---
+  duration_ms: 4.02575
+  type: 'test'
+  ...
+# Subtest: R2-03 signed tail absent after a checked replay preserves history and offers a fresh unselected difference
+ok 81 - R2-03 signed tail absent after a checked replay preserves history and offers a fresh unselected difference
+  ---
+  duration_ms: 4.672709
+  type: 'test'
+  ...
+# Subtest: R2-03 lost cancellation reply can only replay cancellation with original command
+ok 82 - R2-03 lost cancellation reply can only replay cancellation with original command
+  ---
+  duration_ms: 4.359708
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin item_id through hidden recovery and full replay
+ok 83 - R2-04 partial rows pin item_id through hidden recovery and full replay
+  ---
+  duration_ms: 4.390542
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin commit_id through hidden recovery and full replay
+ok 84 - R2-04 partial rows pin commit_id through hidden recovery and full replay
+  ---
+  duration_ms: 4.262167
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin record_id through hidden recovery and full replay
+ok 85 - R2-04 partial rows pin record_id through hidden recovery and full replay
+  ---
+  duration_ms: 4.39525
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin knowledge_id through hidden recovery and full replay
+ok 86 - R2-04 partial rows pin knowledge_id through hidden recovery and full replay
+  ---
+  duration_ms: 4.424375
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin occurrence_id through hidden recovery and full replay
+ok 87 - R2-04 partial rows pin occurrence_id through hidden recovery and full replay
+  ---
+  duration_ms: 5.978125
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin review_id through hidden recovery and full replay
+ok 88 - R2-04 partial rows pin review_id through hidden recovery and full replay
+  ---
+  duration_ms: 4.549291
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin digest through hidden recovery and full replay
+ok 89 - R2-04 partial rows pin digest through hidden recovery and full replay
+  ---
+  duration_ms: 4.362875
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin order through hidden recovery and full replay
+ok 90 - R2-04 partial rows pin order through hidden recovery and full replay
+  ---
+  duration_ms: 4.592041
+  type: 'test'
+  ...
+# Subtest: R2-04 partial rows pin short through hidden recovery and full replay
+ok 91 - R2-04 partial rows pin short through hidden recovery and full replay
+  ---
+  duration_ms: 4.5065
+  type: 'test'
+  ...
+# Subtest: R2-04 learning resume cannot rewrite commit_id
+ok 92 - R2-04 learning resume cannot rewrite commit_id
+  ---
+  duration_ms: 4.563209
+  type: 'test'
+  ...
+# Subtest: R2-04 learning resume cannot rewrite record_id
+ok 93 - R2-04 learning resume cannot rewrite record_id
+  ---
+  duration_ms: 6.679792
+  type: 'test'
+  ...
+# Subtest: R2-04 learning resume cannot rewrite knowledge_id
+ok 94 - R2-04 learning resume cannot rewrite knowledge_id
+  ---
+  duration_ms: 4.693667
+  type: 'test'
+  ...
+# Subtest: R2-04 learning resume cannot rewrite review_id
+ok 95 - R2-04 learning resume cannot rewrite review_id
+  ---
+  duration_ms: 7.653792
+  type: 'test'
+  ...
+# Subtest: R2-04 learning resume cannot rewrite digest
+ok 96 - R2-04 learning resume cannot rewrite digest
+  ---
+  duration_ms: 4.777459
+  type: 'test'
+  ...
+# Subtest: R2-02 previous comparison survives a second unsaved attempt and reload on the same aggregate
+ok 97 - R2-02 previous comparison survives a second unsaved attempt and reload on the same aggregate
+  ---
+  duration_ms: 8.362167
+  type: 'test'
+  ...
+# Subtest: R2-03 valid fresh operation after checked expiry keeps prior history separate
+ok 98 - R2-03 valid fresh operation after checked expiry keeps prior history separate
+  ---
+  duration_ms: 8.280875
+  type: 'test'
+  ...
+# Subtest: R2-03 timeout while replaying does not allow a shorter next GET to replace already known rows
+ok 99 - R2-03 timeout while replaying does not allow a shorter next GET to replace already known rows
+  ---
+  duration_ms: 4.684417
+  type: 'test'
+  ...
+# Subtest: R2-04 rereading the same root cannot silently change the payload digest
+ok 100 - R2-04 rereading the same root cannot silently change the payload digest
+  ---
+  duration_ms: 4.22675
+  type: 'test'
+  ...
+# Subtest: R2-04 valid next 23 use a new operation and no prefix from the completed 100
+ok 101 - R2-04 valid next 23 use a new operation and no prefix from the completed 100
+  ---
+  duration_ms: 4.424
+  type: 'test'
+  ...
+1..101
+# tests 101
+# suites 0
+# pass 101
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 452.937

@@ -39,7 +39,6 @@ function buildDetailView(detail, submission) {
   if (!detail) return null;
   const record = detail.record || null;
   const knowledge = detail.knowledge || [];
-  const media = detail.media || [];
   const subjectName = record ? record.subject_name : "";
   const notes = submission?.state === "confirmed" ? (detail.curriculum_notes || []) : [];
   const knowledgeNotes = new Map(notes.filter((note) => note.record_id && note.knowledge_id)
@@ -51,10 +50,8 @@ function buildDetailView(detail, submission) {
     hasRecord: !!record,
     subjectName,
     subjectClass: ui.subjectClass(subjectName, record ? record.subject_kind : ""),
-    subjectMark: ui.subjectMark(subjectName),
     isActivity: !!record && record.subject_kind === "activity",
     summary: record ? record.summary : "",
-    mediaCount: media.length,
     knowledgeCount: knowledge.length,
     curriculumReviews,
     hasCurriculumReviews: curriculumReviews.length > 0,
@@ -72,9 +69,7 @@ function buildDetailView(detail, submission) {
         ...(item.review_material ? { historicalMaterial: item.review_material } : {}),
         ...(note ? { curriculum: curriculum.noteView(note, item.name) } : {})
       };
-    }),
-    learnedText: submission ? `学习于 ${friendlyTime(submission.occurred_at)}` : "",
-    submittedText: submission && submission.created_at ? `提交于 ${friendlyTime(submission.created_at)}` : ""
+    })
   };
 }
 

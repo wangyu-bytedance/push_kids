@@ -1,0 +1,232 @@
+{
+  "route": "pages/records/index",
+  "theme": "original",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 39,
+      "right": 391,
+      "top": 420.7890625,
+      "bottom": 475.7890625,
+      "width": 352,
+      "height": 55
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 20,
+      "right": 410,
+      "top": 766.1875,
+      "bottom": 821.1875,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 20,
+      "right": 209.5,
+      "top": 832.1875,
+      "bottom": 887.1875,
+      "width": 189.5,
+      "height": 55
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 220.5,
+      "right": 410,
+      "top": 832.1875,
+      "bottom": 887.1875,
+      "width": 189.5,
+      "height": 55
+    },
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 20,
+      "right": 410,
+      "top": 686.203125,
+      "bottom": 741.203125,
+      "width": 390,
+      "height": 55
+    },
+    {
+      "host": "page",
+      "selector": ".pcell.add",
+      "left": 153,
+      "right": 277,
+      "top": 629.1875,
+      "bottom": 755.1875,
+      "width": 124,
+      "height": 126
+    },
+    {
+      "host": "page",
+      "selector": ".pimg",
+      "left": 21,
+      "right": 143,
+      "top": 630.1875,
+      "bottom": 754.1875,
+      "width": 122,
+      "height": 124
+    },
+    {
+      "host": "page",
+      "selector": ".child-chip",
+      "left": 339,
+      "right": 410,
+      "top": 116,
+      "bottom": 160,
+      "width": 71,
+      "height": 44
+    },
+    {
+      "host": "page",
+      "selector": ".pk-picker",
+      "left": 20,
+      "right": 410,
+      "top": 505.7890625,
+      "bottom": 557.7890625,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 177,
+      "width": 430,
+      "height": 83
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 177,
+      "bottom": 1136.1875,
+      "width": 430,
+      "height": 959.1875
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 266,
+      "bottom": 887.1875,
+      "width": 390,
+      "height": 621.1875
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 20,
+      "right": 410,
+      "top": 329,
+      "bottom": 494.7890625,
+      "width": 390,
+      "height": 165.7890625
+    },
+    {
+      "host": "page",
+      "selector": ".m-form",
+      "left": 0,
+      "right": 430,
+      "top": 673.203125,
+      "bottom": 819,
+      "width": 430,
+      "height": 145.796875
+    },
+    {
+      "host": "page",
+      "selector": ".pk-notice",
+      "left": 20,
+      "right": 410,
+      "top": 266,
+      "bottom": 318,
+      "width": 390,
+      "height": 52
+    },
+    {
+      "host": "page",
+      "selector": ".record-cta",
+      "left": 0,
+      "right": 430,
+      "top": 673.203125,
+      "bottom": 819,
+      "width": 430,
+      "height": 145.796875
+    },
+    {
+      "host": "page",
+      "selector": ".pgrid",
+      "left": 20,
+      "right": 410,
+      "top": 629.1875,
+      "bottom": 755.1875,
+      "width": 390,
+      "height": 126
+    },
+    {
+      "host": "page",
+      "selector": ".m-switch",
+      "left": 20,
+      "right": 410,
+      "top": 200,
+      "bottom": 250,
+      "width": 390,
+      "height": 50
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS",
+  "screenshot": "original--record-mistake-failed.png",
+  "screenshot_sha256": "4a0bf18b9843f46e3bc70561be6f3e9e1e7e93630eeb3a738ec3078bbdeca1b5",
+  "fixture": "record-mistake-failed",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {
+    ".help.center": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "22.4px",
+      "color": "rgb(98, 109, 92)"
+    }
+  },
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

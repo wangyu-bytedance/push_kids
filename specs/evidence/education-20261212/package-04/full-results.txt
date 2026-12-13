@@ -1,0 +1,25 @@
+frontend.tap
+# tests 714
+# pass 714
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 6160.543958
+sim-full.tap
+# Error: Cannot find module './frontend_viewports.json'
+not ok 43 - tests/frontend/report-panel-geometry.test.js
+# Error: Cannot find module './frontend_viewports.json'
+not ok 46 - tests/frontend/review-inventory-geometry.test.js
+# tests 707
+# pass 705
+# fail 2
+# cancelled 0
+# skipped 0
+# duration_ms 6043.134709
+sim-full-2.tap
+# tests 714
+# pass 714
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 5931.074333

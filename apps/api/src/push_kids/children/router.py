@@ -1,8 +1,10 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Depends, Header, Query
 from sqlalchemy.orm import Session
 
+from push_kids.agent_processing.curriculum_options import CatalogOptions
+from push_kids.children.curriculum_options import read_options
 from push_kids.children.curriculum_preferences import (
     CurriculumPreferences,
     CurriculumPreferencesView,
@@ -25,6 +27,16 @@ from push_kids.platform.context import RequestContext, family_id, manager_contex
 from push_kids.platform.dependencies import get_db
 
 router = APIRouter(tags=["children"])
+
+
+@router.get("/children/{child_id}/curriculum-options", response_model=CatalogOptions)
+def curriculum_options(
+    child_id: str,
+    context: Annotated[RequestContext, Depends(request_context)],
+    db: Annotated[Session, Depends(get_db)],
+    subject_id: Annotated[str, Query(min_length=1, max_length=36)],
+):
+    return read_options(db, context.family_id, child_id, subject_id)
 
 
 @router.get("/children/{child_id}/curriculum-preferences", response_model=CurriculumPreferencesView)

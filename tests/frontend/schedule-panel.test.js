@@ -15,6 +15,93 @@ function panel(request = async () => ({ items: [] }), options = {}) {
 }
 const context = (extra = {}) => ({ childId: "child", canWrite: true, active: true, revision: 1, today: "2026-12-12", ...extra });
 
+test("schedule defaults use actual arrangements including elapsed events, and empty days collapse", async () => {
+  const empty = panel();
+  await empty.page.updateContext(context()); await settle();
+  assert.equal(empty.page.data.expanded, false);
+  const filled = panel(async () => ({ items: [{ id: "morning", source: "calendar_event", name: "晨读",
+    start_time: "07:00", end_time: "07:30" }] }));
+  await filled.page.updateContext(context()); await settle();
+  assert.equal(filled.page.data.expanded, true);
+});
+
+test("manual schedule folding survives metadata and data reloads without extra fold requests", async () => {
+  let reads = 0;
+  const { page } = panel(async () => { reads += 1; return { items: [{ id: "a", source: "calendar_event",
+    name: "阅读", start_time: "18:00", end_time: "19:00" }] }; });
+  await page.updateContext(context()); await settle();
+  const before = reads;
+  page.toggleExpanded();
+  assert.equal(page.data.expanded, false);
+  assert.equal(reads, before);
+  await page.updateContext(context({ completed: [] }));
+  assert.equal(page.data.expanded, false);
+  await page.load(); await settle();
+  assert.equal(page.data.expanded, false);
+});
+
+test("an explicit empty day or create intent expands while an open editor rejects collapse", async () => {
+  const { page } = panel();
+  await page.updateContext(context()); await settle();
+  await page.chooseDay(tap({ day: "2026-12-13" }));
+  assert.equal(page.data.expanded, true);
+  page.openCreate();
+  page.data.eventName = "保留输入";
+  page.toggleExpanded();
+  assert.equal(page.data.expanded, true);
+  assert.equal(page.data.eventName, "保留输入");
+  page.closeEditor();
+  await page.updateContext(null);
+  await page.updateContext(context({ intent: { day: "2026-12-12", create: true }, revision: 2 }));
+  assert.equal(page.data.expanded, true);
+  assert.equal(page.data.showEditor, true);
+});
+
+test("unknown and failed schedule counts are never presented as a confirmed empty day", async () => {
+  const { page } = panel(async () => { throw new Error("离线"); });
+  await page.updateContext(context()); await settle();
+  assert.equal(page.data.countKnown, false);
+  assert.match(page.data.error, /离线/);
+  assert.doesNotMatch(page.data.summary || "", /0\s*项/);
+});
+
+test("refresh, reentry and a new scope reset the manual fold without changing business data", async () => {
+  const { page } = panel(async () => ({ items: [{ id: "a", source: "calendar_event", name: "阅读", start_time: "18:00", end_time: "19:00" }] }));
+  await page.updateContext(context()); await settle();
+  page.toggleExpanded(); assert.equal(page.data.expanded, false);
+  await page.updateContext(context({ revision: 2 })); await settle();
+  assert.equal(page.data.expanded, true);
+  page.toggleExpanded(); await page.updateContext(null);
+  await page.updateContext(context({ revision: 2 })); await settle();
+  assert.equal(page.data.expanded, true);
+  page.toggleExpanded();
+  await page.updateContext(context({ childId: "other", revision: 3 })); await settle();
+  assert.equal(page.data.expanded, true);
+  assert.equal(page.data.items.length, 1);
+});
+
+test("cached schedule refresh failure keeps its known count and manual folding", async () => {
+  let fail = false;
+  const { page } = panel(async () => {
+    if (fail) throw Error("刷新离线");
+    return { items: [{ id: "a", source: "calendar_event", name: "阅读", start_time: "18:00", end_time: "19:00" }] };
+  });
+  await page.updateContext(context()); await settle();
+  page.toggleExpanded(); fail = true; await page.load(); await settle();
+  assert.equal(page.data.expanded, false); assert.equal(page.data.countKnown, true);
+  assert.equal(page.data.itemCount, 1); assert.match(page.data.summary, /1 项.*更新失败/);
+});
+
+test("adding from a folded schedule preserves the fold and cancelled edits make no request", async () => {
+  let calls = 0;
+  const { page } = panel(async () => { calls++; return { items: [] }; });
+  await page.updateContext(context()); await settle();
+  const before = calls;
+  page.openCreate(); assert.equal(page.data.showEditor, true); assert.equal(page.data.expanded, false);
+  page.toggleExpanded(); assert.equal(page.data.expanded, false);
+  page.closeEditor(); assert.equal(page.data.expanded, false); assert.equal(calls, before);
+});
+
 test("schedule context metadata preserves selected day and draft without more requests", async () => {
   const calls = [];
   const { page } = panel(async (path) => { calls.push(path); return { items: [] }; });

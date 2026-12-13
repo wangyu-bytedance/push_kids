@@ -1,5 +1,6 @@
+<import src="./photos.wxml" />
 <view class="{{theme.classes}} theme-page" style="{{theme.style}}">
-<view aria-hidden="{{gradeConfirmationVisible}}">
+<view aria-hidden="{{gradeConfirmationVisible || m.learnOpen || !!m.focus}}">
 <primary-nav></primary-nav>
 <view class="page record-heading theme-header theme-header--overlay">
   <include src="../../presentation/theme/header-art.wxml" />
@@ -12,7 +13,7 @@
   </view>
   </view>
 </view>
-<view class="page record-page {{!mistakeMode && canWrite && children.length ? 'sticky-cta' : ''}}">
+<view class="page record-page {{canWrite && children.length ? 'sticky-cta' : ''}}">
 
   <view class="pk-notice err" wx:if="{{error}}">
     <theme-icon class="ico  sm" name="cloud-off" tone="danger" size="sm"></theme-icon>
@@ -44,75 +45,17 @@
         <text class="n-txt">有 {{pendingCount}} 条待处理 · 查看</text>
         <view class="chev right"></view>
       </view>
-      <view class="pk-notice quiet mt3" wx:if="{{submittedId}}" aria-role="button" aria-label="查看刚提交的这条记录" bindtap="openSubmitted">
+      <view class="pk-notice quiet mt3" wx:if="{{submittedId}}" aria-role="button" aria-label="查看刚提交的这条记录" bindtap="openResult">
         <theme-icon class="ico  sm" name="clock" tone="ink" size="sm"></theme-icon>
         <text class="n-txt" aria-live="polite">{{resultTitle}} · 查看结果</text>
         <view class="btn sm neutral" aria-role="button" catchtap="newLearning">再记一条</view>
         <view class="chev right"></view>
       </view>
 
-      <view class="pk-card tight time-card mt3">
-        <view class="flex">
-          <theme-icon class="ico  sm" name="clock" tone="ink" size="sm"></theme-icon>
-          <view class="grow">
-            <text class="t-cap c-ink-3">实际学习时间</text>
-            <text class="time-val tnum">{{date}} · {{time}}</text>
-          </view>
-          <view class="btn sm neutral {{saving ? 'is-disabled' : ''}}" aria-role="button" aria-label="修改实际学习时间" bindtap="toggleTime">{{timeOpen ? '收起' : '修改'}}</view>
-        </view>
-        <view class="btn-row mt3" wx:if="{{timeOpen}}">
-          <picker mode="date" value="{{date}}" end="{{today}}" data-field="date" bindchange="setField">
-            <view class="pk-picker"><text class="tnum">{{dateLabel}}</text><view class="chev"></view></view>
-          </picker>
-          <picker mode="time" value="{{time}}" data-field="time" bindchange="setField">
-            <view class="pk-picker"><text class="tnum">{{time}}</text><view class="chev"></view></view>
-          </picker>
-        </view>
-      </view>
-
-      <view class="pk-notice info mt2" wx:if="{{backfill}}">
-        <theme-icon class="ico  sm" name="info" tone="ink" size="sm"></theme-icon>
-        <text class="n-txt">历史补录只安排今天起的复习检查，不会补出过去的待办。</text>
-      </view>
-
-      <view wx:if="{{autoEnabled}}" class="mt3">
-        <view class="pk-picker" aria-role="button" bindtap="toggleBook">本批教材 · {{batchBook || '沿用孩子设置'}}<view class="chev"></view></view>
-        <input wx:if="{{bookOpen}}" class="pk-input mt2" placeholder="版本或册次，仅本批生效，未核验" data-field="batchBook" value="{{batchBook}}" maxlength="80" bindinput="setField" disabled="{{saving}}" aria-label="补充本批教材版本或册次" />
-      </view>
-      <view class="flex between field-head">
-        <text class="t-sub-m">学习照片</text>
-        <text class="t-cap c-ink-3 tnum">{{photos.length}} / 9</text>
-      </view>
-      <view class="up-tile add-photo-tile" wx:if="{{!photos.length}}" aria-role="button"
-        aria-label="添加学习照片，可拍摄或从相册选择" bindtap="addPhotos">
-        <image class="record-upload-art" wx:if="{{theme.assets.upload && !uploadArtFailed}}" webp="{{true}}" src="{{theme.assets.upload}}" mode="aspectFit"
-          aria-hidden="{{true}}" data-art="upload" binderror="onIllustrationError"></image>
-        <view class="record-upload-glyph" wx:else aria-hidden="{{true}}"><theme-icon name="camera" tone="primary" size="lg"></theme-icon></view>
-        <text>添加学习照片</text>
-        <text class="us">拍摄或从相册选择</text>
-      </view>
-      <block wx:else>
-        <view class="pgrid">
-          <view class="pcell" wx:for="{{photos}}" wx:key="*this">
-            <image class="pimg" src="{{item}}" mode="aspectFill"></image>
-            <view class="idx tnum">照片 {{index + 1}}</view>
-            <view class="rm" wx:if="{{!saving}}" aria-role="button" aria-label="移除第 {{index + 1}} 张照片" data-index="{{index}}" bindtap="removePhoto">
-              <theme-icon class="ico  xs" name="close" tone="inverse" size="xs"></theme-icon>
-            </view>
-          </view>
-          <view class="pcell add" wx:if="{{photos.length < 9 && !saving}}" aria-role="button"
-            aria-label="继续添加照片，可拍摄或从相册选择" bindtap="addPhotos">
-            <view class="ph-center"><theme-icon class="ico" name="plus" tone="ink" size=""></theme-icon></view>
-          </view>
-        </view>
-        <view class="mt3" wx:if="{{saving}}">
-          <view class="prog-line"><view class="pf" style="width: {{uploadProgress}}%"></view></view>
-          <view class="flex between mt1">
-            <text class="t-cap c-ink-3">正在上传照片，别关掉这个页面</text>
-            <text class="t-cap c-ink-3 tnum">{{uploadProgress}}%</text>
-          </view>
-        </view>
-      </block>
+      <button wx:if="{{progressEnabled}}" class="btn neutral mt2" data-progress="1" disabled="{{saving}}" bindtap="openResult">教材进度与补录</button>
+      <view wx:if="{{submitError}}" class="pk-notice err mt3" aria-live="polite"><text class="n-txt">{{submitError}} · 材料已保留，可重试或直接填写。</text></view>
+      <button wx:if="{{submitError}}" class="btn neutral mt2" disabled="{{saving}}" bindtap="manualEntry">直接填写学习</button>
+      <template is="record-photos" data="{{photos, saving, theme, uploadArtFailed, uploadProgress, photoTitle:'学习照片'}}" />
 
       <view class="pk-field mt4">
         <text class="lbl">学习内容</text>
@@ -151,6 +94,7 @@
       </label>
     </block>
 
+    <button class="btn neutral mt3" wx:if="{{!canWrite && !mistakeMode && educationId}}" bindtap="openResult">查看学习结果</button>
     <view class="pk-notice quiet mt3" wx:if="{{!canWrite && !mistakeMode}}" aria-role="button" aria-label="到报表查看历史记录" bindtap="openHistoryInReports">
       <theme-icon class="ico  sm" name="clock" tone="ink" size="sm"></theme-icon>
       <text class="n-txt">历史记录已放在报表中 · 前往查看</text>
@@ -159,12 +103,15 @@
   </block>
 </view>
 
+<view class="pk-cta-bar record-cta m-form" wx:if="{{mistakeMode && children.length && canWrite && !m.busy && !m.focus && (!m.receipt || (!m.receipt.entries.length && m.receipt.phase!=='saved' && m.receipt.phase!=='cancelled'))}}">
+  <button class="btn" disabled="{{!m.subjects.length || (!m.photos.length && !(m.mode==='manual' && m.question))}}" bindtap="submitMistake">录入</button>
+  <text class="help center">{{m.mode==='manual'?'确认后保存这道错题，不创建学习或复习计划。':m.assisted?'录入即授权识别错标并核对未标记作答。明确错误直接收录，不确定的由你核对。':'仅识别已有错标，未找到时由家长指定。'}}</text>
+</view>
 <view class="pk-cta-bar record-cta" wx:if="{{!mistakeMode && children.length && canWrite}}">
   <view class="action-row submit-row">
-    <view wx:if="{{manualEnabled}}" class="btn neutral" aria-role="button" aria-disabled="{{saving}}" bindtap="manualEntry">手动录入</view>
     <view class="btn {{saving || (!hasText && !photos.length) ? 'is-disabled' : ''}}" aria-role="button" aria-disabled="{{saving || (!hasText && !photos.length)}}" bindtap="save">
       <theme-icon class="ico  sm" wx:if="{{!saving}}" name="sparkle" tone="inverse" size="sm"></theme-icon>
-      <text>{{saving ? (photos.length ? '上传中 ' + uploadProgress + '%' : '正在提交…') : (autoEnabled ? '识别并保存' : (photos.length ? '上传并整理' : (hasText ? '提交整理' : '添加照片或文字后继续')))}}</text>
+      <text>{{saving ? (photos.length ? '上传中 ' + uploadProgress + '%' : '正在提交…') : '录入'}}</text>
     </view>
   </view>
   <text class="help center">{{autoEnabled ? '识别后自动保存明确的知识点并加入复习，待补充的内容由你处理。' : '提交后会先生成待确认的草稿，确认后才进入学习档案。'}}</text>
@@ -172,5 +119,7 @@
 
 </view>
 <grade-confirmation id="grade-confirmation" view="{{gradeConfirmation}}" blocked="{{loading || saving || hasText || photos.length || voiceBusy || voiceOverflowOpen}}" bindaction="onGradeConfirmation"></grade-confirmation>
+<include src="./mistake-detail.wxml" />
+<include src="./learn.wxml" />
 
 </view>

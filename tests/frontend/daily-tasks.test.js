@@ -70,8 +70,8 @@ function todayHarness(getDashboard) {
 test("empty sections collapse and remain manually expandable without storage", async () => {
   const { page } = todayHarness(() => dashboard());
   await page.load();
-  assert.deepEqual(plain(page.data.sections), { review: false, daily: false, learning: false });
-  for (const section of ["review", "daily", "learning"]) {
+  assert.deepEqual(plain(page.data.sections), { review: false, daily: false });
+  for (const section of ["review", "daily"]) {
     page.toggleSection(event({ section }));
     assert.equal(page.data.sections[section], true);
   }
@@ -86,7 +86,7 @@ test("full remaining aggregates expand even when rendered preview is empty", asy
     daily_tasks: { total_count: 2, remaining_count: 1, items: [] },
     daily_summary: { record_count: 40, subjects: [] }, activity_remaining_count: 3 }));
   await page.load();
-  assert.deepEqual(plain(page.data.sections), { review: true, daily: true, learning: true });
+  assert.deepEqual(plain(page.data.sections), { review: true, daily: true });
   assert.equal(page.data.sectionMeta.daily, "1 / 2 已完成");
 });
 
@@ -294,9 +294,9 @@ test("settings write failure retains form; pending blocks edits and late save ca
   assert.equal(other.data.dailyTasks.length, 0);
 });
 
-test("daily task markup orders the region below review and learning obeys collapse", () => {
+test("daily task markup sits below review and retains independent fold semantics", () => {
   const source = fs.readFileSync(path.join(__dirname, "../../apps/miniprogram/pages/today/index.wxml"), "utf8");
   assert.ok(source.indexOf('data-section="review"') < source.indexOf('data-section="daily"'));
-  assert.ok(source.indexOf('data-section="daily"') < source.indexOf('data-section="learning"'));
-  assert.doesNotMatch(source, /sections\.(learning|activity)\s*\|\|/);
+  assert.match(source, /aria-expanded="\{\{sections.daily\}\}"/);
+  assert.match(source, /class="sec-body" wx:if="\{\{sections.daily\}\}"/);
 });

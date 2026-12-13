@@ -9,9 +9,11 @@
 .subject-manager-body { box-sizing: border-box; max-height: 65vh; }
 .subject-name { display: block; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 .subject-status, .subject-note { display: block; margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--pk-text-muted); }
-.subject-change { width: 100%; min-height: 44px; height: auto; margin: 32px 0 16px; }
-.subject-change.subject-remove { color: var(--pk-danger-ink); background: var(--pk-danger-bg); }
-.subject-close { flex: none; min-width: 44px; min-height: 44px; margin: 0; padding: 0; }
+.subject-sheet .sheet-head { flex: none; }
+.subject-sheet .sheet-title, .subject-list .grow { min-width: 0; overflow-wrap: anywhere; }
+.subject-foot { display: flex; flex-direction: column; gap: 8rpx; }
+.subject-sheet button.subject-change { width: 100%; max-width: none; min-height: 44px; height: auto; margin: 0; padding: 12px; font-size: 16px; line-height: 1.5; }
+.subject-sheet button.subject-close { flex: 0 0 44px; width: 44px; min-width: 44px; max-width: 44px; height: 44px; min-height: 44px; max-height: 44px; margin: 0; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .subject-close::after { border: 0; }
 .daily-task-candidate { min-height: 44px; }
 .daily-task-settings .c-s { font-size: 14px; }

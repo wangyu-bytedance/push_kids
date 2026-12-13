@@ -1,0 +1,17 @@
+<template name="record-photos">
+  <view class="flex between field-head"><text class="t-sub-m">{{photoTitle}}</text><text class="t-cap c-ink-3 tnum">{{photos.length}} / 9</text></view>
+  <view class="up-tile add-photo-tile" wx:if="{{!photos.length}}" aria-role="button" aria-label="添加{{photoTitle}}，可拍摄或从相册选择" bindtap="addPhotos">
+    <image class="record-upload-art" wx:if="{{theme.assets.upload && !uploadArtFailed}}" webp="{{true}}" src="{{theme.assets.upload}}" mode="aspectFit" aria-hidden="{{true}}" data-art="upload" binderror="onIllustrationError" />
+    <view class="record-upload-glyph" wx:else aria-hidden="{{true}}"><theme-icon name="camera" tone="primary" size="lg" /></view>
+    <text>添加{{photoTitle}}</text><text class="us">拍摄或从相册选择</text>
+  </view>
+  <view class="pgrid" wx:else>
+    <view class="pcell" wx:for="{{photos}}" wx:key="*this">
+      <image class="pimg" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="previewRecordPhoto" aria-label="查看第{{index+1}}张照片" />
+      <view class="idx tnum">照片 {{index+1}}</view>
+      <view class="rm" wx:if="{{!saving && !locked}}" aria-role="button" aria-label="移除第{{index+1}}张照片" data-index="{{index}}" bindtap="removePhoto"><theme-icon name="close" tone="inverse" size="xs" /></view>
+    </view>
+    <view class="pcell add" wx:if="{{photos.length < 9 && !saving}}" aria-role="button" aria-label="继续添加照片，可拍摄或从相册选择" bindtap="addPhotos"><view class="ph-center"><theme-icon name="plus" tone="ink" /></view></view>
+  </view>
+  <view class="mt3" wx:if="{{saving}}"><view class="prog-line"><view class="pf" style="width: {{uploadProgress}}%"></view></view><view class="flex between mt1"><text class="t-cap c-ink-3">正在上传照片，请稍候</text><text class="t-cap c-ink-3 tnum">{{uploadProgress}}%</text></view></view>
+</template>

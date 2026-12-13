@@ -1,5 +1,7 @@
 # Regression and Reviewer Evaluation Cases
 
+[Education 核心边界回放](REG-20261212-EDUCATION-CORE-BOUNDARIES.md)为 DRAFT，跟踪题源、目标完整性、正式确认、错题与补录的复评用例。独立金标及最终验收待核。
+
 [TK-R1-01 复数练习误归水果词义](REG-20261212-TEXTBOOK-GRAMMAR.md)、[KD-R3-01 部分确认后复用旧草稿版本](REG-20261212-EDITED-DRAFT-VERSION.md)、[TK-BATCH-01 单科上传未使用本批教材覆盖](REG-20261212-TEXTBOOK-BATCH-EDITION.md)。
 
 [NAV-R1](REG-20261212-NAV-LEARNING-ENTRY.md) 学习入口与草稿保护、[AI-R3-01](REG-20261212-MISTAKE-RETRY-DECISIONS.md) 重试失败后的家长决定、[AI-R3-02](REG-20261212-MISTAKE-HISTORY-BASIS.md) 历次作答的判错来源。

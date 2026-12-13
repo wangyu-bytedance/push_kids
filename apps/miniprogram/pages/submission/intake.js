@@ -49,6 +49,11 @@ const methods = {
       intakeSubjects: [], intakeSupplement: null, intakeCorrectionNote: "", intakeBusy: false });
   },
   resumeIntake() {
+    if (this.intakeCurrentScope && !this.intakeCurrentScope()) {
+      this.clearIntakePrivate();
+      this.setData({ loading:false, intakeError:"档案已变化，请返回记录页" });
+      return true;
+    }
     if (this.intakeDeferred) {
       this.setData({ id: this.intakeDeferred.id, intakeBusy: false });
       this.applyIntake(this.intakeDeferred);
@@ -74,6 +79,7 @@ const methods = {
     try {
       const result = await api.request(`/children/${encodeURIComponent(childId)}/subjects`);
       if (this.hidden || generation !== this.loadRequest) return;
+      if (this.intakeCurrentScope && !this.intakeCurrentScope()) return this.clearIntakePrivate();
       const subjects = (Array.isArray(result) ? result : result.items || [])
         .filter(item => item.kind === "learning").slice(0, 50);
       const current = this.data.intakeSubjects[this.data.intakeSubjectIndex];
@@ -92,8 +98,19 @@ const methods = {
     const member = typeof getApp === "function" && getApp().globalData.currentMember;
     const today = new Date();
     const date = options.date || `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    const global = getApp().globalData;
+    const intent = options.current === "1" ? global.manualLearningIntent : null;
+    if (options.current === "1") delete global.manualLearningIntent;
+    const validIntent = intent && !intent.targetSubmissionId && intent.childId === options.child && typeof intent.scope === "function" && intent.scope();
+    if (options.current === "1" && !validIntent) {
+      this.setData({ loading: false, canWrite: false, intakeError: "档案已变化，请返回记录页重新操作" });
+      return;
+    }
+    this.intakeCurrentTime = validIntent ? intent.occurredAt : "";
+    this.intakeCurrentScope = validIntent ? intent.scope : null;
     this.setData({ newIntake: true, intakeManual: true, loading: false,
       intakeChild: options.child || "", intakeDate: date,
+      intakeCurrent: !!validIntent, intakeText: validIntent ? intent.text : "",
       canWrite: !member || member.role !== "viewer" });
     if (wx.setNavigationBarTitle) wx.setNavigationBarTitle({ title: "手动录入" });
     if (!options.child) { this.setData({ intakeError: "请先选择孩子" }); return; }
@@ -117,6 +134,7 @@ const methods = {
         ? { ...item, selected: candidate } : item) });
   },
   async intakePost(path, payload) {
+    if (this.intakeCurrentScope && !this.intakeCurrentScope()) { this.clearIntakePrivate(); return null; }
     if (!this.data.canWrite || this.data.intakeBusy) return null;
     const generation = this.loadRequest, signature = JSON.stringify({ path, payload });
     if (!this.intakePending || this.intakePending.signature !== signature) {
@@ -126,6 +144,7 @@ const methods = {
     try {
       const result = await api.request(path, { method: "POST", data: payload,
         idempotencyKey: this.intakePending.key });
+      if (this.intakeCurrentScope && !this.intakeCurrentScope()) { this.clearIntakePrivate(); return null; }
       if (generation !== this.loadRequest || this.hidden) { this.intakeDeferred = result; return null; }
       this.intakePending = null;
       return result;
@@ -179,7 +198,15 @@ const methods = {
   async intakeStartManual() {
     if (!this.data.canWrite || this.data.intakeBusy) return;
     const sub = this.data.submission;
-    this.setData({ intakeManual: true, intakeText: sub ? sub.input_text || "" : this.data.intakeText,
+    const global = getApp().globalData, intent = global.manualLearningIntent;
+    let text = sub ? sub.input_text || "" : this.data.intakeText;
+    if (sub && intent?.targetSubmissionId === sub.id) {
+      delete global.manualLearningIntent;
+      if (intent.childId !== sub.child_id || typeof intent.scope !== "function" || !intent.scope()) return this.clearIntakePrivate();
+      this.intakeCurrentScope = intent.scope;
+      text = intent.text;
+    }
+    this.setData({ intakeManual: true, intakeText: text,
       intakeSupplement: null, intakeError: "" });
     if (sub) await this.loadIntakeSubjects(sub.child_id);
   },
@@ -189,7 +216,7 @@ const methods = {
     if (!subject || !text) { this.setData({ intakeError: !subject ? "请选择科目" : "请填写本次学习内容" }); return; }
     const sub = this.data.submission;
     const payload = sub ? { ...this.intakeRevision(), subject_id: subject.id, input_text: text }
-      : { child_id: this.data.intakeChild, occurred_at: `${this.data.intakeDate}T12:00:00+08:00`, subject_id: subject.id, input_text: text };
+      : { child_id: this.data.intakeChild, occurred_at: this.intakeCurrentTime || `${this.data.intakeDate}T12:00:00+08:00`, subject_id: subject.id, input_text: text };
     if (this.data.intakeTextKind === 1 && subject.name === "语文") payload.kind = "hanzi";
     const result = await this.intakePost(sub ? `/submissions/${this.data.id}/manual-learning` : "/submissions/manual-learning", payload);
     if (result) { this.setData({ id: result.id }); this.applyIntake(result); }

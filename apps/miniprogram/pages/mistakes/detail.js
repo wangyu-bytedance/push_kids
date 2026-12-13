@@ -1,6 +1,7 @@
 const { withThemePage } = require("../../presentation/theme/adapters");
 const api = require("../../utils/api");
-const { localParts } = require("../../utils/date");
+const { readSaved } = require("./detail.observation");
+const { shanghaiDay } = require("../../utils/schedule-date");
 const { evidence, decide, confirm, owner, labels, day, occurred, preview, open, write } = require("./actions");
 
 const form = [
@@ -9,57 +10,91 @@ const form = [
 ].map(([key,label,max]) => ({key,label,max}));
 const show = q => ({ ...q, date:day(q.occurred_at), status:labels[q.state],
   evidence:evidence(q.basis) });
+const closed = { panel:"", latest:null, previous:null, fields:{}, entries:[], cursor:"", retryAttempt:"", error:"" };
+const cleared = { ...closed, q:null, observed:null, canWrite:false, loading:false };
 
 Page(withThemePage({
-  data:{ loading:true, q:null, latest:null, busy:false, panel:"", error:"", notice:"", form, entries:[], cursor:"", fields:{} },
+  data:{ ...cleared, loading:true, busy:false, notice:"", form },
   onLoad(params) {
     this.path = "/mistakes/"+encodeURIComponent(params.id);
     this.scope = owner();
+    this.child = getApp().globalData.selectedChildId;
     this.attempt=params.attempt;
     return this.load();
   },
   valid() { return !this.disposed && this.scope === owner(); },
   onShow() {
     if (this.scope && !this.valid()) {
-      this.setData({ q:null, latest:null, fields:{}, entries:[], panel:"", loading:false, error:"档案已切换，请返回错题集" });
+      this.setData({ ...cleared, notice:"", error:"档案已切换，请返回错题集" });
       wx.navigateBack();
     }
   },
   onUnload() { this.disposed=true; },
   async load() {
-    if (!this.valid()) return;
-    this.setData({ loading:true, error:"" });
+    if (!this.valid() || this.data.busy) return;
+    const version = this.version = (this.version || 0)+1;
+    const active = ()=>this.valid() && version === this.version;
+    this.setData({ ...cleared, loading:true });
     try {
-      const q = await api.request(this.path);
-      if (!this.valid()) return;
-      const g = getApp().globalData;
-      if (q.child_id !== g.selectedChildId) throw new Error("请切换到对应的学习档案");
+      const detail = await readSaved(this.child,this.path,null,active);
+      if (!active()) return;
+      const {observed,...q} = detail;
       if(this.attempt && this.attempt!==q.attempt_id) {
-        const previous=await api.request(this.path+"?attempt="+encodeURIComponent(this.attempt));
-        if(!this.valid()) return;
-        this.setData({previous:show(previous),panel:"attempt"});
+        const previous = await this.past(this.attempt,active);
+        if (!active()) return;
+        this.setData({previous,panel:"attempt"});
       }
-      this.setData({ q:show(q), loading:false, canWrite:g.currentMember?.role !== "viewer", today:localParts().date });
-    } catch (err) { if (this.valid()) this.setData({ loading:false, error:err.message }); }
+      this.setData({ q:show(q), observed:observed || null, loading:false,
+        canWrite:getApp().globalData.currentMember?.role !== "viewer" && (!observed || observed.writable) });
+    } catch (err) { if (active()) this.setData({ loading:false, error:err.message }); }
   },
-  async correctAttempt() {
-    const {panel,q,previous,busy,canWrite}=this.data;
-    const row=panel==="attempt"?previous:q;
-    if (!this.valid() || !canWrite || busy || !row?.can_decide) return;
-    this.setData({busy:true,error:""});
+  async past(id,active) {
+    const row = await readSaved(this.child,this.path,id,active);
+    return row && show(row);
+  },
+  correctAttempt() { return this.markAttempt(null); },
+  async markAttempt(e) {
+    const { panel,previous,observed,busy,canWrite,q } = this.data;
+    const past = panel === "attempt";
+    const row = past ? previous : q;
+    const view = past ? previous?.observed : observed;
+    if (!this.valid() || busy || !canWrite || !row || (panel && !past)) return;
+    if (view ? !view.writable || e === null : !row.can_decide || e !== null) return;
+    if (view && (view.attempt !== row.attempt_id || view.mistake !== row.id || view.questionRevision !== row.revision)) return;
+    const withdraw = !view || e?.currentTarget.dataset.action === "withdraw";
+    const action = withdraw ? "withdraw" : view.correction === "已订正" ? "clear_correction" : "mark_corrected";
+    const title = withdraw ? "这次答对了？" : action === "mark_corrected" ? "标记这次已订正？" : "取消订正标记？";
+    this.setData({busy:true,error:"",notice:""});
     try {
-      if(!await confirm("这次答对了？","只移除这次错题记录，其他作答和已确认的学习不受影响。") || !this.valid()) return;
-      if (this.correctId!==row.attempt_id || !this.correction) this.correction=api.newIdempotencyKey("correct");
-      this.correctId=row.attempt_id;
-      await decide(row.input_id,row.expected_revision,row.item_id,"correct",this.correction);
-      if(this.valid()) wx.navigateBack();
-    } catch(err) {
-      if(!this.valid()) return;
-      if(err.statusCode===409) {
-        this.correction=null;
-        this.setData({q:null,previous:null,panel:"",error:"结果已更新，请刷新后再核对。"});
-      } else this.setData({error:err.message});
-    } finally { if(this.valid()) this.setData({busy:false}); }
+      if (!await confirm(title,"仅更改这次作答，已确认的学习和复习安排保持不变。") || !this.valid()) return;
+      const {attempt_id:attempt} = row;
+      const revision = view ? view.revision : row.expected_revision;
+      const token = [attempt,revision,action].join("/");
+      if (this.change?.token !== token) this.change = {token,key:api.newIdempotencyKey("attempt")};
+      if (!view) {
+        await decide(row.input_id,revision,row.item_id,"correct",this.change.key);
+        if (this.valid()) wx.navigateBack();
+        return;
+      }
+      const r = await api.education(this.child,this.path+"/attempts/"+encodeURIComponent(attempt)+"/actions",{
+        method:"POST",idempotencyKey:this.change.key,data:{action,expected_revision:revision,confirmed:true}
+      });
+      if (!this.valid()) return;
+      if (r.operation_id !== this.change.key || r.attempt_id !== attempt || r.revision !== revision+1 ||
+          r.withdrawn !== withdraw || !!r.corrected_at !== (action === "mark_corrected")) throw new Error("回执不一致，请刷新");
+      this.change = null;
+      if (withdraw) {
+        this.setData(cleared);
+        return wx.navigateBack();
+      }
+      const updated={...view,revision:r.revision,correction:r.corrected_at?"已订正":"尚未标记"};
+      this.setData({...(past ? {"previous.observed":updated} : {}),
+        ...(!past || (observed?.attempt === attempt && q.revision === row.revision) ? {observed:updated} : {}),
+        notice:"已更新订正标记，复习安排保持不变。"});
+    } catch (err) {
+      if (!this.valid()) return;
+      this.setData(err.statusCode===409 ? {...cleared,error:"作答已更新，请刷新后核对。"} : {error:err.message});
+    } finally { if (this.valid()) this.setData({busy:false}); }
   },
   related(e) { open(e.currentTarget.dataset.id); },
   async showPhoto(e) {
@@ -68,34 +103,35 @@ Page(withThemePage({
     catch (err) { if (this.valid()) this.setData({ error:err.message+"，点按原图重试。" }); }
   },
   panel(e) {
-    const { q, busy, canWrite, today } = this.data;
+    const { q, busy, canWrite } = this.data;
+    const today = shanghaiDay();
     const panel = e.currentTarget.dataset.panel;
-    if (!this.valid() || busy || (!canWrite && panel !== "history")) return;
+    if (!this.valid() || !q || busy || (!canWrite && panel !== "history")) return;
     this.key = api.newIdempotencyKey("notebook");
     this.command = null;
-    this.setData({ panel, latest:null, entries:[],cursor:"",error:"",notice:"",
+    this.setData({ ...closed, panel, today, notice:"",
       fields:{ ...(panel === "edit" ? q : {}),date:today,fragment:"" } });
     wx.pageScrollTo({scrollTop:0,duration:0});
     if (panel === "history") return this.history();
   },
-  async history() {
-    if (!this.valid() || this.data.busy) return;
-    const { entries,cursor } = this.data;
-    this.setData({ busy:true, error:"" });
+  showAttempt(e) { return this.history(e.currentTarget.dataset.id); },
+  async history(input) {
+    if (!this.valid() || this.data.busy || this.data.panel !== "history") return;
+    const { entries,cursor,retryAttempt } = this.data;
+    const id = typeof input === "string" ? input : retryAttempt;
+    if (!id && cursor === null) return;
+    this.setData({ busy:true, error:"", retryAttempt:"" });
     try {
-      const r = await api.request(this.path+"/attempts?limit=20"+(cursor ? "&cursor="+encodeURIComponent(cursor) : ""));
-      if (!this.valid()) return;
-      const items = r.items.map(a => ({ ...a,date:day(a.occurred_at), evidence:evidence(a.basis) }));
-      this.setData({ entries:(entries.length >= 100 ? [] : entries).concat(items), cursor:r.next_cursor });
-    } catch (err) { if (this.valid()) this.setData({ error:err.message }); }
+      const active = ()=>this.valid() && this.data.panel === "history";
+      if (id) {
+        const previous = await this.past(id,active);
+        if (active()) this.setData({previous,panel:"attempt"});
+      } else {
+        const r = await api.request(this.path+"/attempts?limit=20"+(cursor ? "&cursor="+encodeURIComponent(cursor) : ""));
+        if (active()) this.setData({ entries:(entries.length >= 100 ? [] : entries).concat(r.items.map(show)), cursor:r.next_cursor });
+      }
+    } catch (err) { if (this.valid()) this.setData({ error:err.message, retryAttempt:id }); }
     finally { if (this.valid()) this.setData({ busy:false }); }
-  },
-  async showAttempt(e) {
-    if (this.data.busy || !this.valid()) return;
-    try {
-      const q = await api.request(this.path+"?attempt="+encodeURIComponent(e.currentTarget.dataset.id));
-      if (this.valid() && this.data.panel === "history") this.setData({ previous:show(q), panel:"attempt" });
-    } catch (err) { if (this.valid()) this.setData({ error:err.message }); }
   },
   field(e) {
     if (this.data.busy) return;
@@ -105,11 +141,15 @@ Page(withThemePage({
   },
   close() {
     if (this.data.busy) return;
-    this.setData({ panel:"", q:this.data.latest || this.data.q, latest:null, previous:null, fields:{}, error:"", entries:[] });
+    if (this.data.observed || this.data.previous?.observed || this.data.latest) {
+      this.attempt=null;
+      return this.load();
+    }
+    this.setData(closed);
   },
   async save(e) {
     const { panel,q,fields,latest } = this.data;
-    if (!this.valid() || !this.data.canWrite || this.data.busy) return;
+    if (!this.valid() || !q || !this.data.canWrite || this.data.busy) return;
     const action = e.currentTarget.dataset.action || panel;
     if (latest && action !== "reapply") return;
     const key = this.key || api.newIdempotencyKey("notebook");
@@ -147,6 +187,12 @@ Page(withThemePage({
       const result = await write(path,this.command.body,this.command.key,method);
       if (!this.valid()) return;
       this.command=null;
+      if (panel === "again" || (panel !== "learn" && result.attempt_id !== q.attempt_id)) {
+        this.attempt = result.attempt_id;
+        this.change = null;
+        this.setData({busy:false,notice:"已保存"});
+        return this.load();
+      }
       this.setData({ q:panel === "learn" ? q : show(result), panel:"", fields:{}, latest:null,
         notice:panel === "learn" ? "已记录本次学习，可到今日查看复习安排。" : "已保存" });
     } catch (err) {

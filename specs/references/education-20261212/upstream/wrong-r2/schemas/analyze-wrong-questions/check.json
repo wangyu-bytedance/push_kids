@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_key",
+          "material_matches",
+          "observed_locator",
+          "observed_statement",
+          "observed_answer",
+          "observed_working",
+          "process_required",
+          "answer_verdict",
+          "process_verdict",
+          "error_reason",
+          "reference_answer",
+          "observed_mark",
+          "mark_matches"
+        ],
+        "properties": {
+          "item_key": {
+            "type": "string"
+          },
+          "material_matches": {
+            "type": "boolean"
+          },
+          "observed_locator": {
+            "type": "string"
+          },
+          "observed_statement": {
+            "type": "string"
+          },
+          "observed_answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observed_working": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "process_required": {
+            "type": "boolean"
+          },
+          "answer_verdict": {
+            "type": "string",
+            "enum": [
+              "correct",
+              "incorrect",
+              "uncertain",
+              "not_present"
+            ]
+          },
+          "process_verdict": {
+            "type": "string",
+            "enum": [
+              "correct",
+              "incorrect",
+              "uncertain",
+              "not_present"
+            ]
+          },
+          "error_reason": {
+            "type": "string"
+          },
+          "reference_answer": {
+            "type": "string"
+          },
+          "observed_mark": {
+            "type": "string",
+            "enum": [
+              "wrong",
+              "partial",
+              "right",
+              "none",
+              "unclear"
+            ]
+          },
+          "mark_matches": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

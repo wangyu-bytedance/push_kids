@@ -1,0 +1,33 @@
+# EDU-10 · 03 合同装配与隔离演练
+
+2026-12-12，codex/feat-001-kebiao-mcp @ 25412ff2605562e52ea65b0aff6e299669c12f8b 与共享工作树，EDU-10-SPEC-03、EDU-CONTRACTS-02/03、ADR-EDU-10-01，R3，APPROVED / PARTIAL。未交付，active。延续[第一阶段](IMPLEMENTATION-02.md)和[授权记录](../../../education/EDU-SESSION-EXECUTION-20261212.md)。[版本清单](CHECKPOINT-03.sha256)为检查后采样，漂移的协作路径另核。前一清单仅供当时追踪，后续变更不追认。
+
+## 实际验证
+
+- TP-02、03 以及 C01、03 局部。bootstrap/education.py 缺失，HTTP 定向初次退出 1，独立安装到实际应用工厂后 1 passed。后增注册集合断言，先缺学习域，接入后仅缺 readOccurrenceSources，04 补入再绿。冻结 02 与 03 增量共 46 路径、48 操作，对照实际 OpenAPI 的方法、路径与 operationId。不能推导 48 个操作均可执行。GET capabilities / readBatch 严格区分两版，错误不回传输入。合成上传后已冻结批次的同家庭读取、跨家庭拒绝、旧取消拒绝、时钟漂移拒绝、有效取消、停止已领租约、同键重放、异摘要冲突及根收据空页已运行。产品工厂 app.py 尚由 UI05 持有，测试由显式安装装配器进入。在这个检查点只开放受控测试读取和取消。
+- TP-03/06。旧 worker 对照测试最早因并行 01 导入 Exists 失败，退出 4。01 修后合成重现场景，旧 worker 错把新版任务置为 failed，模拟媒体存储收到了两次删除，2 failed。改为仅在目标结构已就绪时用 01 的公开相关子查询隔离保留输入，旧任务与旧媒体继续处理。修后端到端文件 6 passed。未执行真实媒体删除。保留所有新版材料由后续合规释放专项验证，未证明逐题物理清理完毕。
+- TP-01/03/06。真实原 DeletionRequest、两户三孩合成，整档再整户。初次 SQLite 在删旧 learning_submissions 时外键失败，接入 04、05、06、03、02、01、10 的具名清理后，注入原通知删除故障，事务回滚、再次领取与成功后兄弟档和另一户保留。10 删除的片段只通过操作复合外键 CASCADE。个人定义仍走原 owner。MySQL 一次因预期注入点未被触发失败，22 passed / 1 failed；测试将合成请求可执行时间固定在 UTC 整秒，再验。未给生产 worker 跳过等待或放宽权限。
+- TP-04。收据索引分别灌入 1、100、10000、50000 条合成登记，首 / 续页共 1 / 2 次业务 SELECT，SQLite 计划无 TEMP B-TREE，MySQL 两个大档采用 ix_edu_operations_batch_actor，无 filesort。未覆盖 5 万题 / 10 万作答、全接口响应和原生性能。
+- TP-01。伪造 TEXT 取消时钟与合法列同名且同非空性，旧检查未拒绝，真实 1 failed。新增类型、默认值及根索引非唯一校验，复跑通过。
+- TP-05/09。新增有序批摘要、公开锚点与未决族拒绝，原先错误 source_sha 未被识别，1 passed / 1 failed。修后 2 passed。一次双库组合在评测文件修改期间退出 1，位置为 test_evaluation_separates_skills_versions_and_trials，错误类型 ValueError，未保留原始载荷，按后续组合复验。人审入口及计量范围见[匿名记录](REVIEW-INPUT-03.md)，66 图独立人审及实际效果 NOT_RUN。
+- TP-07。首次运行 SQL 行长、worker 格式、04 Protocol 关键字、01 可空列表达式问题，分别由 owner 修复。定向静态 15 文件 Ruff 和 format、9 文件 mypy、架构 5/297 退出 0。各域另有并行变动，此项未覆盖全仓。TP-08 及原生、云交付、真实模型/MCP、收费、生产库、独立实现 Review 均 NOT_RUN。本会话未派子代理。
+
+## 命令与环境
+
+```bash
+PUSH_KIDS_ENV=test PUSH_KIDS_DATABASE_URL=sqlite:///:memory: PUSH_KIDS_AI_PROVIDER=test PUSH_KIDS_RUN_WORKER=false PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/integration/test_education_end_to_end.py -k education_http
+PUSH_KIDS_ENV=test PUSH_KIDS_DATABASE_URL=sqlite:///:memory: PUSH_KIDS_AI_PROVIDER=test PUSH_KIDS_RUN_WORKER=false PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/integration/test_education_end_to_end.py -k 'legacy_media_cleanup or legacy_worker'
+PUSH_KIDS_ENV=test PUSH_KIDS_DATABASE_URL=sqlite:///:memory: PUSH_KIDS_AI_PROVIDER=test PUSH_KIDS_RUN_WORKER=false PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/integration/test_education_operations.py -k receipt_plans
+PUSH_KIDS_ENV=test PUSH_KIDS_DATABASE_URL=sqlite:///:memory: PUSH_KIDS_AI_PROVIDER=test PUSH_KIDS_RUN_WORKER=false PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/integration/test_education_end_to_end.py -k evaluation
+PUSH_KIDS_ENV=test PUSH_KIDS_DATABASE_URL=sqlite:///:memory: PUSH_KIDS_AI_PROVIDER=test PUSH_KIDS_RUN_WORKER=false PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/integration/test_education_migration.py -k drifted_clock
+PUSH_KIDS_ENV=test PUSH_KIDS_DATABASE_URL=sqlite:///:memory: PUSH_KIDS_AI_PROVIDER=test PUSH_KIDS_RUN_WORKER=false PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/integration/test_education_migration.py -k frozen_deletion
+PUSH_KIDS_ENV=test PUSH_KIDS_DATABASE_URL=sqlite:///:memory: PUSH_KIDS_AI_PROVIDER=test PUSH_KIDS_RUN_WORKER=false PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/integration/test_education_migration.py tests/integration/test_education_operations.py tests/integration/test_education_end_to_end.py tests/integration/test_data_deletion.py tests/integration/test_canonical_deletion.py
+.venv/bin/ruff check apps/api/src/push_kids/persistence/education_operations.py apps/api/src/push_kids/platform/database.py apps/api/src/push_kids/bootstrap/education_selection.py apps/api/migrations/env.py apps/api/migrations/versions/20261212_0036_education_expand.py tests/integration/test_education_migration.py tests/integration/test_education_operations.py tests/integration/test_education_end_to_end.py tools/evaluate_education.py apps/api/src/push_kids/planning/service.py apps/api/src/push_kids/platform/config.py apps/api/migrations/versions/20261212_0037_education_snapshot_guard.py apps/api/src/push_kids/bootstrap/education.py apps/api/src/push_kids/agent_processing/worker.py apps/api/src/push_kids/data_management/worker.py && .venv/bin/ruff format --check apps/api/src/push_kids/persistence/education_operations.py apps/api/src/push_kids/platform/database.py apps/api/src/push_kids/bootstrap/education_selection.py apps/api/migrations/env.py apps/api/migrations/versions/20261212_0036_education_expand.py tests/integration/test_education_migration.py tests/integration/test_education_operations.py tests/integration/test_education_end_to_end.py tools/evaluate_education.py apps/api/src/push_kids/planning/service.py apps/api/src/push_kids/platform/config.py apps/api/migrations/versions/20261212_0037_education_snapshot_guard.py apps/api/src/push_kids/bootstrap/education.py apps/api/src/push_kids/agent_processing/worker.py apps/api/src/push_kids/data_management/worker.py && .venv/bin/mypy apps/api/src/push_kids/persistence/education_operations.py apps/api/src/push_kids/bootstrap/education_selection.py apps/api/src/push_kids/platform/database.py apps/api/src/push_kids/planning/service.py apps/api/src/push_kids/platform/config.py tools/evaluate_education.py apps/api/src/push_kids/bootstrap/education.py apps/api/src/push_kids/agent_processing/worker.py apps/api/src/push_kids/data_management/worker.py --follow-imports=silent && .venv/bin/python -B tools/check_architecture.py
+```
+
+SQLite 组合 28 passed / 6 skipped / 5 warnings，18.71 秒，退出 0（MySQL 独立运行）。[隔离命令](REPLAY-02.md)中的 0037 组合使用同一镜像、目标、环境和销毁策略，只增加匿名异常类型及测试行号诊断。最后一次 32 passed / 14 warnings，43.42 秒，退出 0，实例确认移除。两组都有 SQLite 测试，不得相加当唯一数量。旧测试环境未替换为生产或共享数据库。
+
+## 协调
+
+- [公共合同兼容](../../../../docs/quality/issues/ISS-20261212-EDUCATION-CONTRACT-COMPATIBILITY.md)、[教材证据](../../../../docs/quality/issues/ISS-20261212-EDUCATION-RESOLUTION-EVIDENCE.md)、[DTO](../../../../docs/quality/issues/ISS-20261212-EDUCATION-DTO-VALIDATION.md)均已入索引，仍开放。02 47/47、03 65/65、06 22/22 各自清单复核通过，主会话安排独立评审。05 重试同题在未切 processing 时失败，01 提供 resume_analysis，05 回传 3 项定向通过。共享文件及各域后续修复须重验。
+- UI05 重叠主文件未改。没有切换生产流量。仍需原入口兼容核对、同一真实 worker 的阶段/媒体/预算接线、已学与错题全链、实际双端装配、独立评审与当前事实合并。09 仍延期。

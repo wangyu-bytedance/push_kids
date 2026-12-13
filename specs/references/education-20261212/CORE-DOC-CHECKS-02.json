@@ -1,0 +1,238 @@
+{
+  "revision": "EDU-CORE-DOC-CHECKS-02",
+  "date": "2026-12-12",
+  "result": "PASS",
+  "document_count": 19,
+  "checks": [
+    {
+      "check": "local_manifest_sha",
+      "passed": true,
+      "details": "SHA256 of external controlled path map"
+    },
+    {
+      "check": "asset_inventory",
+      "passed": true,
+      "details": {
+        "verified_images": 66,
+        "groups": {
+          "new": 4,
+          "pdf_derivative": 4,
+          "history": 58
+        },
+        "unique_sha": 66
+      }
+    },
+    {
+      "check": "pdf_original_sha",
+      "passed": true,
+      "details": {
+        "pages": 4,
+        "bytes": 2058135
+      }
+    },
+    {
+      "check": "pixel_duplicate_aliases",
+      "passed": true,
+      "details": [
+        {
+          "asset_id": "MATH-NEW-01",
+          "different_file_hash": true,
+          "same_pixels": true
+        },
+        {
+          "asset_id": "MATH-NEW-02",
+          "different_file_hash": true,
+          "same_pixels": true
+        }
+      ]
+    },
+    {
+      "check": "local_markdown_links",
+      "passed": true,
+      "details": {
+        "links_checked": 660
+      }
+    },
+    {
+      "check": "markdown_fences",
+      "passed": true,
+      "details": {
+        "bad_files": []
+      }
+    },
+    {
+      "check": "spec_revisions",
+      "passed": true,
+      "details": {
+        "10": "EDU-10-SPEC-02",
+        "00": "EDU-00-SPEC-01",
+        "01": "EDU-01-SPEC-02",
+        "02": "EDU-02-SPEC-02",
+        "03": "EDU-03-SPEC-02",
+        "04": "EDU-04-SPEC-02",
+        "05": "EDU-05-SPEC-02",
+        "06": "EDU-06-SPEC-02",
+        "07": "EDU-07-SPEC-02",
+        "08": "EDU-08-SPEC-02",
+        "09": "EDU-09-SPEC-01"
+      }
+    },
+    {
+      "check": "case_groups",
+      "passed": true,
+      "details": {
+        "case_groups": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-05",
+          "B-06",
+          "B-07",
+          "B-08",
+          "H-01",
+          "H-02",
+          "H-03",
+          "H-04",
+          "K-01",
+          "K-02",
+          "K-03",
+          "K-04",
+          "K-05",
+          "K-06",
+          "K-07",
+          "K-08",
+          "K-09",
+          "K-10",
+          "M-01",
+          "M-02",
+          "M-03",
+          "M-04",
+          "M-05",
+          "M-06",
+          "P-01",
+          "P-02",
+          "P-03",
+          "P-04"
+        ]
+      }
+    },
+    {
+      "check": "plan_revision_and_scope",
+      "passed": true,
+      "details": "PLAN-02 / unchanged architecture 01 / real plus synthetic requirements"
+    },
+    {
+      "check": "whitespace",
+      "passed": true,
+      "details": [
+        {
+          "path": "specs/EDUCATION-MINIPROGRAM-20261212.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/education/EDU-CONTRACTS-01.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/education/EDU-CORE-SKILL-TEST-PLAN-01.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/references/education-20261212/README.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/references/education-20261212/CORE-CASE-ASSETS.json",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/evidence/EVD-20261212-EDUCATION-CORE-CASES-02.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-00-CONTRACTS-AND-DATA.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-01-QUESTION-SEGMENTATION.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-03-CURRICULUM-RESOLUTION.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md",
+          "exit_code": 1,
+          "diagnostics": ""
+        },
+        {
+          "path": "shared-index-diff",
+          "exit_code": 0,
+          "diagnostics": ""
+        }
+      ]
+    },
+    {
+      "check": "no_child_media_in_reference_repo",
+      "passed": true,
+      "details": {
+        "media_files": []
+      }
+    }
+  ],
+  "failures": [],
+  "not_run": [
+    "full_gold_annotation",
+    "document_family_split",
+    "live_skill_evaluation",
+    "product_tests",
+    "native_acceptance",
+    "deployment"
+  ]
+}

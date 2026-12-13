@@ -9,6 +9,11 @@ from push_kids.children.service import ChildrenService
 from push_kids.learning import mistake_commands as inputs
 from push_kids.media.store import LocalMediaStore, MediaStore
 from push_kids.mistakes.domain import canonical
+from push_kids.mistakes.education_models import (
+    EducationAttemptDetail,
+    EducationAttemptSource,
+    EducationMistakeEntry,
+)
 from push_kids.mistakes.models import (
     MistakeAttempt,
     MistakeInput,
@@ -17,7 +22,8 @@ from push_kids.mistakes.models import (
     MistakeSaveReceipt,
     MistakeSource,
 )
-from push_kids.platform.errors import NotFoundError
+from push_kids.persistence.models import Child, Family
+from push_kids.platform.errors import ConflictError, NotFoundError
 
 
 def media(db: Session, family: str, child: str, source_id: str):
@@ -153,6 +159,36 @@ def detach(db: Session, family: str, child: str, qid: str) -> str | None:
         row.phase = "saved" if data["items"] or remaining else "cancelled"
     inputs.set_input_state(db, sub, "cancelled" if row.phase == "cancelled" else "confirmed")
     return sid
+
+
+def purge_education(db: Session, family_id: str, child_id: str | None) -> None:
+    """Delete only dependent education rows under the deletion worker's frozen locks."""
+    if db.info.get("education_schema_ready") is not True:
+        return
+    if not family_id or child_id == "":
+        raise ConflictError("清理范围无效")
+    if child_id is None:
+        frozen = (
+            db.scalar(
+                select(Family.id)
+                .where(Family.id == family_id, Family.status == "deleting")
+                .with_for_update()
+            )
+            == family_id
+        )
+    else:
+        frozen = db.execute(
+            select(Child.family_id, Child.id)
+            .where(Child.family_id == family_id, Child.id == child_id, Child.deleting.is_(True))
+            .with_for_update()
+        ).one_or_none() == (family_id, child_id)
+    if not frozen:
+        raise ConflictError("清理范围尚未冻结")
+    for model in (EducationAttemptSource, EducationAttemptDetail, EducationMistakeEntry):
+        stmt = delete(model).where(model.family_id == family_id)
+        if child_id is not None:
+            stmt = stmt.where(model.child_id == child_id)
+        db.execute(stmt)
 
 
 def purge_data(db: Session, family: str, child: str | None) -> bool:

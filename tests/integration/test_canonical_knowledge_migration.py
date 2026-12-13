@@ -129,8 +129,37 @@ def test_canonical_migration_refuses_discarding_formal_identity(tmp_path, monkey
     engine.dispose()
 
 
-def test_old_local_database_upgrades_identity_once(tmp_path, monkeypatch):
-    url = f"sqlite:///{tmp_path / 'local-old.db'}"
+def _start_historical_fixture(path: Path, versioned: bool) -> Database:
+    url = f"sqlite:///{path}"
+    database = Database(Settings(PUSH_KIDS_DATABASE_URL=url))
+    if versioned:
+        # Compare the entire old database, including history, triggers and constraints.
+        before = path.read_bytes()
+        with pytest.raises(RuntimeError, match="explicit migration"):
+            database.create_schema()
+        database.engine.dispose()
+        assert path.read_bytes() == before
+        command.upgrade(_config(url), CURRENT)
+        command.upgrade(_config(url), "head")
+    else:
+        # Only this independent synthetic fixture models a pre-Alembic local file.
+        with database.engine.begin() as connection:
+            connection.exec_driver_sql("DROP TABLE alembic_version")
+    database.create_schema()
+    database.create_schema()
+    if versioned:
+        with database.engine.connect() as connection:
+            assert (
+                connection.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one()
+                == Database.expected_cloud_revision
+            )
+    return database
+
+
+@pytest.mark.parametrize("versioned", [True, False])
+def test_old_local_database_upgrades_identity_once(tmp_path, monkeypatch, versioned):
+    path = tmp_path / "local-old.db"
+    url = f"sqlite:///{path}"
     monkeypatch.setenv("PUSH_KIDS_DATABASE_URL", url)
     command.upgrade(_config(url), PREVIOUS)
     _seed(url)
@@ -138,9 +167,7 @@ def test_old_local_database_upgrades_identity_once(tmp_path, monkeypatch):
     with engine.begin() as connection:
         _existing_knowledge(connection)
     engine.dispose()
-    database = Database(Settings(PUSH_KIDS_DATABASE_URL=url))
-    database.create_schema()
-    database.create_schema()
+    database = _start_historical_fixture(path, versioned)
     with database.engine.connect() as connection:
         assert (
             connection.scalar(text("SELECT identity_key FROM knowledge_items")) == "legacy:existing"
@@ -266,11 +293,12 @@ def _existing_history(connection):
         )
 
 
-@pytest.mark.parametrize("startup", [False, True])
+@pytest.mark.parametrize("startup,versioned", [(False, True), (True, True), (True, False)])
 def test_original_sqlite_upgrade_preserves_triggers_foreign_keys_and_history(
-    tmp_path, monkeypatch, startup
+    tmp_path, monkeypatch, startup, versioned
 ):
-    url = f"sqlite:///{tmp_path / 'historical.db'}"
+    path = tmp_path / "historical.db"
+    url = f"sqlite:///{path}"
     monkeypatch.setenv("PUSH_KIDS_DATABASE_URL", url)
     config = _config(url)
     command.upgrade(config, PREVIOUS)
@@ -306,9 +334,7 @@ def test_original_sqlite_upgrade_preserves_triggers_foreign_keys_and_history(
         foreign_keys = inspect(connection).get_foreign_keys("knowledge_items")
     engine.dispose()
     if startup:
-        database = Database(Settings(PUSH_KIDS_DATABASE_URL=url))
-        database.create_schema()
-        database.create_schema()
+        database = _start_historical_fixture(path, versioned)
         engine = database.engine
     else:
         command.upgrade(config, CURRENT)

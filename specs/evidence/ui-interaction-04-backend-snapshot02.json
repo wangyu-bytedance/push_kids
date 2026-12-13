@@ -1,0 +1,170 @@
+{
+  "baseline": "25412ff2605562e52ea65b0aff6e299669c12f8b",
+  "spec": "UI-INTERACTION-SPEC-04",
+  "architecture": "UI-INTERACTION-ARCH-02",
+  "scope": "Round2 documentation-only delta; 13 backend Python code/test paths identical to snapshot01; current design requires changes and frontend remains unimplemented",
+  "files": [
+    {
+      "path": "apps/api/src/push_kids/agent_processing/curriculum_options.py",
+      "bytes": 10738,
+      "sha256": "4bc393e065e72971b3995365004fe27a8185146b266ec74fc2abb54e3c8dfdc0"
+    },
+    {
+      "path": "apps/api/src/push_kids/children/curriculum_options.py",
+      "bytes": 5646,
+      "sha256": "ceb2cca3dc2183d70eee3dee7cfadc071e1f6056b53960c65c99ea44bf4b7f3c"
+    },
+    {
+      "path": "apps/api/src/push_kids/children/term_policy.py",
+      "bytes": 1124,
+      "sha256": "3510a4ca3b3e2f6f2a898e549c4a9af10da89a7f657bc0f50fb00ff995a3dbb8"
+    },
+    {
+      "path": "apps/api/src/push_kids/children/curriculum_preferences.py",
+      "bytes": 12172,
+      "sha256": "bb3c5112d32c9284559ade5f7534413708843aa529669e9aad6fbd37444b2f2a"
+    },
+    {
+      "path": "apps/api/src/push_kids/children/router.py",
+      "bytes": 5278,
+      "sha256": "dd1388a8e38608f307794312236f3c18bdeee8391e9a9e9518d8c5e813dbcdc6"
+    },
+    {
+      "path": "apps/api/src/push_kids/bootstrap/app.py",
+      "bytes": 18418,
+      "sha256": "9f58e9cb0f68b8084a6a051d6f20c45618d53abff8a3b8ea6a86f74cd9d1b623"
+    },
+    {
+      "path": "apps/api/src/push_kids/platform/context.py",
+      "bytes": 10323,
+      "sha256": "a4f7d9c9650990b95c9eb4732d948b0bfefed10c608e3912c011a256293da69c"
+    },
+    {
+      "path": "apps/api/src/push_kids/learning/intake.py",
+      "bytes": 18705,
+      "sha256": "41260a4232c606f852bdc946ba588c1bbbf884a48572546b7892d2d00a12d6f9"
+    },
+    {
+      "path": "tests/unit/test_term_policy.py",
+      "bytes": 1833,
+      "sha256": "d29b0552d5b712b86d2ab5fe31ea8bb2a6aaa81248768d4b5ee11d3fcee84d54"
+    },
+    {
+      "path": "tests/unit/test_kebiao_catalog_options.py",
+      "bytes": 11210,
+      "sha256": "1f59cf57c740f9c262ad5bfadf2a7d9e6c249b1d492df23e7e9231a7f513bb3c"
+    },
+    {
+      "path": "tests/integration/test_curriculum_options.py",
+      "bytes": 22868,
+      "sha256": "f20c2d5fdc6d155115bae7ae6e4fe0796736771eddbfd53401da4468f51f485c"
+    },
+    {
+      "path": "tests/integration/test_curriculum_preferences.py",
+      "bytes": 6265,
+      "sha256": "4dfbb4fb501040b07069f5d17a73fc7d5430544cd70214eb2c42bdaa66ca05b8"
+    },
+    {
+      "path": "tests/integration/test_textbook_intake.py",
+      "bytes": 8946,
+      "sha256": "4e2dab7b7e7757533549cabed8e4d566943865fd190211e4151fa0587887cfdf"
+    },
+    {
+      "path": "docs/domain/features/FEAT-001-push-kids-mvp.md",
+      "bytes": 111809,
+      "sha256": "da664b8e8da5ff8f45c6ea0cd8c532dc4e80960498e5b67c92a256ab9a79a89d"
+    },
+    {
+      "path": "docs/domain/features/FEAT-005-multi-child-profiles.md",
+      "bytes": 21025,
+      "sha256": "f91e66b6b4e4edf9d1676d48b954a7664711f872d5299b740da560dc6a8ee651"
+    },
+    {
+      "path": "docs/domain/BEHAVIOR-CATALOG.md",
+      "bytes": 65340,
+      "sha256": "fa52bdac8ef696d4105123fa0987f0ca17352bbe657e3cb14aaaaa42eb9286b7"
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "bytes": 92954,
+      "sha256": "cb680ef44f86b6554a083d5211cf32dea38ecdb56f94631e1ac8c678513b9591"
+    },
+    {
+      "path": "docs/design/frontend/ui/UI-001-parent-miniapp.md",
+      "bytes": 90333,
+      "sha256": "ffa5f0d52693dee40c162088f434f7a79481dd7000fc4445f7075d2421587150"
+    },
+    {
+      "path": "specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md",
+      "bytes": 65968,
+      "sha256": "5b20e429f947e0d431b9587ec02f63b5945eb594a37efdd71039cd192fc08d05"
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-UI-INTERACTION-04.md",
+      "bytes": 8055,
+      "sha256": "414ee3df5a3ce294473cd6a682516c26ae5e9fe216bc0b8b7118846b037df046"
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-UI-INTERACTION-04-BACKEND.md",
+      "bytes": 12320,
+      "sha256": "f42bdface088cb8d6e1ec558cfdf5a8067e37ef8cd3e24af00674a6314967ff4"
+    },
+    {
+      "path": "specs/README.md",
+      "bytes": 39579,
+      "sha256": "7a3d30d35ee9b55b40ecccad8d3c3eb365332996ac0bcfe0599636e87c171312"
+    },
+    {
+      "path": "specs/STATUS.md",
+      "bytes": 56153,
+      "sha256": "065945d1143dfc185136fdb955aaacb74ceab9caf62400e5654257417f9f27bc"
+    },
+    {
+      "path": "specs/evidence/REVIEW-20261212-UI-INTERACTION-04-BACKEND-R1.md",
+      "bytes": 6881,
+      "sha256": "22d38ac169e812f8df4abc07e451ffa9353a34efa5f6f879ce48308c5a95572a"
+    },
+    {
+      "path": "docs/quality/issues/ISS-20261212-UI-APPROVAL-DOCUMENT-STATE.md",
+      "bytes": 1816,
+      "sha256": "31327456f4285dfde4c8098904fab3a6852fd069b128bd6c43d6cf03510c0dec"
+    },
+    {
+      "path": "docs/quality/issues/README.md",
+      "bytes": 9214,
+      "sha256": "5db054761ea95637f42bba81569edc60751fd5149052f3458e048048993305d2"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-04/FRONTEND-SPEC.md",
+      "bytes": 13986,
+      "sha256": "f55c1c3f697b8cbf1269fb774db345545ce5bc544803621f0891bcd4a8cbce8a"
+    },
+    {
+      "path": "docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-04/mistake-review.html",
+      "bytes": 7295,
+      "sha256": "bb4f0d5c232f58c916da80b8ed3ead5c5bdc6a4103974a8579dddde8f01248b6"
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-UI-INTERACTION-04-DESIGN.md",
+      "bytes": 7499,
+      "sha256": "44132af851284dd1296d0af106b46759e05286d180b0b1f442a08de681393120"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-001/DREV-20261212-UI-INTERACTION-04/APPROVAL.md",
+      "bytes": 208219,
+      "sha256": "532ef742a0540c192a0acbc2c9071538b91164fe7224bf97c29bc9b7f0a73092"
+    },
+    {
+      "path": "docs/design/frontend/snapshots/UI-019/DREV-20261212-UI-INTERACTION-04/APPROVAL.md",
+      "bytes": 59441,
+      "sha256": "75db1812efc5998ebd2c73473d3ecf3798965fb43e1e5ede89ebe857cf9785cd"
+    }
+  ],
+  "previous_snapshot": "specs/evidence/ui-interaction-04-backend-snapshot01.json",
+  "changed_from_snapshot01": [
+    "docs/design/frontend/ui/UI-001-parent-miniapp.md",
+    "specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md",
+    "specs/evidence/EVD-20261212-UI-INTERACTION-04.md",
+    "specs/evidence/EVD-20261212-UI-INTERACTION-04-BACKEND.md"
+  ]
+}

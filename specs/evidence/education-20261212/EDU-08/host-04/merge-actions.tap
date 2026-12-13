@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: assisted capability, bounded scope and manual fallback on old service
+ok 1 - assisted capability, bounded scope and manual fallback on old service
+  ---
+  duration_ms: 15.898083
+  type: 'test'
+  ...
+# Subtest: only a versioned parent decision is sent, repeated taps cannot save twice
+ok 2 - only a versioned parent decision is sent, repeated taps cannot save twice
+  ---
+  duration_ms: 4.825459
+  type: 'test'
+  ...
+# Subtest: saved items load only the selected attempt inside the current recording page
+ok 3 - saved items load only the selected attempt inside the current recording page
+  ---
+  duration_ms: 4.183834
+  type: 'test'
+  ...
+# Subtest: late saved question details cannot follow a changed family into the inline result
+ok 4 - late saved question details cannot follow a changed family into the inline result
+  ---
+  duration_ms: 4.626917
+  type: 'test'
+  ...
+# Subtest: inline correction targets the loaded attempt and keeps its batch receipt
+ok 5 - inline correction targets the loaded attempt and keeps its batch receipt
+  ---
+  duration_ms: 5.200542
+  type: 'test'
+  ...
+# Subtest: inline learning is a separate default-unchecked confirmation and never navigates
+ok 6 - inline learning is a separate default-unchecked confirmation and never navigates
+  ---
+  duration_ms: 4.253917
+  type: 'test'
+  ...
+# Subtest: detail and learning sheets isolate the receipt and restore the exact selected attempt
+ok 7 - detail and learning sheets isolate the receipt and restore the exact selected attempt
+  ---
+  duration_ms: 4.29825
+  type: 'test'
+  ...
+# Subtest: approved current-batch detail is a separate scrollable modal outside the hidden background
+ok 8 - approved current-batch detail is a separate scrollable modal outside the hidden background
+  ---
+  duration_ms: 0.6065
+  type: 'test'
+  ...
+# Subtest: failed model processing still accepts a manually confirmed photo with unknown answer
+ok 9 - failed model processing still accepts a manually confirmed photo with unknown answer
+  ---
+  duration_ms: 6.58975
+  type: 'test'
+  ...
+# Subtest: partial failed receipts retry only the original unresolved input
+ok 10 - partial failed receipts retry only the original unresolved input
+  ---
+  duration_ms: 4.35875
+  type: 'test'
+  ...
+# Subtest: photo mistake uses the first explicit submission instant and keeps it after midnight retry
+ok 11 - photo mistake uses the first explicit submission instant and keeps it after midnight retry
+  ---
+  duration_ms: 3.926709
+  type: 'test'
+  ...
+# Subtest: conflict retains evidence until refresh, viewer and switched child cannot decide
+ok 12 - conflict retains evidence until refresh, viewer and switched child cannot decide
+  ---
+  duration_ms: 3.767
+  type: 'test'
+  ...
+# Subtest: history labels match the source of each attempt
+ok 13 - history labels match the source of each attempt
+  ---
+  duration_ms: 3.008584
+  type: 'test'
+  ...
+# Subtest: correction has a confirmation and targets just the selected attempt
+ok 14 - correction has a confirmation and targets just the selected attempt
+  ---
+  duration_ms: 2.033833
+  type: 'test'
+  ...
+# Subtest: 08-TP-02/04 roles retain distinct material, correction and independent reference
+ok 15 - 08-TP-02/04 roles retain distinct material, correction and independent reference
+  ---
+  duration_ms: 0.963208
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 only continuous original working on the same question and source can show first error
+ok 16 - 08-TP-02 only continuous original working on the same question and source can show first error
+  ---
+  duration_ms: 0.162625
+  type: 'test'
+  ...
+# Subtest: 08-TP-02/05 late, mismatched and undeclared roles stay out of the next view
+ok 17 - 08-TP-02/05 late, mismatched and undeclared roles stay out of the next view
+  ---
+  duration_ms: 0.070875
+  type: 'test'
+  ...
+# Subtest: 08-TP-01 receipt uses four server counts, not just loaded rows, and binds repeated locators by id
+ok 18 - 08-TP-01 receipt uses four server counts, not just loaded rows, and binds repeated locators by id
+  ---
+  duration_ms: 0.198417
+  type: 'test'
+  ...
+# Subtest: 08-TP-01/05 ambiguous subject requires a choice to save and a stale edit cannot target a new batch
+ok 19 - 08-TP-01/05 ambiguous subject requires a choice to save and a stale edit cannot target a new batch
+  ---
+  duration_ms: 0.061708
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 group headings span pages and counts stay server-owned across shared questions
+ok 20 - 08-TP-03 group headings span pages and counts stay server-owned across shared questions
+  ---
+  duration_ms: 0.131584
+  type: 'test'
+  ...
+# Subtest: 08-TP-03/05 duplicate clicks, stale scopes, failed next page and late retries preserve rows
+ok 21 - 08-TP-03/05 duplicate clicks, stale scopes, failed next page and late retries preserve rows
+  ---
+  duration_ms: 0.123208
+  type: 'test'
+  ...
+# Subtest: 08-TP-01 subject hints cannot silently resolve an ambiguous item, exclusion can be reopened
+ok 22 - 08-TP-01 subject hints cannot silently resolve an ambiguous item, exclusion can be reopened
+  ---
+  duration_ms: 0.065375
+  type: 'test'
+  ...
+# Subtest: 08-TP-02/04 unknown legacy facts and unsaved reviews do not turn into formal states
+ok 23 - 08-TP-02/04 unknown legacy facts and unsaved reviews do not turn into formal states
+  ---
+  duration_ms: 0.226834
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 conflicting or substituted working cannot be used as original evidence
+ok 24 - 08-TP-02 conflicting or substituted working cannot be used as original evidence
+  ---
+  duration_ms: 0.2595
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 time groups follow server labels and the active filter stays fixed across a retry
+ok 25 - 08-TP-03 time groups follow server labels and the active filter stays fixed across a retry
+  ---
+  duration_ms: 0.164875
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 a new window starts with its own group heading and stays bounded
+ok 26 - 08-TP-03 a new window starts with its own group heading and stays bounded
+  ---
+  duration_ms: 0.79025
+  type: 'test'
+  ...
+# Subtest: 08-TP-03/05 only the active book supplies the cursor and page size
+ok 27 - 08-TP-03/05 only the active book supplies the cursor and page size
+  ---
+  duration_ms: 0.087458
+  type: 'test'
+  ...
+# Subtest: 08-TP-02 conflicting absence of process suppresses the alleged first error
+ok 28 - 08-TP-02 conflicting absence of process suppresses the alleged first error
+  ---
+  duration_ms: 0.042209
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 original visible snapshot maps to exactly the approved four cancel versions
+ok 29 - 08-TP-05 C01 original visible snapshot maps to exactly the approved four cancel versions
+  ---
+  duration_ms: 0.614042
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 same input with any changed clock needs a new visible view
+ok 30 - 08-TP-05 C01 same input with any changed clock needs a new visible view
+  ---
+  duration_ms: 0.137666
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 scope replacement or permission loss invalidates a visible cancellation
+ok 31 - 08-TP-05 C01 scope replacement or permission loss invalidates a visible cancellation
+  ---
+  duration_ms: 0.050584
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 C01 no command Batch, learning batch, terminal state or invalid clock can cancel
+ok 32 - 08-TP-05 C01 no command Batch, learning batch, terminal state or invalid clock can cancel
+  ---
+  duration_ms: 0.065625
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 host negotiates once, uses server counts and opens the exact attempt
+ok 33 - 08-TP-03 host negotiates once, uses server counts and opens the exact attempt
+  ---
+  duration_ms: 5.535834
+  type: 'test'
+  ...
+# Subtest: 08-TP-03 filtered results reject a delayed page belonging to a previous child
+ok 34 - 08-TP-03 filtered results reject a delayed page belonging to a previous child
+  ---
+  duration_ms: 2.846583
+  type: 'test'
+  ...
+# Subtest: 08-TP-04 host reads role fields for one attempt and a correction never completes review
+ok 35 - 08-TP-04 host reads role fields for one attempt and a correction never completes review
+  ---
+  duration_ms: 2.631958
+  type: 'test'
+  ...
+# Subtest: 08-TP-01/02 saved evidence stays on the record sheet and checks the learning scope separately
+ok 36 - 08-TP-01/02 saved evidence stays on the record sheet and checks the learning scope separately
+  ---
+  duration_ms: 5.842667
+  type: 'test'
+  ...
+# Subtest: 08-TP-04/05 an inconsistent correction receipt stays unconfirmed, retries reuse the original key
+ok 37 - 08-TP-04/05 an inconsistent correction receipt stays unconfirmed, retries reuse the original key
+  ---
+  duration_ms: 2.894375
+  type: 'test'
+  ...
+# Subtest: 08-TP-05 capability off keeps the old path and a denied read never falls back to it
+ok 38 - 08-TP-05 capability off keeps the old path and a denied read never falls back to it
+  ---
+  duration_ms: 4.829541
+  type: 'test'
+  ...
+# Subtest: record switch keeps the learning draft separate and submits manual mistakes without AI
+ok 39 - record switch keeps the learning draft separate and submits manual mistakes without AI
+  ---
+  duration_ms: 9.648334
+  type: 'test'
+  ...
+# Subtest: a marked sheet with no visible mark offers number selection, never an automatic all command
+ok 40 - a marked sheet with no visible mark offers number selection, never an automatic all command
+  ---
+  duration_ms: 4.795042
+  type: 'test'
+  ...
+# Subtest: record region uses bounded fractions and is discarded when changing child
+ok 41 - record region uses bounded fractions and is discarded when changing child
+  ---
+  duration_ms: 5.116292
+  type: 'test'
+  ...
+# Subtest: failed next page retains 100 rows, successful next group replaces them and filters reset
+ok 42 - failed next page retains 100 rows, successful next group replaces them and filters reset
+  ---
+  duration_ms: 3.786125
+  type: 'test'
+  ...
+# Subtest: detail conflict keeps the parent's local edits, reapply uses the newest revision
+ok 43 - detail conflict keeps the parent's local edits, reapply uses the newest revision
+  ---
+  duration_ms: 4.444583
+  type: 'test'
+  ...
+# Subtest: no confirmed write after dismissal or family switch
+ok 44 - no confirmed write after dismissal or family switch
+  ---
+  duration_ms: 2.489333
+  type: 'test'
+  ...
+# Subtest: switching children confirms an unsaved mistake once and never prompts for a saved receipt
+ok 45 - switching children confirms an unsaved mistake once and never prompts for a saved receipt
+  ---
+  duration_ms: 9.62625
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 259.670875

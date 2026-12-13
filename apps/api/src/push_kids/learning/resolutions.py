@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from push_kids.agent_processing.contracts import AnalysisProposal
 from push_kids.agent_processing.subject_routing import match_subject
+from push_kids.knowledge.batch_aggregation import SupportedTarget
 from push_kids.knowledge.catalog_contracts import (
     EvidenceFragment,
     IdentityTarget,
@@ -18,17 +20,28 @@ from push_kids.knowledge.catalog_contracts import (
 from push_kids.knowledge.catalog_repository import (
     register_private_definition,
     resolve_proposal_points,
+    reviewed_identities,
 )
+from push_kids.knowledge.content_contracts import Math, Word
+from push_kids.knowledge.content_templates import target_supported
+from push_kids.knowledge.curriculum_directory_contracts import Candidate, Resolution
+from push_kids.knowledge.identity import registered_point_order
 from push_kids.knowledge.learning_context import (
     decomposition_alias_predicate,
     decomposition_category_predicate,
 )
 from push_kids.knowledge.normalization import normalize_knowledge_name
-from push_kids.knowledge.textbook_definitions import merge_textbook_targets
+from push_kids.knowledge.ordered_collections import read_complete_content
+from push_kids.knowledge.textbook_definitions import (
+    merge_textbook_targets,
+    prepare_education_definition,
+)
 from push_kids.learning.intake import canonical, digest
 from push_kids.learning.intake_models import LearningIntent, ResolutionSlot
 from push_kids.learning.schemas import ResolveSelection
 from push_kids.learning.textbook_resolution import accept_definition, proposed_definition
+from push_kids.material_analysis import service as material
+from push_kids.material_analysis.contracts import ActorScope
 from push_kids.persistence.models import KnowledgeItem, LearningSubmission, Subject
 from push_kids.platform.errors import ConflictError, NotFoundError
 
@@ -253,7 +266,8 @@ def make_plan(
                     row = seen[k]
                     value = json.loads(str(row.decision_json))
                     prior = ResolvedTarget.model_validate(value["target"])
-                    value["target"] = merge_textbook_targets(prior, target).model_dump(mode="json")
+                    merged = merge_textbook_targets(prior, target)
+                    value["target"] = registered_point_order(scope, merged).model_dump(mode="json")
                     row.decision_json = canonical(value)
                     continue
                 choices = legacy_candidates(db, scope, target)
@@ -375,3 +389,161 @@ def choose(
     row.decision_json = canonical(data)
     row.state = "ready"
     return row
+
+
+def prepare_member(
+    db: Session,
+    actor: ActorScope,
+    scope: KnowledgeScope,
+    input_id: str,
+    member: SupportedTarget,
+    owners: dict,
+):
+    """Revalidate the current task against its direct evidence at publication and save."""
+    target = member.target
+    view, content = read_complete_content(db, actor.family_id, actor.child_id, target.content_id)
+    allowed = {"stem", "instruction", "parent_edit"}
+    if not isinstance(content, Word):
+        allowed.add("diagram")
+    sources: dict[str, tuple[str, str]] = {}
+    for start in range(0, len(target.question_ids), 20):
+        source_input, _, nodes = material.get_evidence(
+            db,
+            actor,
+            target.batch_id,
+            target.revision,
+            target.question_ids[start : start + 20],
+            lock=True,
+        )
+        if source_input != input_id:
+            raise ConflictError("目标来源已变更")
+        # Target-selected excerpts cannot silently drop a second instruction/condition.
+        # Answer, working and annotation references are not task evidence.
+        for _, (_, refs, _) in nodes.values():
+            for ref in refs:
+                if ref.role in allowed and ref.source_id not in target.source_ids:
+                    raise ConflictError("目标与本题依据不符")
+                if (
+                    isinstance(content, Math)
+                    and ref.source_id in content.diagram_source_ids
+                    and ref.role != "diagram"
+                ):
+                    raise ConflictError("目标与本题依据不符")
+        sources.update(
+            {
+                ref.source_id: (qid, ref.quote)
+                for qid, (physical, (question, refs, _)) in nodes.items()
+                for ref in refs
+                if ref.source_id in target.source_ids
+                and ref.question_id == qid
+                and question.subject_id == scope.subject_id
+                and question.subject_resolution in {"resolved", "parent"}
+                and question.transcription_status == "readable"
+                and owners[ref.source_id][:2] == (qid, physical)
+                and ref.quote
+                and ref.role in allowed
+            }
+        )
+    if set(sources) != set(target.source_ids) or not target_supported(content, target, sources):
+        raise ConflictError("目标与本题依据不符")
+    prepared = prepare_education_definition(db, scope, target, view, target_sources=sources)
+    return prepared, sources
+
+
+def reviewable_proposal(result: Resolution) -> bool:
+    if result.resolution == "existing_equivalent":
+        return (
+            result.identity_state == "equivalent"
+            and result.canonical_id is not None
+            and len(result.candidates) == 1
+            and result.origin.lookup not in {"ambiguous", "missing_material"}
+        )
+    return (
+        result.resolution == "needs_definition_confirmation"
+        and result.identity_state == "needs_confirmation"
+        and not result.canonical_id
+        and not result.candidates
+        and not result.coverage_eligible
+        and not result.origin.citations
+        and result.origin.kind in {"ai_personal", "parent_manual"}
+        and result.origin.lookup not in {"ambiguous", "missing_material", "verified"}
+    )
+
+
+def project_existing(
+    result: Resolution, canonical_id: str, candidates: list[Candidate]
+) -> Resolution:
+    """Only the identity changes. A private proposal never acquires textbook evidence."""
+    return result.model_copy(
+        update={
+            "resolution": "existing_equivalent",
+            "identity_state": "equivalent",
+            "canonical_id": canonical_id,
+            "candidates": candidates,
+        }
+    )
+
+
+def match_reviewed_groups(
+    db: Session,
+    actor: ActorScope,
+    scope: KnowledgeScope,
+    input_id: str,
+    proposal_revision: int,
+    groups: list[list[SupportedTarget]],
+    owners: dict,
+) -> None:
+    eligible = [
+        group
+        for group in groups
+        if group[0].semantic and all(reviewable_proposal(m.result) for m in group)
+    ]
+    keys = sorted({m.semantic for group in eligible for m in group if m.semantic})
+    mapped: dict[str, tuple[str, str, str, str]] = {}
+    for start in range(0, len(keys), 100):
+        mapped.update(reviewed_identities(db, scope, keys[start : start + 100], lock=True))
+    for group in eligible:
+        current = mapped.get(group[0].semantic or "")
+        if (
+            not current
+            or current[3] != group[0].target.kind
+            or any(m.result.canonical_id not in (None, current[0]) for m in group)
+        ):
+            continue
+        replacements = []
+        for member in group:
+            try:
+                prepared, sources = prepare_member(db, actor, scope, input_id, member, owners)
+            except ConflictError:
+                # Preserve the original proposal when any member lacks authoritative support.
+                break
+            if prepared.canonical_id != current[0] or prepared.semantic_key != member.semantic:
+                break
+            binding = digest(
+                [
+                    "reviewed-candidate-v2",
+                    actor.family_id,
+                    actor.child_id,
+                    scope.subject_id,
+                    input_id,
+                    proposal_revision,
+                    current,
+                    member.target.model_dump(mode="json"),
+                    member.result.model_dump(mode="json"),
+                    member.content_revision,
+                    sorted(member.edges),
+                    sorted(sources.items()),
+                ]
+            )
+            candidate = Candidate(
+                candidate_id=binding[:32], name=current[2], difference="已确认的同一知识定义"
+            )
+            replacements.append(
+                replace(
+                    member,
+                    review_binding=binding,
+                    result=project_existing(member.result, current[0], [candidate]),
+                )
+            )
+        if len(replacements) == len(group):
+            group[:] = replacements

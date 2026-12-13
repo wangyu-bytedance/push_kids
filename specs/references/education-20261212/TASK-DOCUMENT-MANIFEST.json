@@ -1,0 +1,231 @@
+{
+  "revision": "EDU-DOCUMENTS-01",
+  "scope": "Task documents and source snapshot; shared indexes are observation only",
+  "files": [
+    {
+      "path": "specs/EDUCATION-MINIPROGRAM-20261212.md",
+      "sha256": "662d719c44d49746150838e51fe585ec2e182f068c768e960c12f04cf34a95bd",
+      "bytes": 19990
+    },
+    {
+      "path": "specs/education/EDU-CONTRACTS-01.md",
+      "sha256": "0280c880466f9d162b5eb5c29d4ebc03e82565162a682a2f4e9f555e0a923586",
+      "bytes": 16251
+    },
+    {
+      "path": "specs/references/education-20261212/README.md",
+      "sha256": "3010aa91515769274a586d243281d290dd1f6cf396ed3a1d79df1529ae922d59",
+      "bytes": 1343
+    },
+    {
+      "path": "specs/active/EDU-00-CONTRACTS-AND-DATA.md",
+      "sha256": "0bf9088e1abf8eb5009764e2714ee7f43abd5e1f0a0e671abfdbf155f03546a4",
+      "bytes": 19646
+    },
+    {
+      "path": "specs/active/EDU-01-QUESTION-SEGMENTATION.md",
+      "sha256": "4352011092473f7248b5b8fe8bc2947c61112e698facd1572bb27233e2b14ec6",
+      "bytes": 19520
+    },
+    {
+      "path": "specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md",
+      "sha256": "a1bc592f453f1baf0a8c493cb97871b8d371849ddf800547ec6f78b80119e6e5",
+      "bytes": 19775
+    },
+    {
+      "path": "specs/active/EDU-03-CURRICULUM-RESOLUTION.md",
+      "sha256": "36f1e96667561bed4e0cf1ae2769daea5808905810b3d4abf0d6f43ff950f751",
+      "bytes": 20519
+    },
+    {
+      "path": "specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md",
+      "sha256": "44fb478a6070b5697c8457a271cdb582f6b602e850981f45a0b1e4d917912382",
+      "bytes": 20268
+    },
+    {
+      "path": "specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md",
+      "sha256": "342589007d19f54ee92d222180d740076b4a62fae854521b128bdebc3813497d",
+      "bytes": 20382
+    },
+    {
+      "path": "specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md",
+      "sha256": "f10f871d902861291ec81dd349c29415dd132674bca335d19f7ce239748511dc",
+      "bytes": 20069
+    },
+    {
+      "path": "specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md",
+      "sha256": "269b15e6dd762eb107e05a6757ab7698ca0c9829850105cc1376e455643085fb",
+      "bytes": 20864
+    },
+    {
+      "path": "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md",
+      "sha256": "b8751a45a639236b39881bf82322e09f9faa534b229055e66f6ffff89ba5b30f",
+      "bytes": 20469
+    },
+    {
+      "path": "specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md",
+      "sha256": "8ed40db7b0f58a14bbf2fc997242532ebb4f335210f9495d6f51b7868ceaf78f",
+      "bytes": 18171
+    },
+    {
+      "path": "specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md",
+      "sha256": "c1da2265920697baa99e6055d1bc66ad611cf9ee95c58ca86f56c72d76cc1556",
+      "bytes": 22492
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-EDUCATION-SPECS-01.md",
+      "sha256": "08ea00419b4b3c74a5c477f09658c9af87b570c8b90f3ac2d39148f5061648e6",
+      "bytes": 5303
+    },
+    {
+      "path": "specs/README.md",
+      "sha256": "ce4fdb0b5028602b7d6afd8b227c4935938999015de70a74a130d8c45d1f7ee3",
+      "bytes": 39601
+    },
+    {
+      "path": "specs/STATUS.md",
+      "sha256": "1f3742471742d9c0a07cf5577481bae22aa24ece1cb9db6a08eb83266fe27877",
+      "bytes": 56093
+    },
+    {
+      "path": "specs/references/education-20261212/SOURCE-MANIFEST.json",
+      "sha256": "c1a115e8dcd1b5437af82e42b60a5a5c355232988c175540d6baca7a4512f125",
+      "bytes": 8869
+    },
+    {
+      "path": "specs/references/education-20261212/DISCOVERY-BASELINE.json",
+      "sha256": "498214f2421b7656a67b9969bebd4d7c21d0d5edb426304a65965bc164a4233f",
+      "bytes": 3320
+    },
+    {
+      "path": "specs/references/education-20261212/FINAL-CHECKS-ATTEMPT-01.json",
+      "sha256": "55145cee5c8dcba5e11fc4851d2c886e9f376603a5b48364ad7369857be200be",
+      "bytes": 4483
+    },
+    {
+      "path": "specs/references/education-20261212/FINAL-CHECKS-ATTEMPT-02.json",
+      "sha256": "4443ff68c85f28b44249e19d22cb9e9d906cd435fb20e999c3aea8a6b27f0c32",
+      "bytes": 2664
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/MIGRATION.md",
+      "sha256": "65973b6104bc4102af9500816e3551d8d558450249504a2b2386a9ce4ce4afc3",
+      "bytes": 7791
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/Skills.md",
+      "sha256": "3bc849b6817ffd5cc48d725c209ee914df20e0de94735907bab567b04b4b8821",
+      "bytes": 39165
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/knowledge/project-guide.md",
+      "sha256": "55d4b3b855f523dac6523070542256d425e056f4c2e20d55c40f31e6ee7a3a1d",
+      "bytes": 606
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/mcp/kebiao.yaml",
+      "sha256": "e391978cda5c1a92550c16c0b1fbf950f465de9d3f5e232a6002dd2de6ff4718",
+      "bytes": 165
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/prompts/system.md",
+      "sha256": "7751a33b9da92bb38003d68457cdeb5840b366d576a9acf48b75960a31e43441",
+      "bytes": 3060
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/schemas/identify-knowledge/align.json",
+      "sha256": "2fb6e1124982d52eecb1b22c23c56e449d8446766128b58ad94f970d7a6283e0",
+      "bytes": 1456
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/schemas/identify-knowledge/directory.json",
+      "sha256": "05182da0803c3f37f76e7e981069f49e9d5185ba8e5f495022e2de6bb6bac761",
+      "bytes": 501
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/schemas/identify-knowledge/indicator.json",
+      "sha256": "05182da0803c3f37f76e7e981069f49e9d5185ba8e5f495022e2de6bb6bac761",
+      "bytes": 501
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/schemas/identify-knowledge/scope_quote_correction.json",
+      "sha256": "5a7dc13d97f8ef2637ebc9001896c095bd15e2f0f858a7ce7af4ec2ceb309d96",
+      "bytes": 499
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/schemas/identify-knowledge/targets.json",
+      "sha256": "b5654337881f4c4cddaa81ff2f8e8b8adafe975f773203da45aa8b3b6b9f2acb",
+      "bytes": 2631
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/skills/identify-knowledge/SKILL.md",
+      "sha256": "700eadf630657045dd3200ad8e6f93c5897be174c66df0893a88ab67a0ff65d7",
+      "bytes": 7308
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/knowledge-r2/stages.json",
+      "sha256": "1e32a0695e0ed919996fe01a113e8faf5bd8b360525319592cf83c73b81d8692",
+      "bytes": 709
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/knowledge/project-guide.md",
+      "sha256": "55d4b3b855f523dac6523070542256d425e056f4c2e20d55c40f31e6ee7a3a1d",
+      "bytes": 606
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/mcp/kebiao.yaml",
+      "sha256": "e391978cda5c1a92550c16c0b1fbf950f465de9d3f5e232a6002dd2de6ff4718",
+      "bytes": 165
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/prompts/system.md",
+      "sha256": "821818121b276d369c2fa6ec3901cb2037e5b1f3918888996a26d111b069adda",
+      "bytes": 3186
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/schemas/analyze-wrong-questions/analyze.json",
+      "sha256": "d637c1e8d918a648e7211eba44a5d4f140d1e5e90979ff718e256ae1788191ca",
+      "bytes": 7725
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/schemas/analyze-wrong-questions/check.json",
+      "sha256": "72ac76f5f38081eb3ec9cfca2b1e19c5d766e17c4a79b584ec98b0d2bd3b8bb0",
+      "bytes": 2170
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/schemas/analyze-wrong-questions/classify.json",
+      "sha256": "7e47943c05665784ecf79fe22ead6cc66f5488f54a741f73c7320122a405b784",
+      "bytes": 297
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/schemas/analyze-wrong-questions/locate.json",
+      "sha256": "027708fb314c09c03506a8fcbc623acbabbb9b8e79940c975d859b441045037c",
+      "bytes": 2273
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/schemas/grade-homework/grade.json",
+      "sha256": "064f4980611ce1bf3b5a64cadce955bc4867a93de8e69c7194859defa97528f8",
+      "bytes": 1821
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/schemas/grade-homework/locate.json",
+      "sha256": "03887ca8ade664218bdc8e7880715a80411e2bcfe79deb027f1a20a0378c74d8",
+      "bytes": 1642
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/skills/analyze-wrong-questions/SKILL.md",
+      "sha256": "aab6009eb5c199f1f2666bb99bec8b9382a9cb96aa82df01d14cb6a72976019b",
+      "bytes": 9160
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/skills/grade-homework/SKILL.md",
+      "sha256": "05e6c80cb1ebd9defa024af8c677f350084eed216be0d7d257e73aff0b36047d",
+      "bytes": 4530
+    },
+    {
+      "path": "specs/references/education-20261212/upstream/wrong-r2/stages.json",
+      "sha256": "bd8a77761f125e1dc39528fa9bc2053cd3091f25efe47ad197b41bbd0b77a2ca",
+      "bytes": 809
+    }
+  ]
+}

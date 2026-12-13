@@ -1,5 +1,7 @@
 # FEAT-014 — 今日复习题单
 
+2026-12-12 · `FEAT-014-20261212-EDU-01` · [隔离联调](../../../specs/evidence/education-20261212/EDU-10/INTEGRATION-04.md)，仅本地。今日计划与待办读取同时识别合法 `cn:`、`cn2:` 规范身份，格式无效的标识不作规范身份展示。家长确认的合成学习发生可进入原复习计划，错题标订正和撤回不会新增复习、反馈或队列。题单仍按原知识与题目取题。字词表取材和请求重放尚未接入题单。
+
 2026-12-12 · `FEAT-014-20261212-3456-01` · [本地后端证据](../../../specs/evidence/EVD-20261212-LEARNING-3456-01.md)，未交付。
 
 错题 3B 使用正常排期的有效性规则。确认已学时沿用原有复习进度。存在有效后续安排时，即使今天已完成或未进入今日题单仍为「待复习」。没有有效安排时显示「录入」。题单、预算、反馈和排期算法不变。
@@ -14,7 +16,7 @@
 
 - 已知边界：staged-20 的“数的分与合：6、7分成两部分并合回原数”可在已有 6 时建第二份进度。题单按已确认进度出题，该输入仍可能出现两份复习。[对应回归与验证](../../../specs/evidence/EVD-20261130-KG-MATH-01.md)
 
-- Current revision: `FEAT-014-CURRENT-20261207-REUSE-DETAILS-02`。048 正常承载100%流量是前次官方核验状态，本轮未部署或修改开关；题库内容与旧接口兼容性按上方证据核验。045曾交付普通分合进度复用，其真实云端题单及缩零恢复验收不由本次复读代替。[生成与数学复习 Spec](../../../specs/completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md) · [048 发布记录](../../deploy/releases/20261207-core-and-catalog-backend.md)
+- Current revision: `FEAT-014-20261212-EDU-01`（本地），`FEAT-014-CURRENT-20261207-REUSE-DETAILS-02`（已交付）。048 正常承载100%流量是前次官方核验状态，本轮未部署或修改开关；题库内容与旧接口兼容性按上方证据核验。045曾交付普通分合进度复用，其真实云端题单及缩零恢复验收不由本次复读代替。[生成与数学复习 Spec](../../../specs/completed/BUG-20261130-KNOWLEDGE-GENERATION-AND-MATH-REVIEW.md) · [048 发布记录](../../deploy/releases/20261207-core-and-catalog-backend.md)
 - 产品负责人确认前端 0.1.21 已设为体验版，微信审核和正式发布状态待核验。043 零流量灰度交付同服务备题。[前端发布记录](../../deploy/releases/20261116-client-0.1.21-upload.md) · [同服务备题 Spec](../../../specs/completed/FEAT-001-FEAT-014-IN-SERVICE-REVIEW-RUNNER.md)
 - Owners: `review_worksheets`（当日题单）、`planning`（当日计划）、`knowledge`（已确认题库）；UI 见 [UI-001](../../design/frontend/ui/UI-001-parent-miniapp.md)。
 - Scope: 让家长拿到今天可以直接问孩子的复习题。正式学习保存、复习安排和家长反馈仍由 [FEAT-001](FEAT-001-push-kids-mvp.md) 负责。

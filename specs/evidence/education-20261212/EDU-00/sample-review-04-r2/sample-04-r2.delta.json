@@ -1,0 +1,262 @@
+{
+  "status": "DRAFT",
+  "version": "EDU-CONTRACTS-04",
+  "base_frozen_sha256": "bb2e4e8f8c898dd5a10416fac82ccd67f030fb24666c9db548daa52e8bc303f6",
+  "schemas": {
+    "ReviewSampleRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot",
+        "limit"
+      ],
+      "properties": {
+        "snapshot": {
+          "$ref": "#/components/schemas/Digest"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "ReviewSampleItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_id",
+        "content_id",
+        "first_confirmed_order",
+        "name"
+      ],
+      "properties": {
+        "canonical_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "content_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "first_confirmed_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "ReviewSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list_id",
+        "snapshot",
+        "items"
+      ],
+      "properties": {
+        "list_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "snapshot": {
+          "$ref": "#/components/schemas/Digest"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ReviewSampleItem"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "internal": {
+    "ReviewSampleBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_id",
+        "content_id",
+        "first_confirmed_order",
+        "member_id",
+        "entry_digest"
+      ],
+      "properties": {
+        "canonical_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "content_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "first_confirmed_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "member_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "entry_digest": {
+          "$ref": "#/components/schemas/Digest"
+        }
+      }
+    },
+    "StoredReviewSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list_id",
+        "snapshot",
+        "upper",
+        "anchor",
+        "items",
+        "sample_digest"
+      ],
+      "properties": {
+        "list_id": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "snapshot": {
+          "$ref": "#/components/schemas/Digest"
+        },
+        "upper": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ReviewSampleBinding"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "sample_digest": {
+          "$ref": "#/components/schemas/Digest"
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/children/{child_id}/education/lists/{list_id}/review-samples": {
+      "post": {
+        "operationId": "sampleReviewList",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "X-Client-Capabilities",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 512,
+              "allOf": [
+                {
+                  "pattern": "(^|,)[ ]*education-2[ ]*(,|$)"
+                },
+                {
+                  "pattern": "(^|,)[ ]*education-2\\.1[ ]*(,|$)"
+                },
+                {
+                  "pattern": "(^|,)[ ]*education-list-sample-1[ ]*(,|$)"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z0-9._:-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewSampleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "EDU-CONTRACTS-04",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "schema_version",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": "edu.2"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ReviewSample"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Scoped failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

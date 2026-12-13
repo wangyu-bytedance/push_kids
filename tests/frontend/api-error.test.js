@@ -11,3 +11,15 @@ test("API errors preserve stable backend message", () => {
 test("validation errors are understandable", () => {
   assert.equal(normalizedError({ data: { detail: [{ msg: "Field required" }] } }), "Field required");
 });
+
+test("photo upload preserves the typed rejection code and HTTP status", async () => {
+  const { uploadSubmission } = require("../../apps/miniprogram/utils/api");
+  global.wx = { uploadFile({ success }) {
+    success({ statusCode: 409, data: JSON.stringify({ error: {
+      code: "automatic_intake_disabled", message: "请使用手动确认"
+    } }) });
+    return {};
+  } };
+  await assert.rejects(uploadSubmission("synthetic", {}), error =>
+    error.statusCode === 409 && error.code === "automatic_intake_disabled" && error.message === "请使用手动确认");
+});

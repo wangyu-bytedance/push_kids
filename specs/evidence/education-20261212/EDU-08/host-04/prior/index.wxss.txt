@@ -1,0 +1,8 @@
+.notebook { display:grid; grid-template-columns:minmax(0,1fr); gap:24rpx; padding-top:32rpx; padding-bottom:calc(180rpx + env(safe-area-inset-bottom)); overflow-wrap:anywhere; }
+.notebook .btn, .notebook .child-chip, .question, .notebook .pk-picker { min-height:44px; }
+.notebook .pk-card + .pk-card { margin-top:0; }
+.notebook .pk-card { display:grid; gap:16rpx; grid-template-columns:minmax(0,1fr); }
+.filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10rpx; }
+.filters .pk-picker { padding:16rpx; font-size:14px; }
+.question { line-height:1.55; white-space:pre-wrap; }
+.notebook .pk-textarea { min-height:100px; height:auto; }

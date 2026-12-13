@@ -1,0 +1,13 @@
+<view class="pk-mask" wx:if="{{m.learnOpen}}" bindtap="mLearnClose" />
+<view class="pk-sheet m-learn-sheet" wx:if="{{m.learnOpen}}" aria-role="dialog" aria-modal="{{true}}" aria-label="另行确认学习">
+  <view class="handle" />
+  <view class="sheet-head"><text class="sheet-title grow">确认实际学过的内容</text><button class="icon-btn m-learn-close" aria-label="关闭学习确认" disabled="{{m.busy}}" bindtap="mLearnClose"><theme-icon name="close" size="sm" /></button></view>
+  <scroll-view class="sheet-body m-form" scroll-y>
+    <text>确认后另建学习记录并安排复习，本批错题仍保留。</text>
+    <view wx:for="{{m.detail.links}}" wx:key="index">{{item.name}} {{item.point || ''}}</view>
+    <picker mode="date" value="{{m.learnDate}}" end="{{m.learnToday}}" disabled="{{m.busy}}" data-field="date" bindchange="mLearnField" aria-label="实际学习日期"><view class="pk-picker">学习日期 {{m.learnDate}}<view class="chev" /></view></picker>
+    <checkbox-group bindchange="mLearnField" data-field="confirmed"><label class="m-consent"><checkbox value="confirmed" checked="{{m.learnConfirmed}}" disabled="{{m.busy}}" />确认这些内容已实际学过</label></checkbox-group>
+    <view wx:if="{{m.error}}" class="pk-notice err" aria-live="polite">{{m.error}}</view>
+  </scroll-view>
+  <view class="sheet-foot m-form"><button class="btn" disabled="{{!m.learnConfirmed || m.busy}}" loading="{{m.busy}}" bindtap="mLearnSave">确认学习</button><button class="btn neutral" disabled="{{m.busy}}" bindtap="mLearnClose">取消</button></view>
+</view>

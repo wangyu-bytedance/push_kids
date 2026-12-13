@@ -1,5 +1,7 @@
 # FEAT-004 — 单项增量学习建议
 
+2026-12-12 · `FEAT-004-UI-INTERACTION-05-LOCAL`：用户明确「批准 Spec05 和设计05，继续落地」，[合并Spec05](../../../specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md)及DREV05组合设计已批准。当前本地组件删除未确认提案常驻卡/查看入口，保留已批准待学Task及实际记录/部分记录/删除、viewer读取、生成失败恢复、原弹层及自动提示。生成开关、领域API及正式事实边界保持；新客户端尚未上传。原生验证与整体评审以[本轮证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05.md)的实际结果为准，下面既往云交付不覆盖此增量。
+
 2026-10-26开发归档：已交付037后端/0.1.16客户端所覆盖的需求按用户批准规则标记开发DONE，验收缺项独立保留；后续BUG-035和旅行导入精简尚未交付，继续active。当前归档和待验入口见[Spec状态清单](../../../specs/STATUS.md)，依据为[治理Spec](../../../specs/completed/GOV-002-CLOUD-DELIVERY-DEVELOPMENT-COMPLETION.md)。本轮不改产品合同、测试结论、设计或发布阶段。
 
 2026-10-25交付revision CLIENT-0.1.16-UPLOAD-01：已实现客户端随0.1.16开发上传（1178991字节），用户已确认旅行照片双账号隔离；未体验/审核/正式发布。产品、真机和可访问性未完成项仍开放。[发布记录](../../deploy/releases/20261025-latest-client-upload.md)。
@@ -7,7 +9,7 @@
 - Status: BACKEND_037_NORMAL_100_PERCENT / DEVELOPMENT_VERSION_0.1.16_UPLOADED / DEVELOPMENT_DONE / VERIFICATION_PENDING / DEFAULT_OFF / FEATURE_NOT_ENABLED
 - Revision: FEAT-STATE-20261026-INCREMENTAL-LEARNING-11-DEVELOPMENT-DONE
 - Current title constraint: 用户明确批准[Title Limit Spec01 / Architecture01](../../../specs/completed/FEAT-004-SUGGESTION-TITLE-LIMIT.md)与[DREV04](../../design/frontend/prototypes/DREV-20261024-TODAY-LEARNING-04/FRONTEND-SPEC.md)，已实现并云端交付，开发DONE、验收待补。新生成/重新编辑标题trim后1–20个Unicode码点，无内部换行；编辑计数/错误就地显示，超限保留草稿、零PATCH。旧21–120字提案/任务保留原文和读取/审批/实际记录/删除路径，重新编辑须主动精简。后端780通过/40个MySQL环境相关跳过、前端332通过、三视口39态原生及独立复核通过，真实设备/可访问性待补；见[当前证据](../../quality/evidence/SUGGESTION-TITLE-IMPLEMENTATION-20261024.md)。33张批准设计导出冻结，不代替原生结果。
-- Current card refinement: [Visibility Spec01](../../../specs/completed/FEAT-004-TODAY-CARD-VISIBILITY.md)/[DREV03](../../design/frontend/prototypes/DREV-20261024-TODAY-LEARNING-03/FRONTEND-SPEC.md)获用户「批准，按此实现」，已在原组件实现。空区整体隐藏，具体内容沿用今日分区/复习卡字阶与胶囊按钮；保留生成/失败恢复与批准待学。前端327项及320/390/430三视口81组原生通过；真实设备/可访问性及独立复核待补，详见[本轮证据](../../quality/evidence/TODAY-CARD-IMPLEMENTATION-20261024.md)。该卡片范围未改领域合同、DREV02弹层和默认开关；当前标题写入合同另由DREV04覆盖。
+- Current card refinement: 当前未确认提案常驻卡已按上方Spec05移除；Task卡、进度/失败/删除恢复保留原组件。既往[Visibility Spec01](../../../specs/completed/FEAT-004-TODAY-CARD-VISIBILITY.md)/[DREV03](../../design/frontend/prototypes/DREV-20261024-TODAY-LEARNING-03/FRONTEND-SPEC.md)中的未确认卡呈现已被此范围替代，其前端327项和三视口81组仅为当时版本证据，见[历史执行记录](../../quality/evidence/TODAY-CARD-IMPLEMENTATION-20261024.md)。领域合同、DREV02弹层、默认开关及下述标题写入合同继续有效。
 - Updated: 2026-10-25
 - Spec / Architecture / Design: [Spec04](../../../specs/completed/FEAT-004-INCREMENTAL-LEARNING-PATH.md)、ARCH-20261024-INCREMENTAL-LEARNING-PATH-03、[Design01](../../design/frontend/prototypes/DREV-20261024-TODAY-LEARNING-01/FRONTEND-SPEC.md)，产品负责人已明确批准实施。
 - Evidence: [当前验证与缺口](../../quality/evidence/TODAY-LEARNING-IMPLEMENTATION-20261024.md)。2026-09-05历史提案继续REJECTED，不代表本次被取消。
@@ -23,6 +25,6 @@ AI只给一项可编辑提案，展示具体活动、真实知识来源、衔接
 
 manager/editor确认后只创建一项待学，不创建LearningRecord、Knowledge或Review。待学跨日保留，没有逾期债务或10分钟上限。家长记录实际内容和发生时间，照片可省略；部分学习只记录部分，原待学继续；明确完成并成功确认真实内容才结束。稳定intent和幂等提交键允许恢复确认成功但关联失败的请求。删除后的晚到记录仅关联审计，不复活任务。
 
-今日组件保持挂载，内容区域位于hero后、复习前。无内容/进行中或恢复操作时不渲染标题、卡片或额外间距；eligible纯空快照也隐藏，但既有自动提示继续执行。有提案直接显示具体标题及元信息；Task优先且不受生成开关/资格误隐藏。生成中、失败/失效和删除后恢复保留入口，请求错误保留重试。已确认学习统计仍只消费正式记录。viewer只读已批准待学，未批准提案/生成空区隐藏，不触发生成或审批。切孩子、家庭、成员/角色或离页后丢弃迟到结果，轮询最多8次。普通GET不调用模型。
+今日组件保持挂载，内容区域位于hero后、复习前。仅有未确认提案时不渲染常驻标题、卡片或查看按钮，数据仍保留供原弹层/自动提示使用；eligible纯空快照也隐藏。已批准Task优先且不受生成开关/资格误隐藏。生成中、失败/失效和删除后恢复保留入口，请求错误保留重试。已确认学习统计仍只消费正式记录。viewer只读已批准待学，未批准提案/生成空区隐藏，不触发生成或审批。切孩子、家庭、成员/角色或离页后丢弃迟到结果，轮询最多8次。普通GET不调用模型。
 
 `PUSH_KIDS_LEARNING_SUGGESTIONS_ENABLED=false`为默认。关闭新生成和审批时仍保留已批准待学读取、删除和实际记录。0024已随生产0025落库，知识计时从迁移日起初始化；获批CRUD readiness修复后的037 normal/100%，当前建议GET真实微信200，开关仍关闭。真实MySQL5.7迁移/新查询规模和相关今日回归通过；真实模型分层样本、iOS/Android及实际类目/隐私/内容义务验收仍须单独完成，不能由mock或家长确认代替。前端已随0.1.16开发上传，未体验/审核/正式发布；建议仍未启用。[本轮发布记录](../../deploy/releases/20261024-latest-backend-test-deployment.md)描述实际阶段，036保留为旧失败。

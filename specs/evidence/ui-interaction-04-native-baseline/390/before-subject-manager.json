@@ -1,0 +1,55 @@
+{
+  "phase": "BASELINE",
+  "route": "pages/settings/index",
+  "selectors": [
+    ".subject-sheet",
+    ".subject-close",
+    ".subject-change"
+  ],
+  "nodes": [
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 0,
+        "right": 390,
+        "top": 394,
+        "bottom": 844,
+        "width": 390,
+        "height": 450
+      }
+    ],
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 188,
+        "right": 372,
+        "top": 416,
+        "bottom": 460,
+        "width": 184,
+        "height": 44
+      }
+    ],
+    [
+      {
+        "id": "",
+        "dataset": {},
+        "left": 103,
+        "right": 287,
+        "top": 606.796875,
+        "bottom": 650.796875,
+        "width": 184,
+        "height": 44
+      }
+    ]
+  ],
+  "fixture": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 2
+  },
+  "screenshot_sha256": "9b8c06a07e1f945a77af11989f999bf57ce60c84b024dd3f8a05b86f79522f58",
+  "source_manifest": "source-manifest.json"
+}

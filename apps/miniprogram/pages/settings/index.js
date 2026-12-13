@@ -151,6 +151,7 @@ Page(withThemePage({
   async onShow() {
     const tabBar = this.getTabBar && this.getTabBar();
     if (tabBar?.syncSelected) tabBar.syncSelected();
+    this.watchCurriculumDay?.();
     this.openingDiary = false;
     const entry = diary.takeEntry();
     const loading = this.load();
@@ -173,6 +174,7 @@ Page(withThemePage({
     if (activityIndex >= 0) this.openActivitySchedule({ currentTarget: { dataset: { index: activityIndex } } });
   },
   onHide() {
+    this.stopCurriculumDay?.();
     if (this.resetCurriculum) this.resetCurriculum();
     this.closeThemePicker();
     this.scheduleGeneration = (this.scheduleGeneration || 0) + 1;
@@ -205,13 +207,16 @@ Page(withThemePage({
   },
   openThemePicker() {
     this.setData({ showThemePicker: true });
-    const bar = this.getTabBar && this.getTabBar();
-    if (bar) bar.setData({ themePickerVisible: true });
+    this.syncSettingsOverlay();
   },
   closeThemePicker() {
     this.setData({ showThemePicker: false });
+    this.syncSettingsOverlay();
+  },
+  syncSettingsOverlay() {
     const bar = this.getTabBar && this.getTabBar();
-    if (bar) bar.setData({ themePickerVisible: false });
+    if (bar) bar.setData({ themePickerVisible: Boolean(this.data.showThemePicker
+      || this.data.curriculumOpen || this.data.showSubjectManager) });
   },
   themeApplied(event) {
     this.setData({ themePersistFailed: !event.detail.persisted });
@@ -306,6 +311,7 @@ Page(withThemePage({
         subjects, baseLearning, addedLearning, addedActivities,
         travelArrangements, dailyTasks,
         pendingRequests, requestsLabel: pendingRequests ? `${pendingRequests} 份申请` : "" });
+      await this.loadCurriculumSummary?.();
     } catch (error) {
       /* 弱网时保留已加载的科目与活动，只在顶部给一条可重试的说明。 */
       if (this.loadGeneration !== generation) return;
@@ -448,9 +454,10 @@ Page(withThemePage({
     this.subjectGeneration = (this.subjectGeneration || 0) + 1;
     this.setData({ showSubjectManager: false, managedSubject: null, subjectBusy: false,
       subjectConfirming: false, subjectError: "" });
+    this.syncSettingsOverlay();
   },
   openSubjectManager(event) {
-    if (!this.guardWrite() || this.data.loading || !this.data.childId || this.data.subjectBusy) return;
+    if (!this.guardWrite() || this.data.loading || !this.data.childId || this.data.subjectBusy || this.data.curriculumOpen) return;
     const dataset = event.currentTarget.dataset;
     const base = dataset.kind === "base";
     const option = base ? this.data.baseLearning[Number(dataset.index)]
@@ -460,16 +467,23 @@ Page(withThemePage({
     this.setData({ showSubjectManager: true, managedSubject: {
       id: base ? (option.subject && option.subject.id) || "" : option.id,
       name: option.name, selected: base ? option.selected : true,
-      childId: this.data.childId
+      childId: this.data.childId, familyId: getApp().globalData.familyId,
+      memberId: getApp().globalData.currentMember?.id,
+      origin: base ? `#subject-base-${Number(dataset.index)}` : `#subject-${option.id}`
     } });
+    this.syncSettingsOverlay();
   },
   closeSubjectManager() {
-    if (!this.data.subjectBusy) this.resetSubjectManager();
+    if (this.data.subjectBusy) return;
+    const selector = this.data.managedSubject?.origin;
+    this.resetSubjectManager();
+    if (selector && wx.pageScrollTo) wx.pageScrollTo({ selector, duration: 0 });
   },
   subjectContextValid(generation, subject) {
     const member = getApp().globalData.currentMember;
     return this.subjectGeneration === generation && this.data.showSubjectManager
       && this.data.managedSubject === subject && this.data.childId === subject.childId
+      && getApp().globalData.familyId === subject.familyId && member?.id === subject.memberId
       && !this.data.loading && this.data.canWrite && (!member || member.role !== "viewer");
   },
   changeManagedSubject() {

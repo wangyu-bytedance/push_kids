@@ -1,0 +1,99 @@
+{
+  "revision": "EDU-DOC-CHECKS-02",
+  "result": "failed",
+  "specs": 11,
+  "authored_documents": 15,
+  "relative_links_checked": 158,
+  "source_archive_files": 43,
+  "imported_files": 24,
+  "manifest_files": 44,
+  "new_markdown_diff_checks": [
+    {
+      "path": "specs/EDUCATION-MINIPROGRAM-20261212.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/education/EDU-CONTRACTS-01.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/references/education-20261212/README.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-00-CONTRACTS-AND-DATA.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-01-QUESTION-SEGMENTATION.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-02-TYPED-KNOWLEDGE-CONTENT.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-03-CURRICULUM-RESOLUTION.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-04-AGGREGATION-AND-CONFIRMATION.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-05-MULTI-SUBJECT-MISTAKES.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-07-LEARNING-MINIPROGRAM-UI.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-08-MISTAKE-MINIPROGRAM-UI.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-09-MISTAKE-REVIEW-POLICY.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/active/EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md",
+      "exit_code": 1
+    },
+    {
+      "path": "specs/evidence/EVD-20261212-EDUCATION-SPECS-01.md",
+      "exit_code": 1
+    }
+  ],
+  "indexes_diff_check_exit_code": 0,
+  "first_failure": "FINAL-CHECKS-ATTEMPT-01.json",
+  "errors": [
+    "diff EDUCATION-MINIPROGRAM-20261212.md ",
+    "diff EDU-CONTRACTS-01.md ",
+    "diff README.md ",
+    "diff EDU-00-CONTRACTS-AND-DATA.md ",
+    "diff EDU-01-QUESTION-SEGMENTATION.md ",
+    "diff EDU-02-TYPED-KNOWLEDGE-CONTENT.md ",
+    "diff EDU-03-CURRICULUM-RESOLUTION.md ",
+    "diff EDU-04-AGGREGATION-AND-CONFIRMATION.md ",
+    "diff EDU-05-MULTI-SUBJECT-MISTAKES.md ",
+    "diff EDU-06-TEXTBOOK-PROGRESS-BACKFILL.md ",
+    "diff EDU-07-LEARNING-MINIPROGRAM-UI.md ",
+    "diff EDU-08-MISTAKE-MINIPROGRAM-UI.md ",
+    "diff EDU-09-MISTAKE-REVIEW-POLICY.md ",
+    "diff EDU-10-MIGRATION-INTEGRATION-ROLLOUT.md ",
+    "diff EVD-20261212-EDUCATION-SPECS-01.md "
+  ],
+  "not_run": [
+    "product tests",
+    "APIs/models",
+    "MCP/model live evaluation",
+    "DB/native/device/a11y",
+    "independent implementation review",
+    "cloud delivery"
+  ]
+}

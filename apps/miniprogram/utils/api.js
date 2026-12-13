@@ -1,5 +1,11 @@
 function appContext() { return getApp().globalData; }
 
+function localHeaders(context) {
+  return context.localActorId
+    ? { "X-Debug-Actor": context.localActorId }
+    : { "X-Family-ID": context.familyId };
+}
+
 function newIdempotencyKey(prefix = "submission") {
   const random = Math.random().toString(36).slice(2, 12);
   return `${prefix}-${Date.now()}-${random}`;
@@ -42,9 +48,7 @@ function downloadPreview(capability) {
     return Promise.reject(new Error("照片预览不可用"));
   }
   if (!wx.downloadFile) return Promise.reject(new Error("当前微信版本无法读取照片，请更新微信后重试"));
-  const header = context.localActorId
-    ? { "X-Debug-Actor": context.localActorId }
-    : { "X-Family-ID": context.familyId };
+  const header = localHeaders(context);
   return new Promise((resolve, reject) => wx.downloadFile({
     url: context.apiBaseUrl + capability.download_path,
     header,
@@ -64,16 +68,14 @@ function removePreview(path) {
 
 function request(path, options = {}) {
   const context = appContext();
-  if (context.useCloud) return cloudRequest(path, options, context);
-  const header = { "content-type": "application/json" };
-  if (context.localActorId) header["X-Debug-Actor"] = context.localActorId;
-  else header["X-Family-ID"] = context.familyId;
+  const cloud = context.useCloud;
+  const header = cloud ? { "X-WX-SERVICE": context.cloudService } : localHeaders(context);
+  header["content-type"] = "application/json";
   if (options.idempotencyKey) header["Idempotency-Key"] = options.idempotencyKey;
   if (options.historyQuery) header["X-History-Query"] = encodeURIComponent(options.historyQuery);
   if (options.capabilities) header["X-Client-Capabilities"] = options.capabilities;
   return new Promise((resolve, reject) => {
-    wx.request({
-      url: `${context.apiBaseUrl}${path}`,
+    const params = {
       method: options.method || "GET",
       data: options.data,
       header,
@@ -81,39 +83,39 @@ function request(path, options = {}) {
         if (response.statusCode >= 200 && response.statusCode < 300) resolve(response.data);
         else reject(responseError(response));
       },
-      fail() { reject(new Error("无法连接服务，请检查网络或服务地址")); }
-    });
+      fail() {
+        reject(new Error(cloud ? "无法连接云服务，请稍后重试" : "无法连接服务，请检查网络或服务地址"));
+      }
+    };
+    if (cloud) {
+      wx.cloud.callContainer({ ...params, config: { env: context.cloudEnv }, path: context.apiBasePath + path });
+    } else {
+      wx.request({ ...params, url: context.apiBaseUrl + path });
+    }
   });
 }
 
-function cloudRequest(path, options, context) {
-  const header = {
-    "content-type": "application/json",
-    "X-WX-SERVICE": context.cloudService
-  };
-  if (options.idempotencyKey) header["Idempotency-Key"] = options.idempotencyKey;
-  if (options.historyQuery) header["X-History-Query"] = encodeURIComponent(options.historyQuery);
-  if (options.capabilities) header["X-Client-Capabilities"] = options.capabilities;
-  return new Promise((resolve, reject) => {
-    wx.cloud.callContainer({
-      config: { env: context.cloudEnv },
-      path: `${context.apiBasePath}${path}`,
-      method: options.method || "GET",
-      data: options.data,
-      header,
-      success(response) {
-        if (response.statusCode >= 200 && response.statusCode < 300) resolve(response.data);
-        else reject(responseError(response));
-      },
-      fail() { reject(new Error("无法连接云服务，请稍后重试")); }
-    });
+async function education(childId, path, { method = "GET", data, idempotencyKey } = {}) {
+  const segment = value => typeof value === "string" && /^[\w.:-]+$/.test(value) &&
+    value !== "." && value !== "..";
+  if (!segment(childId) || typeof path !== "string" || !path.startsWith("/") ||
+    /[#\s\\]/.test(path) || !path.split("?")[0].slice(1).split("/").every(segment) ||
+    (method !== "GET" && (!["POST", "PUT", "PATCH"].includes(method) || !idempotencyKey))) {
+    throw new Error("请核对本次操作");
+  }
+  const result = await request(`/children/${childId}/education${path}`, {
+    method, data, idempotencyKey, capabilities: "education-2, education-2.1"
   });
+  if (!result || result.schema_version !== "edu.2" || !result.data || typeof result.data !== "object") {
+    throw new Error("返回内容不完整，请刷新后重试");
+  }
+  return result.data;
 }
 
 function uploadSubmission(filePath, fields, onProgress, idempotencyKey) {
   const context = appContext();
   if (context.useCloud) return Promise.reject(new Error("云环境图片必须使用对象存储上传"));
-  const header = context.localActorId ? { "X-Debug-Actor": context.localActorId } : { "X-Family-ID": context.familyId };
+  const header = localHeaders(context);
   if (idempotencyKey) header["Idempotency-Key"] = idempotencyKey;
   return new Promise((resolve, reject) => {
     const task = wx.uploadFile({
@@ -126,7 +128,7 @@ function uploadSubmission(filePath, fields, onProgress, idempotencyKey) {
         let data;
         try { data = JSON.parse(response.data); } catch { data = {}; }
         if (response.statusCode >= 200 && response.statusCode < 300) resolve(data);
-        else reject(new Error(normalizedError({ data })));
+        else reject(responseError({ statusCode: response.statusCode, data }));
       },
       fail() { reject(new Error("图片上传失败，请重试")); }
     });
@@ -142,7 +144,7 @@ function appendSubmissionMedia(submissionId, filePath, onProgress) {
       url: `${context.apiBaseUrl}/submissions/${submissionId}/media`,
       filePath,
       name: "file",
-      header: context.localActorId ? { "X-Debug-Actor": context.localActorId } : { "X-Family-ID": context.familyId },
+      header: localHeaders(context),
       success(response) {
         let data;
         try { data = JSON.parse(response.data); } catch { data = {}; }
@@ -158,7 +160,7 @@ function appendSubmissionMedia(submissionId, filePath, onProgress) {
 function uploadFootprint(photoId, childId, filePath) {
   const context = appContext();
   if (context.useCloud) return Promise.reject(new Error("云端照片请使用对象直传"));
-  const header = context.localActorId ? { "X-Debug-Actor": context.localActorId } : { "X-Family-ID": context.familyId };
+  const header = localHeaders(context);
   return new Promise((resolve, reject) => wx.uploadFile({
     url: `${context.apiBaseUrl}/footprints/photos/${encodeURIComponent(photoId)}/upload?child_id=${encodeURIComponent(childId)}`,
     filePath, name: "file", header,
@@ -171,4 +173,4 @@ function uploadFootprint(photoId, childId, filePath) {
   }));
 }
 
-module.exports = { request, uploadSubmission, appendSubmissionMedia, normalizedError, newIdempotencyKey, downloadPreview, removePreview, uploadFootprint };
+module.exports = { request, education, uploadSubmission, appendSubmissionMedia, normalizedError, newIdempotencyKey, downloadPreview, removePreview, uploadFootprint };
