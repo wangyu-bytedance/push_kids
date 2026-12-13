@@ -1,0 +1,52 @@
+{
+  "route": "pages/settings/index",
+  "theme": "space",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 751.84375,
+      "width": 390,
+      "height": 664.84375
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 390,
+      "top": 754,
+      "bottom": 844,
+      "width": 390,
+      "height": 90
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline version-bound fixtures; production WXML/WXSS",
+  "screenshot": "space--settings-empty-loading.png",
+  "screenshot_sha256": "6a2b3625f540bd2d9013c40df80274dada51f5725769510138644b932bf08397",
+  "fixture": "settings-empty-loading",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {},
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

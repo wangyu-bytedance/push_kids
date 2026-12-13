@@ -38,17 +38,21 @@
     </view>
   </block>
 
-  <view class="pk-empty" wx:elif="{{!children.length}}">
-    <view class="em"><theme-icon class="ico  lg" name="sprout" tone="primary" size="lg"></theme-icon></view>
-    <text class="et">还没有学习档案</text>
-    <text class="ec">先给孩子建一个学习档案，就可以设置在学科目和课外活动，开始记录已学内容。</text>
-    <view class="ea">
-      <view class="btn-row one">
-        <view class="btn" wx:if="{{canWrite}}" aria-role="button" aria-label="建立学习档案" bindtap="addChild"><text>建立学习档案</text></view>
-        <view class="btn secondary" aria-role="button" aria-label="打开家庭与成员" bindtap="openFamily"><text>家庭与成员</text></view>
+  <view class="settings-empty" wx:elif="{{!children.length}}">
+    <view class="pk-card settings-start">
+      <view class="settings-start-title">
+        <view class="act-mark"><theme-icon name="sprout" tone="primary" size="sm"></theme-icon></view>
+        <text class="settings-start-heading">还没有学习档案</text>
       </view>
+      <text class="settings-start-copy">先为孩子建立档案，开始记录学习。</text>
+      <view class="btn settings-start-action" wx:if="{{canWrite}}" aria-role="button" aria-label="建立学习档案" bindtap="addChild"><text>建立学习档案</text></view>
     </view>
-    <view class="rowlist mt3">
+    <view class="rowlist settings-empty-links">
+      <view class="rowitem" aria-role="button" aria-label="打开家庭与成员" bindtap="openFamily">
+        <view class="act-mark"><theme-icon name="user" tone="primary" size="sm"></theme-icon></view>
+        <view class="grow"><text class="r-t">家庭与成员</text><text class="r-s">查看家庭与成员</text></view>
+        <view class="chev right"></view>
+      </view>
       <view class="rowitem" aria-role="button" aria-label="提醒设置" bindtap="openNotifications">
         <view class="act-mark"><theme-icon class="ico  sm" name="clock" tone="primary" size="sm"></theme-icon></view>
         <view class="grow">
@@ -63,7 +67,8 @@
       </view>
       <text wx:if="{{themePersistFailed}}" class="theme-preference-notice">风格已切换，暂未保存。下次可重新选择。</text>
     </view>
-    <view class="rowlist mt3" wx:if="{{archivedChildren.length}}">
+    <view class="rowlist settings-empty-links settings-archived" wx:if="{{archivedChildren.length}}">
+      <text class="settings-archived-heading">已归档档案</text>
       <view class="rowitem" wx:for="{{archivedChildren}}" wx:key="id" aria-role="button" aria-label="恢复{{item.name}}的档案" data-id="{{item.id}}" bindtap="editChild">
         <view class="act-mark"><text class="am-txt">{{item.avatar}}</text></view>
         <view class="grow">

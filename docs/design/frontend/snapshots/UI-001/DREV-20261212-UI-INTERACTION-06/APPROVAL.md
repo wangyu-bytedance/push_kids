@@ -1,6 +1,6 @@
 # DREV-20261212-UI-INTERACTION-06 — 删除未来复习提示并调整日程操作顺序
 
-- Status: AWAITING_APPROVAL
+- Status: APPROVED
 - UI ID: UI-001
 - Design Revision: DREV-20261212-UI-INTERACTION-06
 - Frontend baseline revision: FDB-20261107-05
@@ -11,9 +11,9 @@
 - Editable source SHA-256: docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/index.html=0b44520e58dbdc915fdb4919349c205fcd7c519389e5630c7161758f25d9e3f5; docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/source.html=8806ed01c0082a1ea8076a6cbc61c468d18c5a3edbdcd38a9fa416466611e164
 - Build tool path: docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/render.py
 - Build tool SHA-256: 18909aa010d6a750e94a2e6a765bccdd720719757da8ce05a5d05f9b9278aaaf
-- Approved by: PENDING
-- Approved at: PENDING
-- Approval evidence: PENDING；用户批注是需求输入，尚未具名批准06修订。
+- Approved by: 项目用户
+- Approved at: 2026-12-13
+- Approval evidence: 本会话续接两轮Spec06/设计06审阅后指令「基于现在的状态，按照spec 修改前端」，绑定当前Spec06及index SHA 0b44520e58dbdc915fdb4919349c205fcd7c519389e5630c7161758f25d9e3f5；不含本条新设置空态布局批准。源、PNG和SHA保持不变。
 
 Future notice removed; schedule actions are Add then trailing fold arrow.
 144 offline Chrome PNG exports; native geometry/device/release NOT_RUN.

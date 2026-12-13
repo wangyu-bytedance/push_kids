@@ -1,0 +1,241 @@
+{
+  "route": "pages/settings/index",
+  "theme": "ocean",
+  "viewport": {
+    "width": 430,
+    "height": 932,
+    "screenWidth": 430,
+    "screenHeight": 932
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .rowitem",
+      "left": 21,
+      "right": 409,
+      "top": 482.625,
+      "bottom": 556.515625,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .rowitem",
+      "left": 21,
+      "right": 409,
+      "top": 556.515625,
+      "bottom": 630.40625,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .rowitem",
+      "left": 21,
+      "right": 409,
+      "top": 630.40625,
+      "bottom": 704.296875,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry",
+      "left": 21,
+      "right": 409,
+      "top": 764.4921875,
+      "bottom": 838.3828125,
+      "width": 388,
+      "height": 73.890625
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 430,
+      "top": 94,
+      "bottom": 1015.3828125,
+      "width": 430,
+      "height": 921.3828125
+    },
+    {
+      "host": "page",
+      "selector": ".pk-notice",
+      "left": 20,
+      "right": 410,
+      "top": 271.03125,
+      "bottom": 338.625,
+      "width": 390,
+      "height": 67.59375
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty",
+      "left": 20,
+      "right": 410,
+      "top": 354.625,
+      "bottom": 705.296875,
+      "width": 390,
+      "height": 350.671875
+    },
+    {
+      "host": "page",
+      "selector": ".settings-start",
+      "left": 20,
+      "right": 410,
+      "top": 354.625,
+      "bottom": 465.625,
+      "width": 390,
+      "height": 111
+    },
+    {
+      "host": "page",
+      "selector": ".settings-start-heading",
+      "left": 90,
+      "right": 230,
+      "top": 379.125,
+      "bottom": 408.125,
+      "width": 140,
+      "height": 29
+    },
+    {
+      "host": "page",
+      "selector": ".settings-start-copy",
+      "left": 37,
+      "right": 393,
+      "top": 427.625,
+      "bottom": 448.625,
+      "width": 356,
+      "height": 21
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links",
+      "left": 20,
+      "right": 410,
+      "top": 481.625,
+      "bottom": 705.296875,
+      "width": 390,
+      "height": 223.671875
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .grow",
+      "left": 90,
+      "right": 372,
+      "top": 495.625,
+      "bottom": 543.515625,
+      "width": 282,
+      "height": 47.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .grow",
+      "left": 90,
+      "right": 372,
+      "top": 569.515625,
+      "bottom": 617.40625,
+      "width": 282,
+      "height": 47.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .grow",
+      "left": 90,
+      "right": 372,
+      "top": 643.40625,
+      "bottom": 691.296875,
+      "width": 282,
+      "height": 47.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .r-t",
+      "left": 90,
+      "right": 372,
+      "top": 495.625,
+      "bottom": 518.8203125,
+      "width": 282,
+      "height": 23.1953125
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .r-t",
+      "left": 90,
+      "right": 372,
+      "top": 569.515625,
+      "bottom": 592.7109375,
+      "width": 282,
+      "height": 23.1953125
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .r-t",
+      "left": 90,
+      "right": 372,
+      "top": 643.40625,
+      "bottom": 666.6015625,
+      "width": 282,
+      "height": 23.1953125
+    },
+    {
+      "host": "page",
+      "selector": ".diary-group",
+      "left": 20,
+      "right": 410,
+      "top": 727.296875,
+      "bottom": 839.3828125,
+      "width": 390,
+      "height": 112.0859375
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 430,
+      "top": 837,
+      "bottom": 932,
+      "width": 430,
+      "height": 95
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline version-bound fixtures; production WXML/WXSS",
+  "screenshot": "ocean--settings-empty-viewer.png",
+  "screenshot_sha256": "e05139374fc01f61a2f5022a64f266814fc1a1eda43882ef6833e9fdde0d3938",
+  "fixture": "settings-empty-viewer",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {
+    ".settings-start-copy": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21px",
+      "color": "rgb(82, 110, 123)"
+    },
+    ".settings-empty-links .r-s": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21.7px",
+      "color": "rgb(82, 110, 123)"
+    }
+  },
+  "touch_errors": [],
+  "horizontal_overflow": []
+}

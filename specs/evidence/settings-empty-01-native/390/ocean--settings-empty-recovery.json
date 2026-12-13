@@ -1,0 +1,608 @@
+{
+  "route": "pages/settings/index",
+  "theme": "ocean",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "base_library": "3.17.4",
+  "nodes": [
+    {
+      "host": "page",
+      "selector": ".btn",
+      "left": 35,
+      "right": 355,
+      "top": 444.5,
+      "bottom": 493.5,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .rowitem",
+      "left": 19,
+      "right": 371,
+      "top": 527.5,
+      "bottom": 599.390625,
+      "width": 352,
+      "height": 71.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .rowitem",
+      "left": 19,
+      "right": 371,
+      "top": 599.390625,
+      "bottom": 671.28125,
+      "width": 352,
+      "height": 71.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .rowitem",
+      "left": 19,
+      "right": 371,
+      "top": 671.28125,
+      "bottom": 743.171875,
+      "width": 352,
+      "height": 71.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .rowitem",
+      "left": 19,
+      "right": 371,
+      "top": 838.765625,
+      "bottom": 933.8515625,
+      "width": 352,
+      "height": 95.0859375
+    },
+    {
+      "host": "page",
+      "selector": ".diary-entry",
+      "left": 19,
+      "right": 371,
+      "top": 991.046875,
+      "bottom": 1062.9375,
+      "width": 352,
+      "height": 71.890625
+    },
+    {
+      "host": "page",
+      "selector": ".page",
+      "left": 0,
+      "right": 390,
+      "top": 87,
+      "bottom": 1229.9375,
+      "width": 390,
+      "height": 1142.9375
+    },
+    {
+      "host": "page",
+      "selector": ".pk-notice",
+      "left": 18,
+      "right": 372,
+      "top": 246.5,
+      "bottom": 314.5,
+      "width": 354,
+      "height": 68
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty",
+      "left": 18,
+      "right": 372,
+      "top": 330.5,
+      "bottom": 934.8515625,
+      "width": 354,
+      "height": 604.3515625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-start",
+      "left": 18,
+      "right": 372,
+      "top": 330.5,
+      "bottom": 510.5,
+      "width": 354,
+      "height": 180
+    },
+    {
+      "host": "page",
+      "selector": ".settings-start-heading",
+      "left": 84,
+      "right": 224,
+      "top": 355,
+      "bottom": 384,
+      "width": 140,
+      "height": 29
+    },
+    {
+      "host": "page",
+      "selector": ".settings-start-copy",
+      "left": 35,
+      "right": 355,
+      "top": 403.5,
+      "bottom": 424.5,
+      "width": 320,
+      "height": 21
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links",
+      "left": 18,
+      "right": 372,
+      "top": 526.5,
+      "bottom": 778.5703125,
+      "width": 354,
+      "height": 252.0703125
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links",
+      "left": 18,
+      "right": 372,
+      "top": 794.5703125,
+      "bottom": 934.8515625,
+      "width": 354,
+      "height": 140.28125
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .grow",
+      "left": 82,
+      "right": 337,
+      "top": 539.5,
+      "bottom": 587.390625,
+      "width": 255,
+      "height": 47.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .grow",
+      "left": 82,
+      "right": 337,
+      "top": 611.390625,
+      "bottom": 659.28125,
+      "width": 255,
+      "height": 47.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .grow",
+      "left": 82,
+      "right": 337,
+      "top": 683.28125,
+      "bottom": 731.171875,
+      "width": 255,
+      "height": 47.890625
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .grow",
+      "left": 82,
+      "right": 337,
+      "top": 850.765625,
+      "bottom": 921.8515625,
+      "width": 255,
+      "height": 71.0859375
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .r-t",
+      "left": 82,
+      "right": 337,
+      "top": 539.5,
+      "bottom": 562.6953125,
+      "width": 255,
+      "height": 23.1953125
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .r-t",
+      "left": 82,
+      "right": 337,
+      "top": 611.390625,
+      "bottom": 634.5859375,
+      "width": 255,
+      "height": 23.1953125
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .r-t",
+      "left": 82,
+      "right": 337,
+      "top": 683.28125,
+      "bottom": 706.4765625,
+      "width": 255,
+      "height": 23.1953125
+    },
+    {
+      "host": "page",
+      "selector": ".settings-empty-links .r-t",
+      "left": 82,
+      "right": 337,
+      "top": 850.765625,
+      "bottom": 897.15625,
+      "width": 255,
+      "height": 46.390625
+    },
+    {
+      "host": "page",
+      "selector": ".diary-group",
+      "left": 18,
+      "right": 372,
+      "top": 954.8515625,
+      "bottom": 1063.9375,
+      "width": 354,
+      "height": 109.0859375
+    },
+    {
+      "host": "page",
+      "selector": ".settings-start-action",
+      "left": 35,
+      "right": 355,
+      "top": 444.5,
+      "bottom": 493.5,
+      "width": 320,
+      "height": 49
+    },
+    {
+      "host": "page",
+      "selector": ".settings-archived",
+      "left": 18,
+      "right": 372,
+      "top": 794.5703125,
+      "bottom": 934.8515625,
+      "width": 354,
+      "height": 140.28125
+    },
+    {
+      "host": "page",
+      "selector": ".theme-preference-notice",
+      "left": 19,
+      "right": 371,
+      "top": 743.171875,
+      "bottom": 777.5703125,
+      "width": 352,
+      "height": 34.3984375
+    },
+    {
+      "host": "tab-bar",
+      "selector": ".tabbar",
+      "left": 0,
+      "right": 390,
+      "top": 754,
+      "bottom": 844,
+      "width": 390,
+      "height": 90
+    }
+  ],
+  "learnConfirmed": false,
+  "source": "native wx.createSelectorQuery bounds; offline version-bound fixtures; production WXML/WXSS",
+  "screenshot": "ocean--settings-empty-recovery.png",
+  "screenshot_sha256": "80809686ba21ac0da389458e14514da35a1905a9fbdffb9a26fdcf9e47e9dc62",
+  "fixture": "settings-empty-recovery",
+  "category": "interaction",
+  "screenshot_errors": [],
+  "validation_errors": [],
+  "native_viewer": "N/A",
+  "system_confirmation": "N/A",
+  "offline_guard": {
+    "marker": "schedule-native-offline-v1",
+    "useCloud": false,
+    "transportAttempts": 0,
+    "businessRequests": 1
+  },
+  "styles": {
+    ".settings-start-copy": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21px",
+      "color": "rgb(82, 110, 123)"
+    },
+    ".settings-empty-links .r-s": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-top-left-radius": "0px",
+      "border-top-width": "0px",
+      "box-shadow": "none",
+      "font-size": "14px",
+      "line-height": "21.7px",
+      "color": "rgb(82, 110, 123)"
+    }
+  },
+  "touch_errors": [],
+  "horizontal_overflow": [],
+  "scroll_end": {
+    "route": "pages/settings/index",
+    "theme": "ocean",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "screenWidth": 390,
+      "screenHeight": 844
+    },
+    "base_library": "3.17.4",
+    "nodes": [
+      {
+        "host": "page",
+        "selector": ".btn",
+        "left": 35,
+        "right": 355,
+        "top": 58.5,
+        "bottom": 107.5,
+        "width": 320,
+        "height": 49
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .rowitem",
+        "left": 19,
+        "right": 371,
+        "top": 141.5,
+        "bottom": 213.390625,
+        "width": 352,
+        "height": 71.890625
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .rowitem",
+        "left": 19,
+        "right": 371,
+        "top": 213.390625,
+        "bottom": 285.28125,
+        "width": 352,
+        "height": 71.890625
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .rowitem",
+        "left": 19,
+        "right": 371,
+        "top": 285.28125,
+        "bottom": 357.171875,
+        "width": 352,
+        "height": 71.890625
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .rowitem",
+        "left": 19,
+        "right": 371,
+        "top": 452.765625,
+        "bottom": 547.8515625,
+        "width": 352,
+        "height": 95.0859375
+      },
+      {
+        "host": "page",
+        "selector": ".diary-entry",
+        "left": 19,
+        "right": 371,
+        "top": 605.046875,
+        "bottom": 676.9375,
+        "width": 352,
+        "height": 71.890625
+      },
+      {
+        "host": "page",
+        "selector": ".page",
+        "left": 0,
+        "right": 390,
+        "top": -299,
+        "bottom": 843.9375,
+        "width": 390,
+        "height": 1142.9375
+      },
+      {
+        "host": "page",
+        "selector": ".pk-notice",
+        "left": 18,
+        "right": 372,
+        "top": -139.5,
+        "bottom": -71.5,
+        "width": 354,
+        "height": 68
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty",
+        "left": 18,
+        "right": 372,
+        "top": -55.5,
+        "bottom": 548.8515625,
+        "width": 354,
+        "height": 604.3515625
+      },
+      {
+        "host": "page",
+        "selector": ".settings-start",
+        "left": 18,
+        "right": 372,
+        "top": -55.5,
+        "bottom": 124.5,
+        "width": 354,
+        "height": 180
+      },
+      {
+        "host": "page",
+        "selector": ".settings-start-heading",
+        "left": 84,
+        "right": 224,
+        "top": -31,
+        "bottom": -2,
+        "width": 140,
+        "height": 29
+      },
+      {
+        "host": "page",
+        "selector": ".settings-start-copy",
+        "left": 35,
+        "right": 355,
+        "top": 17.5,
+        "bottom": 38.5,
+        "width": 320,
+        "height": 21
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links",
+        "left": 18,
+        "right": 372,
+        "top": 140.5,
+        "bottom": 392.5703125,
+        "width": 354,
+        "height": 252.0703125
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links",
+        "left": 18,
+        "right": 372,
+        "top": 408.5703125,
+        "bottom": 548.8515625,
+        "width": 354,
+        "height": 140.28125
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .grow",
+        "left": 82,
+        "right": 337,
+        "top": 153.5,
+        "bottom": 201.390625,
+        "width": 255,
+        "height": 47.890625
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .grow",
+        "left": 82,
+        "right": 337,
+        "top": 225.390625,
+        "bottom": 273.28125,
+        "width": 255,
+        "height": 47.890625
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .grow",
+        "left": 82,
+        "right": 337,
+        "top": 297.28125,
+        "bottom": 345.171875,
+        "width": 255,
+        "height": 47.890625
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .grow",
+        "left": 82,
+        "right": 337,
+        "top": 464.765625,
+        "bottom": 535.8515625,
+        "width": 255,
+        "height": 71.0859375
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .r-t",
+        "left": 82,
+        "right": 337,
+        "top": 153.5,
+        "bottom": 176.6953125,
+        "width": 255,
+        "height": 23.1953125
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .r-t",
+        "left": 82,
+        "right": 337,
+        "top": 225.390625,
+        "bottom": 248.5859375,
+        "width": 255,
+        "height": 23.1953125
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .r-t",
+        "left": 82,
+        "right": 337,
+        "top": 297.28125,
+        "bottom": 320.4765625,
+        "width": 255,
+        "height": 23.1953125
+      },
+      {
+        "host": "page",
+        "selector": ".settings-empty-links .r-t",
+        "left": 82,
+        "right": 337,
+        "top": 464.765625,
+        "bottom": 511.15625,
+        "width": 255,
+        "height": 46.390625
+      },
+      {
+        "host": "page",
+        "selector": ".diary-group",
+        "left": 18,
+        "right": 372,
+        "top": 568.8515625,
+        "bottom": 677.9375,
+        "width": 354,
+        "height": 109.0859375
+      },
+      {
+        "host": "page",
+        "selector": ".settings-start-action",
+        "left": 35,
+        "right": 355,
+        "top": 58.5,
+        "bottom": 107.5,
+        "width": 320,
+        "height": 49
+      },
+      {
+        "host": "page",
+        "selector": ".settings-archived",
+        "left": 18,
+        "right": 372,
+        "top": 408.5703125,
+        "bottom": 548.8515625,
+        "width": 354,
+        "height": 140.28125
+      },
+      {
+        "host": "page",
+        "selector": ".theme-preference-notice",
+        "left": 19,
+        "right": 371,
+        "top": 357.171875,
+        "bottom": 391.5703125,
+        "width": 352,
+        "height": 34.3984375
+      },
+      {
+        "host": "tab-bar",
+        "selector": ".tabbar",
+        "left": 0,
+        "right": 390,
+        "top": 754,
+        "bottom": 844,
+        "width": 390,
+        "height": 90
+      }
+    ],
+    "learnConfirmed": false,
+    "source": "native wx.createSelectorQuery bounds; offline version-bound fixtures; production WXML/WXSS",
+    "screenshot": "ocean--settings-empty-recovery--end.png",
+    "screenshot_sha256": "d26144fe0eefefc31abfac62b07d9de3ea878cbb4855a4cee8db5e58f0aecd66"
+  }
+}

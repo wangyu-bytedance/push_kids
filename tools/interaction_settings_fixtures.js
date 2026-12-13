@@ -47,6 +47,13 @@ const manager = {
 };
 const longLabel = "用于原生换行验收的较长教材版本名称 · 2024年出版修订 · 配套课程实验教材";
 const variants = {
+  "settings-empty-writer": { children: [], childId: "", subjects: [], baseLearning: [], addedLearning: [] },
+  "settings-empty-viewer": { children: [], childId: "", subjects: [], baseLearning: [], addedLearning: [], canWrite: false, isManager: false },
+  "settings-empty-archived": { children: [], childId: "", subjects: [], baseLearning: [], addedLearning: [], archivedChildren: [{ ...child, active: false }] },
+  "settings-empty-recovery": { children: [], childId: "", subjects: [], baseLearning: [], addedLearning: [],
+    error: "设置暂时没有完整加载，请稍后重试。", themePersistFailed: true,
+    archivedChildren: [{ ...child, label: "用于原生长文案换行验收的已归档学习档案名称与历史记录" }] },
+  "settings-empty-loading": { children: [], childId: "", subjects: [], baseLearning: [], addedLearning: [], loading: true },
   "settings-configured": {},
   "settings-unconfigured": { baseLearning: base.baseLearning.map(item => ({ ...item,
     curriculumSummary: "未设置教材 · 上学期" })) },
@@ -88,6 +95,15 @@ function fixture(name) {
     ".subject-list .act-row": data.baseLearning.length + data.addedLearning.length,
     ".curriculum-entry": data.baseLearning.filter(item => item.selected).length + data.addedLearning.length
   };
+  if (name.startsWith("settings-empty-")) {
+    Object.assign(expected, { ".subject-list .act-row": 0, ".curriculum-entry": 0,
+      ".settings-start": Number(!data.loading), ".settings-start-action": Number(!data.loading && data.canWrite),
+      ".settings-empty-links .rowitem": data.loading ? 0 : 3 + data.archivedChildren.length,
+      ".settings-archived": Number(!data.loading && data.archivedChildren.length > 0),
+      ".diary-entry": Number(!data.loading),
+      ".theme-preference-notice": Number(Boolean(data.themePersistFailed)),
+      ".pk-empty": 0 });
+  }
   if (data.curriculumOpen) {
     Object.assign(expected, { ".curriculum-sheet": 1, ".curriculum-close": 1,
       ".curriculum-picker": Number(data.curriculumCatalogReady && data.curriculumOptions.length > 0),

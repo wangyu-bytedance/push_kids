@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: schedule header exposes Add before a separate trailing fold control
+ok 1 - schedule header exposes Add before a separate trailing fold control
+  ---
+  duration_ms: 1.584209
+  type: 'test'
+  ...
+# Subtest: schedule defaults use actual arrangements including elapsed events, and empty days collapse
+ok 2 - schedule defaults use actual arrangements including elapsed events, and empty days collapse
+  ---
+  duration_ms: 21.337333
+  type: 'test'
+  ...
+# Subtest: manual schedule folding survives metadata and data reloads without extra fold requests
+ok 3 - manual schedule folding survives metadata and data reloads without extra fold requests
+  ---
+  duration_ms: 8.061542
+  type: 'test'
+  ...
+# Subtest: an explicit empty day or create intent expands while an open editor rejects collapse
+ok 4 - an explicit empty day or create intent expands while an open editor rejects collapse
+  ---
+  duration_ms: 7.874292
+  type: 'test'
+  ...
+# Subtest: unknown and failed schedule counts are never presented as a confirmed empty day
+ok 5 - unknown and failed schedule counts are never presented as a confirmed empty day
+  ---
+  duration_ms: 9.066875
+  type: 'test'
+  ...
+# Subtest: refresh, reentry and a new scope reset the manual fold without changing business data
+ok 6 - refresh, reentry and a new scope reset the manual fold without changing business data
+  ---
+  duration_ms: 38.589959
+  type: 'test'
+  ...
+# Subtest: cached schedule refresh failure keeps its known count and manual folding
+ok 7 - cached schedule refresh failure keeps its known count and manual folding
+  ---
+  duration_ms: 6.242541
+  type: 'test'
+  ...
+# Subtest: adding from a folded schedule preserves the fold and cancelled edits make no request
+ok 8 - adding from a folded schedule preserves the fold and cancelled edits make no request
+  ---
+  duration_ms: 10.637958
+  type: 'test'
+  ...
+# Subtest: schedule context metadata preserves selected day and draft without more requests
+ok 9 - schedule context metadata preserves selected day and draft without more requests
+  ---
+  duration_ms: 10.763291
+  type: 'test'
+  ...
+# Subtest: schedule practice links retain selected historical day and block future and readonly
+ok 10 - schedule practice links retain selected historical day and block future and readonly
+  ---
+  duration_ms: 10.183166
+  type: 'test'
+  ...
+# Subtest: server day corrects an untouched fallback date within the week without another read
+ok 11 - server day corrects an untouched fallback date within the week without another read
+  ---
+  duration_ms: 12.593583
+  type: 'test'
+  ...
+# Subtest: late server day never overrides an explicit link and the same link works on a later visit
+ok 12 - late server day never overrides an explicit link and the same link works on a later visit
+  ---
+  duration_ms: 6.38875
+  type: 'test'
+  ...
+# Subtest: rapid day changes discard old responses, bound week cache and global reads to three
+ok 13 - rapid day changes discard old responses, bound week cache and global reads to three
+  ---
+  duration_ms: 7.7735
+  type: 'test'
+  ...
+# Subtest: midnight retains editor input and revalidates its date before write
+ok 14 - midnight retains editor input and revalidates its date before write
+  ---
+  duration_ms: 5.175833
+  type: 'test'
+  ...
+# Subtest: stale delete confirmation cannot delete another child draft
+ok 15 - stale delete confirmation cannot delete another child draft
+  ---
+  duration_ms: 9.504333
+  type: 'test'
+  ...
+# Subtest: same IDs from different sources keep separate occurrences and completed state
+ok 16 - same IDs from different sources keep separate occurrences and completed state
+  ---
+  duration_ms: 15.973041
+  type: 'test'
+  ...
+# Subtest: changing the selected day cancels a pending deep link editor
+ok 17 - changing the selected day cancels a pending deep link editor
+  ---
+  duration_ms: 5.644625
+  type: 'test'
+  ...
+# Subtest: save success cannot be submitted again when its refresh fails
+ok 18 - save success cannot be submitted again when its refresh fails
+  ---
+  duration_ms: 3.19075
+  type: 'test'
+  ...
+# Subtest: cancel leaves zero writes and changing family invalidates an in-flight write response
+ok 19 - cancel leaves zero writes and changing family invalidates an in-flight write response
+  ---
+  duration_ms: 4.510042
+  type: 'test'
+  ...
+# Subtest: calendar preserves an initial day link for Today to resolve the active child
+ok 20 - calendar preserves an initial day link for Today to resolve the active child
+  ---
+  duration_ms: 2.595417
+  type: 'test'
+  ...
+# Subtest: calendar compatibility consumes legacy create once without bypassing Today permissions
+ok 21 - calendar compatibility consumes legacy create once without bypassing Today permissions
+  ---
+  duration_ms: 4.956375
+  type: 'test'
+  ...
+# Subtest: base and custom subject removal needs confirmation; cancel does not write
+ok 22 - base and custom subject removal needs confirmation; cancel does not write
+  ---
+  duration_ms: 7.67775
+  type: 'test'
+  ...
+# Subtest: subject manager joins missing and inactive base subjects with existing API
+ok 23 - subject manager joins missing and inactive base subjects with existing API
+  ---
+  duration_ms: 1.342833
+  type: 'test'
+  ...
+# Subtest: subject manager blocks readonly/restricted and stale confirmation after close or child switch
+ok 24 - subject manager blocks readonly/restricted and stale confirmation after close or child switch
+  ---
+  duration_ms: 4.901417
+  type: 'test'
+  ...
+# Subtest: subject manager prevents duplicate confirmation and write; failure keeps panel for retry
+ok 25 - subject manager prevents duplicate confirmation and write; failure keeps panel for retry
+  ---
+  duration_ms: 5.9725
+  type: 'test'
+  ...
+# Subtest: subject manager discards successful response after switching children
+ok 26 - subject manager discards successful response after switching children
+  ---
+  duration_ms: 1.239125
+  type: 'test'
+  ...
+# Subtest: opening and cancelling settings editors performs zero writes
+ok 27 - opening and cancelling settings editors performs zero writes
+  ---
+  duration_ms: 1.0165
+  type: 'test'
+  ...
+# Subtest: travel form preserves validation state and creates one weekly arrangement with canonical slots
+ok 28 - travel form preserves validation state and creates one weekly arrangement with canonical slots
+  ---
+  duration_ms: 1.051625
+  type: 'test'
+  ...
+# Subtest: activity editor opens mixed-time schedule in per-day mode and groups the summary
+ok 29 - activity editor opens mixed-time schedule in per-day mode and groups the summary
+  ---
+  duration_ms: 0.942416
+  type: 'test'
+  ...
+# Subtest: expanding per-day inherits uniform time and added weekday inherits first row
+ok 30 - expanding per-day inherits uniform time and added weekday inherits first row
+  ---
+  duration_ms: 1.564458
+  type: 'test'
+  ...
+# Subtest: removing a weekday drops its per-day row without writes
+ok 31 - removing a weekday drops its per-day row without writes
+  ---
+  duration_ms: 4.524417
+  type: 'test'
+  ...
+# Subtest: merging back to uniform requires confirmation and applies first weekday time
+ok 32 - merging back to uniform requires confirmation and applies first weekday time
+  ---
+  duration_ms: 1.047334
+  type: 'test'
+  ...
+# Subtest: cancelling the merge confirmation keeps every per-day row
+ok 33 - cancelling the merge confirmation keeps every per-day row
+  ---
+  duration_ms: 2.216
+  type: 'test'
+  ...
+# Subtest: saving a per-day schedule submits distinct slots with the capability header
+ok 34 - saving a per-day schedule submits distinct slots with the capability header
+  ---
+  duration_ms: 2.567209
+  type: 'test'
+  ...
+# Subtest: a flexible activity submits empty slots
+ok 35 - a flexible activity submits empty slots
+  ---
+  duration_ms: 4.7235
+  type: 'test'
+  ...
+# Subtest: a per-day row with end before start blocks the save and keeps rows
+ok 36 - a per-day row with end before start blocks the save and keeps rows
+  ---
+  duration_ms: 3.698083
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 283.663916

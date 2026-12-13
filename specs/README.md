@@ -1,6 +1,8 @@
 # Specs Directory
 
-2026-12-12 [今日提示与日程操作顺序](active/UI-20261212-FUTURE-REVIEW-NOTICE.md) · `UI-INTERACTION-SPEC-06` DRAFT / [设计06](../docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/FRONTEND-SPEC.md) AWAITING_APPROVAL。合并删除未来复习提示、日程右侧「添加→最右折叠箭头」两条批注；当前生产已无日期提示，但按钮仍为旧顺序，审批后再改原组件。生产本轮无改动，Spec05结论保持。
+2026-12-13 [今日提示与日程操作顺序](active/UI-20261212-FUTURE-REVIEW-NOTICE.md) · `UI-INTERACTION-SPEC-06` / [设计06](../docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/FRONTEND-SPEC.md) APPROVED / LOCAL_IMPLEMENTED / DELIVERY_PENDING。日程原组件已改为添加在前、箭头最右，当前无未来日期条；96组原生、12组handler桥接与21项定向通过。[当前证据](evidence/EVD-20261213-UI06-SETTINGS-EMPTY.md)。预算FAIL、真机/云交付NOT_RUN，留active。
+
+2026-12-13 [设置空态布局](active/UI-20261213-SETTINGS-EMPTY.md) · `SETTINGS-EMPTY-SPEC-01` / [具体设计01](../docs/design/frontend/prototypes/DREV-20261213-SETTINGS-EMPTY-01/FRONTEND-SPEC.md) APPROVED / LOCAL_IMPLEMENTED / DELIVERY_PENDING。紧凑建档卡、单主按钮、左对齐设置列表，保留归档/权限/更多记录；715项全前端通过，原生及预算明细见同份当前证据。无上传/部署，留active。
 
 Education 迁移的[首轮交接](evidence/education-20261212/EDU-10/HANDOFF.md)和[审阅包](evidence/education-20261212/EDU-10/REVIEW-PACKAGE-01.md)保留当时状态。五项方案及合同 03 对应接线已批。双库 HTTP 通过了部分合成用例，评审发现的误收和不完整自动保存仍阻断启用，见[集成记录](evidence/education-20261212/EDU-10/INTEGRATION-04.md)。
 

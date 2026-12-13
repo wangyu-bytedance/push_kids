@@ -21,15 +21,16 @@ const caseFilter = process.argv.find((v) => v.startsWith("--case="))?.slice(7);
 const headerBlend = process.argv.includes("--header-blend");
 const navigation = process.argv.includes("--navigation");
 const childHeading = process.argv.includes("--child-heading");
-const interaction = process.argv.includes("--interaction");
+const settingsEmpty = process.argv.includes("--settings-empty");
+const interaction = process.argv.includes("--interaction") || settingsEmpty;
 const interactionFixtures = interaction ? [require("./interaction_record_fixtures"), require("./interaction_settings_fixtures")] : [];
 let interactionManifest, interactionBaseline;
 if (interaction) {
   if (!Object.hasOwn(currentViewports, width)) throw Error("Interaction uses only current 390/430 viewports");
   interactionManifest = JSON.parse(fs.readFileSync(path.join(project, "schedule-native-manifest.json"), "utf8"));
   if (interactionManifest.marker !== "schedule-native-offline-v1" ||
-      interactionManifest.spec_revision !== "UI-INTERACTION-SPEC-05" ||
-      interactionManifest.design_revision !== "DREV-20261212-UI-INTERACTION-05") throw Error("Prepared interaction Spec05 copy required");
+      interactionManifest.spec_revision !== (settingsEmpty ? "SETTINGS-EMPTY-SPEC-01" : "UI-INTERACTION-SPEC-05") ||
+      interactionManifest.design_revision !== (settingsEmpty ? "DREV-20261213-SETTINGS-EMPTY-01" : "DREV-20261212-UI-INTERACTION-05")) throw Error("Prepared copy must match requested Spec/Design");
   for (const [file, expected] of Object.entries(interactionManifest.prepared_sha256)) {
     if (file === "project.private.config.json") continue;
     const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(project, file))).digest("hex");
@@ -252,9 +253,11 @@ const navigationGeometry = `function(){return new Promise(resolve=>{
 })}`;
 const interactionControls = [".btn", ".icon-btn", ".m-switch button", ".rm", ".up-tile", ".pcell.add", ".pimg", ".voice-touch", ".m-check", ".child-chip",
   ".m-learn-close", ".m-detail-close", ".m-consent", ".curriculum-entry", ".curriculum-close", ".subject-close",
-  ".curriculum-picker", ".pk-picker", ".curriculum-sheet .curriculum-action", ".subject-sheet .subject-change"];
+  ".curriculum-picker", ".pk-picker", ".curriculum-sheet .curriculum-action", ".subject-sheet .subject-change",
+  ...(settingsEmpty ? [".settings-empty-links .rowitem", ".diary-entry"] : [])];
 const interactionBounds = [".page", ".pk-sheet", ".m-form", ".pk-notice", ".pk-textarea", ".pk-input",
-  ".record-cta", ".pgrid", ".pimg", ".curriculum-note", ".curriculum-latest", ".subject-list"];
+  ".record-cta", ".pgrid", ".pimg", ".curriculum-note", ".curriculum-latest", ".subject-list",
+  ...(settingsEmpty ? [".settings-empty", ".settings-start", ".settings-start-heading", ".settings-start-copy", ".settings-empty-links", ".settings-empty-links .grow", ".settings-empty-links .r-t", ".diary-group"] : [])];
 async function interactionGeometry(item) {
   const expected = item.expected || {};
   const countKeys = Object.keys(expected.counts || expected).filter(key => key.startsWith("."));
@@ -272,7 +275,7 @@ async function interactionGeometry(item) {
       viewport:{width:w.windowWidth,height:w.windowHeight,screenWidth:w.screenWidth,screenHeight:w.screenHeight},
       base_library:wx.getAppBaseInfo().SDKVersion,nodes:[].concat(...groups),
       learnConfirmed:!!(p.data.m&&p.data.m.learnConfirmed),
-      source:'native wx.createSelectorQuery bounds; offline Spec05 fixtures; production WXML/WXSS'}));
+      source:'native wx.createSelectorQuery bounds; offline version-bound fixtures; production WXML/WXSS'}));
   })}`, [selectors]);
 }
 async function interactionGuard() {
@@ -297,6 +300,16 @@ function validateInteraction(measured, item) {
   }
   if (expected.learnConfirmed !== undefined && measured.learnConfirmed !== expected.learnConfirmed)
     measured.validation_errors.push("Learning confirmation must start unchecked");
+  if (settingsEmpty && item.data.children.length === 0 && !item.data.loading) {
+    const card = nodes(".settings-start")[0], copy = nodes(".settings-start-copy")[0];
+    if (!card || !copy || copy.left < card.left || copy.top < card.top || copy.bottom > card.bottom)
+      measured.validation_errors.push("Compact setup copy must remain within its card");
+    for (const label of nodes(".settings-empty-links .r-t")) {
+      const rowCopy = nodes(".settings-empty-links .grow").find(n => Math.abs(n.top - label.top) < 1);
+      if (!rowCopy || Math.abs(label.left - rowCopy.left) > 1)
+        measured.validation_errors.push("Settings labels must align with the left edge of their copy column");
+    }
+  }
   const modal = item.data.curriculumOpen || item.data.showSubjectManager || item.data.m?.learnOpen || item.data.m?.focus;
   if (item.data.m?.focus && !item.data.m?.learnOpen && nodes(".m-detail-close").length !== 1)
     measured.validation_errors.push("Detail dialog needs its close control");
@@ -467,7 +480,7 @@ async function capture(theme, item) {
   if (interaction) {
     validateInteraction(measured, item);
     measured.offline_guard = await interactionGuard();
-    measured.styles = await readHeaderStyles([".help.center", ".add-photo-tile .us", ".curriculum-note", ".subject-note"]);
+    measured.styles = await readHeaderStyles(settingsEmpty ? [".settings-start-copy", ".settings-empty-links .r-s"] : [".help.center", ".add-photo-tile .us", ".curriculum-note", ".subject-note"]);
     for (const [selector, style] of Object.entries(measured.styles)) {
       if (parseFloat(style["font-size"]) < 14) measured.validation_errors.push("Body text below14px: " + selector);
     }
@@ -481,6 +494,21 @@ async function capture(theme, item) {
     measured.styles = await readHeaderStyles();
     measured.validation_errors = childHeading
       ? validateChildHeading(measured, theme, item) : validateHeader(measured, theme, item);
+  }
+  if (settingsEmpty && !item.data.loading) {
+    await call("function(){return new Promise(resolve=>wx.pageScrollTo({scrollTop:100000,duration:0,complete:()=>wx.nextTick(()=>resolve(true))}));}");
+    const end = await interactionGeometry(item);
+    const diary = end.nodes.find(n => n.host === "page" && n.selector === ".diary-entry");
+    const bar = end.nodes.find(n => n.host === "tab-bar" && n.selector === ".tabbar");
+    if (!diary || !bar || diary.top < 0 || diary.bottom > bar.top + 1)
+      measured.validation_errors.push("Travel entry must be reachable above the bottom navigation after scrolling");
+    try {
+      const endPng = Buffer.from((await send("App.captureScreenshot")).data, "base64");
+      end.screenshot = name + "--end.png";
+      end.screenshot_sha256 = crypto.createHash("sha256").update(endPng).digest("hex");
+      fs.writeFileSync(path.join(out, end.screenshot), endPng);
+    } catch (error) { screenshotErrors.push("Scroll-end: " + error.message); }
+    measured.scroll_end = end;
   }
   if (bytes) fs.writeFileSync(path.join(out, name + ".png"), bytes);
   fs.writeFileSync(path.join(out, name + ".json"), JSON.stringify(measured, null, 2) + "\n");
@@ -647,7 +675,9 @@ async function run() {
   }
   if (process.argv.includes("--actions")) {
     await navigate("pages/settings/index");
-    await call("function(data){getApp().themeFixture(data);return true;}", [{ ...common, ...fixtures["pages/settings/index"] }]);
+    await call("function(data){getApp().themeFixture(data);return true;}", [settingsEmpty
+      ? require("./interaction_settings_fixtures").fixture("settings-empty-writer").data
+      : { ...common, ...fixtures["pages/settings/index"] }]);
     const actions = [];
     for (let i = 0; i < themes.length; i++) {
       const result = await call(`async function(id,previous){
@@ -679,9 +709,12 @@ async function run() {
     fs.writeFileSync(path.join(out, "actions.json"), JSON.stringify(actions, null, 2) + "\n");
     console.log("NATIVE_THEME_ACTIONS_PASS " + actions.length);return;
   }
-  const allItems = interaction ? interactionFixtures.flatMap(source => source.scenes.map(source.fixture)) : navigation ? navigationScenarios : childHeading ? childHeadingScenarios : headerBlend ? headerScenarios : [...appConfig.pages.map((route) => ({ name: route.replace(/^pages\//, "").replace(/\//g, "-"),
+  const availableItems = interaction ? interactionFixtures.flatMap(source => source.scenes.map(source.fixture)) : navigation ? navigationScenarios : childHeading ? childHeadingScenarios : headerBlend ? headerScenarios : [...appConfig.pages.map((route) => ({ name: route.replace(/^pages\//, "").replace(/\//g, "-"),
     category: "route", route, data: { ...common, ...fixtures[route] } })), ...shared.map((s) => ({ ...s, name: "state-" + s.name, category: "state" })),
     ...(process.argv.includes("--refinement") ? refinement : [])];
+  const allItems = availableItems.filter(item => settingsEmpty
+    ? item.name.startsWith("settings-empty-") || item.name === "settings-configured"
+    : !item.name.startsWith("settings-empty-"));
   const items = caseFilter ? allItems.filter((item) => caseFilter.split(",").includes(item.name)) : allItems;
   if (interaction && (!items.length || (caseFilter && caseFilter.split(",").some(name => !allItems.some(item => item.name === name)))))
     throw Error("Unknown interaction scene filter: " + caseFilter);

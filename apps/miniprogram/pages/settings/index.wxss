@@ -26,6 +26,18 @@
 .daily-task-form .daily-task-delete { width: 100%; margin: 24rpx 0; min-height: 44px; height: auto; }
 
 .settings-page { padding-top: 0; }
+.settings-empty { margin-top: 16px; text-align: left; }
+.settings-start { padding: 16px; margin-bottom: 16px; }
+.settings-start-title { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.settings-start-heading { min-width: 0; font-size: 20px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.settings-start-copy { display: block; margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--pk-text-muted); }
+.settings-start-action { box-sizing: border-box; width: 100%; min-height: 48px; margin-top: 20px; }
+.settings-empty-links { margin-top: 16px; text-align: left; }
+.settings-empty-links .rowitem { box-sizing: border-box; min-height: 68px; gap: 12px; }
+.settings-empty-links .grow { min-width: 0; overflow-wrap: anywhere; }
+.settings-empty-links .r-t { font-size: 16px; font-weight: 600; }
+.settings-empty-links .r-s { font-size: 14px; }
+.settings-archived-heading { display: block; padding: 16px 0 0; font-size: 17px; font-weight: 600; }
 
 .profile-row {
   gap: 20rpx;

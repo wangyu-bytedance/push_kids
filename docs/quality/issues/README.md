@@ -1,5 +1,7 @@
 # Issue Learning Records
 
+- [共享小程序源码预算](ISS-20261213-UI-SOURCE-BUDGET.md) OPEN / MAJOR；UI06/设置空态测试快照及后续共享树均超1500000 B，发布前需固定合并版本收敛并复验，不提高上限。
+
 - [小程序恢复与历史包大小](ISS-20261213-EDUCATION-RELEASE-RECEIPT.md) 仍开放。历史版本恢复与账本不能仅凭源码摘要确认实际包大小。
 
 - [Education 正文逐片可见性](ISS-20261213-EDUCATION-CONTENT-VISIBILITY.md) 仍开放。成员降权后聚合与草稿入口已有局部修复，直接读取旧内容 ID 的风险仍在。

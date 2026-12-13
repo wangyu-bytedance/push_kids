@@ -133,7 +133,7 @@ const geometry = `function(){return new Promise(resolve=>{
   const p=getCurrentPages().slice(-1)[0],c=p.selectComponent('#schedule'),w=wx.getWindowInfo();
   if(!c)throw Error('Actual schedule component #schedule is missing');
   const selectors=['.page','.theme-header','.theme-heading-row','.child-chip','.pk-hero','.guide','.rowlist','.sec','.sec-bar','.daily-task-section','.daily-task-row','.daily-task-action',
-    '.schedule-panel','.schedule-heading','.schedule-toggle','.schedule-summary','.wk-nav','.wk-picker','.week','.wd','.day-bar','.day-title','.back-today',
+    '.schedule-panel','.schedule-heading','.schedule-toggle','.schedule-fold-toggle','.schedule-summary','.wk-nav','.wk-picker','.week','.wd','.day-bar','.day-title','.back-today',
     '.add-schedule','.tl','.tl-item','.tl-time','.tl-card','.tl-name','.tl-sub','.conflict-line','.calendar-conflict-summary',
     '.workday-status','.schedule-retry','.practice-link','.pk-empty','.sk','.pk-notice','.schedule-mask','.editor-sheet',
     '.sheet-head','.sheet-body','.sheet-foot','.pk-field','.pk-input','.pk-picker','.seg','.seg > view','.btn','.icon-btn',
@@ -161,6 +161,15 @@ function validate(measured, item) {
   expectCount(".week", Number(visible)); expectCount(".wd", visible ? 7 : 0); expectCount(".day-title", Number(visible));
   expectCount(".tl-item", visible ? item.panel.items.length : 0); expectCount(".editor-sheet", Number(item.panel.showEditor));
   expectCount(".add-schedule", Number(item.panel.canWrite));
+  if (manifest.spec_revision === "UI-INTERACTION-SPEC-06") {
+    expectCount(".schedule-fold-toggle", 1);
+    const title = nodes(".schedule-toggle")[0], add = nodes(".add-schedule")[0];
+    const arrow = nodes(".schedule-fold-toggle")[0], heading = nodes(".schedule-heading")[0];
+    if (!arrow || Math.abs(arrow.width - 44) > 1 || Math.abs(arrow.height - 44) > 1)
+      errors.push("Trailing fold target must be 44px square");
+    if (arrow && (title.right > (add || arrow).left + 1 || (add && add.right > arrow.left + 1) ||
+      arrow.right > heading.right + 1)) errors.push("Schedule header controls overlap or differ from title/add/arrow order");
+  }
   expectCount(".conflict-line", item.name === "clash" ? 2 : 0);
   expectCount(".workday-status", item.name === "warning" ? 1 : 0);
   if (item.name === "error" && !nodes(".schedule-retry").length) errors.push("Independent schedule retry is absent");
@@ -176,7 +185,7 @@ function validate(measured, item) {
       (item.route === "pages/today/index" && measured.state.dashboardDay !== today)) errors.push("Schedule/host dates differ from fixture");
   const horizontal = measured.nodes.filter((node) => node.width > 0 && (node.left < -1 || node.right > width + 1));
   const controls = measured.nodes.filter((node) => node.host === "schedule" &&
-    [".schedule-toggle", ".wd", ".icon-btn", ".add-schedule", ".back-today", ".schedule-retry", ".practice-link", ".btn", ".seg > view"].includes(node.selector));
+    [".schedule-toggle", ".schedule-fold-toggle", ".wd", ".icon-btn", ".add-schedule", ".back-today", ".schedule-retry", ".practice-link", ".btn", ".seg > view"].includes(node.selector));
   const small = controls.filter((node) => node.width < 43.5 || node.height < 43.5);
   if (small.length) errors.push("Native touch target below 44px");
   const days = nodes(".wd");

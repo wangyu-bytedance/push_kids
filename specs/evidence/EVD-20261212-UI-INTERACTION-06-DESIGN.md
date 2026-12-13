@@ -1,5 +1,7 @@
 # UI-INTERACTION-SPEC-06 — 今日提示与日程操作顺序的设计证据
 
+> 本文保留2026-12-12待批准设计阶段的历史事实。2026-12-13用户已批准06并实施；当前批准、原生验证及交付限制见[实施证据](EVD-20261213-UI06-SETTINGS-EMPTY.md)。以下「当前/待批准/未改生产」均指原设计阶段，不能作为最新状态。
+
 - Date / Owner: 2026-12-12 / 主会话直接处理R1局部设计修正，未派发子代理。
 - Spec: [Spec06](../active/UI-20261212-FUTURE-REVIEW-NOTICE.md)，DRAFT，active。
 - Design: [DREV06](../../docs/design/frontend/prototypes/DREV-20261212-UI-INTERACTION-06/FRONTEND-SPEC.md)，AWAITING_APPROVAL；两条浏览器批注确定目标，06具体修订尚待批准。

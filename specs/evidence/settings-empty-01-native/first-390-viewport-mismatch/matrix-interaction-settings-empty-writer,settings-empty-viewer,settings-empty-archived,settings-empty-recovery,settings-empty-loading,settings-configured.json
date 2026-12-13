@@ -1,0 +1,33 @@
+{
+  "width": 390,
+  "themes": [
+    "original",
+    "garden",
+    "space",
+    "midnight",
+    "ocean",
+    "tech"
+  ],
+  "groups": 0,
+  "elapsed_ms": 1620,
+  "results": [],
+  "failures": [
+    {
+      "theme": "original",
+      "name": "settings-empty-writer",
+      "error": "Unexpected native viewport, route or theme: {\"viewport\":{\"width\":430,\"height\":932,\"screenWidth\":430,\"screenHeight\":932},\"route\":\"pages/settings/index\",\"theme\":\"original\"}"
+    },
+    {
+      "theme": "garden",
+      "name": "settings-empty-writer",
+      "error": "Unexpected native viewport, route or theme: {\"viewport\":{\"width\":430,\"height\":932,\"screenWidth\":430,\"screenHeight\":932},\"route\":\"pages/settings/index\",\"theme\":\"garden\"}"
+    },
+    {
+      "theme": "space",
+      "name": "settings-empty-writer",
+      "error": "Unexpected native viewport, route or theme: {\"viewport\":{\"width\":430,\"height\":932,\"screenWidth\":430,\"screenHeight\":932},\"route\":\"pages/settings/index\",\"theme\":\"space\"}"
+    }
+  ],
+  "navigation_diagnostics": [],
+  "source_manifest_sha256": "e9d076c73fb19c859ff2712138a98df0c42f4f9f8226f7009ba07344894fe726"
+}

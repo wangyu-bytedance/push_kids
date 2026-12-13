@@ -1,6 +1,6 @@
 # UI05 与 Education 本地交接
 
-- **后续UI06（仅设计草案）**：合并删除未来复习提示条、日程右侧「添加→最右折叠箭头」两条批注。当前生产已无日期条，按钮仍旧序；当前06只改离线设计/Spec/证据与索引，没有生产路径或原生端口占用，不重新锁定本交接任何宿主文件。06待具名批准后才计划原schedule-panel WXML/WXSS的局部顺序调整，实施前再核对Education接线所有权；不能以本条追认实施或发布权限。
+- **后续UI06（2026-12-13批准并实施）**：原schedule-panel WXML/WXSS已改为「添加→最右折叠箭头」，无日期提示。另获批设置空态只改pages/settings/index.wxml、index.wxss，保留原handler。未写Education记录宿主、bootstrap、learning或共享Git index。UI05冻结证据保持原版本；这四个前端文件的新SHA与独立原生离线副本事实见[UI06/设置空态实施证据](EVD-20261213-UI06-SETTINGS-EMPTY.md)。原生9770/9771仅本任务临时离线验证，释放状态见新证据；无发布授权。
 
 - UI owner: 本会话；目标 UI-INTERACTION-SPEC-05 / ARCH-02 / DREV-20261212-UI-INTERACTION-05 已具名批准。
 - 阶段：LOCAL_VERIFIED / DELIVERY_PENDING，独立第三轮APPROVE；无commit/push/上传授权，不使用共享Git index。

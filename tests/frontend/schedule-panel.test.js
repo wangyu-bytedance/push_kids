@@ -1,6 +1,19 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { loadPage } = require("./harness");
+const fs = require("node:fs");
+const path = require("node:path");
+
+test("schedule header exposes Add before a separate trailing fold control", () => {
+  const source = fs.readFileSync(path.join(__dirname,
+    "../../apps/miniprogram/components/schedule-panel/index.wxml"), "utf8");
+  const heading = source.slice(source.indexOf('class="schedule-heading'), source.indexOf('class="sec-rule"'));
+  assert.ok(heading.indexOf('class="add-schedule') < heading.indexOf('class="schedule-fold-toggle'),
+    "Add must precede the trailing fold action in reading and interaction order");
+  assert.match(heading, /class="schedule-fold-toggle"[^>]*bindtap="toggleExpanded"/);
+  assert.match(heading, /class="add-schedule[^>]*catchtap="openCreate"/);
+  assert.match(heading, /class="schedule-toggle"[^>]*bindtap="toggleExpanded"/);
+});
 
 const tap = (dataset) => ({ currentTarget: { dataset } });
 const settle = async () => { for (let i = 0; i < 25; i += 1) await Promise.resolve(); };

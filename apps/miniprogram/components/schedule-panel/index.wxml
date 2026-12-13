@@ -2,9 +2,10 @@
 <view class="schedule-content sec" aria-hidden="{{showEditor}}">
   <view class="schedule-heading sec-bar">
     <view class="schedule-toggle" aria-role="button" aria-label="展开或收起日程安排，{{summary}}" aria-expanded="{{expanded}}" bindtap="toggleExpanded">
-      <text class="schedule-title">日程安排</text><text class="schedule-summary">{{summary}}</text><view class="chev {{expanded ? 'up' : ''}}"></view>
+      <text class="schedule-title">日程安排</text><text class="schedule-summary">{{summary}}</text>
     </view>
     <view class="add-schedule link-btn" wx:if="{{canWrite}}" aria-role="button" aria-label="添加日程" catchtap="openCreate"><theme-icon name="plus" tone="primary" size="sm"></theme-icon><text>添加</text></view>
+    <button class="schedule-fold-toggle" aria-label="展开或收起日程安排，{{summary}}" aria-expanded="{{expanded}}" bindtap="toggleExpanded"><view class="chev {{expanded ? 'up' : ''}}"></view></button>
   </view>
   <view class="sec-rule"></view>
   <view class="sec-body" wx:if="{{expanded}}">

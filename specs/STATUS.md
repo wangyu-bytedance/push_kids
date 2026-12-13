@@ -8,7 +8,8 @@ Education 迁移的[首轮交接](evidence/education-20261212/EDU-10/HANDOFF.md)
 
 | 新增Spec | revision | 状态 |
 |---|---|---|
-| [今日提示与日程操作顺序](active/UI-20261212-FUTURE-REVIEW-NOTICE.md) | UI-INTERACTION-SPEC-06 | DRAFT / 设计06 AWAITING_APPROVAL；日期提示删除与添加/折叠交换合并，当前仅改离线稿；生产顺序待批准后实现 |
+| [今日提示与日程操作顺序](active/UI-20261212-FUTURE-REVIEW-NOTICE.md) | UI-INTERACTION-SPEC-06 | APPROVED / LOCAL_IMPLEMENTED / DELIVERY_PENDING；96组原生+12组handler桥接PASS，预算FAIL、真机/云交付NOT_RUN |
+| [设置空态布局](active/UI-20261213-SETTINGS-EMPTY.md) | SETTINGS-EMPTY-SPEC-01 | APPROVED / LOCAL_IMPLEMENTED / DELIVERY_PENDING；全前端715PASS；原生及资源结果见[当前证据](evidence/EVD-20261213-UI06-SETTINGS-EMPTY.md)，未云交付 |
 | [今日、记录与科目设置交互优化（合并）](active/UI-20261212-INTERACTION-SIMPLIFICATION.md) | UI-INTERACTION-SPEC-05 / ARCH-02 | APPROVED / LOCAL_VERIFIED / DELIVERY_PENDING · 560前端、1954后端/194SKIP、708组原生PASS；独立第三轮APPROVE、四个稳定发现均fixed。无云交付，留active |
 | [保留家长编辑的草稿](active/FEAT-001-KEEP-EDITED-DRAFT.md) | KEEP-EDITED-DRAFT-SPEC-01 | IMPLEMENTING · 服务端可读写编辑副本，确认页和历史详情待设计批准后接入 |
 | [按教材按需匹配与 AI 补充](active/FEAT-001-TEXTBOOK-MCP-KNOWLEDGE.md) | TEXTBOOK-MCP-KNOWLEDGE-SPEC-01 | IMPLEMENTING · [后端联调](evidence/EVD-20261212-LEARNING-3456-01.md)，两个新开关默认关闭，待设计批准 |

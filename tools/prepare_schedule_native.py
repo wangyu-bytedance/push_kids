@@ -61,8 +61,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="new empty directory outside the repository")
     parser.add_argument(
-        "--interaction", action="store_true", help="bind to approved interaction Spec05"
+        "--interaction", action="store_true", help="bind to an approved interaction revision"
     )
+    parser.add_argument("--interaction-revision", choices=("05", "06"), default="05")
+    parser.add_argument("--settings-empty", action="store_true", help="bind settings empty Spec01")
     args = parser.parse_args()
     out = args.destination.expanduser().resolve()
     if out == ROOT or ROOT in out.parents or out in ROOT.parents:
@@ -109,16 +111,21 @@ def main() -> None:
     # production state despite the deliberately replaced copy-only transport.
     manifest = {
         "marker": MARKER,
-        "spec_revision": "UI-INTERACTION-SPEC-05"
+        "spec_revision": f"UI-INTERACTION-SPEC-{args.interaction_revision}"
         if args.interaction
         else "TODAY-SCHEDULES-SPEC-01",
-        "design_revision": "DREV-20261212-UI-INTERACTION-05"
+        "design_revision": f"DREV-20261212-UI-INTERACTION-{args.interaction_revision}"
         if args.interaction
         else "DREV-20261212-TODAY-SCHEDULES-01",
         "production_source_sha256": production_hashes,
         "prepared_sha256": hashes(out),
         "scope": "synthetic presentation only; business, device and release acceptance excluded",
     }
+    if args.settings_empty:
+        manifest.update(
+            spec_revision="SETTINGS-EMPTY-SPEC-01",
+            design_revision="DREV-20261213-SETTINGS-EMPTY-01",
+        )
     (out / "schedule-native-manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     )

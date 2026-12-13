@@ -1,5 +1,7 @@
 # FEAT-005 — 一家庭多孩子档案管理与切换
 
+2026-12-13 · `FEAT-005-SETTINGS-EMPTY-01-LOCAL` · [设置空态Spec01](../../../specs/active/UI-20261213-SETTINGS-EMPTY.md)与[DREV-20261213-SETTINGS-EMPTY-01](../../design/frontend/prototypes/DREV-20261213-SETTINGS-EMPTY-01/FRONTEND-SPEC.md)获批并本地实现。无活跃档案时显示紧凑引导卡及唯一建档主按钮，家庭与成员改为提醒/风格同组左对齐入口；已归档列表、错误重试、只读提示和主题保存失败提示保留。viewer不显示建档，原editChild及服务端权限不变；已有档案分支不改。设置15项Baseline与设置/日程36项定向通过，最终六主题原生及全前端715项结果见[实施证据](../../../specs/evidence/EVD-20261213-UI06-SETTINGS-EMPTY.md)。预算仍FAIL，未云交付，Spec留active。
+
 2026-12-12 · `FEAT-005-STATE-20261212-UI-INTERACTION-05` · [Spec05](../../../specs/active/UI-20261212-INTERACTION-SIMPLIFICATION.md)和[DREV05组合包](../../design/frontend/prototypes/DREV-20261212-UI-INTERACTION-05/FRONTEND-SPEC.md)已获用户具名批准，Architecture02原批准保持。公开教材目录后端及设置逐科下拉已本地实现；设置43项定向通过，后端[独立评审R2](../../../specs/evidence/REVIEW-20261212-UI-INTERACTION-04-BACKEND-R2.md)APPROVE仅覆盖其冻结后端与文档。最终560前端、1954后端/194SKIP及708组原生呈现通过，独立第三轮APPROVE；真实系统/设备与本增量云交付NOT_RUN，见[整合证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05.md)。[后端证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-04-BACKEND.md) · [设置证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05-SETTINGS.md)。
 
 按家庭、孩子和在学科目读取教材偏好。新版目录接口仅向kebiao公开教材目录发送预置科目和已确认的小学年级，返回真实版本选项；保存按目录版本和选项身份由服务端解析，不把选择版本当成内容已命中。出版社/版本、明确出版修订及英语起始年级分别保留，缺失元数据为空。原手填PUT及原偏好读取仍兼容。
@@ -80,7 +82,8 @@
 
 | Capability | Current status | Evidence |
 |---|---|---|
-| 逐科真实教材目录、单picker与服务端学期/可靠册次摘要 | implemented locally / verification pending | [设置43项定向](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05-SETTINGS.md)、[后端独立评审](../../../specs/evidence/REVIEW-20261212-UI-INTERACTION-04-BACKEND-R2.md)；原生/全局进行中，本增量云端NOT_RUN |
+| 无活跃档案紧凑建档卡、通用设置列表与原归档/更多记录入口 | implemented locally / delivery pending | [设置空态Spec01实施证据](../../../specs/evidence/EVD-20261213-UI06-SETTINGS-EMPTY.md)；预算FAIL，真机/云交付NOT_RUN |
+| 逐科真实教材目录、单picker与服务端学期/可靠册次摘要 | implemented locally / UI05 frozen verification | [UI05固定整合证据](../../../specs/evidence/EVD-20261212-UI-INTERACTION-05.md)覆盖原版43项定向、最终原生/全局与独立评审；不覆盖Education后续增量，云端NOT_RUN |
 | 多个在用档案并行且数据隔离 | implemented locally | `tests/integration/test_multi_child_profiles.py::test_family_can_hold_several_children_with_separate_data` |
 | 在用档案上限 5 | implemented locally | `test_active_child_limit_is_enforced` |
 | 在用档案名字唯一、归档释放名字 | implemented locally | `test_duplicate_active_child_name_is_rejected_but_archived_name_is_reusable` |

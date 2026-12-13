@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-13 Asia/Shanghai",
+  "baseline": "8c2ff993",
+  "production": {
+    "apps/miniprogram/components/schedule-panel/index.wxml": {
+      "sha256": "b721628661bda3618b35e2e37bcd1ddc71e940c51ab2334d9305995462411b70",
+      "baseline_sha256": "02b7e430d013437992ba5cda5fc98f65f3fa6e1f7a9398b1a2b5c0102a8d6f31",
+      "bytes": 11085,
+      "delta_bytes": 160
+    },
+    "apps/miniprogram/components/schedule-panel/index.wxss": {
+      "sha256": "ad337001f13817ce1c0fe89c4f1e0c011d64d295a13edf599ebd1862c7020933",
+      "baseline_sha256": "cf79120b2202a7ccad36b74a71c69d3b12c65f3bedb324b168f26495f64bf276",
+      "bytes": 5324,
+      "delta_bytes": 277
+    },
+    "apps/miniprogram/pages/settings/index.wxml": {
+      "sha256": "dc31a739ee2c0fb2749aa904b1352109fc88ea9e56d3afe1ff3ac6d51cefd4a2",
+      "baseline_sha256": "4480e82a352bec01b4be81f2dad410427e752693954cadca5be712b2653873bf",
+      "bytes": 36631,
+      "delta_bytes": 387
+    },
+    "apps/miniprogram/pages/settings/index.wxss": {
+      "sha256": "e3d13e6ce027c163647424ed03e908b8d3063ba383578cd26d1e73bbeaa9266d",
+      "baseline_sha256": "d8931b46b95a88bac593861d6f0a03e8f6be2f4b291f380bb08c287afbcd429a",
+      "bytes": 11387,
+      "delta_bytes": 983
+    }
+  },
+  "unchanged_controllers_and_today": {
+    "apps/miniprogram/pages/today/index.js": "1e03c3ef49cff9eca3835fe928144c8bb3e84f28ba6da48313aa0a53d3c1c50e",
+    "apps/miniprogram/pages/today/index.wxml": "de1db71407d78e7fcd6fa6c356f76f1536e5cee5516ae0d2c1215b5993cf2821",
+    "apps/miniprogram/pages/settings/index.js": "d4a4ddc9654169e59bc9b0c361b6793e713f83cad12084d550b076498dfc8841"
+  },
+  "design_sha256": {
+    "DREV-20261212-UI-INTERACTION-06": "0b44520e58dbdc915fdb4919349c205fcd7c519389e5630c7161758f25d9e3f5",
+    "DREV-20261213-SETTINGS-EMPTY-01": "423cf41aa4d01fcd195b29a8043d0478d1d0e3fea899047b6272131743959995"
+  },
+  "native_matrices": [
+    {
+      "path": "specs/evidence/ui-interaction-06-native/390/matrix-folded-empty-today-load-error-viewer-long-future.json",
+      "sha256": "e7d472a6048a6c40a70e3d317d5701511e0dd8a823e0525a04171fdff166640d",
+      "groups": 48,
+      "native_node_png": "PASS",
+      "scroll_end_groups": 0
+    },
+    {
+      "path": "specs/evidence/ui-interaction-06-native/430/matrix-folded-empty-today-load-error-viewer-long-future.json",
+      "sha256": "a36fe67720e9a8f2d81d9e7263328e9864fead192b56ae9bc1c4aff8ea1a547e",
+      "groups": 48,
+      "native_node_png": "PASS",
+      "scroll_end_groups": 0
+    },
+    {
+      "path": "specs/evidence/settings-empty-01-native/390/matrix-interaction-settings-empty-writer,settings-empty-viewer,settings-empty-archived,settings-empty-recovery,settings-empty-loading,settings-configured.json",
+      "sha256": "2e32480efb4fbd593fa48f5b588eda809c9edbfc7a33d34f141f27c81025fe2b",
+      "groups": 36,
+      "native_node_png": "PASS",
+      "scroll_end_groups": 30
+    },
+    {
+      "path": "specs/evidence/settings-empty-01-native/430/matrix-interaction-settings-empty-writer,settings-empty-viewer,settings-empty-archived,settings-empty-recovery,settings-empty-loading,settings-configured.json",
+      "sha256": "037467958c6604c3155d49754adc0516cb365c0c358fa5943226b3ebe6827904",
+      "groups": 36,
+      "native_node_png": "PASS",
+      "scroll_end_groups": 30
+    }
+  ],
+  "native_actions": [
+    {
+      "path": "specs/evidence/ui-interaction-06-native/390/fold-actions.json",
+      "sha256": "2ac667c983814edab0afcbf92383605ee64e08f5752132e178a02f0704656ebe",
+      "themes": 6,
+      "scope": "actual handlers through native bridge; synthetic offline data; not physical touch"
+    },
+    {
+      "path": "specs/evidence/ui-interaction-06-native/430/fold-actions.json",
+      "sha256": "45d762ad8a6b0227788cf999c3b24101db0303f1fa8819b978a1d84587e11b7d",
+      "themes": 6,
+      "scope": "actual handlers through native bridge; synthetic offline data; not physical touch"
+    },
+    {
+      "path": "specs/evidence/settings-empty-01-native/actions/390/actions.json",
+      "sha256": "00c984b44caf7f7e367a5d10c74fdea5120de198ccda633c85380ca954413f0b",
+      "themes": 6,
+      "scope": "actual handlers through native bridge; synthetic offline data; not physical touch"
+    },
+    {
+      "path": "specs/evidence/settings-empty-01-native/actions/430/actions.json",
+      "sha256": "9b115fbbb76225c6e44bcb8eaa92c992e64dcd1f3c780a9e772babb26364b5e0",
+      "themes": 6,
+      "scope": "actual handlers through native bridge; synthetic offline data; not physical touch"
+    }
+  ],
+  "checks": {
+    "frontend": {
+      "pass": 715,
+      "fail": 0,
+      "skip": 0,
+      "log": "specs/evidence/ui06-settings-empty-checks/frontend.log",
+      "scope": "task snapshot before later concurrent records edits; not latest shared-tree acceptance",
+      "frozen_source_manifest": "specs/evidence/settings-empty-01-native/390/prepared-manifest.json"
+    },
+    "targeted": {
+      "pass": 36,
+      "fail": 0
+    },
+    "settings_baseline": {
+      "pass": 15,
+      "fail": 0
+    },
+    "eslint": "PASS",
+    "ruff_and_format": "PASS",
+    "architecture": "PASS policies=5 modules=299",
+    "design_current_policy": "PASS",
+    "diff_check": "Tracked diff PASS; default full staged check warns (exit2) for EOF blank lines in two immutable approved HTML sources. Other paths default check and source-only non-EOF whitespace check PASS.",
+    "source_budget": {
+      "status": "FAIL",
+      "limit_bytes": 1500000,
+      "baseline_bytes": 1542966,
+      "tested_snapshot_bytes": 1544773,
+      "task_delta_bytes": 1807,
+      "tested_snapshot_over_budget_bytes": 44773,
+      "latest_shared_tree_observed_bytes": 1555981,
+      "latest_shared_tree_over_budget_bytes": 55981,
+      "concurrent_records_delta_from_snapshot": 11208
+    },
+    "native_scene_isolation": "PASS: settings-empty six explicit scenes; default Spec05 excludes five new empty scenes, retains34"
+  },
+  "ports": {
+    "9770": "released; no listener after CLI close",
+    "9771": "released; no listener after CLI close"
+  },
+  "not_run": [
+    "physical devices",
+    "screen reader",
+    "physical touch/system keyboard",
+    "real-account business E2E",
+    "backend tests (no backend diff)",
+    "latest concurrent records diff acceptance",
+    "cloud delivery"
+  ],
+  "delivery": "Verification snapshot preceded commit/push; user subsequently authorized Git commit and push only. Both Specs APPROVED in active; cloud upload/deployment NOT_RUN.",
+  "verification_tools": {
+    "tools/prepare_schedule_native.py": "b8ba7a7f35046efbae59b061e16a9db7d87071903ba592a5150112b0aef17172",
+    "tools/schedule_native.js": "7928cfc265276c39af34ad726ed0614e923be664d7d7a923b6648c13ba39a886",
+    "tools/interaction_settings_fixtures.js": "d71d700b23b3f4a5bd254bc64927a3eb05588415fe6e8041805426d583221d1d",
+    "tools/theme_native.js": "9f31c89399707d2bff55f9cfa5965e5f693e96afb4958133d20902c52f6843a5"
+  },
+  "native_capture_tool_sha256": {
+    "tools/theme_native.js": "7b2ee9ff0c52e6edd9ced0f2f70461c8f55221def24d166d15fe34dcdac28257"
+  },
+  "task_snapshot_manifest": "specs/evidence/ui06-settings-empty-task-paths.json",
+  "git_authorization": {
+    "by": "project user",
+    "date": "2026-12-13",
+    "message": "commit+push",
+    "scope": "only UI06 and SETTINGS-EMPTY-01 task manifest; unrelated concurrent changes excluded",
+    "cloud_delivery": "NOT_AUTHORIZED / NOT_RUN"
+  }
+}

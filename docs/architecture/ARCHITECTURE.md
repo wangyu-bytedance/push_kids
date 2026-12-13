@@ -1,5 +1,9 @@
 # Push Kids current architecture
 
+## Local presentation revision UI06 / SETTINGS-EMPTY-01 · 2026-12-13
+
+The approved [UI06 and Settings empty-state revisions](../../specs/evidence/EVD-20261213-UI06-SETTINGS-EMPTY.md) change only the existing schedule component and Settings WXML/WXSS. The trailing schedule disclosure and title use the same existing state owner; Add remains independent. The compact no-profile Settings branch reuses existing child, family, notification, theme and archive handlers. No new component, abstraction, dependency edge, API, permission or transaction boundary was introduced. Architecture checks pass; the existing source-package budget remains exceeded. Native synthetic presentation is distinct from device, business and cloud delivery acceptance.
+
 ## Education local integration · ARCH-EDU-20261213-03
 
 For an isolated live lease, `bootstrap/analysis_completion.py` freezes the generated targets before resolution, checks each result and the complete ordered target manifest, then invokes learning publication and material completion in the caller's transaction. A parent stem or diagram provides context only. The [source checks](../../specs/evidence/education-20261212/EDU-03/EVD-03-SOURCES-08.md) preserve source IDs and per-question quotations through resolution and confirmation. An image region identifies a location. Verifying a geometric relation still requires explicit evidence for that question. The material service records a completion digest under the original job generation. This digest cannot reconstruct a lost generation plan. A new worker and restart recovery remain unavailable. Archived profiles allow historical discovery without advertising new writes. Cancelling an interrupted save resolves only pending rows owned by the same actor and batch.
